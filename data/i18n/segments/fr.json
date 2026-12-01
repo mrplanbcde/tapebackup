@@ -91,64 +91,66 @@
   "example": "LTO-7 price in October 2026: tapes €66-€109, drives €4,783. Checked at sellers in France, with WORM media, cost per TB and price history."
  },
  {
-  "key": "LTO Tape Drive Prices &amp; Guide Oct {0}: {1} {2}-{3}",
+  "key": "<a1>What is LTO tape<s2>The format in one page</s2></a1><a3>LTO storage<s4>How tape storage works and costs</s4></a3><a5>LTO tape drive buying guide<s6>Which drive to buy</s6></a5><a7>LTO tape library<s8>Autoloaders and libraries</s8></a7><a9>LTO tape lifespan<s10>How long tapes last</s10></a9><a11>LTFS explained<s12>Tape as a file system</s12></a11><a13>LTO tape data recovery<s14>Reading old tapes</s14></a13><a15>Cleaning tapes and labels<s16>Supplies and handling</s16></a15><a17>LTO tape news<s18>What changed this month</s18></a17>",
   "ctx": [
-   "meta og:title",
-   "meta twitter:title",
-   "title"
+   "div"
   ],
   "pages": [
-   "/why-tape/lto-tape-drive"
+   "/lto-tape-capacity"
   ],
-  "example": "LTO Tape Drive Prices & Guide Oct 2026: LTO-9 €6,182-€17,203"
+  "example": "What is LTO tape The format in one page LTO storage How tape storage works and costs LTO tape drive buying guide Which drive to buy LTO tape library Autoloaders and libraries LTO tape lifespan How long tapes last LTFS explained Tape as a file system LTO tape data recovery Reading old tapes Cleaning tapes and labels Supplies and handling LTO tape news What changed this month"
  },
  {
-  "key": "LTO tape drive prices, October {0}: {1} internal {2}-{3}, {4} external {5}-{6}. Compare generations, SAS vs Thunderbolt and compatibility.",
+  "key": "<a1>What is LTO tape<s2>The format in one page</s2></a1><a3>LTO storage<s4>How tape storage works and costs</s4></a3><a5>LTO capacity chart<s6>{0} to {1}</s6></a5><a7>LTO tape drive buying guide<s8>Which drive to buy</s8></a7><a9>LTO tape library<s10>Autoloaders and libraries</s10></a9><a11>LTO tape lifespan<s12>How long tapes last</s12></a11><a13>LTFS explained<s14>Tape as a file system</s14></a13><a15>LTO tape data recovery<s16>Reading old tapes</s16></a15><a17>Cleaning tapes and labels<s18>Supplies and handling</s18></a17>",
   "ctx": [
-   "json-ld description",
-   "meta description",
-   "meta og:description",
-   "meta twitter:description"
+   "div"
   ],
   "pages": [
-   "/why-tape/lto-tape-drive"
+   "/lto-tape-news"
   ],
-  "example": "LTO tape drive prices, October 2026: LTO-9 internal €6,182-€17,203, LTO-10 external €22,680-€27,473. Compare generations, SAS vs Thunderbolt and compatibility."
+  "example": "What is LTO tape The format in one page LTO storage How tape storage works and costs LTO capacity chart LTO-1 to LTO-14 LTO tape drive buying guide Which drive to buy LTO tape library Autoloaders and libraries LTO tape lifespan How long tapes last LTFS explained Tape as a file system LTO tape data recovery Reading old tapes Cleaning tapes and labels Supplies and handling"
  },
  {
-  "key": "LTO Tape: Capacity, Price, Drives and Lifespan Explained",
+  "key": "<a1>What is LTO tape<s2>The format in one page</s2></a1><a3>LTO storage<s4>How tape storage works and costs</s4></a3><a5>LTO capacity chart<s6>{0} to {1}</s6></a5><a7>LTO tape drive buying guide<s8>Which drive to buy</s8></a7><a9>LTO tape library<s10>Autoloaders and libraries</s10></a9><a11>LTO tape lifespan<s12>How long tapes last</s12></a11><a13>LTFS explained<s14>Tape as a file system</s14></a13><a15>Cleaning tapes and labels<s16>Supplies and handling</s16></a15><a17>LTO tape news<s18>What changed this month</s18></a17>",
   "ctx": [
-   "meta og:title",
-   "meta twitter:title",
-   "title"
+   "div"
   ],
   "pages": [
-   "/lto-tape"
+   "/resources/lto-tape-data-recovery"
   ],
-  "example": "LTO Tape: Capacity, Price, Drives and Lifespan Explained"
+  "example": "What is LTO tape The format in one page LTO storage How tape storage works and costs LTO capacity chart LTO-1 to LTO-14 LTO tape drive buying guide Which drive to buy LTO tape library Autoloaders and libraries LTO tape lifespan How long tapes last LTFS explained Tape as a file system Cleaning tapes and labels Supplies and handling LTO tape news What changed this month"
  },
  {
-  "key": "LTO tape explained: what it is, capacity by generation, which drives read which tapes, lifespan and price ({0} {1}-{2} in Oct {3}).",
+  "key": "<a1>What is LTO tape<s2>The format in one page</s2></a1><a3>LTO storage<s4>How tape storage works and costs</s4></a3><a5>LTO capacity chart<s6>{0} to {1}</s6></a5><a7>LTO tape drive buying guide<s8>Which drive to buy</s8></a7><a9>LTO tape library<s10>Autoloaders and libraries</s10></a9><a11>LTO tape lifespan<s12>How long tapes last</s12></a11><a13>LTFS explained<s14>Tape as a file system</s14></a13><a15>LTO tape data recovery<s16>Reading old tapes</s16></a15><a17>LTO tape news<s18>What changed this month</s18></a17>",
   "ctx": [
-   "json-ld description",
-   "meta description",
-   "meta og:description",
-   "meta twitter:description"
+   "div"
   ],
   "pages": [
-   "/lto-tape"
+   "/resources/lto-cleaning-tapes-and-labels"
   ],
-  "example": "LTO tape explained: what it is, capacity by generation, which drives read which tapes, lifespan and price (LTO-9 €102-€173 in Oct 2026)."
+  "example": "What is LTO tape The format in one page LTO storage How tape storage works and costs LTO capacity chart LTO-1 to LTO-14 LTO tape drive buying guide Which drive to buy LTO tape library Autoloaders and libraries LTO tape lifespan How long tapes last LTFS explained Tape as a file system LTO tape data recovery Reading old tapes LTO tape news What changed this month"
  },
  {
-  "key": "Price by generation: <a1>{0} price</a1> and <a2>{1} price</a2>. Ready to buy hardware? See the <a3>LTO tape drive buying guide</a3> and the <a4>LTO capacity chart</a4>.",
+  "key": "<a1>What is LTO tape<s2>The format in one page</s2></a1><a3>LTO capacity chart<s4>{0} to {1}</s4></a3><a5>LTO tape drive buying guide<s6>Which drive to buy</s6></a5><a7>LTO tape library<s8>Autoloaders and libraries</s8></a7><a9>LTO tape lifespan<s10>How long tapes last</s10></a9><a11>LTFS explained<s12>Tape as a file system</s12></a11><a13>LTO tape data recovery<s14>Reading old tapes</s14></a13><a15>Cleaning tapes and labels<s16>Supplies and handling</s16></a15><a17>LTO tape news<s18>What changed this month</s18></a17>",
   "ctx": [
-   "p"
+   "div"
   ],
   "pages": [
-   "/lto-tape"
+   "/lto-storage"
   ],
-  "example": "Price by generation: LTO-9 price and LTO-10 price . Ready to buy hardware? See the LTO tape drive buying guide and the LTO capacity chart ."
+  "example": "What is LTO tape The format in one page LTO capacity chart LTO-1 to LTO-14 LTO tape drive buying guide Which drive to buy LTO tape library Autoloaders and libraries LTO tape lifespan How long tapes last LTFS explained Tape as a file system LTO tape data recovery Reading old tapes Cleaning tapes and labels Supplies and handling LTO tape news What changed this month"
+ },
+ {
+  "key": "<a1>What is LTO tape<s2>The format in one page</s2></a1><a3>LTO storage<s4>How tape storage works and costs</s4></a3><a5>LTO capacity chart<s6>{0} to {1}</s6></a5><a7>LTO tape drive buying guide<s8>Which drive to buy</s8></a7><a9>LTO tape library<s10>Autoloaders and libraries</s10></a9><a11>LTO tape lifespan<s12>How long tapes last</s12></a11><a13>LTFS explained<s14>Tape as a file system</s14></a13><a15>LTO tape data recovery<s16>Reading old tapes</s16></a15><a17>Cleaning tapes and labels<s18>Supplies and handling</s18></a17><a19>LTO tape news<s20>What changed this month</s20></a19>",
+  "ctx": [
+   "div"
+  ],
+  "pages": [
+   "/comparisons/lto-vs-object-storage",
+   "/resources/how-to-store-lto-tapes",
+   "/resources/owc-lto-tape-drives"
+  ],
+  "example": "What is LTO tape The format in one page LTO storage How tape storage works and costs LTO capacity chart LTO-1 to LTO-14 LTO tape drive buying guide Which drive to buy LTO tape library Autoloaders and libraries LTO tape lifespan How long tapes last LTFS explained Tape as a file system LTO tape data recovery Reading old tapes Cleaning tapes and labels Supplies and handling LTO tape news What changed this month"
  },
  {
   "key": "<s1>Buying Guide</s1> <s2>{0} min read</s2>",

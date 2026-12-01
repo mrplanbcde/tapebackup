@@ -381,3 +381,8 @@ section.block{padding:96px 0}
 .home-figure{max-width:860px;margin:36px auto 0}
 .home-figure img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line)}
 .home-figure figcaption{color:var(--muted);font-size:.95rem;line-height:1.5;margin-top:10px;text-align:center}
+
+.guide-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:8px}
+.guide-links a{display:block;padding:16px 18px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface);color:var(--ink);font-weight:600;text-decoration:none}
+.guide-links a span{display:block;font-weight:400;color:var(--muted);font-size:.9rem;margin-top:4px}
+.guide-links a:hover{border-color:var(--accent)}

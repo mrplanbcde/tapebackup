@@ -13,6 +13,7 @@ import re
 from bs4 import BeautifulSoup, NavigableString, Tag
 
 import build_prices as BP
+from build_articles import sec, table
 from markets import brand_of
 from site_shell import GENS, ROOT, SITE, breadcrumb_ld, esc, faq_html, faq_ld, hubspot_cta, page, slug_for, write, figure
 
@@ -23,14 +24,14 @@ ALLOWED_ATTRS = {"a": {"href"}, "td": {"colspan", "rowspan"}, "th": {"colspan", 
 
 LEGACY = {
     "/why-tape": ("why-tape", "Tape Storage and Tape Backup: Why LTO Still Wins", "Why LTO tape still wins for long-term archives: lowest cost per TB, offline air-gap protection against ransomware, WORM media and decades of shelf life."),
-    "/why-tape/lto-vs-hdd": ("why-tape__lto-vs-hdd", "LTO Tape vs HDD for Long-Term Storage | TapeBackup", "LTO tape vs hard drives for backup and archive: lifespan, cost per TB, ransomware protection, access speed and which one fits your data."),
+    "/why-tape/lto-vs-hdd": ("why-tape__lto-vs-hdd", "LTO Tape vs Hard Drive: Backup Costs and Restores", "Compare LTO tape vs hard drive for a 100 TB backup: media cost, drive costs, shelf life, power and restores. Use disk for recent backups and tape offline."),
     "/resources": ("resources", "Tape Backup Resources and LTO Guides | TapeBackup", "LTO tape backup resources: price guides, buying advice for used tapes, backup software reviews, vendor links and official LTO references in one place."),
     "/resources/cheap-lto-tapes": ("resources__cheap-lto-tapes", "Cheap LTO Tapes: How to Buy Used Tape Safely", "How to buy cheap or used LTO tapes without losing data: what to check, which sellers and generations to avoid, and when new media is worth paying for."),
     "/resources/tape-backup-software/catalogicdpx": ("resources__tape-backup-software__catalogicdpx", "Catalogic DPX Review: Tape Backup and LTO Support", "Catalogic DPX reviewed as tape backup software: LTO drive and library support, NDMP, disk to tape workflows, encryption and where it fits."),
     "/about": ("about", "About TapeBackup.org: Independent LTO Tape Resource", "About TapeBackup.org, an independent LTO tape resource, plus a plain guide to what LTO means, how linear tape works and why it is still used."),
     "/comparisons": ("comparisons", "Tape vs Disk vs Cloud Backup Compared | TapeBackup", "LTO tape, disk and cloud backup compared on cost per TB, recovery speed, ransomware protection, lifespan and energy use, with guidance on each."),
     "/lto-tape-brand": ("lto-tape-brand", "LTO Tape Brands: Who Really Makes Your Cartridges", "Only Fujifilm and Sony make LTO tape. See how HPE, IBM, Quantum and Dell cartridges compare, and whether the brand on the label matters."),
-    "/best-tape-backup-software": ("best-tape-backup-software", "Best Tape Backup Software in 2026 | TapeBackup", "The best tape backup software for LTO in 2026 compared: Catalogic DPX, Veeam, Commvault and others on tape support, licensing and migration paths."),
+    "/best-tape-backup-software": ("best-tape-backup-software", "Best Tape Backup Software 2026: LTO Drives and Libraries", "The best tape backup software for LTO in 2026 compared: Catalogic DPX, Veeam, Commvault and others on drive and library support and licensing."),
 }
 
 def fx_round(usd, step):
@@ -55,6 +56,7 @@ def price_facts():
     lo89 = min(x for x in (l8.get("perTBLow"), l9.get("perTBLow")) if x is not None)
     hi89 = max(x for x in (l8.get("perTBHigh"), l9.get("perTBHigh")) if x is not None)
     cur_plural = {"USD": "dollars", "EUR": "euros", "PLN": "złoty"}[BP.MKT.currency]
+    hdd = [fx_round(v, 5) for v in (15, 30)]
     return {
         "lto9_pertb0": BP.per_tb0(l9), "lto9_pertb": BP.per_tb(l9), "lto8_pertb": BP.per_tb(l8),
         "lto10_pertb": BP.per_tb(c("LTO-10")), "lto10_pertb0": BP.per_tb0(c("LTO-10")),
@@ -64,7 +66,8 @@ def price_facts():
         "drive_lo8": BP.money0(drive("LTO-8").get("low")) if drive("LTO-8").get("low") else "n/a",
         "drive_hi9": BP.money0(drive("LTO-9").get("high")) if drive("LTO-9").get("high") else "n/a",
         "drive8_rng0": BP.rng0(drive("LTO-8")), "drive9_rng0": BP.rng0(drive("LTO-9")),
-        "hdd_pertb": f"{fxm(15, 5)} to {fxm(30, 5)}", "cloud_pertb_year": f"{fxm(20, 5)} to {fxm(50, 5)}+",
+        "hdd_pertb": " to ".join(f"{sym}{v:,}" for v in hdd), "hdd_pertb_low": hdd[0], "hdd_pertb_high": hdd[1],
+        "cloud_pertb_year": f"{fxm(20, 5)} to {fxm(50, 5)}+",
         "ext_premium": f"{fxm(1000, 500)} to {fxm(2000, 500)}", "lib_from": fxm(5000, 500),
         "tco_tape": fxm(75000, 5000), "tco_disk": fxm(300000, 10000), "tco_cloud": fxm(2000000, 100000),
         "tco10y_tape": f"{fxm(5, 1)} to {fxm(10, 1)}", "tco10y_cloud": f"{fxm(200, 10)} to {fxm(500, 10)}+",
@@ -234,6 +237,8 @@ def lists_to_tables(path, flow):
 
 # SEO fixes from the October 2026 Search Console review (pages ranking 9 to 100).
 H1_FIX = {
+    "/why-tape/lto-vs-hdd": "LTO Tape vs Hard Drive for Backup",
+    "/best-tape-backup-software": "Best Tape Backup Software for LTO",
     "/why-tape": "Why Use Tape Storage for Backup and Archive?",
     "/comparisons": "Tape vs Disk vs Cloud Backup Compared",
 }
@@ -264,7 +269,7 @@ LEGACY_FIGURES = {
 ANSWERS = {
     "/why-tape": "Tape is used for archives because it has the lowest cost per terabyte for data you rarely read (about {lto9_pertb0} per TB on LTO-9 in {month}), a cartridge on a shelf is offline and out of reach of ransomware, and it draws no power when idle.",
     "/why-tape/lto-tape-drive": "An LTO tape drive reads and writes Linear Tape-Open cartridges. Each generation roughly doubles capacity (LTO-9 holds 18 TB native, LTO-10 holds 30 TB or 40 TB), and drives up to LTO-9 read and write the previous generation, while LTO-10 drives only use LTO-10 media.",
-    "/why-tape/lto-vs-hdd": "For long-term archives LTO tape usually beats hard drives: cartridges are rated for decades on a shelf, cost less per terabyte and sit offline. Hard drives win when you need fast random access or only store a few terabytes.",
+    "/why-tape/lto-vs-hdd": "For long-term archives LTO tape usually beats hard drives: cartridges are rated for decades on a shelf, cost less per terabyte and sit offline. Hard drives win when you need fast random access or only store a few terabytes. For backup, most teams keep recent copies on disk and an offline copy on tape.",
     "/comparisons": "Tape is cheapest for large, rarely read archives and gives an offline copy; disk is best for fast restores of recent data; cloud is easiest for offsite copies but costs more over time and charges to get data back. Most teams combine disk for recent backups with tape or cloud for long-term copies.",
     "/best-tape-backup-software": "The best tape backup software depends on how central tape is: Catalogic DPX is strongest when tape is the main archive target, Veeam and Commvault suit virtualized or large mixed estates that use tape as a secondary copy, and Nakivo is a lower-cost option for small environments.",
     "/resources": "Start with the LTO price tracker for current tape and drive prices, the buying guide for used tapes, the backup software comparison, and the official LTO Program site for specifications.",
@@ -324,7 +329,9 @@ GUIDE_FAQS = {
         [
             "Is tape slower than disk?",
             "For a single file, yes: a tape has to load and wind to the right spot, which takes tens of seconds to minutes. For large sequential reads and writes an LTO-9 drive at 400 MB/s keeps up with most disk arrays."
-        ]
+        ],
+        ("Is a tape drive or hard drive better for backup?", "Use a hard drive for recent backups and frequent file restores. Use tape for a separate offline copy with long retention. Keep the software catalog and encryption keys available so the offline copy can be restored."),
+        ("Can an external hard drive provide an air gap too?", "Yes, when it is physically disconnected. A mounted backup disk remains reachable by its host. Eject tape or disconnect the disk after the backup, and check that another usable copy remains available."),
     ],
     "/comparisons": [
         [
@@ -370,7 +377,7 @@ GUIDE_FAQS = {
     ],
     "/best-tape-backup-software": [
         [
-            "What software do I need to write to LTO tape?",
+            "What software do I need for an LTO tape drive?",
             "Any backup product with native tape support, or LTFS if you want to use the tape like a filesystem. LTFS is free and good for media archives; backup software adds catalogues, scheduling, verification and retention."
         ],
         [
@@ -380,7 +387,8 @@ GUIDE_FAQS = {
         [
             "Which backup software is cheapest for tape?",
             "Catalogic DPX is usually the lowest total cost when tape is the main target, and Nakivo is the cheaper option for small environments. Veeam and Commvault cost more but cover large virtual estates more thoroughly."
-        ]
+        ],
+        ("What should tape library backup software support?", "Check the library and its drives against the vendor's current compatibility list. Confirm media changer control and offsite media tracking. Before purchase, run a backup and restore with your intended software release."),
     ],
     "/backup-calculator": [
         [
@@ -523,6 +531,61 @@ def split_sections(flow_html):
     return "".join(sections)
 
 
+def backup_comparison_sections():
+    native_tb = float(BP.SPECS["LTO-9"]["native"].split()[0])
+    payload_tb, disk_tb = 100, 20  # The site's existing disk energy model uses 20 TB drives.
+    tapes = int(-(-payload_tb // native_tb))
+    disks = payload_tb // disk_tb + 1  # Leave room for formatting instead of filling raw capacity.
+    media = BP.MKT.generations["LTO-9"]["cartridge"]
+    total = {k: tapes * media[k] for k in ("low", "high")}
+    facts = price_facts()
+    disk_cost = BP.rng({k: facts[f"hdd_pertb_{k}"] * disks * disk_tb for k in ("low", "high")}, False)
+    rows = [
+        ["Data retained", f"{payload_tb} TB, one copy", f"{payload_tb} TB, one copy"],
+        ["Media required", f"{tapes} cartridges at {BP.SPECS['LTO-9']['native']} native each", f"{disks} drives at {disk_tb} TB each, allowing room for formatting"],
+        ["Raw capacity purchased", f"{tapes * native_tb:g} TB", f"{disks * disk_tb} TB"],
+        ["Media cost", f"{BP.rng(total, True)} for the cartridges, from the tracker", f"{disk_cost} for the disks, using {facts['hdd_pertb']} per raw TB"],
+        ["Hardware to add", f"LTO-9 internal drive: {BP.rng(BP.MKT.generations['LTO-9']['driveInternal'], False)}", "Enclosure or server as required"],
+        ["Power while idle", "Shelved cartridges need no power; a powered drive or library still does", "Online drives draw power; disconnected drives do not"],
+        ["Shelf life", "Up to 30 years under recommended storage conditions; plan drive migration", "No universal archival shelf life; plan readability checks and replacement"],
+        ["Restore speed", f"Up to {BP.SPECS['LTO-9']['speed']} MB/s native streaming after loading and positioning", "Depends on the disk and enclosure; file access does not require winding tape"],
+        ["Random access", "Sequential access; batch restores where practical", "Direct access suits frequent individual file restores"],
+        ["Offline copy / air gap", "Eject and store the cartridge away from the connected system", "Physically disconnect the drive; an online array is still reachable"],
+    ]
+    return sec("Same backup size", "LTO tape vs HDD: a 100 TB copy", f"""
+<p>This is a capacity plan for the same uncompressed data, with no RAID or extra backup copies. The disk example uses the site's existing {disk_tb} TB drive assumption and adds a drive for filesystem overhead. Check actual usable space and software metadata before buying.</p>
+{table(["Backup requirement", "LTO-9 tape", "Hard drives"], rows, "LTO tape vs hard drive for a 100 TB backup")}
+<p>The tape price is media only, checked {BP.date_text()}. The disk range is the existing site planning assumption multiplied by raw capacity purchased, not a tracked HDD offer. Add the tape drive and any required controller or software to the tape budget. Neither column includes a second copy.</p>""") + sec("Backup choice", "Which to use for backup", """
+<p><strong>Keep recent backups on disk for quick restores. Keep the offline, long-retention copy on tape.</strong> If you only need a small backup, compare a removable disk with the full cost of a tape system before buying a drive.</p>
+<p>For tape, budget for an <a href="/why-tape/lto-tape-drive">LTO tape drive</a> and <a href="/best-tape-backup-software">tape backup software</a>. A <a href="/lto-tape-library">LTO tape library</a> is worth considering when manual cartridge changes become the constraint. Test a restore from the offline copy before relying on it.</p>""")
+
+
+def tape_software_sections():
+    nd = "Not documented"
+    rows = [
+        ["Catalogic DPX", "Yes", "Yes", nd, "LTO-3 to LTO-10", "https://docs.catalogicsoftware.com/dpx/installation-and-configuration/tape-libraries/"],
+        ["Information2 i2Backup", "Yes", "Yes", nd, nd, "https://www.info2soft.com/blogs/windows-server-backup-to-tape.html"],
+        ["Veritas NetBackup", "Yes", "Yes", nd, nd, "https://www.veritas.com/support/en_US/doc/150157642-171921002-0/v41399626-171921002"],
+        ["Commvault", "Yes", "Yes", nd, nd, "https://documentation.commvault.com/11.40/software/media_recovery_tape_media.html"],
+        ["Veeam Backup &amp; Replication", "Yes", "Yes", nd, "LTO-3 to LTO-10, Veeam 13", "https://helpcenter.veeam.com/docs/vbr/userguide/system_requirements_tape.html?ver=13"],
+        ["Arcserve UDP", nd, "Via Arcserve Backup", nd, nd, "https://documentation.arcserve.com/Arcserve-UDP/Available/V6/ENU/Bookshelf_Files/HTML/Solutions%20Guide/udp_add_arch_2_tape_task.htm"],
+        ["Dell NetWorker / Avamar", "NetWorker: Yes; Avamar: Not documented", "NetWorker: Yes; Avamar: Not documented", nd, nd, "https://www.dell.com/support/manuals/en-us/networker/nw_p_nwadmin_19.9/overview-of-tape-device-storage?guid=guid-45ea2d3f-3956-4890-aa44-db554f1db3da&lang=en-us"],
+        ["Cohesity", nd, "Via QStar Archive Manager", nd, nd, "https://www.cohesity.com/blogs/archiving-data-tape/"],
+        ["Rubrik", nd, "Via QStar Archive Manager", nd, nd, "https://www.rubrik.com/blog/products-solutions/18/1/rubrik-qstar-tape-integration"],
+        ["OpenText Data Protector", "Yes", "Yes", nd, nd, "https://www.opentext.com/en/media/product-overview/opentext-data-protector-license-and-upgrade-overview-po-en.pdf"],
+        ["NAKIVO Backup &amp; Replication", "Yes", "Yes", nd, "LTO-3 to LTO-8 in overview; confirm newer devices", "https://helpcenter.nakivo.com/User-Guide/Content/Overview/Backup-to-Tape.htm"],
+    ]
+    matrix = [[f'<a href="{esc(r[-1])}">{r[0]}</a>'] + r[1:3] + r[4:-1] for r in rows]
+    return sec("Compatibility", "Tape support at a glance", """
+<p>Each product name links to the vendor source used for its row. Not documented means that source does not establish the capability. It does not mean the vendor rules it out. Confirm your exact drive and software release before purchase.</p>""" + table(["Software / vendor source", "Standalone drives", "Tape libraries / autoloaders", "Documented LTO generations"], matrix, "Tape backup software support matrix")) + sec("Choose a workflow", "Backup to tape software or LTFS?", """
+<p>For scheduled backups, start with the products above that document your drive or library. Ask for a demonstration of a restore from an exported cartridge, including recovery of the catalog.</p>
+<p>Catalogic DPX documents copying between tape generations. Commvault documents a Tape to Tape Copy operation. For a refresh of an old archive, see the <a href="/resources/lto-tape-migration">tape migration tools and workflow</a>.</p>
+<p>For a file archive, consider <a href="/resources/ltfs">LTFS software</a>. HPE StoreOpen is a free download that provides file access on LTFS tapes. Check the supported drive and operating system before choosing that route.</p>""") + sec("Before purchase", "Check server support and the tape licence", """
+<p>Confirm the operating system for the server that actually connects to tape. Client backup support alone does not establish that server's tape support. Ask the vendor to confirm your hardware combination in writing.</p>
+<p>Ask whether the quote includes the library features you need. Arcserve UDP's Copy to Tape task uses Arcserve Backup. Its multiple-drive library support requires the Tape Library Option. OpenText documents component licensing and capacity licensing for Data Protector Premium. Match the quote to the edition you intend to run.</p>
+<p>For Cohesity or Rubrik, include the QStar archive gateway in the design. Keep the gateway's compatibility checks separate from the backup application's checks. Use the <a href="/backup-software-finder">tape backup software finder</a> to narrow the workflow after checking the support matrix.</p>""")
+
+
 def build_legacy(path, key, title, desc):
     with open(os.path.join(ROOT, "data", "legacy-pages", key + ".json"), encoding="utf-8") as f:
         raw = json.load(f)["html"]
@@ -545,6 +608,14 @@ def build_legacy(path, key, title, desc):
         cards = list(re.finditer(r"</section>", body_sections))
         at = cards[min(after, len(cards) - 1)].end()
         body_sections = body_sections[:at] + f'<section class="section-card">{figure(name, alt, cap)}</section>' + body_sections[at:]
+    if path == "/why-tape/lto-vs-hdd":
+        # Replace the old summary table with the equal-payload comparison.
+        body_sections = re.sub(r'<section[^>]*><h2>LTO vs HDD: Core Differences</h2>.*?</section>', '', body_sections, flags=re.S)
+        body_sections = backup_comparison_sections() + body_sections
+        body_sections = body_sections.replace("\u2014", ", ").replace("\u2013", " to ")
+    if path == "/best-tape-backup-software":
+        # Sourced support matrix first, then the existing vendor report.
+        body_sections = tape_software_sections() + body_sections.replace("\u2014", ", ").replace("\u2013", " to ")
     related = ""
     if path == "/resources":
         related = """<section class="section-card"><p class="eyebrow">Price guides and tools</p><h2>LTO price guides and buying tools</h2><div class="link-grid">
@@ -589,7 +660,7 @@ def build_legacy(path, key, title, desc):
     faqs = [(q, a.format(**facts)) for q, a in GUIDE_FAQS.get(path, [])]
     if faqs:
         body = body.replace("</div></div></main>", faq_html(faqs, "Frequently asked questions") + "</div></div></main>", 1)
-    ld = [breadcrumb_ld(crumbs), {"@context": "https://schema.org", "@type": "Article", "headline": html.unescape(re.sub(r"<[^>]+>", "", h1_text)), "description": desc, "dateModified": "2026-09-20",
+    ld = [breadcrumb_ld(crumbs), {"@context": "https://schema.org", "@type": "Article", "headline": html.unescape(re.sub(r"<[^>]+>", "", h1_text)), "description": desc, "dateModified": "2026-12-01" if path in ("/why-tape/lto-vs-hdd", "/best-tape-backup-software") else "2026-09-20",
           "author": {"@type": "Organization", "name": "TapeBackup.org"}, "publisher": {"@type": "Organization", "name": "TapeBackup.org", "url": SITE}, "mainEntityOfPage": SITE + path}]
     if faqs:
         ld.append(faq_ld(faqs))
@@ -743,6 +814,7 @@ def build_finder():
     fig2 = figure("tape-software-job.svg", "Backup software sits between your servers and the LTO library and should be checked against six tape features", "Backup software connects servers and virtual machines to the LTO library with a catalogue, a schedule and encryption. Check LTO and LTFS support, drive interface, WORM, AES-256 encryption and NDMP before you choose.", 960, 420)
     body = f"""<section class="hero"><div class="container hero-grid"><div class="hero-copy">
 <p class="eyebrow">Tool</p><h1>Tape Backup Software: Find the Right One for LTO</h1>
+<p>For documented LTO drive and library support, read <a href="/best-tape-backup-software">tape backup software compared</a>.</p>
 <p><strong>The best tape backup software depends on how you use tape: Veeam suits mostly virtual estates that keep tape as a second copy, Commvault suits large mixed estates, Nakivo suits smaller budgets, and LTFS is free for simple archives.</strong></p>
 <p>Hardware is half the job. Answer four questions to get a shortlist of backup software for your LTO drives or library, based on your environment, how you use tape, the size of your estate and your budget.</p></div>
 <aside class="hero-panel"><p class="panel-label">Want the detail?</p><p class="panel-copy">Read the <a href="/best-tape-backup-software">best tape backup software comparison</a>, the <a href="/resources/ltfs">LTFS guide</a> for the free route, or the <a href="/why-tape/lto-tape-drive">LTO drive buyer's guide</a>.</p><p class="panel-copy">Choosing archive software rather than backup software? The <a href="/tape-archive-advisor">tape archive advisor</a> ranks 14 tape archive products for your data, drives and budget.</p></aside></div></section>
@@ -782,7 +854,7 @@ out.innerHTML='<h3>'+L.match.replace('{{v}}',v)+'</h3><p>'+r+'</p><p>'+L.compare
     names = ["Veeam Backup & Replication", "Commvault", "Nakivo", "Veeam for Microsoft 365", "CloudCasa"]
     ld = [faq_ld([tuple(x) for x in GUIDE_FAQS["/backup-software-finder"]]), breadcrumb_ld([("Home", "/"), ("Software finder", path)]),
           {"@context": "https://schema.org", "@type": "WebApplication", "name": "Tape backup software finder", "url": SITE + path,
-           "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "description": desc,
+           "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "description": desc, "dateModified": "2026-12-01",
            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "TapeBackup.org", "url": SITE}},
           {"@context": "https://schema.org", "@type": "ItemList", "name": "Tape backup software compared",
            "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n} for i, n in enumerate(names)]}]

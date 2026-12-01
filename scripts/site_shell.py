@@ -144,6 +144,20 @@ def hubspot_cta(heading, text):
 <div class="cta-actions"><a class="cta-secondary" href="/lto-tape-price-trend/history">See price history</a></div></section>"""
 
 
+# Per-page social cards (1200x630 PNG drawn by scripts/og_cards.py). Pages not
+# listed use the site card. Localized pages share the English card.
+OG_CARDS_FILE = os.path.join(ROOT, "assets", "og", "cards.json")
+
+
+def og_image(path):
+    try:
+        with open(OG_CARDS_FILE, encoding="utf-8") as f:
+            cards = json.load(f)
+    except (OSError, ValueError):
+        cards = {}
+    return SITE + cards[path] if path in cards else f"{SITE}/og-image.png"
+
+
 def page(path, title, description, body, jsonld=(), hubspot=False, og_type="website", robots="index, follow", extra_head=""):
     assert len(title) <= 60, (path, len(title), title)
     assert 70 <= len(description) <= 160, (path, len(description), description)
@@ -169,11 +183,11 @@ def page(path, title, description, body, jsonld=(), hubspot=False, og_type="webs
 <meta property="og:title" content="{esc(title)}" />
 <meta property="og:description" content="{esc(description)}" />
 <meta property="og:url" content="{url}" />
-<meta property="og:image" content="{SITE}/og-image.png" />
+<meta property="og:image" content="{og_image(path)}" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="{esc(title)}" />
 <meta name="twitter:description" content="{esc(description)}" />
-<meta name="twitter:image" content="{SITE}/og-image.png" />
+<meta name="twitter:image" content="{og_image(path)}" />
 <meta name="theme-color" content="#5b27d6" />
 <link rel="icon" href="/favicon.png" type="image/png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />

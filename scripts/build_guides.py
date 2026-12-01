@@ -34,7 +34,7 @@ GUIDE_LINKS = [
     ("LTO storage", "/lto-storage", "How tape storage works and costs"),
     ("LTO capacity chart", "/lto-tape-capacity", "LTO-1 to LTO-14"),
     ("LTO tape drive buying guide", "/why-tape/lto-tape-drive", "Which drive to buy"),
-    ("LTO tape libraries", "/lto-tape-library", "Autoloaders and libraries"),
+    ("LTO tape library", "/lto-tape-library", "Autoloaders and libraries"),
     ("LTO tape lifespan", "/why-tape/lto-tape-lifespan", "How long tapes last"),
     ("LTFS explained", "/resources/ltfs", "Tape as a file system"),
     ("LTO tape data recovery", "/resources/lto-tape-data-recovery", "Reading old tapes"),
@@ -58,6 +58,17 @@ def build_pillar(current):
         sec("The basics", "What LTO tape is", """
 <p>LTO (Linear Tape-Open) is an open standard for magnetic data tape, set by the LTO Program, whose members are HPE, IBM and Quantum. A cartridge holds a single reel of half-inch tape; the drive pulls it past a head that writes many parallel tracks, end to end and back again. The format is called Ultrium, which is why cartridges are labelled "LTO Ultrium". How it works as a storage system, and what it costs per terabyte, is in <a href="/lto-storage">LTO storage explained</a>.</p>
 <p>Only two companies make LTO tape: Fujifilm and Sony. Cartridges sold under HPE, IBM, Quantum or Dell labels contain tape from one of them, and every certified cartridge of a generation works in every brand of drive of that generation. See <a href="/lto-tape-brand">LTO tape brands</a>.</p>"""),
+        sec("The equipment", "Cartridge, drive, library and software", table(["Part", "What it does", "Guide"], [
+            ["LTO tape cartridge", "Holds the magnetic tape and the stored data. It needs a compatible drive to read it.", '<a href="/lto-tape-capacity">LTO tape capacity</a>'],
+            ["LTO tape drive", "Reads and writes supported cartridge generations. A newer drive does not read every older tape.", '<a href="/why-tape/lto-tape-drive">LTO tape drive</a>'],
+            ["Library or autoloader", "Holds cartridges and uses a robot to load them into its drives.", '<a href="/lto-tape-library">LTO tape library</a>'],
+            ["Software", "Backup software manages backup jobs and a catalogue. LTFS presents files on a mounted tape.", '<a href="/best-tape-backup-software">Tape backup software</a> or <a href="/resources/ltfs">LTFS</a>'],
+        ], "Parts of an LTO tape storage system")),
+        sec("Cartridge types", "Data, WORM and cleaning cartridges", table(["Type", "Purpose", "Before buying"], [
+            ["Rewritable data", "Stores backups or archive files; can be reused.", "Match the cartridge generation to the drive."],
+            ["WORM: Write Once, Read Many", "Stores records that must not be overwritten.", "Choose WORM media and confirm software support."],
+            ["Cleaning", "Cleans the tape drive.", 'Use an approved cleaning cartridge when the drive requests it. See <a href="/resources/lto-cleaning-tapes-and-labels">LTO cleaning tapes</a>.'],
+        ], "LTO cartridge types") + '<p>IBM lists these media types in its <a href="https://www.ibm.com/docs/en/ts4300-tape-library?topic=reference-lto-media">LTO media guide</a>.</p>'),
         sec("Generations", "LTO generations at a glance", f"""
 <p>A new generation arrives every two to four years and roughly doubles capacity. The current generation is LTO-10, and LTO-9 is the one most people buy.</p>
 {table(["Generation", "Released", "Native capacity", "Compressed", "Native speed"], spec_rows(list(SPECS)[4:]), "LTO generations")}
@@ -82,22 +93,25 @@ def build_pillar(current):
         sec("How it is used", "How people use LTO tape", """
 <p><strong>Backup software</strong> such as Veeam, Commvault, Bacula or Catalogic DPX writes backup copies to tape and keeps the catalogue. See <a href="/best-tape-backup-software">best tape backup software</a>.</p>
 <p><strong>LTFS</strong> formats a tape so it mounts like a disk, with files you can drag and drop; it is common in film and video work. See <a href="/resources/ltfs">LTFS explained</a>.</p>
-<p><strong>Libraries and autoloaders</strong> hold many cartridges and change them automatically. See <a href="/lto-tape-library">LTO tape libraries</a>.</p>"""),
+<p><strong>Libraries and autoloaders</strong> hold many cartridges and change them automatically. See <a href="/lto-tape-library">LTO tape library</a>.</p>"""),
         more_guides(path),
     ]
     faqs = [
         ("What does LTO stand for?", "Linear Tape-Open, an open magnetic tape standard created by HPE, IBM and Quantum. The tape format itself is called Ultrium."),
         ("How much data does an LTO tape hold?", "LTO-9 holds 18 TB native and LTO-10 holds 30 TB, or 40 TB on the newer cartridge. Vendors also quote compressed figures 2.5 times higher, which only apply to data that compresses."),
-        ("Is LTO tape still used?", "Yes. LTO shipped 160.3 exabytes of capacity in 2025, and shipments in the first quarter of 2026 were up 57% on a year earlier, driven by archives, AI training data and offline backup copies."),
+        ("Is LTO the same as Ultrium?", "Yes in this context. LTO means Linear Tape-Open, and LTO Ultrium is the tape format name printed on cartridges and drives."),
+        ("What is LTO tape used for?", "LTO tape stores backup copies and long-term archives, including video files. Cartridges can be removed from the drive and kept offline or offsite."),
+        ("Can I read an LTO tape without a drive?", "No. You need an LTO tape drive that reads the cartridge generation, plus the software that understands its format. A recovery service can read it for you if you do not have the equipment."),
+        ("Is LTO tape still used?", "Yes. LTO shipped 160.3 exabytes of capacity in 2025, and shipments in the first quarter of 2026 were up 57% on a year earlier."),
         ("How long does LTO tape last?", "Manufacturers rate LTO cartridges for 30 years of archival storage at 16 to 25 °C and 20 to 50% humidity. In practice the limit is usually drive availability, so plan to migrate every two or three generations."),
         ("How much does LTO tape cost?", f"An 18 TB LTO-9 cartridge costs {rng(l9['cartridge'], True)}{where} as of {date_text()}, about {per_tb(l9['cartridge'])} per TB. A new LTO-9 drive costs {drive_rng(l9.get('driveInternal'))}."),
         ("Do I need special software for LTO tape?", "Yes, either backup software that supports tape drives or LTFS, which lets the operating system mount a tape like a disk. Windows, macOS and Linux all have free LTFS tools."),
     ]
-    return article(path, "LTO Tape: Capacity, Price, Drives and Lifespan Explained",
-                   f"LTO tape explained: what it is, capacity by generation, which drives read which tapes, lifespan and price (LTO-9 {BP.short_rng(l9['cartridge'])} in {BP.CURRENT_SHORT}).",
-                   "LTO Tape Explained",
-                   f"LTO (Linear Tape-Open) is the standard magnetic tape for backup and archive: an LTO-9 cartridge holds 18 TB and costs {rng(l9['cartridge'], True)}{where}, an LTO-10 cartridge holds 30 TB or 40 TB, and cartridges are rated for 30 years on a shelf.",
-                   "LTO tape guide", sections, faqs, PUBLISHED, [("Home", "/"), ("LTO tape", path)])
+    return article(path, "LTO Tape: What It Is, Capacity, Price and Lifespan",
+                   "What LTO tape is, how cartridges and drives work, capacity by generation, current tracker prices, cartridge types and archival lifespan.",
+                   "What Is LTO Tape?",
+                   f"LTO tape is magnetic tape storage for backups and archives. LTO stands for Linear Tape-Open; its tape format is called Ultrium. An LTO-9 cartridge holds {SPECS['LTO-9']['native']} native and costs {rng(l9['cartridge'], True)}{where}. Reading it needs a compatible LTO tape drive and software.",
+                   "LTO tape guide", sections, faqs, PUBLISHED, [("Home", "/"), ("LTO tape", path)], modified="2026-12-01")
 
 
 # ---------------------------------------------------------------- capacity chart
@@ -155,6 +169,14 @@ def build_drive_guide(current):
 {table(["Generation", "Native capacity", "Internal drive", "External drive", "Reads"], rows, "LTO drive prices")}
 <p>New standalone drives listed at the sellers we checked on {date_text()}. Internal drives fit a 5.25-inch bay; external drives come in a desktop enclosure with their own power supply. LTO-10 drives so far ship only as full-height units.</p>
 {figure("lto-drive-compatibility.svg", "Which LTO drive reads and writes which cartridge generation", "Filled squares: the drive reads and writes that generation. Half squares: read only. From LTO-8 on, drives reach back one generation, and LTO-10 drives read only LTO-10.", 960, 450)}"""),
+        sec("Reading tapes", "Is there an LTO tape reader?", """
+<p>An LTO tape reader is an LTO tape drive used for reading. You need a compatible read/write drive even if you only plan to read tapes. The cartridge generation decides which drive can read it:</p>""" + table(["Cartridge", "Compatible readers"], [[gen, esc(READ_BY[gen])] for gen in GENS], "LTO tape reader compatibility") + """
+<p>For an old tape, identify its generation before shopping for hardware. Then find the original backup software and catalogue, or use <a href="/resources/ltfs">LTFS</a> if that is how it was written. Keep encryption keys with the recovery records. If this is a one-off job, ask a tape transfer or recovery service for a quote that covers your generation and format. See <a href="/resources/lto-tape-data-recovery">LTO tape data recovery</a>.</p>"""),
+        sec("Budget", "Why LTO tape drives are expensive", (f"""
+<p>On current tracker prices a new internal LTO-9 drive costs {drive_rng(l9.get('driveInternal'))}, about as much as {round(l9['driveInternal']['low'] / l9['cartridge']['low'])} LTO-9 cartridges at {rng(l9['cartridge'], True)} each. That split is how tape works: the cartridge is cheap removable media, and almost all the precision parts sit in the drive.</p>""" if (l9.get('driveInternal') or {}).get('low') else "") + """
+<p>The drive contains the recording hardware that each removable cartridge relies on. Its head must follow narrow tracks while the tape moves through the tape path. IBM describes servo bands that keep the head aligned in its <a href="https://www.redbooks.ibm.com/redbooks/pdfs/sg248235.pdf">tape library technical guide</a>. This precision mechanism is part of the equipment you buy once and reuse across cartridges.</p>
+<p>The host connection also affects the setup: SAS and Fibre Channel drives need a compatible host adapter and cabling. The <a href="https://www.hpe.com/us/en/collaterals/collateral.c04123270.html">HPE drive specifications</a> list the drive interfaces and recommended adapters. A cartridge price does not include that equipment.</p>
+<p>Use the drive price table above as the starting point. Add the HBA and cables, software if a paid licence is needed, data cartridges and a cleaning cartridge. Check what the drive bundle includes before comparing quotes. Compare hardware prices with the <a href="/lto-tape-price-trend">LTO price tracker</a> and choose <a href="/best-tape-backup-software">tape backup software</a> that supports the exact drive.</p>"""),
         sec("Which generation", "Which LTO generation to buy", f"""
 <ul>
 <li><strong>LTO-9 for most buyers.</strong> The cheapest media per terabyte ({per_tb(l9['cartridge'])} per TB), mature half-height drives, and it reads your LTO-8 tapes.</li>
@@ -163,7 +185,7 @@ def build_drive_guide(current):
 <li><strong>LTO-7 or LTO-6 only to read old tapes.</strong> Buy one to recover or migrate an archive, not to start one.</li>
 </ul>"""),
         sec("Form factor", "Internal, external or in a library", f"""
-<p><strong>Internal half-height</strong> drives are the cheapest way in if your server has a free 5.25-inch bay and airflow. <strong>External desktop</strong> drives cost more but sit next to any server or workstation. <strong>Full-height</strong> drives are faster on some generations and are mostly used in libraries. <strong>Library drives</strong> are sold as modules for a specific library and do not work standalone. If you will need more than one cartridge per backup run, look at an <a href="/lto-tape-library">autoloader or library</a> instead of a single drive.</p>
+<p><strong>Internal half-height</strong> drives are the cheapest way in if your server has a free 5.25-inch bay and airflow. <strong>External desktop</strong> drives cost more but sit next to any server or workstation. <strong>Full-height</strong> drives are faster on some generations and are mostly used in libraries. <strong>Library drives</strong> are sold as modules for a specific library and do not work standalone. If you will need more than one cartridge per backup run, look at an <a href="/lto-tape-library">LTO tape library</a> instead of a single drive.</p>
 {figure("lto-drive-form-factors.svg", "Internal half-height, external desktop and library LTO tape drives", "Left to right: an internal half-height SAS drive in a 5.25-inch bay, an external desktop drive (SAS, Thunderbolt or USB), and full-height drives inside a library.")}"""),
         sec("Interface", "SAS, Fibre Channel, Thunderbolt or USB", """
 <ul>
@@ -196,7 +218,7 @@ def build_drive_guide(current):
             ["IBM 7226 Multimedia Enclosure", "Up to four devices in 1U, including half-height LTO drives", "Aimed at IBM Power servers"],
             ["Quantum LTO Tape Drive, Half Height, Single, 1U Rackmount", "One or two Quantum half-height drives", "Ordered as a rackmount drive model"],
         ], "LTO drive rack mount kits") + """
-<p>A rack kit only holds drives; someone still loads cartridges by hand. When that becomes a chore, look at an autoloader or library, covered in <a href="/lto-tape-library">LTO tape libraries</a>.</p>"""),
+<p>A rack kit only holds drives; someone still loads cartridges by hand. When that becomes a chore, look at an autoloader or library, covered in <a href="/lto-tape-library">LTO tape library</a>.</p>"""),
         sec("Used drives", "Buying a used or refurbished drive", """
 <p>A used drive is reasonable for reading old tapes. Ask for the head and tape-motion hours, a recent firmware version and a return period, and test it with a cartridge you can afford to lose before trusting it with an archive. Avoid drives sold as untested; a bad head can damage the tapes you put in it.</p>"""),
         sec("Before you buy", "Checklist", """
@@ -210,6 +232,8 @@ def build_drive_guide(current):
         more_guides(path),
     ]
     faqs = [
+        ("Can I buy a read-only LTO reader?", "Choose a read/write LTO tape drive that supports your cartridge generation. Reading a tape does not require writing to it; use the cartridge write-protect switch when recovering an archive."),
+        ("Why does the drive cost more than the tape?", "The drive contains the reusable recording mechanism and host interface. Each cartridge holds the removable tape. Budget for an adapter, cables and software as well as the drive."),
         ("How much does an LTO-9 tape drive cost?", f"New internal LTO-9 drives were listed at {drive_rng(l9.get('driveInternal'))} and external desktop drives at {drive_rng(l9.get('driveExternal'))} as of {date_text()}."),
         ("Which LTO drive should I buy?", "LTO-9 for most new setups: cheapest media per terabyte and it reads LTO-8. Choose LTO-10 for very large archives, and LTO-6 or LTO-7 only to read old tapes."),
         ("Can a new LTO drive read old tapes?", "Only one generation back from LTO-8 onward: LTO-9 drives read LTO-8, LTO-8 drives read LTO-7, and LTO-10 drives read only LTO-10. Drives up to LTO-7 read two generations back."),
@@ -223,18 +247,26 @@ def build_drive_guide(current):
     if len(guide_title) > 60:
         guide_title = f"LTO Tape Drive Prices & Guide {BP.CURRENT_SHORT}"
     return article(path, guide_title,
-                   f"LTO tape drive prices, {CURRENT_LABEL}: LTO-9 internal {BP.short_rng(l9['driveInternal'])}, LTO-10 external {BP.short_rng(g['LTO-10']['driveExternal'])}. Compare generations, SAS vs Thunderbolt and compatibility.",
+                   f"LTO tape drive prices, {CURRENT_LABEL}: LTO-9 internal {BP.short_rng(l9['driveInternal'])}, LTO-10 external {BP.short_rng(g['LTO-10']['driveExternal'])}. Which drive reads which tape, and setup costs.",
                    "LTO Tape Drive Buying Guide",
                    f"For most buyers the right LTO tape drive in 2026 is LTO-9: new internal drives cost {drive_rng(l9.get('driveInternal'))}, it uses the cheapest media per terabyte and it reads LTO-8 tapes; LTO-10 suits very large archives but reads no older generation.",
-                   "Drive buying guide", sections, faqs, PUBLISHED, [("Home", "/"), ("Why tape", "/why-tape"), ("LTO tape drive", path)])
+                   "Drive buying guide", sections, faqs, PUBLISHED, [("Home", "/"), ("Why tape", "/why-tape"), ("LTO tape drive", path)], modified="2026-12-01")
 
 
 # ---------------------------------------------------------------- libraries
 
 def build_library(current):
     path = "/lto-tape-library"
+    native_tb = float(SPECS["LTO-9"]["native"].split()[0])
     sections = [
-        sec("When you need one", "Drive, autoloader or library", """
+        sec("Compare equipment", "Standalone drive vs autoloader vs tape library", table(
+            ["Equipment", "Cartridge slots", "Drives", "Automation", "Typical use", "LTO-9 native capacity"], [
+                ['<a href="/why-tape/lto-tape-drive">Standalone LTO tape drive</a>', "One cartridge loaded; no storage magazine", "One", "Manual cartridge changes", "Attended backups or occasional archive reads", SPECS["LTO-9"]["native"] + " per loaded cartridge"],
+                ["Autoloader: IBM TS2900 example", "9", "1", "Automatic cartridge loading", "Unattended backups with a single drive", f"{9 * native_tb:g} TB"],
+                ["Modular library: HPE MSL3040 example", "40 to 640", "Up to 3 per module; 48 fully expanded", "Robot loads cartridges into available drives", "Growing archives and concurrent backup jobs", f"{40 * native_tb:g} to {640 * native_tb:g} TB"],
+            ], "Tape equipment comparison") + """
+<p>The models are examples from vendor specifications; other products in each class differ. Capacity is cartridge slots multiplied by LTO-9 native capacity from the <a href="/lto-tape-capacity">LTO capacity chart</a>. Cleaning cartridges, mail slots and partially filled tapes reduce usable storage.</p>"""),
+        sec("When you need one", "When to move from one drive to a library", """
 <p>A single drive is enough while each backup fits on one cartridge and someone changes tapes. Once a job spans several cartridges, runs overnight, or you rotate tapes offsite every week, an automated changer pays for itself in staff time and missed backups.</p>
 <ul>
 <li><strong>Autoloader:</strong> one drive and a magazine of about 8 to 16 slots in 1U or 2U. Good for a small office or a single server.</li>
@@ -253,31 +285,35 @@ def build_library(current):
             ["Qualstar Q-Series, Spectra Stack", "Library", "Varies", "Modular, LTO-9 and LTO-10 drives"],
         ], "LTO autoloaders and libraries")}
 <p>Slot counts are for the base unit with its standard configuration; check the data sheet for the drive generations each model supports. Library drives are sold as modules for that library.</p>"""),
-        sec("What to check", "Buying checklist", """
+        sec("Choose hardware", "How to choose an LTO tape library", """
 <ul>
-<li><strong>Drive generation and count.</strong> Two drives let you copy tape to tape and run backup and restore at the same time.</li>
-<li><strong>Interface.</strong> SAS for one host, Fibre Channel to share the library across a SAN.</li>
-<li><strong>Barcode reader and labels.</strong> Libraries track cartridges by barcode, so every tape needs a label in the right format. See <a href="/resources/lto-cleaning-tapes-and-labels">labels and cleaning tapes</a>.</li>
-<li><strong>Mail slots.</strong> I/O slots let you take cartridges offsite without opening the magazine.</li>
-<li><strong>Software support.</strong> The library model, not just the drive, must be on your backup software's support list.</li>
-<li><strong>Partitioning and encryption key management</strong> if several applications or teams share it.</li>
+<li><strong>Slot count and growth.</strong> Divide retained data by native cartridge capacity, then allow room for rotation and cleaning media. Check the slots enabled in the quoted configuration and how expansion works. The MSL3040 grows by adding modules; do not assume every library uses the same licensing scheme.</li>
+<li><strong>Number of drives.</strong> Slots determine how many cartridges stay online to the robot. Drives determine how many tape jobs can run at once. Plan backup and restore windows before adding drives.</li>
+<li><strong>Host interface.</strong> Match SAS or Fibre Channel drive options to the host adapters and backup architecture. Check cables and supported firmware before ordering.</li>
+<li><strong>Barcode reader and mail slots.</strong> Confirm the label format and how cartridges enter and leave. Import/export slots, also called I/E or mail slots, allow cartridge exchange without removing a whole magazine. Check whether enabling them reduces data slots.</li>
+<li><strong>Partitions.</strong> Check whether drives and slots can be assigned to separate applications. HPE describes logical partitions for sharing the MSL3040 between hosts or backup applications.</li>
+<li><strong>Rack units.</strong> Reserve rack space for the base unit and planned expansion modules. Compare a fully expanded configuration with the space available.</li>
+<li><strong>Backup software.</strong> Check the library model, installed drives, host OS and connection against the vendor's compatibility list, such as the <a href="https://www-api.ibm.com/adobe/assets/urn:aaid:aem:3f5080e4-330f-42ec-b0ca-fee4b12ebc80/original/as/IVL12347.pdf">IBM tape software compatibility matrix</a>. Confirm required library or drive licences with the software supplier. Start with the <a href="/best-tape-backup-software">tape backup software guide</a>.</li>
 </ul>"""),
         sec("Capacity", "How much a library holds", f"""
-<p>Multiply slots by native capacity: a 40-slot library holds 720 TB on LTO-9 or 1.2 PB on 30 TB LTO-10 cartridges, before compression. Keep a few slots for cleaning cartridges and for tapes waiting to go offsite. Cartridge prices are in the <a href="/lto-tape-price-trend">LTO price tracker</a>.</p>"""),
+<p>Multiply slots by native capacity: a 40-slot library holds 720 TB on LTO-9 or 1.2 PB on 30 TB LTO-10 cartridges, before compression. Keep a few slots for cleaning cartridges and for tapes waiting to go offsite. Libraries grow by adding modules: an HPE MSL3040 starts at 40 slots and 3 half-height drives in 3U and expands to 640 slots and 48 drives in 48U, according to its <a href="https://www.hpe.com/psnow/doc/a00026511enw">QuickSpecs</a>. Cartridge prices are in the <a href="/lto-tape-price-trend">LTO price tracker</a>.</p>"""),
         more_guides(path),
     ]
     faqs = [
-        ("What is an LTO tape storage library?", "A cabinet that holds many LTO cartridges in slots, one or more drives and a robot that moves cartridges between them, so backups and restores run without anyone changing tapes. Small ones are called autoloaders."),
+        ("What is an LTO tape library?", "A cabinet that holds many LTO cartridges in slots, one or more drives and a robot that moves cartridges between them, so backups and restores run without anyone changing tapes. Small ones are called autoloaders."),
         ("What is the difference between an autoloader and a tape library?", "An autoloader has one drive and a single magazine of about 8 to 16 slots. A library has one or more drives, more slots, and can usually be expanded with extra modules."),
         ("How many tapes does a small LTO library hold?", "Base modules typically hold 25 to 50 cartridges, which is 450 to 900 TB on LTO-9, and most can be expanded by stacking modules."),
         ("Do tape libraries need barcode labels?", "Yes. The library identifies each cartridge by its barcode label, so every data and cleaning cartridge needs one in the format the library expects."),
         ("Can I mix LTO generations in one library?", "Usually yes, with drives of each generation, as long as the library and your backup software support both. Each drive still only reads its supported generations."),
+        ("Does adding drives increase library capacity?", "Adding drives lets more tape jobs run at once. Cartridge slots and cartridge capacity determine how much data the library holds."),
+        ("How do I calculate LTO tape library capacity?", f"Multiply usable data slots by native cartridge capacity. LTO-9 is {SPECS['LTO-9']['native']} per cartridge, so the documented 40-slot base module holds up to {40 * native_tb:g} TB before allowing for cleaning media or mail slots."),
+        ("Is a rack of standalone drives a tape library?", "No. Rack mounting holds the drives in place. A library also has cartridge storage and a robot that loads tapes."),
     ]
-    return article(path, "LTO Tape Libraries and Autoloaders: Storage Buying Guide",
-                   "When you need an LTO autoloader or tape library, common models from HPE, IBM, Dell and Quantum, slot counts, and what to check before buying.",
-                   "LTO Tape Libraries and Autoloaders",
-                   "An LTO autoloader holds one drive and about 8 to 16 cartridges, while a library holds one or more drives and 25 or more slots per module; move to one when a backup spans several cartridges or nobody is there to change tapes.",
-                   "Library guide", sections, faqs, PUBLISHED, [("Home", "/"), ("LTO tape", "/lto-tape"), ("Tape libraries", path)])
+    return article(path, "LTO Tape Library: Compare Equipment and Choose a Model",
+                   "Compare an LTO tape library with a standalone drive and an autoloader: slots, drives, capacity, interfaces, common models and what to check.",
+                   "LTO Tape Library: Equipment and Buying Guide",
+                   "An LTO tape library stores cartridges in slots and loads them into its drives with a robot. An autoloader has one drive and about 8 to 16 slots; a library has one or more drives and 25 or more slots per module. Move to one when a backup spans several cartridges or nobody is there to change tapes.",
+                   "Library guide", sections, faqs, PUBLISHED, [("Home", "/"), ("LTO tape", "/lto-tape"), ("LTO tape library", path)], modified="2026-12-01")
 
 
 # ---------------------------------------------------------------- LTFS
@@ -286,43 +322,51 @@ def build_ltfs(current):
     path = "/resources/ltfs"
     sections = [
         sec("What it is", "What LTFS does", """
-<p>LTFS (Linear Tape File System) formats an LTO cartridge from LTO-5 onward into two partitions: a small one that holds the file index and a large one that holds the files. Mount the tape and it appears as a drive or folder; you copy files to and from it with the normal file manager or command line, and any other LTFS system can read it without the software that wrote it.</p>
-<p>That self-describing format is why LTFS is the standard for exchanging tapes between companies, especially in film, TV and post-production.</p>"""),
-        sec("Software", "Free LTFS software", f"""
-{table(["Tool", "Systems", "Notes"], [
-            ["IBM Storage Archive Single Drive Edition", "Windows, Linux, macOS", "Free; formerly Spectrum Archive SDE"],
-            ["HPE StoreOpen with LTFS", "Windows, macOS, Linux", "Free; for HPE drives"],
-            ["Quantum LTFS", "Windows, macOS, Linux", "For Quantum drives"],
-            ["LTFS reference implementation", "Linux, macOS", "Open source on GitHub"],
-            ["WinLtfs", "Windows", "Community open-source tools"],
-        ], "LTFS software")}
-<p>Desktop drive makers usually bundle one of these. Paid tools for media workflows add catalogues, checksums and spanning across tapes.</p>"""),
-        sec("How to use it", "Format and mount a tape", """
-<p>With the open-source tools on Linux, format a blank cartridge with <code>mkltfs</code> and mount it with <code>ltfs</code>, pointing both at the drive's device, then copy files into the mount point as usual. Unmount before ejecting: LTFS writes the final index on unmount, and a tape pulled without it may only show the files up to the last index.</p>
-<p>The graphical tools do the same with a format button and a drive letter or volume.</p>"""),
-        sec("Limits", "What LTFS is not good at", """
+<p>LTFS (Linear Tape File System) formats an LTO cartridge from LTO-5 onward into two partitions: one holds the file index and the other holds file data. Mount the tape and it appears as a drive or folder. Files can be exchanged between compatible LTFS systems without the original backup application's catalogue.</p>
+<p>That self-describing format is why LTFS is the standard for exchanging tapes between companies, especially in film, TV and post-production.</p>
+<p>The file system does not remove hardware compatibility limits. Your drive must still read the cartridge generation. See the <a href="/why-tape/lto-tape-drive">LTO tape drive guide</a>.</p>"""),
+        sec("Software", "LTFS software by operating system", table(["Operating system", "Free vendor tools", "Open source or paid option"], [
+            ["Windows", '<a href="https://www.ibm.com/docs/en/storage-archive-sde/2.4.8?topic=planning-system-requirements">IBM Storage Archive Single Drive Edition</a>; <a href="https://www.hpe.com/psnow/doc/PSN4249221INEN.pdf">HPE StoreOpen</a>. Quantum Windows LTFS is no longer supported.', '<a href="https://hedge.co/products/canister/downloads">Canister</a>: paid software with a trial.'],
+            ["macOS", '<a href="https://support.hpe.com/hpesc/public/docDisplay?docId=sd00001248en_us">HPE StoreOpen for Linux and Mac</a>; <a href="https://qsupport.quantum.com/kb/flare/content/LTFS/DocCenter/IndexLTFS.htm">Quantum LTFS for macOS</a>.', '<a href="https://github.com/LinearTapeFileSystem/ltfs">LTFS reference implementation</a>; <a href="https://hedge.co/products/canister/downloads">Canister</a> is a paid option.'],
+            ["Linux", '<a href="https://www.ibm.com/docs/en/storage-archive-sde/2.4.8?topic=planning-system-requirements">IBM Storage Archive Single Drive Edition</a>; <a href="https://support.hpe.com/hpesc/public/docDisplay?docId=sd00001248en_us">HPE StoreOpen</a>; <a href="https://qsupport.quantum.com/kb/flare/content/LTFS/DocCenter/IndexLTFS.htm">Quantum LTFS</a>.', '<a href="https://github.com/LinearTapeFileSystem/ltfs">Open-source LTFS reference implementation</a>.'],
+        ], "LTFS software by OS") + """
+<p>Check the exact OS release, drive model and interface in the selected tool's support list. An OS family in this table does not mean every release is supported. IBM's current requirements list Windows and Linux; for macOS, use a tool whose release notes cover your system. <a href="https://qsupport.quantum.com/kb/flare/content/LTFS/DocCenter/IndexLTFS.htm">Quantum confirms that its Windows LTFS support has ended</a>.</p>"""),
+        sec("Setup", "How to set up LTFS", """
+<ol>
+<li><strong>Install the supported software.</strong> Connect a compatible drive. Install the vendor's required driver, LTFS package and file-system dependencies for your OS.</li>
+<li><strong>Identify the drive and cartridge.</strong> On Linux, the reference implementation lists devices with <code>ltfs -o device_list</code>. Confirm the selected device before formatting.</li>
+<li><strong>Format a blank or expendable cartridge.</strong> The Linux command is <code>mkltfs</code>. Formatting prepares the tape for LTFS, so copy off anything you need first.</li>
+<li><strong>Mount it.</strong> Use <code>ltfs</code> with the drive device and a mount directory, or the vendor tool's mount action. An already formatted LTFS tape needs mounting, not another format.</li>
+<li><strong>Copy files.</strong> Copy into the mounted directory or volume. Keep the source copy until you have read back and checked the tape copy.</li>
+<li><strong>Unmount, then eject.</strong> Unmount writes the current index and closes the tape. Wait for LTFS to finish before removing the cartridge or powering off the drive.</li>
+</ol>
+<p>Command options depend on the installed tool. Follow the <a href="https://github.com/LinearTapeFileSystem/ltfs#how-to-use-the-ltfs-quick-start">official LTFS reference quick start</a> for Linux examples, or the vendor's GUI instructions.</p>"""),
+        sec("Limits", "LTFS limits to plan for", """
 <ul>
-<li><strong>Small files.</strong> Every file costs index space and tape movement; pack thousands of small files into an archive first.</li>
-<li><strong>Deleting.</strong> Deleted files do not free space. Space comes back only when you reformat the whole cartridge.</li>
-<li><strong>Random access.</strong> Opening a file in the middle of a tape means winding to it, which can take a minute or two.</li>
-<li><strong>Backup.</strong> LTFS is a file system, not backup software: it does not schedule, version or verify anything by itself.</li>
-</ul>"""),
+<li><strong>Sequential access.</strong> The drive must wind to the file's location. Frequent seeks interrupt streaming.</li>
+<li><strong>No in-place file edits.</strong> Changed file data is appended rather than overwriting the old blocks. Deleting a file removes its entry but does not reclaim the tape space.</li>
+<li><strong>Small files.</strong> Large collections of small files can read slowly. Group related small files into archives when that fits the restore workflow.</li>
+<li><strong>Index updates.</strong> Unmount writes the current metadata. Interrupting the drive before unmount completes risks an incomplete or inconsistent view of the tape.</li>
+<li><strong>Backup jobs.</strong> LTFS alone does not provide a backup schedule or retention policy. Use <a href="/best-tape-backup-software">tape backup software</a> if those are requirements.</li>
+</ul>
+<p>The <a href="https://msstconference.org/MSST-history/2010/Papers/MSST/Pease.pdf">IBM LTFS design paper</a> explains appended data, and <a href="https://www.overlandtandberg.com/products/neo-tape/lto-software/ltfs-archive/">Overland-Tandberg's LTFS guidance</a> discusses small-file workloads.</p>"""),
         sec("Compatibility", "LTFS versions and drives", """
 <p>LTFS works on LTO-5 and every later generation. Newer LTFS versions read tapes written by older ones, but an old tool may refuse a tape formatted with a newer index version, so use the same or a newer version when exchanging tapes. The drive must still read the cartridge generation; see the <a href="/lto-tape-capacity">LTO capacity chart</a> for compatibility.</p>"""),
         more_guides(path),
     ]
     faqs = [
-        ("What is LTFS?", "Linear Tape File System: a format that lets an LTO-5 or newer tape be mounted like a disk, with files you copy normally and an index stored on the tape itself."),
-        ("Is LTFS free?", "Yes. IBM, HPE and Quantum offer free LTFS software for their drives, and an open-source reference implementation is on GitHub."),
-        ("Does LTFS work on Mac and Windows?", "Yes. IBM and HPE provide LTFS for Windows and macOS, and Thunderbolt desktop drives usually ship with it."),
-        ("Can I delete files on an LTFS tape?", "You can delete them from the index, but the space is not reused until you reformat the whole cartridge."),
-        ("Is LTFS a backup?", "No. It is a file system. Use backup or archive software for scheduling, versions and verification, or add checksums and a second copy yourself."),
+        ("What is LTFS?", "LTFS means Linear Tape File System. It stores a file index on the cartridge so compatible software can mount the tape and access named files."),
+        ("Is LTFS software free?", "Free vendor tools and an open-source reference implementation are available. Paid tools such as Canister add a separate application workflow. Check OS and drive support before installing."),
+        ("Which LTFS software works on Windows?", "Check IBM Storage Archive Single Drive Edition or HPE StoreOpen for your exact Windows release and drive. Canister is a paid option. Quantum's Windows LTFS is no longer supported."),
+        ("Do I need to format an LTFS tape each time?", "No. Format a cartridge when preparing it for LTFS. Mount an existing compatible LTFS tape to read it. Reformatting is not a step in normal file recovery."),
+        ("Can I edit files on an LTFS tape?", "Changed data is appended rather than edited in place. Deleted files disappear from the directory, but their old blocks still occupy tape space until the cartridge is reformatted."),
+        ("Can LTFS read a tape made by backup software?", "Only if it was written in LTFS format. A tape in a backup application's own format needs software that understands that format."),
     ]
-    return article(path, "LTFS Explained: Use LTO Tape Like a Disk",
-                   "What LTFS (Linear Tape File System) is, free LTFS software for Windows, macOS and Linux, how to format and mount a tape, and its limits.",
-                   "LTFS: The Linear Tape File System",
-                   "LTFS (Linear Tape File System) lets an LTO-5 or newer tape mount like a disk, so you copy files with the normal file manager and any LTFS system can read the tape; free tools exist from IBM, HPE and Quantum and as open source.",
-                   "LTFS guide", sections, faqs, PUBLISHED, [("Home", "/"), ("Resources", "/resources"), ("LTFS", path)])
+    return article(path, "LTFS Software: Windows, macOS, Linux and Setup Guide",
+                   "LTFS software for Windows, macOS and Linux, free vendor tools and paid options, format and mount steps, and file-access limits.",
+                   "LTFS Software and Setup Guide",
+                   "LTFS is the Linear Tape File System. It lets a compatible LTO tape mount as a file volume so you can copy files by name. Choose LTFS software for your OS and drive, format a cartridge, mount it, then unmount it before ejecting.",
+                   "LTFS guide", sections, faqs, PUBLISHED, [("Home", "/"), ("Resources", "/resources"), ("LTFS", path)], modified="2026-12-01")
 
 
 # ---------------------------------------------------------------- data recovery
@@ -388,15 +432,23 @@ def build_lifespan(current):
 <li><strong>Do not drop them.</strong> A dropped cartridge can lose its leader pin or shift the reel; test it before trusting it.</li>
 </ul>
 <p>Cases, cabinets, racks and offsite rotation are covered in <a href="/resources/how-to-store-lto-tapes">how to store LTO tapes</a>.</p>"""),
-        sec("Wear", "Loads and passes", """
-<p>A cartridge is rated for many thousands of loads; LTO-9 media is rated for 20,000 load and unload cycles. An archive tape that is written once and read occasionally will never get near that. Tapes used for daily backups wear faster, which is one reason to rotate them and replace them on a schedule.</p>"""),
+        sec("Wear", "Loads and full-file passes", table(["Use rating", "What it counts", "IBM media specification"], [
+            ["Load/unload cycles", "Each time a cartridge is loaded into a drive and unloaded again", "20,000"],
+            ["Full-file passes", "Reading or writing the whole length of the tape", "300"],
+        ], "LTO cartridge use ratings") + """
+<p>These are two separate wear limits, and neither is the same as the 30-year shelf rating. The figures are from IBM's <a href="https://asset.fujifilm.com/master/americas/files/2020-03/98c5c729dab34b0bb1fc6a2fa149c74b/IBM_Defining_the_Future_of_Tape.pdf">media quality specification</a> for LTO generation 3 and later; check the datasheet of the cartridge you buy. An archive tape that is written once and read occasionally will never get near them. Tapes used for daily backups wear faster, which is one reason to rotate them and replace them on a schedule.</p>"""),
         sec("The real limit", "Drives run out before tapes do", f"""
 <p>The tape usually outlives the drives that can read it. LTO-8 and newer drives read only one generation back, and new drives for older generations disappear within a few years. A perfectly preserved LTO-5 tape is useless without a working LTO-5, LTO-6 or LTO-7 drive.</p>
 <p>So the practical lifespan of an archive is set by your migration plan: copy to current media every two or three generations, and keep at least one working drive for every generation still on your shelves. See <a href="/resources/lto-tape-migration">LTO tape migration</a>.</p>"""),
         sec("Compared", "Tape vs hard drive lifespan", """
 <p>Hard drives are usually replaced after 4 to 6 years in service, and a drive left unpowered on a shelf for years is not designed for archival storage. Tape is designed to sit unpowered. See <a href="/why-tape/lto-vs-hdd">LTO vs HDD</a>.</p>"""),
-        sec("Check", "Keep checking the archive", """
-<p>Read a sample of cartridges back every year or two and compare checksums. Backup software can verify tapes on a schedule. It is the only way to know the archive is still readable before you need it.</p>"""),
+        sec("Verification", "A practical archive verification schedule", table(["When", "Suggested check", "Record"], [
+            ["After writing or migrating", "Read back the copy and compare checksums with the source. Try restoring files with the intended recovery software.", "Cartridge ID, format, verification result and date."],
+            ["Each year", "Check storage conditions and inventory. Read a rotating sample of cartridges and compare checksums; include each generation still stored.", "Read errors, checksum results and the next sample to check."],
+            ["After a drive or software change", "Restore from an existing cartridge before retiring the old setup.", "Working drive model, software version and required keys."],
+            ["After errors or handling damage", "Investigate promptly and make a verified replacement copy if the tape can be read safely.", "Affected cartridge and replacement copy location."],
+        ], "Suggested LTO verification schedule") + """
+<p>This is a starting schedule, not a vendor requirement. Check more often for tapes in daily use. Backup software can run tape verification jobs on a schedule.</p>"""),
         more_guides(path),
     ]
     faqs = [
@@ -404,12 +456,14 @@ def build_lifespan(current):
         ("What is the shelf life of LTO-9 tape?", "30 years in archival conditions, and the cartridge is rated for 20,000 load and unload cycles."),
         ("Does LTO tape degrade if not used?", "Slowly, and much more slowly than a hard drive left unpowered, as long as it is stored cool, dry and stable. Read samples back periodically to check."),
         ("Should I rewind or re-tension LTO tapes?", "No routine re-tensioning is needed for LTO. Store cartridges properly and let the drive handle tension when it reads them."),
+        ("Does a 30-year shelf life mean 30 years of daily backups?", "No. The 30-year figure is for storage. Use wears a cartridge separately: IBM's media specification lists 20,000 load and unload cycles and 300 full-file passes."),
+        ("How often should I check stored LTO tapes?", "Read back every tape after writing it, read a rotating sample each year, and test a restore whenever you change drives or software."),
     ]
     return article(path, "How Long Do LTO Tapes Last? Lifespan and Storage",
-                   "LTO tape lifespan explained: the 30-year archival rating, storage temperature and humidity, load cycles, and why drive compatibility is the real limit.",
+                   "LTO tape lifespan: the 30-year archival rating, storage conditions, load cycles and full-file passes, drive compatibility and a check schedule.",
                    "How Long Do LTO Tapes Last?",
                    "LTO cartridges are rated for 30 years of archival storage at 16 to 25 °C and 20 to 50% humidity, but the practical limit is usually the drives: LTO-8 and newer read only one generation back, so plan to migrate every two or three generations.",
-                   "Lifespan guide", sections, faqs, PUBLISHED, [("Home", "/"), ("Why tape", "/why-tape"), ("LTO tape lifespan", path)])
+                   "Lifespan guide", sections, faqs, PUBLISHED, [("Home", "/"), ("Why tape", "/why-tape"), ("LTO tape lifespan", path)], modified="2026-12-01")
 
 
 # ---------------------------------------------------------------- cleaning and labels
