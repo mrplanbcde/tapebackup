@@ -407,7 +407,7 @@ def build_llms(current):
         "",
         "## Videos",
         f"- YouTube channel: https://www.youtube.com/@lida4ever",
-    ] + [f"- [{v['title']}](https://youtu.be/{v['id']}): {v['desc']} Embedded on {SITE}/{path}." for path, v in videos.VIDEOS.items()] + [
+    ] + [f"- [{v['title']}](https://youtu.be/{v['id']}): {v['desc']} Embedded on {SITE}/{path}." for path, v in videos.items()] + [
         "",
         "## Languages",
         f"- English (US prices in USD) at {SITE}/; " + "; ".join(f"{i18n.load_langs().get(l, {}).get('name', l)} at {SITE}/{l}/" + (" (US prices in USD)" if markets.LANG_TO_MARKET.get(l) == "us" else "") for l in published_langs()) + ". The European editions show local seller prices in local currency.",
@@ -455,7 +455,7 @@ def build_llms(current):
         full.append(f"- {post.title} ({SITE}/blog/{post.slug}, {post.published.isoformat()}): {answer}")
     full.append("")
     full.append("## Videos")
-    for path, v in videos.VIDEOS.items():
+    for path, v in videos.items():
         full.append(f"- {v['title']}: https://youtu.be/{v['id']} (on {SITE}/{path}). {v['desc']}")
     full.append("")
     full.append("## Volume quotes")

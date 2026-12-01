@@ -21,7 +21,7 @@ CHANNEL = "https://www.youtube.com/@lida4ever"
 def knowledge():
     text = open(os.path.join(ROOT, "llms-full.txt"), encoding="utf-8").read().strip()
     lines = [f"## TapeBackup YouTube channel: {CHANNEL}"]
-    for path, v in videos.VIDEOS.items():
+    for path, v in videos.items():
         lines.append(f"- {v['title']}: https://youtu.be/{v['id']} (shown on {SITE}/{path}). {v['desc']}")
     text += "\n\n" + "\n".join(lines) + "\n"
     out = os.path.join(ROOT, "api", "_knowledge.js")
