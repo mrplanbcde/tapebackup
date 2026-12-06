@@ -1,0 +1,134 @@
+{
+  "software": [
+    {
+      "name": "Bareos (community edition)",
+      "platform": "Linux, Windows clients; storage daemon on the host with the tape drive",
+      "licence": "Open source, GNU AGPLv3; free to use without a subscription (subscription adds maintained packages, selected plugins and support)",
+      "price": null,
+      "tape_support": "Docs say Bareos backs up to tape and disk, supports autochangers (including multi-drive) via the mtx-changer script and needs the bareos-storage-tape package; stackers and silos are not supported; LTFS is not mentioned.",
+      "source_url": "https://docs.bareos.org/IntroductionAndTutorial/WhatIsBareos.html; https://docs.bareos.org/TasksAndConcepts/AutochangerSupport.html",
+      "checked": "2026-12-05"
+    },
+    {
+      "name": "Bacula Community",
+      "platform": "Linux/Unix and Windows clients; storage daemon on the tape host",
+      "licence": "Open source, AGPLv3 (Bacula's manual contrasts Enterprise with 'the Bacula community source code' licensed under AGPLv3)",
+      "price": null,
+      "tape_support": "Bacula's free tape page says it works with 'practically all tape drives via basic OS calls' and that any modern drive (2010 and later) should work; the site lists supported autochangers; it does not claim LTFS support.",
+      "source_url": "https://www.bacula.org/free-tape-backup-software/; https://www.bacula.org/11.0.x-manuals/en/main/Bacula_Copyright_Trademark_.html",
+      "checked": "2026-12-05"
+    },
+    {
+      "name": "Proxmox Backup Server (tape backup)",
+      "platform": "Linux (Proxmox Backup Server)",
+      "licence": "Open source (licence and subscription not stated on the tape docs page)",
+      "price": null,
+      "tape_support": "Supports LTO-5 and later (LTO-4 best effort) in standalone drives and in libraries via the SCSI Medium Changer protocol, using its own user-space driver over SCSI generic; LTFS is not mentioned; LTO-9+ media need a 40-120 minute initialization on first format.",
+      "source_url": "https://pbs.proxmox.com/docs/tape-backup.html",
+      "checked": "2026-12-05"
+    },
+    {
+      "name": "Uranium Backup",
+      "platform": "Windows",
+      "licence": "Paid; tape is in the Pro edition (Pro Tape), perpetual licence. Free and Base editions do not list tape.",
+      "price": "Pro from 150 EUR (perpetual); Gold 290 EUR (page does not state whether Gold includes tape)",
+      "tape_support": "Works with any single-tape drive on Windows (LTO, DAT, DDS, AIT, DLT, SDLT) with 'Backup to tape (LTFS mode)'; 'Libraries/autoloaders are not supported.'",
+      "source_url": "https://uranium-backup.com/purchase-uranium-backup; https://www.uranium-backup.com/tape-backup/",
+      "checked": "2026-12-05"
+    },
+    {
+      "name": "Iperius Backup",
+      "platform": "Windows",
+      "licence": "Paid, perpetual; tape (LTO) backup is included in Advanced DB, Advanced VM, Advanced 365 and FULL; not in Free or Basic. (Product page mentions 'Advanced Tape' but the price list has no edition by that name.)",
+      "price": "Adv. DB 199 EUR, Adv. 365 199 EUR, Adv. VM 219 EUR, FULL 299 EUR (perpetual)",
+      "tape_support": "Tape page says it works with common tape drives (DAT, LTO, DLT, AIT), lists LTO Ultrium 1-6 and parallel backup to multiple tape devices; autoloader/library and LTFS support are not stated.",
+      "source_url": "https://www.iperiusbackup.com/backup-software-windows.aspx; https://www.iperiusbackup.com/tape-backup-software.aspx",
+      "checked": "2026-12-05"
+    },
+    {
+      "name": "Veeam Backup & Replication Community Edition",
+      "platform": "Windows (backup server)",
+      "licence": "Free, Community Edition, up to 10 workloads",
+      "price": null,
+      "tape_support": "Partial: Veeam's help center says 'Community Edition supports only File to Tape jobs' (no Backup to Tape jobs; those need a paid edition).",
+      "source_url": "https://helpcenter.veeam.com/docs/vdp/features/native-tape-support.html; https://www.veeam.com/products/free/backup-recovery.html",
+      "checked": "2026-12-05"
+    },
+    {
+      "name": "HPE StoreOpen Software (LTFS)",
+      "platform": "Windows and macOS (GUI), Linux (command line)",
+      "licence": "unconfirmed (free download per search snippets only; HPE pages did not load)",
+      "price": null,
+      "tape_support": "unconfirmed: search snippets of the HPE listing say GUI on Windows and macOS, command-line tools on Linux, LTO-9 from v3.5, but the HPE page itself did not load.",
+      "source_url": "https://buy.hpe.com/emea_europe/en/storage/storage-software/storage-device-management-software/hpe-storeopen-linear-tape-file-system-ltfs-software/p/4249221",
+      "checked": "2026-12-05"
+    },
+    {
+      "name": "IBM Storage Archive Single Drive Edition (LTFS)",
+      "platform": "Linux (current 2.4.8.3 readme; RHEL 9.7 newly supported). Windows support ended in 2.4.6.0 ('Sunset of Windows Operating System Support'); current macOS support unclear.",
+      "licence": "Free/no-charge status not stated on the readme (unconfirmed)",
+      "price": null,
+      "tape_support": "Single-drive LTFS: list drives with ltfs -o device_list, format with mkltfs -d /dev/sgN, mount with ltfs /mnt/ltfs -o devname=/dev/sgN.",
+      "source_url": "https://delivery04-mul.dhe.ibm.com/sar/CMA/STA/0dvd1/0/README.10521.txt",
+      "checked": "2026-12-05"
+    },
+    {
+      "name": "Quantum LTFS",
+      "platform": "Linux (Red Hat 7/8/9 and SUSE 12, 64-bit, LTFS 2.4.6.1) and macOS utilities (2.4.6.1); Windows final version 2.4.5, no longer supported",
+      "licence": "Free download from Quantum (price not stated on the page)",
+      "price": null,
+      "tape_support": "LTFS for Quantum drives; page says 'Windows LTFS is no longer supported. The final version is 2.4.5.' and recommends Linux or macOS.",
+      "source_url": "https://www.quantum.com/en/service-support/downloads-and-firmware/ltfs/",
+      "checked": "2026-12-05"
+    },
+    {
+      "name": "YoYotta",
+      "platform": "macOS only (macOS 12 to 26, Intel and Apple silicon)",
+      "licence": "Paid, 12-month licences",
+      "price": null,
+      "tape_support": "Creates cross-platform LTFS archives on LTO-5 to LTO-10, up to eight drives (standalone or library), library options for one or up to four libraries; can restore TAR tapes. Price not shown on the official pages fetched.",
+      "source_url": "https://www.yoyotta.com/",
+      "checked": "2026-12-05"
+    },
+    {
+      "name": "Hedge Canister",
+      "platform": "macOS (10.15 and later)",
+      "licence": "Paid, per activation (term not stated)",
+      "price": "399 USD per activation; 699 USD tier with Library Manager, Connect Pro and Priority Support",
+      "tape_support": "LTO archiving app; from version 26.1 the installer bundles a cross-vendor LTFS build (older versions used HP, IBM or Quantum LTFS); needs macFUSE; works with Thunderbolt LTO drives or SAS/FC drives through an HBA.",
+      "source_url": "https://hedge.co/store; https://docs.hedge.video/canister/installation/installation",
+      "checked": "2026-12-05"
+    }
+  ],
+  "howto": [
+    {"step_topic": "Linux device names", "fact": "/dev/st0 is the auto-rewind SCSI tape device (it rewinds when closed); /dev/nst0 is the non-rewinding device. Use the non-rewinding device when positioning with mt or writing several archives to one tape.", "source_url": "https://man7.org/linux/man-pages/man4/st.4.html"},
+    {"step_topic": "Linux mt status", "fact": "mt -f /dev/nst0 status prints information about the tape unit; -f names the tape device (otherwise the TAPE environment variable is used).", "source_url": "https://manpages.debian.org/bookworm/mt-st/mt.1.en.html"},
+    {"step_topic": "Linux mt rewind and eject", "fact": "mt rewind winds the tape back to the beginning; mt offline (aliases rewoffl, eject) rewinds and, where supported, unloads the cartridge.", "source_url": "https://manpages.debian.org/bookworm/mt-st/mt.1.en.html"},
+    {"step_topic": "Linux mt positioning", "fact": "mt fsf N skips forward N files to the start of the next file; mt eod moves to the end of recorded data so you can append; mt erase erases the whole tape and can take many hours.", "source_url": "https://manpages.debian.org/bookworm/mt-st/mt.1.en.html"},
+    {"step_topic": "Linux block size", "fact": "mt setblk N sets the drive block size in bytes; a block size of 0 sets variable-block mode, where each write call becomes one tape block. The st man page advises setting the mode at startup when exchanging tapes with other systems, since both must agree on block size.", "source_url": "https://man7.org/linux/man-pages/man4/st.4.html"},
+    {"step_topic": "Writing with tar", "fact": "tar -f takes an archive file or device file, so tar -cvf /dev/nst0 <dir> writes an archive straight to the non-rewinding tape device. GNU tar's default blocking factor is typically 20 (10240-byte records), set with -b; blocking at read time should ideally match the blocking used at write time.", "source_url": "https://www.gnu.org/software/tar/manual/html_node/Blocking-Factor.html"},
+    {"step_topic": "Reading back with tar -t", "fact": "tar --list (-t) prints the member names in the archive, e.g. tar -tvf /dev/nst0 after rewinding, to check that the tape is readable.", "source_url": "https://www.gnu.org/software/tar/manual/html_node/list.html"},
+    {"step_topic": "Linux LTFS: find and format", "fact": "List drives with ltfs -o device_list, then format a new cartridge with mkltfs -d <device> (e.g. /dev/sg6); a new tape must be formatted before LTFS can use it.", "source_url": "https://github.com/LinearTapeFileSystem/ltfs"},
+    {"step_topic": "Linux LTFS: mount", "fact": "Create a mount point and mount with ltfs /mnt/ltfs -o devname=/dev/sg6 (IBM SDE readme syntax).", "source_url": "https://delivery04-mul.dhe.ibm.com/sar/CMA/STA/0dvd1/0/README.10521.txt"},
+    {"step_topic": "Linux LTFS: unmount and eject", "fact": "Unmount with umount /mnt/ltfs (needs root) or fusermount -u /mnt/ltfs; while LTFS is mounted, eject requests are ignored, so unmount before ejecting.", "source_url": "https://www.ibm.com/docs/en/storage-archive-sde/2.4.6?topic=systems-mount-unmount-scenarios"},
+    {"step_topic": "Linux LTFS: exclusive use", "fact": "The LTFS reference README warns: 'You must not touch any st devices while ltfs is mounting a tape.' LTFS uses the sg driver by default.", "source_url": "https://github.com/LinearTapeFileSystem/ltfs"},
+    {"step_topic": "Windows: no built-in tape backup", "fact": "Microsoft: 'Windows Server Backup in Windows Server 2008 does not support backing up to tape storage devices' (tape drivers are still included); the previous backup feature Ntbackup.exe was replaced, and the downloadable Ntbackup.exe can only restore old .bkf backups. Use third-party software or LTFS.", "source_url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/cc731602(v=ws.10)"},
+    {"step_topic": "Hardware: SAS HBA, not RAID", "fact": "IBM's tape problem-determination guide says some backup applications do not support a tape drive attached to a RAID controller, recommends one dedicated HBA for the tape drive, and says IBM tape libraries and autoloaders do not support connection to a RAID HBA.", "source_url": "https://public.dhe.ibm.com/systems/support/system_x_pdf/44r5297.pdf"},
+    {"step_topic": "Hardware: SAS HBA, not RAID", "fact": "IBM's support page for its Half-High LTO-4 SAS drive says it 'is only supported when attached to a stand-alone SAS HBA'.", "source_url": "https://www.ibm.com/support/pages/supported-sas-connectivity-ibm-half-high-lto-generation-4-sas-tape-drive"},
+    {"step_topic": "TrueNAS", "fact": "No native tape support documented by iXsystems. An iXsystems staff member on the forum said tape driver omission is because FreeNAS is primarily a NAS appliance; the popular TrueNAS LTO guide is 'a community resource that is not officially endorsed by, or supported by iXsystems' and uses mt, tar and dd against /dev/st0 on SCALE.", "source_url": "https://forums.truenas.com/t/using-lto-tapes-to-backup-your-truenas/1604"},
+    {"step_topic": "TrueNAS (staff statement)", "fact": "iXsystems staff (2016 thread) suggested workarounds: pass the drive to a jail with devfs rules or attach it to another host; tape support was a niche request.", "source_url": "https://www.truenas.com/community/threads/tape-drive-support.40853/"},
+    {"step_topic": "Proxmox Backup Server: add changer and drive", "fact": "proxmox-tape changer scan / changer create <name> --path /dev/tape/by-id/... (libraries only), then proxmox-tape drive scan / drive create <name> --path /dev/tape/by-id/...-sg; use persistent /dev/tape/by-id paths, not /dev/sgX; do not use the old kernel tape driver.", "source_url": "https://pbs.proxmox.com/docs/tape-backup.html"},
+    {"step_topic": "Proxmox Backup Server: media pool and labels", "fact": "proxmox-tape pool create daily; proxmox-tape pool update daily --allocation daily --retention 7days; label tapes with proxmox-tape label (standalone drive) or proxmox-tape barcode-label (library); check with proxmox-tape read-label.", "source_url": "https://pbs.proxmox.com/docs/tape-backup.html"},
+    {"step_topic": "Proxmox Backup Server: backup job and restore", "fact": "proxmox-tape backup-job create job2 --store vmstore1 --pool yourpool --drive yourdrive --schedule daily, run with proxmox-tape backup-job run job2; restore a media set with proxmox-tape restore <media-set-uuid> <datastore>.", "source_url": "https://pbs.proxmox.com/docs/tape-backup.html"},
+    {"step_topic": "Proxmox Backup Server: LTO-9 first use", "fact": "New LTO-9+ media need a one-time Media Optimization taking 40-120 minutes; run proxmox-tape format --drive <drive> --fast 0.", "source_url": "https://pbs.proxmox.com/docs/tape-backup.html"},
+    {"step_topic": "Verification", "fact": "LTO.org: LTO has built-in resilience to write errors 'due to its Read-While-Write architecture where such write-related errors are detected and rewritten during writing.' This checks the recording, not your backup job, so still run a test restore (e.g. tar -t or a software restore) to confirm the data can be read back.", "source_url": "https://www.lto.org/2022/08/what-makes-lto-technology-so-darn-reliable/"}
+  ],
+  "unconfirmed": [
+    "HPE StoreOpen 3.6 exact supported OS versions (HPE support site pages did not load)",
+    "IBM Storage Archive SDE: whether it is free of charge, and current macOS support",
+    "YoYotta price (official pricing page did not load; only reseller prices seen)",
+    "Proxmox Backup Server licence/subscription wording on the tape docs page",
+    "An HPE or Quantum current-generation document stating RAID controllers are unsupported for SAS tape (only IBM confirmed)",
+    "A Microsoft page for current Windows Server versions restating no tape in Windows Server Backup (cited page is Windows Server 2008)"
+  ]
+}

@@ -23,7 +23,7 @@ DROP = {"svg", "script", "style", "input", "select", "textarea", "form", "canvas
 ALLOWED_ATTRS = {"a": {"href"}, "td": {"colspan", "rowspan"}, "th": {"colspan", "rowspan"}}
 
 LEGACY = {
-    "/why-tape": ("why-tape", "Tape Storage and Tape Backup: Why LTO Still Wins", "Why LTO tape still wins for long-term archives: lowest cost per TB, offline air-gap protection against ransomware, WORM media and decades of shelf life."),
+    "/why-tape": ("why-tape", "Tape Backup: How It Works and Why LTO Still Wins", "What tape backup is, how it works, what a tape backup system needs, and why LTO still wins for archives: low cost per TB, offline copies and long shelf life."),
     "/why-tape/lto-vs-hdd": ("why-tape__lto-vs-hdd", "LTO Tape vs Hard Drive: Backup Costs and Restores", "Compare LTO tape vs hard drive for a 100 TB backup: media cost, drive costs, shelf life, power and restores. Use disk for recent backups and tape offline."),
     "/resources": ("resources", "Tape Backup Resources and LTO Guides | TapeBackup", "LTO tape backup resources: price guides, buying advice for used tapes, backup software reviews, vendor links and official LTO references in one place."),
     "/resources/cheap-lto-tapes": ("resources__cheap-lto-tapes", "Cheap LTO Tapes: How to Buy Used Tape Safely", "How to buy cheap or used LTO tapes without losing data: what to check, which sellers and generations to avoid, and when new media is worth paying for."),
@@ -239,7 +239,7 @@ def lists_to_tables(path, flow):
 H1_FIX = {
     "/why-tape/lto-vs-hdd": "LTO Tape vs Hard Drive for Backup",
     "/best-tape-backup-software": "Best Tape Backup Software for LTO",
-    "/why-tape": "Why Use Tape Storage for Backup and Archive?",
+    "/why-tape": "What Is Tape Backup, and Why Use It?",
     "/comparisons": "Tape vs Disk vs Cloud Backup Compared",
 }
 LEAD_FIX = {
@@ -282,6 +282,14 @@ ANSWERS = {
 
 GUIDE_FAQS = {
     "/why-tape": [
+        [
+            "What is tape backup?",
+            "Tape backup is copying data to magnetic tape cartridges, today almost always LTO, that can be removed from the drive and stored offline or offsite. It is used for long-term retention and as the offline copy in a 3-2-1 backup plan, while disk or cloud keeps recent copies for fast restores."
+        ],
+        [
+            "How does tape backup work?",
+            "Backup software streams data to an LTO tape drive, records which files went to which cartridge, and the drive reads each block back as it writes. The cartridge is then ejected and stored. To restore, you load the cartridge the catalogue names and copy the data back."
+        ],
         [
             "Is tape backup still used in 2026?",
             "Yes. The LTO Program reported 160.3 exabytes of LTO capacity shipped in 2025, and shipped capacity in the first quarter of 2026 was 57% higher than a year earlier. Tape is used for long-term archives, offline copies and compliance retention rather than day-to-day restores."
@@ -376,6 +384,10 @@ GUIDE_FAQS = {
         ]
     ],
     "/best-tape-backup-software": [
+        [
+            "What is the best tape backup software for a small business or homelab?",
+            "For one drive on Linux, Bareos, Bacula Community and Proxmox Backup Server are open source and support LTO drives and libraries. On Windows, Uranium Backup Pro and Iperius Backup are low-cost perpetual licences, and Veeam Community Edition is free for up to 10 workloads but only runs File to Tape jobs. On a Mac, LTFS tools such as Hedge Canister or YoYotta suit file archives."
+        ],
         [
             "What software do I need for an LTO tape drive?",
             "Any backup product with native tape support, or LTFS if you want to use the tape like a filesystem. LTFS is free and good for media archives; backup software adds catalogues, scheduling, verification and retention."
@@ -560,6 +572,28 @@ def backup_comparison_sections():
 <p>For tape, budget for an <a href="/why-tape/lto-tape-drive">LTO tape drive</a> and <a href="/best-tape-backup-software">tape backup software</a>. A <a href="/lto-tape-library">LTO tape library</a> is worth considering when manual cartridge changes become the constraint. Test a restore from the offline copy before relying on it.</p>""")
 
 
+def tape_backup_sections():
+    """/why-tape: what tape backup is, how it works and what a system needs (for 'tape backup' searches)."""
+    steps = [
+        ["1. Back up", "Backup software reads the data from servers, NAS or virtual machines and streams it to the tape drive. Many setups write to disk first and copy to tape afterwards."],
+        ["2. Catalogue", "The software records which files are on which cartridge, so a restore knows which tape to load. LTFS tapes carry their own file index instead."],
+        ["3. Verify", "LTO drives read each block back as they write it. A scheduled test restore checks the whole chain, including the catalogue and encryption keys."],
+        ["4. Eject and store", "Cartridges come out of the drive or library and go on a shelf or offsite. An ejected cartridge is offline, so ransomware on the network cannot reach it."],
+        ["5. Rotate and restore", "Tapes are reused on a schedule or kept for retention. To restore, load the cartridge the catalogue names and copy the data back."],
+    ]
+    parts = [
+        ["LTO tape drive", "Reads and writes one or two cartridge generations. Internal, external desktop or inside a library.", '<a href="/why-tape/lto-tape-drive">Drive buying guide</a>'],
+        ["SAS host adapter", "Most standalone drives connect over SAS, so the server needs a SAS HBA. Thunderbolt and USB desktop drives are the exception.", '<a href="/why-tape/lto-tape-drive">Interfaces</a>'],
+        ["Tape cartridges", "Enough data cartridges for every copy you keep, plus spares. A cleaning cartridge for the drive.", '<a href="/lto-tape-price-trend">LTO prices</a>'],
+        ["Backup software or LTFS", "Software that supports your drive model, or LTFS to mount a tape like a disk.", '<a href="/best-tape-backup-software">Tape backup software</a>'],
+        ["Library or autoloader (optional)", "Changes cartridges automatically when one tape is not enough for a backup.", '<a href="/lto-tape-library">Tape libraries</a>'],
+    ]
+    return sec("Tape backup", "What tape backup is", """
+<p>Tape backup means copying data to magnetic tape cartridges that can be removed and stored offline. Today that almost always means LTO (Linear Tape-Open) cartridges written by an LTO tape drive. A tape backup system is the drive, the cartridges and the software that runs the jobs. Disk or cloud usually holds the recent copies for fast restores, and tape holds the copy you keep offline and for years.</p>""") + sec("How it works", "How tape backup works, step by step", _table(["Step", "What happens"], steps) + """
+<p>A full walk-through with commands for Linux, Windows, TrueNAS and Proxmox Backup Server is in <a href="/resources/how-to-back-up-to-tape">how to back up a server to LTO tape</a>.</p>""") + sec("Equipment", "What a tape backup system needs", _table(["Part", "What it does", "Guide"], parts) + """
+<p>To size the media and cost for your data, use the <a href="/backup-calculator">backup calculator</a>.</p>""")
+
+
 def tape_software_sections():
     nd = "Not documented"
     rows = [
@@ -577,7 +611,18 @@ def tape_software_sections():
     ]
     matrix = [[f'<a href="{esc(r[-1])}">{r[0]}</a>'] + r[1:3] + r[4:-1] for r in rows]
     return sec("Compatibility", "Tape support at a glance", """
-<p>Each product name links to the vendor source used for its row. Not documented means that source does not establish the capability. It does not mean the vendor rules it out. Confirm your exact drive and software release before purchase.</p>""" + table(["Software / vendor source", "Standalone drives", "Tape libraries / autoloaders", "Documented LTO generations"], matrix, "Tape backup software support matrix")) + sec("Choose a workflow", "Backup to tape software or LTFS?", """
+<p>Each product name links to the vendor source used for its row. Not documented means that source does not establish the capability. It does not mean the vendor rules it out. Confirm your exact drive and software release before purchase.</p>""" + table(["Software / vendor source", "Standalone drives", "Tape libraries / autoloaders", "Documented LTO generations"], matrix, "Tape backup software support matrix")) + sec("Small setups", "Tape backup software for a small business or homelab", """
+<p>With one LTO drive and a few servers, enterprise suites are often more than you need. These options were checked on the vendors' own pages on 5 December 2026:</p>""" + table(["Software", "Runs on", "Tape support", "Price"], [
+        ['<a href="https://docs.bareos.org/TasksAndConcepts/AutochangerSupport.html">Bareos</a>', "Linux storage daemon; Linux and Windows clients", "Drives and autochangers, including multi-drive libraries", "Open source (AGPLv3)"],
+        ['<a href="https://www.bacula.org/free-tape-backup-software/">Bacula Community</a>', "Linux and Unix storage daemon; Windows clients", "Most tape drives and listed autochangers; no LTFS", "Open source (AGPLv3)"],
+        ['<a href="https://pbs.proxmox.com/docs/tape-backup.html">Proxmox Backup Server</a>', "Linux (Proxmox Backup Server)", "LTO-5 and newer drives and libraries, built in", "Open source"],
+        ['<a href="https://helpcenter.veeam.com/docs/vdp/features/native-tape-support.html">Veeam Community Edition</a>', "Windows", "File to Tape jobs only", "Free, up to 10 workloads"],
+        ['<a href="https://www.uranium-backup.com/tape-backup/">Uranium Backup Pro</a>', "Windows", "Single drives, with an LTFS mode; no libraries or autoloaders", "From 150 EUR, perpetual"],
+        ['<a href="https://www.iperiusbackup.com/tape-backup-software.aspx">Iperius Backup</a>', "Windows", "LTO drives in the Advanced and FULL editions", "From 199 EUR, perpetual"],
+        ['<a href="https://hedge.co/store">Hedge Canister</a>', "macOS", "LTFS archiving, with a library tier", "399 USD per activation"],
+        ['<a href="https://www.yoyotta.com/">YoYotta</a>', "macOS", "LTFS on LTO-5 to LTO-10, drives and libraries", "12-month licences"],
+    ], "Tape backup software for small setups") + """
+<p>Linux users can also write archives with tar or mount tapes with LTFS at no cost. Step-by-step commands are in <a href="/resources/how-to-back-up-to-tape">how to back up a server to LTO tape</a>.</p>""") + sec("Choose a workflow", "Backup to tape software or LTFS?", """
 <p>For scheduled backups, start with the products above that document your drive or library. Ask for a demonstration of a restore from an exported cartridge, including recovery of the catalog.</p>
 <p>Catalogic DPX documents copying between tape generations. Commvault documents a Tape to Tape Copy operation. For a refresh of an old archive, see the <a href="/resources/lto-tape-migration">tape migration tools and workflow</a>.</p>
 <p>For a file archive, consider <a href="/resources/ltfs">LTFS software</a>. HPE StoreOpen is a free download that provides file access on LTFS tapes. Check the supported drive and operating system before choosing that route.</p>""") + sec("Before purchase", "Check server support and the tape licence", """
@@ -613,6 +658,8 @@ def build_legacy(path, key, title, desc):
         body_sections = re.sub(r'<section[^>]*><h2>LTO vs HDD: Core Differences</h2>.*?</section>', '', body_sections, flags=re.S)
         body_sections = backup_comparison_sections() + body_sections
         body_sections = body_sections.replace("\u2014", ", ").replace("\u2013", " to ")
+    if path == "/why-tape":
+        body_sections = tape_backup_sections() + body_sections
     if path == "/best-tape-backup-software":
         # Sourced support matrix first, then the existing vendor report.
         body_sections = tape_software_sections() + body_sections.replace("\u2014", ", ").replace("\u2013", " to ")
@@ -629,6 +676,7 @@ def build_legacy(path, key, title, desc):
 <a href="/lto-tape">What is LTO tape<span>The format in one page</span></a>
 <a href="/lto-storage">LTO storage<span>How tape storage works and costs</span></a>
 <a href="/resources/how-to-store-lto-tapes">How to store LTO tapes<span>Conditions, cases and cabinets</span></a>
+<a href="/resources/how-to-back-up-to-tape">How to back up to tape<span>Linux, Windows, Proxmox and NAS steps</span></a>
 <a href="/resources/owc-lto-tape-drives">OWC LTO drives<span>Mercury Pro and Archive Pro</span></a>
 <a href="/lto-tape-capacity">LTO capacity chart<span>LTO-1 to LTO-14</span></a>
 <a href="/why-tape/lto-tape-drive">LTO tape drive buying guide<span>Which drive to buy</span></a>

@@ -10,5 +10,6 @@
  "different media types": "Verschiedene Medientypen",
  "vStor is Catalogic's software-defined backup appliance. It receives the incremental blocks and essentially \"maps\" them into a full backup image. This means every backup looks like a full backup to the restore operator, but only consumes the bandwidth of an incremental.": "VStor ist die softwaredefinierte Backup-Appliance von Catalogic. Sie nimmt die inkrementellen Blöcke entgegen und „bildet“ sie im Grunde auf ein vollständiges Backup-Image ab. Für den Administrator bei der Wiederherstellung sieht so jedes Backup wie ein Vollbackup aus, verbraucht aber nur die Bandbreite eines inkrementellen Backups.",
  "{0} (Quantum {1} HH SAS + HBA bundle)": "{0} (Quantum {1} HH SAS, Bundle mit HBA)",
- "{0} (Quantum {1} HH SAS bare)": "{0} (Quantum {1} HH SAS, ohne Zubehör)"
+ "{0} (Quantum {1} HH SAS bare)": "{0} (Quantum {1} HH SAS, ohne Zubehör)",
+ "{0} Price Dec {1}: Tape {2}-{3}, Drive {4}-{5}": "{0} Dez. {1}: Band {2}-{3}, Laufwerk {4}-{5}"
 }

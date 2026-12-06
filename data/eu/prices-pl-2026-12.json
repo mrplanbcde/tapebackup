@@ -1,0 +1,1668 @@
+{
+  "asOf": "2026-12-05",
+  "market": "pl",
+  "country": "Poland",
+  "currency": "PLN",
+  "vatRate": 0.23,
+  "generations": {
+    "LTO-6": {
+      "nativeTB": 2.5,
+      "cartridge": {
+        "datapoints": [
+          {
+            "seller": "Senetic",
+            "sku": "C7976A (HPE)",
+            "price": 252.97,
+            "vatIncluded": true,
+            "url": "https://www.senetic.pl/product/C7976A",
+            "note": "in stock"
+          },
+          {
+            "seller": "Morele.net",
+            "sku": "C7976A (HPE)",
+            "price": 262.29,
+            "vatIncluded": true,
+            "url": "https://www.morele.net/tasma-hp-lto-6-ultrium-2-5-6-25-tb-c7976a-602110/",
+            "note": "in stock"
+          },
+          {
+            "seller": "Komputronik",
+            "sku": "C7976A (HPE)",
+            "price": 169.9,
+            "vatIncluded": true,
+            "url": "https://www.komputronik.pl/product/733935/hpe-tasma-lto-6-ultrium-6-25tb-rw-data-cartridge.html",
+            "note": "out of stock"
+          },
+          {
+            "seller": "Balta.pl",
+            "sku": "C7976A (HPE)",
+            "price": 262.0,
+            "vatIncluded": true,
+            "url": "https://balta.pl/produkt/tasma-hp-lto-6-ultrium-6-25tb-mp-rw/",
+            "note": "in stock (external warehouse)"
+          },
+          {
+            "seller": "buy-it.pl",
+            "sku": "C7976A (HPE)",
+            "price": 248.28,
+            "vatIncluded": true,
+            "url": "https://buy-it.pl/product/hp-c7976a-tasma-hp-lto-6-ultrium-6-25tb-mp-rw-data-tape-lto6-15197/",
+            "note": "in stock"
+          },
+          {
+            "seller": "Octacom",
+            "sku": "C7976A (HPE)",
+            "price": 275.78,
+            "vatIncluded": true,
+            "url": "https://sklep.octacom.pl/serwery/hpe-lto-6-ultrium-625tb-rw-data-tape.html",
+            "note": "in stock"
+          },
+          {
+            "seller": "Morele.net",
+            "sku": "16310732 (Fujifilm)",
+            "price": 243.11,
+            "vatIncluded": true,
+            "url": "https://www.morele.net/tasma-fujifilm-lto-ultrium-6-2-5-6-5-tb-16310732-829743/",
+            "note": "in stock"
+          },
+          {
+            "seller": "Morele.net",
+            "sku": "00V7590 (IBM)",
+            "price": 245.96,
+            "vatIncluded": true,
+            "url": "https://www.morele.net/tasma-ibm-lto-6-ultrium-2-5-6-25-tb-00v7590-752785/",
+            "note": "in stock"
+          },
+          {
+            "seller": "Morele.net",
+            "sku": "MR-L6MQN-03 (Quantum)",
+            "price": 268.6,
+            "vatIncluded": true,
+            "url": "https://www.morele.net/tasma-quantum-lto-6-ultrium-2-5-6-25-tb-mr-l6mqn-03-1107792/",
+            "note": "in stock"
+          },
+          {
+            "seller": "Balta.pl",
+            "sku": "MR-L6MQN-01 (Quantum)",
+            "price": 187.0,
+            "vatIncluded": true,
+            "url": "https://balta.pl/produkt/tasma-quantum-lto-6-ultrium-2-5-6-25-tb/",
+            "note": "out of stock"
+          },
+          {
+            "seller": "Balta.pl",
+            "sku": "MR-L6MQN-03 (Quantum)",
+            "price": 251.0,
+            "vatIncluded": true,
+            "url": "https://balta.pl/produkt/tasma-quantum-lto-6-ultrium-2-5-6-25-tb-2/",
+            "note": "out of stock"
+          },
+          {
+            "seller": "buy-it.pl",
+            "sku": "MR-L6MQN-01 (Quantum)",
+            "price": 280.5,
+            "vatIncluded": true,
+            "url": "https://buy-it.pl/product/tasma-lto-ultrium-6-mr-l6mqn-01-124224/",
+            "note": "in stock"
+          },
+          {
+            "seller": "Senetic",
+            "sku": "C7976AN (HPE 20-pack)",
+            "price": 5546.48,
+            "vatIncluded": true,
+            "url": "https://www.senetic.pl/product/C7976AN",
+            "note": "20-pack, 277.32 per unit, limited stock"
+          },
+          {
+            "seller": "Morele.net",
+            "sku": "C7976AN (HPE 20-pack)",
+            "price": 4680.15,
+            "vatIncluded": true,
+            "url": "https://www.morele.net/tasma-hp-lto-6-ultrium-2-5-6-25-tb-20-pack-c7976an-638048/",
+            "note": "20-pack, 234.01 per unit, in stock"
+          },
+          {
+            "seller": "Proshop",
+            "sku": "MR-L6MQN-03 (Quantum)",
+            "price": 263.99,
+            "vatIncluded": true,
+            "url": "https://www.proshop.pl/Nosnik-kopii-zapasowej/Quantum-LTO-Ultrium-6-x-1-25-TB-storage-media/2583616",
+            "note": "ships in 9-11 days"
+          },
+          {
+            "seller": "Proshop",
+            "sku": "00V7590 (IBM)",
+            "price": 240.99,
+            "vatIncluded": true,
+            "url": "https://www.proshop.pl/Nosnik-kopii-zapasowej/IBM-TotalStorage-LTO-Ultrium-6-x-1-25-TB/2430863",
+            "note": "ships in 9-11 days"
+          },
+          {
+            "seller": "Proshop",
+            "sku": "C7976A (HPE)",
+            "price": 329.0,
+            "vatIncluded": true,
+            "url": "https://www.proshop.pl/Nosnik-kopii-zapasowej/HP-Ultrium-RW-Data-Cartridge-LTO-Ultrium-x-1/2390218",
+            "note": "external warehouse, ships in 6-8 days"
+          },
+          {
+            "seller": "buy-it.pl",
+            "sku": "MR-L6MQN-03 (Quantum)",
+            "price": 270.4,
+            "vatIncluded": true,
+            "url": "https://buy-it.pl/product/lto-quantum-lto6-mr-l6mqn-03-25-tb-625-tb-203893/",
+            "note": "in stock"
+          },
+          {
+            "seller": "allegro.pl",
+            "sku": "C7976A (HPE)",
+            "price": 251.22,
+            "vatIncluded": true,
+            "url": "https://allegro.pl/produkt/tasma-lto-6-hp-6-25tb-rw-c7976a-241d238a-b32a-4c35-86eb-3d8fcfc4c308",
+            "note": "lowest of 48 offers"
+          }
+        ]
+      },
+      "worm": {
+        "datapoints": [
+          {
+            "seller": "Senetic",
+            "sku": "C7976W (HPE)",
+            "price": 651.31,
+            "vatIncluded": true,
+            "url": "https://www.senetic.pl/product/C7976W",
+            "note": "in stock"
+          },
+          {
+            "seller": "Morele.net",
+            "sku": "C7976W (HPE)",
+            "price": 377.77,
+            "vatIncluded": true,
+            "url": "https://www.morele.net/tasma-hp-lto-6-ultrium-2-5-6-25-tb-c7976w-769890/",
+            "note": "in stock"
+          },
+          {
+            "seller": "Bechtle",
+            "sku": "C7976W (HPE)",
+            "price": 428.03,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/pl/shop/hpe-lto-6-ultrium-tape-worm--833814--p",
+            "note": "backorder"
+          }
+        ]
+      },
+      "driveInternal": {
+        "datapoints": [
+          {
+            "seller": "Gigaserwer.pl",
+            "sku": "EH969A (HPE)",
+            "price": 13787.27,
+            "vatIncluded": true,
+            "url": "https://www.gigaserwer.pl/hpe-storeever-lto-6--6250-hh---------sas---eh969a,t621408",
+            "note": "listed price from last delivery, delivery time on request"
+          },
+          {
+            "seller": "Gigaserwer.pl",
+            "sku": "TD-LTO6ISA (Tandberg)",
+            "price": 8882.05,
+            "vatIncluded": true,
+            "url": "https://www.gigaserwer.pl/tandberg-lto-6-hh-sas-bare-drive-int--black,t42204",
+            "note": "listed price from last delivery, delivery time on request"
+          },
+          {
+            "seller": "Gigaserwer.pl",
+            "sku": "TC-L62AN-BR-C (Quantum)",
+            "price": 8740.26,
+            "vatIncluded": true,
+            "url": "https://www.gigaserwer.pl/quan-lto6-6250gb-----------bl---sas-in-b,t621403",
+            "note": "listed price from last delivery, delivery time on request"
+          }
+        ]
+      },
+      "driveExternal": {
+        "datapoints": [
+          {
+            "seller": "Gigaserwer.pl",
+            "sku": "EH970A (HPE)",
+            "price": 14593.72,
+            "vatIncluded": true,
+            "url": "https://www.gigaserwer.pl/hpe-lto-6-ultrium-6250-ext-tape-drive,t804080",
+            "note": "listed price from last delivery, delivery time on request"
+          },
+          {
+            "seller": "Gigaserwer.pl",
+            "sku": "TD-LTO6XSA (Tandberg)",
+            "price": 11090.21,
+            "vatIncluded": true,
+            "url": "https://www.gigaserwer.pl/tandberg-lto-6-hh-sas-drive-kit-extern,t42205",
+            "note": "listed price from last delivery, delivery time on request"
+          },
+          {
+            "seller": "Gigaserwer.pl",
+            "sku": "TC-L62BN-EZ-C (Quantum)",
+            "price": 12271.8,
+            "vatIncluded": true,
+            "url": "https://www.gigaserwer.pl/quan-lto6-6250gb-----------bl---sas-ex-r,t621404",
+            "note": "listed price from last delivery, delivery time on request"
+          }
+        ]
+      }
+    },
+    "LTO-7": {
+      "nativeTB": 6,
+      "cartridge": {
+        "datapoints": [
+          {
+            "seller": "Senetic",
+            "sku": "C7977A (HPE)",
+            "price": 380.75,
+            "vatIncluded": true,
+            "url": "https://www.senetic.pl/product/C7977A",
+            "note": "in stock"
+          },
+          {
+            "seller": "Morele.net",
+            "sku": "C7977A (HPE)",
+            "price": 327.54,
+            "vatIncluded": true,
+            "url": "https://www.morele.net/tasma-hp-lto-7-ultrium-6-15-tb-c7977a-1000784/",
+            "note": "limited stock (last unit)"
+          },
+          {
+            "seller": "Komputronik",
+            "sku": "C7977A (HPE)",
+            "price": 379.0,
+            "vatIncluded": true,
+            "url": "https://www.komputronik.pl/product/733936/hpe-tasma-lto-7-ultrium-6-15tb-rw-data-cartridge.html",
+            "note": "in stock"
+          },
+          {
+            "seller": "Balta.pl",
+            "sku": "C7977A (HPE)",
+            "price": 352.0,
+            "vatIncluded": true,
+            "url": "https://balta.pl/produkt/tasma-hp-lto-7-ultrium-15-tb-rw/",
+            "note": "in stock (external warehouse)"
+          },
+          {
+            "seller": "buy-it.pl",
+            "sku": "C7977A (HPE)",
+            "price": 333.79,
+            "vatIncluded": true,
+            "url": "https://buy-it.pl/product/hp-c7977a-tasma-hp-lto-7-ultrium-15tb-rw-data-19976/",
+            "note": "in stock"
+          },
+          {
+            "seller": "Octacom",
+            "sku": "C7977A (HPE)",
+            "price": 384.0,
+            "vatIncluded": true,
+            "url": "https://sklep.octacom.pl/serwery/hpe-lto-7-ultrium-15tb-rw-data-tape.html",
+            "note": "in stock"
+          },
+          {
+            "seller": "Morele.net",
+            "sku": "MR-L7MQN-01 (Quantum)",
+            "price": 318.94,
+            "vatIncluded": true,
+            "url": "https://www.morele.net/tasma-quantum-lto-7-ultrium-6-15-tb-mr-l7mqn-01-825407/",
+            "note": "limited stock"
+          },
+          {
+            "seller": "Bechtle",
+            "sku": "MR-L7MQN-01 (Quantum)",
+            "price": 361.61,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/pl/shop/quantum-lto-7-ultrium-tape--4038011--p",
+            "note": "in stock"
+          },
+          {
+            "seller": "Balta.pl",
+            "sku": "MR-L7MQN-01 (Quantum)",
+            "price": 379.0,
+            "vatIncluded": true,
+            "url": "https://balta.pl/produkt/tasma-quantum-lto-7-ultrium-6-15tb/",
+            "note": "in stock (external warehouse)"
+          },
+          {
+            "seller": "buy-it.pl",
+            "sku": "MR-L7MQN-01 (Quantum)",
+            "price": 325.14,
+            "vatIncluded": true,
+            "url": "https://buy-it.pl/product/data-cartridge-lto-7-mr-l7mqn-01-121598/",
+            "note": "in stock"
+          },
+          {
+            "seller": "Morele.net",
+            "sku": "38L7302 (IBM)",
+            "price": 321.31,
+            "vatIncluded": true,
+            "url": "https://www.morele.net/tasma-ibm-lto-7-ultrium-6-15-tb-38l7302-998142/",
+            "note": "in stock"
+          },
+          {
+            "seller": "Bechtle",
+            "sku": "38L7302 (IBM)",
+            "price": 338.24,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/pl/shop/ibm-lto-7-ultrium-tape--4038754--p",
+            "note": "backorder"
+          },
+          {
+            "seller": "Octacom",
+            "sku": "38L7302 (IBM)",
+            "price": 383.42,
+            "vatIncluded": true,
+            "url": "https://sklep.octacom.pl/serwery/ibm-lto7-6tb-15tb.html",
+            "note": "in stock"
+          },
+          {
+            "seller": "Senetic",
+            "sku": "C7977AN (HPE 20-pack)",
+            "price": 9133.76,
+            "vatIncluded": true,
+            "url": "https://www.senetic.pl/product/C7977AN",
+            "note": "20-pack, 456.69 per unit, limited stock"
+          },
+          {
+            "seller": "Morele.net",
+            "sku": "C7977AN (HPE 20-pack)",
+            "price": 8493.32,
+            "vatIncluded": true,
+            "url": "https://www.morele.net/tasma-hp-lto-7-ultrium-6-15-tb-20-pack-c7977an-1042243/",
+            "note": "20-pack, 424.67 per unit, in stock"
+          },
+          {
+            "seller": "Gigaserwer.pl",
+            "sku": "MR-L7MQN-01 (Quantum)",
+            "price": 311.28,
+            "vatIncluded": true,
+            "url": "https://www.gigaserwer.pl/quan-lto7-medium-15-tb---mr-l7mqn-01,t621429",
+            "note": "listed price from last delivery, delivery time on request"
+          },
+          {
+            "seller": "Gigaserwer.pl",
+            "sku": "C7977A (HPE)",
+            "price": 355.19,
+            "vatIncluded": true,
+            "url": "https://www.gigaserwer.pl/hpe-lto-7-ultrium-15tb-rw-data-cartridge-c7977a,t442776",
+            "note": "listed price from last delivery, delivery time on request"
+          },
+          {
+            "seller": "Proshop",
+            "sku": "38L7302 (IBM)",
+            "price": 317.0,
+            "vatIncluded": true,
+            "url": "https://www.proshop.pl/Nosnik-kopii-zapasowej/IBM-Media-Tape-LTO7/2784242",
+            "note": "external warehouse, ships in 6-8 days"
+          },
+          {
+            "seller": "Proshop",
+            "sku": "C7977A (HPE)",
+            "price": 339.0,
+            "vatIncluded": true,
+            "url": "https://www.proshop.pl/Nosnik-kopii-zapasowej/HP-E-Ultrium-RW-Data-Cartridge/2631964",
+            "note": "ships in 9-11 days"
+          },
+          {
+            "seller": "Proshop",
+            "sku": "MR-L7MQN-01 (Quantum)",
+            "price": 322.0,
+            "vatIncluded": true,
+            "url": "https://www.proshop.pl/Nosnik-kopii-zapasowej/Quantum-LTO-Ultrium-x-1/2556976",
+            "note": "external warehouse, ships in 6-8 days"
+          },
+          {
+            "seller": "buy-it.pl",
+            "sku": "16456574 (Fujifilm)",
+            "price": 333.92,
+            "vatIncluded": true,
+            "url": "https://buy-it.pl/product/fuji-lto-ultrium-7-6tb-15tb-399831/",
+            "note": "in stock"
+          },
+          {
+            "seller": "Proshop",
+            "sku": "C7977AN (HPE 20-pack)",
+            "price": 8356.01,
+            "vatIncluded": true,
+            "url": "https://www.proshop.pl/Nosnik-kopii-zapasowej/HP-E-Ultrium-Non-Custom-Labeled-Data-Cartridge/2532290",
+            "note": "20-pack, 417.80 per unit, external warehouse, ships in 7-9 days"
+          },
+          {
+            "seller": "allegro.pl",
+            "sku": "C7977A (HPE)",
+            "price": 289.99,
+            "vatIncluded": true,
+            "url": "https://allegro.pl/produkt/tasma-lto-7-hewlett-packard-enterprise-15tb-ultrium-rw-do-streamerow-d9136bb6-d6f2-4e60-9213-02edf19430a4",
+            "note": "lowest of 42 offers"
+          },
+          {
+            "seller": "allegro.pl",
+            "sku": "C7977AN (HPE 20-pack)",
+            "price": 10080.0,
+            "vatIncluded": true,
+            "url": "https://allegro.pl/produkt/tasma-hpe-lto-7-ultrium-data-cartridge-c7977an-fca70224-df9c-4a7e-ab68-a274ec90e323",
+            "note": "20-pack, 504.00 per unit, lowest of 4 offers"
+          }
+        ]
+      },
+      "worm": {
+        "datapoints": [
+          {
+            "seller": "Senetic",
+            "sku": "C7977W (HPE)",
+            "price": 713.7,
+            "vatIncluded": true,
+            "url": "https://www.senetic.pl/product/C7977W",
+            "note": "limited stock"
+          },
+          {
+            "seller": "Bechtle",
+            "sku": "MR-L7MQN-02 (Quantum)",
+            "price": 473.54,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/pl/shop/quantum-lto-7-ultrium-tape-worm--4038050--p",
+            "note": "in stock"
+          },
+          {
+            "seller": "Proshop",
+            "sku": "C7977W (HPE)",
+            "price": 667.0,
+            "vatIncluded": true,
+            "url": "https://www.proshop.pl/Nosnik-kopii-zapasowej/HP-E-Ultrium-WORM-Data-Cartridge/2631965",
+            "note": "external warehouse, ships in 7-9 days"
+          }
+        ]
+      },
+      "driveInternal": {
+        "datapoints": [
+          {
+            "seller": "Senetic",
+            "sku": "BB873A (HPE)",
+            "price": 34019.62,
+            "vatIncluded": true,
+            "url": "https://www.senetic.pl/product/BB873A",
+            "note": "out of stock"
+          },
+          {
+            "seller": "Gigaserwer.pl",
+            "sku": "TD-LTO7ISA (Tandberg)",
+            "price": 17540.72,
+            "vatIncluded": true,
+            "url": "https://www.gigaserwer.pl/tandberg-lto-7-hh-sas-bare-drive-int--black,t11390",
+            "note": "listed price from last delivery, delivery time on request"
+          },
+          {
+            "seller": "Gigaserwer.pl",
+            "sku": "BB873A (HPE)",
+            "price": 28303.22,
+            "vatIncluded": true,
+            "url": "https://www.gigaserwer.pl/hpe-lto-7-ultrium-15000-int-tape-drive,t804074",
+            "note": "listed price from last delivery, delivery time on request"
+          },
+          {
+            "seller": "Gigaserwer.pl",
+            "sku": "TC-L72AN-BR (Quantum)",
+            "price": 16065.78,
+            "vatIncluded": true,
+            "url": "https://www.gigaserwer.pl/streamer-quantum-lto-7-hh-intern-sas-black,t389005",
+            "note": "listed price from last delivery, delivery time on request"
+          },
+          {
+            "seller": "Proshop",
+            "sku": "BB873A (HPE)",
+            "price": 43758.0,
+            "vatIncluded": true,
+            "url": "https://www.proshop.pl/Naped-stacja-dyskietek/HP-E-StoreEver-LTO-7-Ultrium-15000/2739114",
+            "note": "ships in 10-12 days"
+          }
+        ]
+      },
+      "driveExternal": {
+        "datapoints": [
+          {
+            "seller": "Senetic",
+            "sku": "BB874A (HPE)",
+            "price": 36691.8,
+            "vatIncluded": true,
+            "url": "https://www.senetic.pl/product/BB874A",
+            "note": "out of stock"
+          },
+          {
+            "seller": "Gigaserwer.pl",
+            "sku": "TD-LTO7XSA (Tandberg)",
+            "price": 18572.1,
+            "vatIncluded": true,
+            "url": "https://www.gigaserwer.pl/tandberg-lto-7-hh-sas-drive-kit-extern,t11376",
+            "note": "listed price from last delivery, delivery time on request"
+          },
+          {
+            "seller": "Gigaserwer.pl",
+            "sku": "TC-L72BN-AR (Quantum)",
+            "price": 17479.39,
+            "vatIncluded": true,
+            "url": "https://www.gigaserwer.pl/streamer-quantum-lto-7-tabletop-extern-sas,t389002",
+            "note": "listed price from last delivery, delivery time on request"
+          },
+          {
+            "seller": "Gigaserwer.pl",
+            "sku": "HPE LTO-7 Ultrium 15000 external (no PN shown)",
+            "price": 31492.06,
+            "vatIncluded": true,
+            "url": "https://www.gigaserwer.pl/hpe-lto-7-ultrium-15000-ext-tape-drive,t854143",
+            "note": "listed price from last delivery, delivery time on request"
+          }
+        ]
+      }
+    },
+    "LTO-8": {
+      "nativeTB": 12,
+      "cartridge": {
+        "datapoints": [
+          {
+            "seller": "Senetic",
+            "sku": "Q2078A (HPE)",
+            "price": 396.52,
+            "vatIncluded": true,
+            "url": "https://www.senetic.pl/product/Q2078A",
+            "note": "in stock"
+          },
+          {
+            "seller": "Morele.net",
+            "sku": "Q2078A (HPE)",
+            "price": 384.98,
+            "vatIncluded": true,
+            "url": "https://www.morele.net/tasma-hp-lto-8-ultrium-12-30-tb-q2078a-6432453/",
+            "note": "in stock"
+          },
+          {
+            "seller": "Komputronik",
+            "sku": "Q2078A (HPE)",
+            "price": 399.0,
+            "vatIncluded": true,
+            "url": "https://www.komputronik.pl/product/659669/hp-tasma-lto8-12tb-30tb.html",
+            "note": "out of stock"
+          },
+          {
+            "seller": "Balta.pl",
+            "sku": "Q2078A (HPE)",
+            "price": 370.0,
+            "vatIncluded": true,
+            "url": "https://balta.pl/produkt/tasma-hp-lto-8-ultrium-12-30-tb/",
+            "note": "in stock (external warehouse)"
+          },
+          {
+            "seller": "buy-it.pl",
+            "sku": "Q2078A (HPE)",
+            "price": 366.5,
+            "vatIncluded": true,
+            "url": "https://buy-it.pl/product/hpe-lto-8-ultrium-30tb-rw-data-cartridge-26638/",
+            "note": "in stock"
+          },
+          {
+            "seller": "Octacom",
+            "sku": "Q2078A (HPE)",
+            "price": 429.38,
+            "vatIncluded": true,
+            "url": "https://sklep.octacom.pl/serwery/hpe-lto-8-ultrium-30tb-rw-data-tape.html",
+            "note": "in stock"
+          },
+          {
+            "seller": "Morele.net",
+            "sku": "MR-L8MQN-01 (Quantum)",
+            "price": 370.46,
+            "vatIncluded": true,
+            "url": "https://www.morele.net/tasma-quantum-lto-8-ultrium-12-30-tb-mr-l8mqn-01-6349903/",
+            "note": "limited stock"
+          },
+          {
+            "seller": "Bechtle",
+            "sku": "MR-L8MQN-01 (Quantum)",
+            "price": 431.72,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/pl/shop/quantum-lto-8-ultrium-tape--4220848--p",
+            "note": "backorder"
+          },
+          {
+            "seller": "Balta.pl",
+            "sku": "MR-L8MQN-01 (Quantum)",
+            "price": 429.0,
+            "vatIncluded": true,
+            "url": "https://balta.pl/produkt/tasma-quantum-lto-8-ultrium-12-30-tb/",
+            "note": "out of stock"
+          },
+          {
+            "seller": "Octacom",
+            "sku": "ST000083 (Quantum, shop code)",
+            "price": 442.35,
+            "vatIncluded": true,
+            "url": "https://sklep.octacom.pl/serwery/str-tape-lto8-quantum-12tb-30tb-ultrium.html",
+            "note": "in stock"
+          },
+          {
+            "seller": "Morele.net",
+            "sku": "01PL041 (IBM)",
+            "price": 455.1,
+            "vatIncluded": true,
+            "url": "https://www.morele.net/tasma-ibm-lto-8-ultrium-12-30-tb-01pl041-6432450/",
+            "note": "in stock"
+          },
+          {
+            "seller": "Bechtle",
+            "sku": "01PL041 (IBM)",
+            "price": 461.24,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/pl/shop/ibm-lto-8-ultrium-tape--4232675--p",
+            "note": "backorder"
+          },
+          {
+            "seller": "Bechtle",
+            "sku": "01PL041L (IBM, with barcode label)",
+            "price": 388.67,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/pl/shop/ibm-lto-8-ultrium-tape-plus-label--4232636--p",
+            "note": "in stock"
+          },
+          {
+            "seller": "Balta.pl",
+            "sku": "01PL041 (IBM)",
+            "price": 456.0,
+            "vatIncluded": true,
+            "url": "https://balta.pl/produkt/tasma-ibm-lto-8-ultrium-12-30-tb/",
+            "note": "out of stock"
+          },
+          {
+            "seller": "buy-it.pl",
+            "sku": "16551221 (Fujifilm)",
+            "price": 376.5,
+            "vatIncluded": true,
+            "url": "https://buy-it.pl/product/fuji-lto-ultrium-8-12tb-30tb-399832/",
+            "note": "out of stock"
+          },
+          {
+            "seller": "Creative Tools",
+            "sku": "SYMED-IBM-01PL041 (Symply)",
+            "price": 425.0,
+            "vatIncluded": true,
+            "url": "https://www.creativetools.pl/symplylto-media-lto-8-ultrium-data-cartridge-tape-12tb-native-30tb-compressed-ibm.html",
+            "note": "in stock"
+          },
+          {
+            "seller": "Senetic",
+            "sku": "Q2078AN (HPE 20-pack)",
+            "price": 7923.54,
+            "vatIncluded": true,
+            "url": "https://www.senetic.pl/product/Q2078AN",
+            "note": "20-pack, 396.18 per unit, limited stock"
+          },
+          {
+            "seller": "Morele.net",
+            "sku": "Q2078AN (HPE 20-pack)",
+            "price": 7788.03,
+            "vatIncluded": true,
+            "url": "https://www.morele.net/tasma-hp-lto-8-ultrium-12-30-tb-20-pack-q2078an-6432452/",
+            "note": "20-pack, 389.40 per unit, limited stock (last unit)"
+          },
+          {
+            "seller": "buy-it.pl",
+            "sku": "MR-L8MQN-01 (Quantum)",
+            "price": 384.55,
+            "vatIncluded": true,
+            "url": "https://buy-it.pl/product/data-cartridge-lto-8-mr-l8mqn-01-121596/",
+            "note": "in stock"
+          },
+          {
+            "seller": "Gigaserwer.pl",
+            "sku": "MR-L8MQN-01 (Quantum)",
+            "price": 352.79,
+            "vatIncluded": true,
+            "url": "https://www.gigaserwer.pl/quan-lto8-medium-------------------30-tb---mr-l8mqn-01,t621430",
+            "note": "listed price from last delivery, delivery time on request"
+          },
+          {
+            "seller": "Proshop",
+            "sku": "Q2078A (HPE)",
+            "price": 418.0,
+            "vatIncluded": true,
+            "url": "https://www.proshop.pl/Nosnik-kopii-zapasowej/HP-E-LTO-8-Ultrium-30TB-RW-Data-Cartridge/2804489",
+            "note": "in stock, ships in 2-4 days"
+          },
+          {
+            "seller": "Proshop",
+            "sku": "01PL041 (IBM)",
+            "price": 376.0,
+            "vatIncluded": true,
+            "url": "https://www.proshop.pl/Nosnik-kopii-zapasowej/IBM-LTO-Ultrium-8-x-1-12-TB-storage-media/2828000",
+            "note": "ships in 9-11 days"
+          },
+          {
+            "seller": "Proshop",
+            "sku": "MR-L8MQN-01 (Quantum)",
+            "price": 333.0,
+            "vatIncluded": true,
+            "url": "https://www.proshop.pl/Nosnik-kopii-zapasowej/Quantum-LTO-Ultrium-x-1-12-TB-lagringsmedie/2649978",
+            "note": "in stock, ships in 2-4 days"
+          },
+          {
+            "seller": "buy-it.pl",
+            "sku": "Q2078A (HPE)",
+            "price": 412.27,
+            "vatIncluded": true,
+            "url": "https://buy-it.pl/product/kaseta-lto-8-30tb-rw-data-cartridge-q2078a-115225/",
+            "note": "in stock"
+          },
+          {
+            "seller": "Morele.net",
+            "sku": "01KP955 (Lenovo 5-pack)",
+            "price": 2932.26,
+            "vatIncluded": true,
+            "url": "https://www.morele.net/tasma-lenovo-lto-8-ultrium-12-30-tb-5-pack-13427376/",
+            "note": "5-pack, 586.45 per unit, limited stock (last unit)"
+          },
+          {
+            "seller": "allegro.pl",
+            "sku": "01PL041 (IBM)",
+            "price": 371.35,
+            "vatIncluded": true,
+            "url": "https://allegro.pl/produkt/tasma-ibm-ibm-lto8-ultrium-12tb-30tb-rw-4fb76ef9-b0a1-4d1f-a154-4b39eae01df3",
+            "note": "lowest of 18 offers"
+          },
+          {
+            "seller": "4hfix",
+            "sku": "Quantum LTO-8 (no PN shown)",
+            "price": 299.0,
+            "vatIncluded": true,
+            "url": "https://4hfix.pl/product-category/czesci/tasmy-lto/",
+            "note": "category listing price; product page redirects to the category, stock not shown"
+          }
+        ]
+      },
+      "worm": {
+        "datapoints": [
+          {
+            "seller": "Morele.net",
+            "sku": "Q2078W (HPE)",
+            "price": 547.21,
+            "vatIncluded": true,
+            "url": "https://www.morele.net/tasma-hp-lto-8-ultrium-12-30-tb-worm-13671366/",
+            "note": "in stock"
+          },
+          {
+            "seller": "Bechtle",
+            "sku": "Q2078W (HPE)",
+            "price": 606.38,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/pl/shop/hpe-lto-8-ultrium-tape-worm--4220598--p",
+            "note": "backorder"
+          },
+          {
+            "seller": "Morele.net",
+            "sku": "MR-L8MQN-02 (Quantum)",
+            "price": 662.76,
+            "vatIncluded": true,
+            "url": "https://www.morele.net/tasma-quantum-lto-8-ultrium-12-30-tb-mr-l8mqn-02-6349925/",
+            "note": "limited stock (last unit)"
+          },
+          {
+            "seller": "buy-it.pl",
+            "sku": "Q2078W (HPE)",
+            "price": 563.48,
+            "vatIncluded": true,
+            "url": "https://buy-it.pl/product/hpe-lto-8-ultrium-30tb-worm-data-cartridge-227016/",
+            "note": "in stock"
+          },
+          {
+            "seller": "Proshop",
+            "sku": "Q2078W (HPE)",
+            "price": 531.0,
+            "vatIncluded": true,
+            "url": "https://www.proshop.pl/Nosnik-kopii-zapasowej/HP-E-Ultrium-WORM-Data-Cartridge/2867758",
+            "note": "ships in 18-20 days"
+          },
+          {
+            "seller": "Proshop",
+            "sku": "MR-L8MQN-02 (Quantum)",
+            "price": 642.99,
+            "vatIncluded": true,
+            "url": "https://www.proshop.pl/Nosnik-kopii-zapasowej/Quantum-Ultrium-8-Data-Cartridge/3017353",
+            "note": "external warehouse, ships in 7-9 days"
+          }
+        ]
+      },
+      "driveInternal": {
+        "datapoints": [
+          {
+            "seller": "kubartech (via Morele.net)",
+            "sku": "TC-L82AN-BR (Quantum)",
+            "price": 34303.88,
+            "vatIncluded": true,
+            "url": "https://www.morele.net/streamer-quantum-lto-8-tc-l82an-br-6347021/",
+            "note": "limited stock"
+          },
+          {
+            "seller": "Senetic",
+            "sku": "BC022A (HPE)",
+            "price": 49593.02,
+            "vatIncluded": true,
+            "url": "https://www.senetic.pl/product/BC022A",
+            "note": "out of stock"
+          },
+          {
+            "seller": "Bechtle",
+            "sku": "BC022A (HPE)",
+            "price": 42458.37,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/pl/shop/hpe-tape-drive-storeever-30750-lto-8--4237976--p",
+            "note": "backorder"
+          },
+          {
+            "seller": "Gigaserwer.pl",
+            "sku": "TD-LTO8ISA (Tandberg)",
+            "price": 16763.71,
+            "vatIncluded": true,
+            "url": "https://www.gigaserwer.pl/tandberg-lto-8-hh-sas-bare-drive-int--black,t42199",
+            "note": "listed price from last delivery, delivery time on request"
+          },
+          {
+            "seller": "Gigaserwer.pl",
+            "sku": "TC-L82BN-EZ (Quantum)",
+            "price": 22823.25,
+            "vatIncluded": true,
+            "url": "https://www.gigaserwer.pl/quan-lto8-30tb---hh--------bl---sas-in-r---tc-l82bn-ez,t867663",
+            "note": "listed price from last delivery, delivery time on request"
+          },
+          {
+            "seller": "Proshop",
+            "sku": "HPE StoreEver LTO-8 Ultrium 30750 internal (no PN shown)",
+            "price": 45579.0,
+            "vatIncluded": true,
+            "url": "https://www.proshop.pl/Naped-stacja-dyskietek/Hewlett-Packard-Enterprise-HPE-StoreEver-LTO-8-Ultrium-30750/3515124",
+            "note": "ships in 6-8 days"
+          },
+          {
+            "seller": "Gigaserwer.pl",
+            "sku": "BC022A (HPE)",
+            "price": 43826.51,
+            "vatIncluded": true,
+            "url": "https://www.gigaserwer.pl/hpe-lto-8-ultrium-30750-int-tape-drive,t804069",
+            "note": "listed price from last delivery, delivery time on request"
+          },
+          {
+            "seller": "Gigaserwer.pl",
+            "sku": "TC-L82AN-BR (Quantum)",
+            "price": 35616.31,
+            "vatIncluded": true,
+            "url": "https://www.gigaserwer.pl/streamer-quantum-lto-8-hh-sas-intern-black,t670721",
+            "note": "listed price from last delivery, delivery 4 days"
+          }
+        ]
+      },
+      "driveExternal": {
+        "datapoints": [
+          {
+            "seller": "Senetic",
+            "sku": "BC023A (HPE)",
+            "price": 55528.9,
+            "vatIncluded": true,
+            "url": "https://www.senetic.pl/product/BC023A",
+            "note": "limited stock"
+          },
+          {
+            "seller": "Bechtle",
+            "sku": "P84141-B25 (HPE)",
+            "price": 38436.27,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/pl/shop/zewn-naped-tasmowy-hpe-lto-8-ultrium--4947218--p",
+            "note": "backorder"
+          },
+          {
+            "seller": "Gigaserwer.pl",
+            "sku": "TD-LTO8XSA (Tandberg)",
+            "price": 24257.14,
+            "vatIncluded": true,
+            "url": "https://www.gigaserwer.pl/tandberg-lto-8-hh-sas-drive-kit-extern,t42201",
+            "note": "listed price from last delivery, delivery time on request"
+          },
+          {
+            "seller": "Gigaserwer.pl",
+            "sku": "TC-L82BN-AR (Quantum)",
+            "price": 38131.01,
+            "vatIncluded": true,
+            "url": "https://www.gigaserwer.pl/streamer-quantum-lto-8-tabletop-extern-sas,t389003",
+            "note": "listed price from last delivery, delivery time on request"
+          },
+          {
+            "seller": "kubartech (via Morele.net)",
+            "sku": "TC-L82BN-AR (Quantum)",
+            "price": 37511.61,
+            "vatIncluded": true,
+            "url": "https://www.morele.net/streamer-quantum-lto-8-tc-l82bn-ar-6347019/",
+            "note": "limited stock"
+          },
+          {
+            "seller": "kubartech (via Morele.net)",
+            "sku": "BC023A (HPE)",
+            "price": 46571.12,
+            "vatIncluded": true,
+            "url": "https://www.morele.net/streamer-hp-stacja-dyskietek-storeever-lto-8-ultrium-30750-8452168/",
+            "note": "limited stock"
+          },
+          {
+            "seller": "Morele.net",
+            "sku": "P84141-B25 (HPE)",
+            "price": 42937.76,
+            "vatIncluded": true,
+            "url": "https://www.morele.net/streamer-hp-hpe-storage-lto-8-ultrium-external-tape-drive-5x-q2078a-lto-8-30tb-data-cartridges-15665574/",
+            "note": "bundle with 5 Q2078A cartridges, limited stock (last unit)"
+          },
+          {
+            "seller": "allegro.pl",
+            "sku": "BC023A (HPE)",
+            "price": 45689.64,
+            "vatIncluded": true,
+            "url": "https://allegro.pl/produkt/naped-tasmowy-lto-8-ultrium-30750-ext-tape-drive-bc023a-88e9eb1f-34cf-4fa6-8994-76faf96d202a",
+            "note": "single offer"
+          }
+        ]
+      }
+    },
+    "LTO-9": {
+      "nativeTB": 18,
+      "cartridge": {
+        "datapoints": [
+          {
+            "seller": "Senetic",
+            "sku": "Q2079A (HPE)",
+            "price": 493.85,
+            "vatIncluded": true,
+            "url": "https://www.senetic.pl/product/Q2079A",
+            "note": "in stock"
+          },
+          {
+            "seller": "Komputronik",
+            "sku": "Q2079A (HPE)",
+            "price": 469.0,
+            "vatIncluded": true,
+            "url": "https://www.komputronik.pl/product/751090/hpe-tasma-lto-9-18tb-45tb.html",
+            "note": "in stock"
+          },
+          {
+            "seller": "Bechtle",
+            "sku": "Q2079A (HPE)",
+            "price": 515.36,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/pl/shop/hpe-lto-9-ultrium-tape--4587600--p",
+            "note": "backorder"
+          },
+          {
+            "seller": "buy-it.pl",
+            "sku": "Q2079A (HPE)",
+            "price": 434.14,
+            "vatIncluded": true,
+            "url": "https://buy-it.pl/product/hpe-lto-9-ultrium-45tb-rw-data-tape-54401/",
+            "note": "in stock"
+          },
+          {
+            "seller": "Octacom",
+            "sku": "Q2079A (HPE)",
+            "price": 453.29,
+            "vatIncluded": true,
+            "url": "https://sklep.octacom.pl/serwery/hpe-lto-9-ultrium-45tb-rw-data-tape.html",
+            "note": "in stock"
+          },
+          {
+            "seller": "allegro.pl",
+            "sku": "Q2079A (HPE)",
+            "price": 449.99,
+            "vatIncluded": true,
+            "url": "https://www.ceneo.pl/121046458",
+            "note": "ships in 1 day"
+          },
+          {
+            "seller": "Bestokazje.pl",
+            "sku": "Q2079A (HPE)",
+            "price": 449.93,
+            "vatIncluded": true,
+            "url": "https://www.ceneo.pl/121046458",
+            "note": "ships by 10 Dec"
+          },
+          {
+            "seller": "Jedwabiście",
+            "sku": "Q2079A (HPE)",
+            "price": 569.0,
+            "vatIncluded": true,
+            "url": "https://www.ceneo.pl/121046458",
+            "note": "ships in 3 days"
+          },
+          {
+            "seller": "Morele.net",
+            "sku": "MR-L9MQN-01 (Quantum)",
+            "price": 431.63,
+            "vatIncluded": true,
+            "url": "https://www.morele.net/tasma-quantum-lto-9-ultrium-18-45-tb-mr-l9mqn-01-12727245/",
+            "note": "in stock"
+          },
+          {
+            "seller": "Balta.pl",
+            "sku": "MR-L9MQN-01 (Quantum)",
+            "price": 419.0,
+            "vatIncluded": true,
+            "url": "https://balta.pl/produkt/tasma-quantum-lto-9-ultrium-18-45tb/",
+            "note": "in stock (external warehouse)"
+          },
+          {
+            "seller": "Bechtle",
+            "sku": "MR-L9MQN-01 (Quantum)",
+            "price": 469.85,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/pl/shop/quantum-lto-9-ultrium-tape--4606356--p",
+            "note": "in stock"
+          },
+          {
+            "seller": "buy-it.pl",
+            "sku": "MR-L9MQN-01 (Quantum)",
+            "price": 431.71,
+            "vatIncluded": true,
+            "url": "https://buy-it.pl/product/data-cartridge-lto-9-mr-l9mqn-01-121629/",
+            "note": "in stock"
+          },
+          {
+            "seller": "4hfix",
+            "sku": "WOAG4040006 (Quantum, shop code)",
+            "price": 690.0,
+            "vatIncluded": true,
+            "url": "https://4hfix.pl/product/tasma-lto-9-ultrium-quantum-18-45tb/",
+            "note": "on order"
+          },
+          {
+            "seller": "Bestokazje.pl",
+            "sku": "MR-L9MQN-01 (Quantum)",
+            "price": 428.87,
+            "vatIncluded": true,
+            "url": "https://www.ceneo.pl/148529296",
+            "note": "ships by 10 Dec"
+          },
+          {
+            "seller": "allegro.pl",
+            "sku": "MR-L9MQN-01 (Quantum)",
+            "price": 429.22,
+            "vatIncluded": true,
+            "url": "https://www.ceneo.pl/148529296",
+            "note": "ships in 7 days"
+          },
+          {
+            "seller": "Gigadeal.pl",
+            "sku": "MR-L9MQN-01 (Quantum)",
+            "price": 452.96,
+            "vatIncluded": true,
+            "url": "https://www.ceneo.pl/148529296",
+            "note": "ships by 10 Dec"
+          },
+          {
+            "seller": "Bechtle",
+            "sku": "02XW568 (IBM)",
+            "price": 603.92,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/pl/shop/ibm-lto-9-ultrium-tape--4661956--p",
+            "note": "in stock"
+          },
+          {
+            "seller": "Morele.net",
+            "sku": "IBTU18000R (IBM, listed code)",
+            "price": 559.9,
+            "vatIncluded": true,
+            "url": "https://www.morele.net/tasma-ibm-lto-9-ultrium-18-45-tb-13341583/",
+            "note": "in stock"
+          },
+          {
+            "seller": "Octacom",
+            "sku": "1794064 (IBM, shop code)",
+            "price": 560.95,
+            "vatIncluded": true,
+            "url": "https://sklep.octacom.pl/serwery/ibm-lto9-18tb-45tb.html",
+            "note": "in stock"
+          },
+          {
+            "seller": "Morele.net",
+            "sku": "440-BBJU (Dell, 1-pack kit)",
+            "price": 1850.49,
+            "vatIncluded": true,
+            "url": "https://www.morele.net/dell-lto-9-dysk-magazynowy-kaseta-z-tasma-14481768/",
+            "note": "limited stock"
+          },
+          {
+            "seller": "buy-it.pl",
+            "sku": "440-BBJU (Dell, 1-pack kit)",
+            "price": 1581.46,
+            "vatIncluded": true,
+            "url": "https://buy-it.pl/product/dell-kunden-kit-lto-ultrium-9-x-1-speichermedium-201374/",
+            "note": "limited stock"
+          },
+          {
+            "seller": "Senetic",
+            "sku": "Q2079AN (HPE 20-pack)",
+            "price": 11589.18,
+            "vatIncluded": true,
+            "url": "https://www.senetic.pl/product/Q2079AN",
+            "note": "20-pack, 579.46 per unit, limited stock"
+          },
+          {
+            "seller": "Morele.net",
+            "sku": "Q2079AN (HPE 20-pack)",
+            "price": 9800.05,
+            "vatIncluded": true,
+            "url": "https://www.morele.net/tasma-hpe-lto-9-ultrium-18-45-tb-20-pack-13342328/",
+            "note": "20-pack, 490.00 per unit, limited stock (last unit)"
+          },
+          {
+            "seller": "Senetic",
+            "sku": "440-BBJV (Dell 5-pack)",
+            "price": 3453.19,
+            "vatIncluded": true,
+            "url": "https://www.senetic.pl/product/440-BBJV",
+            "note": "5-pack, 690.64 per unit, in stock"
+          },
+          {
+            "seller": "empik.com",
+            "sku": "Q2079A (HPE)",
+            "price": 464.62,
+            "vatIncluded": true,
+            "url": "https://www.ceneo.pl/121046458",
+            "note": "ships in 3 days"
+          },
+          {
+            "seller": "Proshop",
+            "sku": "MR-L9MQN-01 (Quantum)",
+            "price": 429.0,
+            "vatIncluded": true,
+            "url": "https://www.proshop.pl/Nosnik-kopii-zapasowej/Quantum-LTO-Ultrium-9-18-TB-storage-media/3084719",
+            "note": "external warehouse, ships in 6-8 days"
+          },
+          {
+            "seller": "allegro.pl",
+            "sku": "Q2079A (HPE)",
+            "price": 449.99,
+            "vatIncluded": true,
+            "url": "https://allegro.pl/produkt/tasma-hpe-lto-9-ultrium-45tb-rw-do-streamera-61271cf6-1d66-43be-b15e-369ac92c42c0",
+            "note": "lowest of 40 offers"
+          }
+        ]
+      },
+      "worm": {
+        "datapoints": [
+          {
+            "seller": "Bechtle",
+            "sku": "Q2079W (HPE)",
+            "price": 682.64,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/pl/shop/hpe-lto-9-ultrium-tape-worm--4587017--p",
+            "note": "backorder"
+          },
+          {
+            "seller": "Bechtle",
+            "sku": "MR-L9MQN-02 (Quantum)",
+            "price": 767.51,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/pl/shop/quantum-lto-9-ultrium-worm-tape--4606405--p",
+            "note": "in stock"
+          }
+        ]
+      },
+      "driveInternal": {
+        "datapoints": [
+          {
+            "seller": "Senetic",
+            "sku": "BC040A (HPE)",
+            "price": 126034.27,
+            "vatIncluded": true,
+            "url": "https://www.senetic.pl/product/BC040A",
+            "note": "out of stock"
+          },
+          {
+            "seller": "Bechtle",
+            "sku": "BC040A (HPE)",
+            "price": 69453.18,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/pl/shop/hpe-tape-drive-storeever-45000-lto-9--4644476--p",
+            "note": "backorder"
+          },
+          {
+            "seller": "Bechtle",
+            "sku": "TC-L92AN-BR (Quantum)",
+            "price": 54883.83,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/pl/shop/naped-wewnetrzny-quantum-lto-9-hh-sas--4606445--p",
+            "note": "limited stock"
+          },
+          {
+            "seller": "Gigaserwer.pl",
+            "sku": "TD-LTO9ISA (Tandberg)",
+            "price": 22423.15,
+            "vatIncluded": true,
+            "url": "https://www.gigaserwer.pl/tandberg-lto-9-hh-sas-bare-drive-int--black,t892971",
+            "note": "listed price from last delivery, delivery time on request"
+          },
+          {
+            "seller": "Gigaserwer.pl",
+            "sku": "TC-L92AN-BR (Quantum)",
+            "price": 51660.27,
+            "vatIncluded": true,
+            "url": "https://www.gigaserwer.pl/streamer-quantum-lto-9-hh-sas-intern-black,t922472",
+            "note": "listed price from last delivery, delivery time on request"
+          },
+          {
+            "seller": "Gigaserwer.pl",
+            "sku": "TD-LTO9IFC (Tandberg)",
+            "price": 25446.36,
+            "vatIncluded": true,
+            "url": "https://www.gigaserwer.pl/tandberg-lto9-hh-fc-internal,t1099679",
+            "note": "listed price from last delivery, delivery time on request"
+          },
+          {
+            "seller": "Morele.net",
+            "sku": "TC-L92AN-BR (Quantum)",
+            "price": 52277.99,
+            "vatIncluded": true,
+            "url": "https://www.morele.net/streamer-quantum-lto-9-dysk-magazynowy-kaseta-z-tasma-18-tb-13248896/",
+            "note": "limited stock"
+          },
+          {
+            "seller": "Gigaserwer.pl",
+            "sku": "TC-L92AN-EY (Quantum)",
+            "price": 20179.13,
+            "vatIncluded": true,
+            "url": "https://www.gigaserwer.pl/lto9-tape-drive-hh-int--kit,t1099553",
+            "note": "listed price from last delivery, delivery time on request"
+          },
+          {
+            "seller": "Gigaserwer.pl",
+            "sku": "BC040A (HPE)",
+            "price": 68900.84,
+            "vatIncluded": true,
+            "url": "https://www.gigaserwer.pl/lto-9-45000-int-tape-drv-stock,t1113759",
+            "note": "listed price from last delivery, delivery time on request"
+          }
+        ]
+      },
+      "driveExternal": {
+        "datapoints": [
+          {
+            "seller": "Senetic",
+            "sku": "BC042A (HPE)",
+            "price": 29771.69,
+            "vatIncluded": true,
+            "url": "https://www.senetic.pl/product/BC042A",
+            "note": "out of stock"
+          },
+          {
+            "seller": "kubartech (via Morele.net)",
+            "sku": "TC-L92BN-AR (Quantum)",
+            "price": 55083.22,
+            "vatIncluded": true,
+            "url": "https://www.morele.net/streamer-quantum-lto9-tape-drive-hh-tabletop-kit-lto9-tape-drive-hh-tabletop-kit-11286969/",
+            "note": "limited stock"
+          },
+          {
+            "seller": "Bechtle",
+            "sku": "TC-L92BN-AR (Quantum)",
+            "price": 57226.98,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/pl/shop/quantum-naped-zewn-lto-9-hh-sas--4610492--p",
+            "note": "limited stock"
+          },
+          {
+            "seller": "Bechtle",
+            "sku": "P84142-B25 (HPE)",
+            "price": 55471.77,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/pl/shop/zewn-naped-tasmowy-hpe-lto-9-ultrium--4947224--p",
+            "note": "limited stock"
+          },
+          {
+            "seller": "Gigaserwer.pl",
+            "sku": "TD-LTO9xSA (Tandberg)",
+            "price": 24476.1,
+            "vatIncluded": true,
+            "url": "https://www.gigaserwer.pl/tandberg-lto9-hh--------------sas-extern---td-lto9xsa,t893921",
+            "note": "listed price from last delivery, delivery time on request"
+          },
+          {
+            "seller": "Topko",
+            "sku": "BC042A (HPE)",
+            "price": 23410.99,
+            "vatIncluded": true,
+            "url": "https://www.topko.pl/naped-tasmowy-zewnetrzny-lto-9-45000-bc042a-p-61232.html",
+            "note": "out of stock"
+          },
+          {
+            "seller": "Gigaserwer.pl",
+            "sku": "HPE StoreEver LTO-9 45000 external (no PN shown)",
+            "price": 69214.38,
+            "vatIncluded": true,
+            "url": "https://www.gigaserwer.pl/hpe-storeever-lto-9-ultrium-45000-external-tape-drive--abb,t1434821",
+            "note": "listed price from last delivery, delivery time on request"
+          },
+          {
+            "seller": "Morele.net",
+            "sku": "P84142-B25 (HPE)",
+            "price": 54143.69,
+            "vatIncluded": true,
+            "url": "https://www.morele.net/streamer-hp-hpe-storage-lto-9-ultrium-external-tape-drive-5x-lto-9-45tb-data-cartridges-600020392/",
+            "note": "bundle with 5 LTO-9 cartridges, limited stock (last unit)"
+          },
+          {
+            "seller": "Gigaserwer.pl",
+            "sku": "BC042A (HPE)",
+            "price": 28220.51,
+            "vatIncluded": true,
+            "url": "https://www.gigaserwer.pl/hpe-lto-9-45000-ext-tape-stock,t1103785",
+            "note": "listed price from last delivery, delivery time on request"
+          }
+        ]
+      }
+    },
+    "LTO-10": {
+      "nativeTB": 30,
+      "cartridge": {
+        "datapoints": [
+          {
+            "seller": "buy-it.pl",
+            "sku": "03PL170 (IBM)",
+            "price": 1272.37,
+            "vatIncluded": true,
+            "url": "https://buy-it.pl/product/ibm-lto10-ultrium-30tb-75tb-rw-268040/",
+            "note": "limited stock"
+          },
+          {
+            "seller": "Bechtle",
+            "sku": "MR-L10MQN-01 (Quantum)",
+            "price": 1396.05,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/pl/shop/tasma-quantum-lto-10-ultrium--4918273--p",
+            "note": "limited stock"
+          },
+          {
+            "seller": "buy-it.pl",
+            "sku": "MR-L10MQN-01 (Quantum)",
+            "price": 1316.09,
+            "vatIncluded": true,
+            "url": "https://buy-it.pl/product/quantum-lto-ultrium-10-30-tb-75-tb-mit-300785/",
+            "note": "limited stock"
+          },
+          {
+            "seller": "Morele.net",
+            "sku": "Q2080A (HPE)",
+            "price": 1174.4,
+            "vatIncluded": true,
+            "url": "https://www.morele.net/tasma-hp-hpe-storage-lto-10-ultrium-rw-data-cartridge-lto-ultrium-10-30-tb-75-tb-lila-15488089/",
+            "note": "limited stock"
+          },
+          {
+            "seller": "Morele.net",
+            "sku": "Q2080A (HPE)",
+            "price": 1418.53,
+            "vatIncluded": true,
+            "url": "https://www.morele.net/tasma-hpe-storage-lto-10-ultrium-rw-data-cartridge-lto-ultrium-10-30-tb-75-tb-fioletowy-15600030/",
+            "note": "limited stock"
+          },
+          {
+            "seller": "Bechtle",
+            "sku": "Q2080A (HPE)",
+            "price": 1527.66,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/pl/shop/hpe-lto-10-ultrium-tape--4920908--p",
+            "note": "backorder"
+          },
+          {
+            "seller": "Gigaserwer.pl",
+            "sku": "03PL170 (IBM)",
+            "price": 1410.81,
+            "vatIncluded": true,
+            "url": "https://www.gigaserwer.pl/ibm-lto-tape-03pl170---lto-10-ultrium-schwarz,t2792048",
+            "note": "listed price from last delivery, delivery time on request"
+          },
+          {
+            "seller": "Gigaserwer.pl",
+            "sku": "Q2080A (HPE)",
+            "price": 1480.4,
+            "vatIncluded": true,
+            "url": "https://www.gigaserwer.pl/hpe-lto-10-ultrium-75tb-rw,t1604061",
+            "note": "listed price from last delivery, delivery 4 days"
+          },
+          {
+            "seller": "Bechtle",
+            "sku": "MR-L10MQN-20 (Quantum 20-pack)",
+            "price": 29855.79,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/pl/shop/tasma-quantum-lto-10-ultrium-20-szt--4918276--p",
+            "note": "20-pack, 1492.79 per unit, backorder"
+          },
+          {
+            "seller": "buy-it.pl",
+            "sku": "Q2080A (HPE)",
+            "price": 1102.82,
+            "vatIncluded": true,
+            "url": "https://buy-it.pl/product/hpe-storage-lto-10-ultrium-75tb-rw-data-214870/",
+            "note": "limited stock"
+          },
+          {
+            "seller": "Gigaserwer.pl",
+            "sku": "MR-L10MQN-01 (Quantum)",
+            "price": 1486.55,
+            "vatIncluded": true,
+            "url": "https://www.gigaserwer.pl/data-cartridge-lto-10,t1603549",
+            "note": "listed price from last delivery, delivery time on request"
+          },
+          {
+            "seller": "Gigaserwer.pl",
+            "sku": "MR-L10MQN-20 (Quantum 20-pack)",
+            "price": 25744.52,
+            "vatIncluded": true,
+            "url": "https://www.gigaserwer.pl/data-cartridge-lto-10-20x,t1603546",
+            "note": "20-pack, 1287.23 per unit, listed price from last delivery, delivery time on request"
+          },
+          {
+            "seller": "Gigaserwer.pl",
+            "sku": "Q2080AN (HPE 20-pack)",
+            "price": 28564.65,
+            "vatIncluded": true,
+            "url": "https://www.gigaserwer.pl/hpe-lto-10-ultrium-75tb-rw,t1604053",
+            "note": "20-pack, 1428.23 per unit, listed price from last delivery, delivery time on request"
+          }
+        ]
+      },
+      "worm": {
+        "datapoints": [
+          {
+            "seller": "Bechtle",
+            "sku": "MR-L10MQN-02 (Quantum)",
+            "price": 2505.51,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/pl/shop/tasma-quantum-lto-10-ultrium-worm--4918279--p",
+            "note": "limited stock"
+          },
+          {
+            "seller": "Gigaserwer.pl",
+            "sku": "Q2080W (HPE)",
+            "price": 2073.8,
+            "vatIncluded": true,
+            "url": "https://www.gigaserwer.pl/hpe-lto-10-ultrium-75tb-worm,t1604055",
+            "note": "listed price from last delivery, delivery time on request"
+          },
+          {
+            "seller": "Gigaserwer.pl",
+            "sku": "MR-L10MQN-02 (Quantum)",
+            "price": 1979.67,
+            "vatIncluded": true,
+            "url": "https://www.gigaserwer.pl/data-cartridge-lto-10-worm,t1603553",
+            "note": "listed price from last delivery, delivery time on request"
+          }
+        ]
+      },
+      "driveInternal": {
+        "datapoints": []
+      },
+      "driveExternal": {
+        "datapoints": []
+      },
+      "cartridge40TB": {
+        "datapoints": []
+      }
+    }
+  },
+  "sellersTried": [
+    {
+      "seller": "senetic.pl",
+      "url": "https://www.senetic.pl/category/zapasowe-nosniki-danych-14933/",
+      "result": "prices found"
+    },
+    {
+      "seller": "x-kom.pl",
+      "url": "https://www.x-kom.pl/szukaj?q=lto",
+      "result": "no LTO products"
+    },
+    {
+      "seller": "morele.net",
+      "url": "https://www.morele.net/kategoria/tasmy-do-streamerow-649/",
+      "result": "prices found"
+    },
+    {
+      "seller": "komputronik.pl",
+      "url": "https://www.komputronik.pl/category/2656/tasmy-lto.html",
+      "result": "prices found"
+    },
+    {
+      "seller": "proline.pl",
+      "url": "https://proline.pl/wyszukaj?searchString=lto",
+      "result": "no LTO products"
+    },
+    {
+      "seller": "sferis.pl",
+      "url": "https://www.sferis.pl/wyszukaj?s=lto",
+      "result": "no LTO products"
+    },
+    {
+      "seller": "mediaexpert.pl",
+      "url": "https://www.mediaexpert.pl/search?query%5Bquerystring%5D=lto",
+      "result": "no LTO products"
+    },
+    {
+      "seller": "ceneo.pl",
+      "url": "https://www.ceneo.pl/121046458",
+      "result": "prices found"
+    },
+    {
+      "seller": "bechtle.com/pl",
+      "url": "https://www.bechtle.com/pl/shop/hpe-lto-9-ultrium-tape--4587600--p",
+      "result": "prices found"
+    },
+    {
+      "seller": "balta.pl",
+      "url": "https://balta.pl/kategoria-produktu/materialy-eksploatacyjne/tasmy-i-kasety-do-streamerow/",
+      "result": "prices found"
+    },
+    {
+      "seller": "buy-it.pl",
+      "url": "https://buy-it.pl/?s=LTO&post_type=product",
+      "result": "prices found"
+    },
+    {
+      "seller": "sklep.octacom.pl",
+      "url": "https://sklep.octacom.pl/szukaj?controller=search&s=LTO",
+      "result": "prices found"
+    },
+    {
+      "seller": "4hfix.pl",
+      "url": "https://4hfix.pl/product-category/czesci/tasmy-lto/",
+      "result": "prices found"
+    },
+    {
+      "seller": "creativetools.pl",
+      "url": "https://www.creativetools.pl/post-it/systemy-archiwizacji/tasmy-lto.html",
+      "result": "prices found"
+    },
+    {
+      "seller": "gigaserwer.pl",
+      "url": "https://www.gigaserwer.pl/index.php?id_kat=0&strona=kategorie&q=LTO9",
+      "result": "prices found"
+    },
+    {
+      "seller": "allegro.pl",
+      "url": "https://allegro.pl/listing?string=ta%C5%9Bma+lto",
+      "result": "prices found"
+    },
+    {
+      "seller": "supertech.pl",
+      "url": "https://supertech.pl/produkt/overland_tandberg_tandberg_lto_9_data_cartridge_18_45tb_unlabeled_with_case_1pcs_pusta_tasma_danych_18_tb_102139209.html",
+      "result": "no price shown"
+    },
+    {
+      "seller": "topko.pl",
+      "url": "https://www.topko.pl/naped-tasmowy-zewnetrzny-lto-9-45000-bc042a-p-61232.html",
+      "result": "prices found"
+    },
+    {
+      "seller": "proshop.pl",
+      "url": "https://www.proshop.pl/?s=LTO",
+      "result": "prices found"
+    }
+  ],
+  "marketNotes": [
+    {
+      "text": "All prices are brutto (23% VAT). Senetic, Bechtle, Proshop, Komputronik and 4hfix also show netto; brutto recorded.",
+      "url": "https://www.senetic.pl/product/Q2079A"
+    },
+    {
+      "text": "Bechtle sells only to businesses and public buyers.",
+      "url": "https://www.bechtle.com/pl/shop/hpe-lto-9-ultrium-tape--4587600--p"
+    },
+    {
+      "text": "Ceneo listed 13 offers for HPE Q2079A on 2026-12-05, from 434.14 zł (buy-it.pl) to 823.42 zł; net-s.pl no longer appears among the offers.",
+      "url": "https://www.ceneo.pl/121046458"
+    },
+    {
+      "text": "Morele.net is a marketplace; offers are recorded under the selling party. On 2026-12-05 Morele.net itself sold all its tape listings (NET-S no longer appeared), while the Quantum and HPE drives were sold by kubartech.",
+      "url": "https://www.morele.net/kategoria/tasmy-do-streamerow-649/"
+    },
+    {
+      "text": "No Polish seller showed a priced LTO-10 drive or 40 TB LTO-10 cartridge on 2026-12-05; HPE P84145-B25 and P84147-B25 on Morele are tape autoloader/library units, not drives.",
+      "url": "https://www.morele.net/streamer-hpe-p84147-b25-urzadzenie-pamieci-masowej-do-wykonywania-kopii-zapasowych-lto-16218855/"
+    },
+    {
+      "text": "On 2026-12-05 Senetic listed HPE BC040A (LTO-9 internal drive) at 126,034.27 zł brutto, up from 77,169.62 zł in October; it is out of stock. Bechtle lists the same drive at 69,453.18 zł on backorder.",
+      "url": "https://www.senetic.pl/product/BC040A"
+    },
+    {
+      "text": "On 2026-12-05 Proshop marked its Quantum LTO-10 (MR-L10MQN-01), Quantum LTO-8 and LTO-9 WORM, Fujifilm LTO-7 and HPE BB874A listings as discontinued; Proshop still refuses plain HTTP fetches and was read in a browser.",
+      "url": "https://www.proshop.pl/?s=LTO"
+    },
+    {
+      "text": "Allegro search loaded in a browser on 2026-12-05 (blocked in October); Allegro product pages group many sellers' offers, and the lowest offer is recorded with the offer count.",
+      "url": "https://allegro.pl/listing?string=ta%C5%9Bma+lto"
+    },
+    {
+      "text": "On 2026-12-05 4hfix's tape category listed Quantum LTO-8 at 299 zł and LTO-9 at 690 zł (on order); its LTO-8 product page redirects to the category.",
+      "url": "https://4hfix.pl/product-category/czesci/tasmy-lto/"
+    },
+    {
+      "text": "MC Storage (Fujifilm distributor) lists LTO-10 media without public prices.",
+      "url": "https://www.mcstorage.pl/category/lto/"
+    },
+    {
+      "text": "Stovaris B2B (MagStor distributor) shows prices only after login.",
+      "url": "https://b2b.stovaris.pl/en/wewnetrzny-naped-tasmowy-magstor-lto8-hh-sas-12-tb,3,6011,10067"
+    },
+    {
+      "text": "Gigaserwer search and product pages loaded on 2026-12-05; product pages show the part number but say the price is from the last delivery and must be confirmed, and delivery time is mostly on request.",
+      "url": "https://www.gigaserwer.pl/index.php?id_kat=0&strona=kategorie&q=LTO9"
+    },
+    {
+      "text": "Bechtle marks Overland-Tandberg LTO-9 HH drives (TD-LTO9ISA) and, on 2026-12-05, HPE BB873A (LTO-7 internal) as no longer available.",
+      "url": "https://www.bechtle.com/pl/shop/overland-wew-naped-lto-9-hh-sas--4611678--p"
+    },
+    {
+      "text": "Dell 440-BBJU single LTO-9 kits cost 1,581.46 to 1,850.49 zł on 2026-12-05, about four times a generic LTO-9 cartridge.",
+      "url": "https://buy-it.pl/product/dell-kunden-kit-lto-ultrium-9-x-1-speichermedium-201374/"
+    }
+  ]
+}

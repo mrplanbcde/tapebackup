@@ -177,7 +177,15 @@ def build_drive_guide(current):
 <p>The drive contains the recording hardware that each removable cartridge relies on. Its head must follow narrow tracks while the tape moves through the tape path. IBM describes servo bands that keep the head aligned in its <a href="https://www.redbooks.ibm.com/redbooks/pdfs/sg248235.pdf">tape library technical guide</a>. This precision mechanism is part of the equipment you buy once and reuse across cartridges.</p>
 <p>The host connection also affects the setup: SAS and Fibre Channel drives need a compatible host adapter and cabling. The <a href="https://www.hpe.com/us/en/collaterals/collateral.c04123270.html">HPE drive specifications</a> list the drive interfaces and recommended adapters. A cartridge price does not include that equipment.</p>
 <p>Use the drive price table above as the starting point. Add the HBA and cables, software if a paid licence is needed, data cartridges and a cleaning cartridge. Check what the drive bundle includes before comparing quotes. Compare hardware prices with the <a href="/lto-tape-price-trend">LTO price tracker</a> and choose <a href="/best-tape-backup-software">tape backup software</a> that supports the exact drive.</p>"""),
-        sec("Which generation", "Which LTO generation to buy", f"""
+        sec("Which generation", "Which LTO generation to buy", table(["", "LTO-8", "LTO-9", "LTO-10"], [
+            ["Native capacity"] + [SPECS[x]["native"] for x in ("LTO-8", "LTO-9", "LTO-10")],
+            ["Cartridge price"] + [esc(rng(g[x]["cartridge"], True)) for x in ("LTO-8", "LTO-9", "LTO-10")],
+            ["Media cost per TB"] + [esc(per_tb(g[x]["cartridge"])) for x in ("LTO-8", "LTO-9", "LTO-10")],
+            ["New internal drive"] + [esc(drive_rng(g[x].get("driveInternal"))) for x in ("LTO-8", "LTO-9", "LTO-10")],
+            ["New external drive"] + [esc(drive_rng(g[x].get("driveExternal"))) for x in ("LTO-8", "LTO-9", "LTO-10")],
+            ["Reads older tapes"] + [SPECS[x]["reads"] for x in ("LTO-8", "LTO-9", "LTO-10")],
+        ], f"LTO-8 vs LTO-9 vs LTO-10, {CURRENT_LABEL} prices") + f"""
+<p>Prices from the sellers we checked on {date_text()}.</p>
 <ul>
 <li><strong>LTO-9 for most buyers.</strong> The cheapest media per terabyte ({per_tb(l9['cartridge'])} per TB), mature half-height drives, and it reads your LTO-8 tapes.</li>
 <li><strong>LTO-10 for large archives.</strong> 30 TB or 40 TB per cartridge means fewer tapes to handle, but media costs more per terabyte and the drive reads nothing older.</li>
@@ -209,7 +217,7 @@ def build_drive_guide(current):
             ['<a href="https://www.dell.com/support/home/en-us/product-support/product/powervault-lto9/docs" rel="nofollow noopener" target="_blank">Dell PowerVault LTO9</a>', "LTO-9", "Half-height, internal or external", "12 Gb/s SAS", "Supported; check stock with Dell"],
             ['<a href="/resources/owc-lto-tape-drives">OWC Archive Pro</a>', "LTO-7 to LTO-9", "Desktop enclosure", "Thunderbolt", "Current"],
         ], "LTO drive models by brand") + """
-<p>As of October 2026 no brand sells a half-height LTO-10 drive: LTO-10 drives are full-height and mostly sold inside libraries. Older drives labelled <strong>IBM TotalStorage</strong> carry IBM's former brand name for its 3580 Ultrium drives, so check the generation on the label before buying one used. Models and part numbers come from HPE QuickSpecs and PartSurfer and from the IBM, Quantum and Dell product and support pages, checked in October 2026; prices are in the <a href="/lto-tape-price-trend">LTO price tracker</a>.</p>"""),
+<p>As of December 2026 no brand sells a half-height LTO-10 drive: LTO-10 drives are full-height and mostly sold inside libraries. Older drives labelled <strong>IBM TotalStorage</strong> carry IBM's former brand name for its 3580 Ultrium drives, so check the generation on the label before buying one used. Models and part numbers come from HPE QuickSpecs and PartSurfer and from the IBM, Quantum and Dell product and support pages, checked in October 2026; prices are in the <a href="/lto-tape-price-trend">LTO price tracker</a>.</p>"""),
         sec("Rack mounting", "Rack mount kits and enclosures", """
 <p>A half-height internal drive needs a 5.25-inch bay in a server, a desktop enclosure, or a rack kit. External drives can also sit on a rack shelf. The vendors' own options:</p>
 """ + table(["Option", "Holds", "Note"], [
@@ -515,7 +523,7 @@ def build_news(current):
     faqs = [
         ("Are LTO tape shipments growing?", "Yes again in 2026. The LTO Program reported 160.3 EB shipped in 2025, down 9% from the 2024 record, and a 57% rise in the first quarter of 2026."),
         ("Is there a 40 TB LTO-10 tape?", "Yes. 40 TB LTO-10 cartridges from Fujifilm and IBM began shipping in 2026 and work in existing LTO-10 drives."),
-        ("Are half-height LTO-10 drives available?", "Not as of October 2026. IBM and Quantum sell LTO-10 drives as full-height units inside their libraries, and HPE's current drive line covers LTO-8 and LTO-9."),
+        ("Are half-height LTO-10 drives available?", "Not as of December 2026. IBM and Quantum sell LTO-10 drives as full-height units inside their libraries, and HPE's current drive line covers LTO-8 and LTO-9."),
     ]
     return article(path, f"LTO Tape Storage News: {news['month']} | TapeBackup",
                    f"LTO tape storage news for {news['month']}: 40 TB LTO-10 cartridge prices, LTO-10 drives, shipments, library and archive news, and current LTO prices.",

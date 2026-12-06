@@ -16,9 +16,9 @@ import re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
 
-PRICE_MONTH = "2026-10"
-PREV_MONTH = "2026-09"          # the outgoing month; its EU files feed the history rows
-PREV_LABEL = "September 2026"
+PRICE_MONTH = "2026-12"
+PREV_MONTH = "2026-10"          # the outgoing month; its EU files feed the history rows
+PREV_LABEL = "October 2026"
 EU_START_LABEL = "September 2026"  # first edition with European prices
 
 MARKETS = {

@@ -318,7 +318,10 @@ def build_tco(current):
                       + f" At 500 TB tape costs {money0(t500['lo'])} to {money0(t500['hi'])} against {money0(c500)} for cloud, "
                       + {"cloud": "so cloud still wins, but by 1 PB tape is well ahead.", "level": "so tape is level or cheaper, and by 1 PB it is less than half the cost.", "tape": "and by 1 PB tape is a fraction of the cost."}[v500])
     headline = {"cloud": "Cloud wins small, tape wins big", "level": "Close at 100 TB, tape wins big", "tape": "Tape wins from 100 TB up"}[v100]
-    answer = (f"Over five years, 100 TB costs about {money0(c100)} in AWS S3 Glacier Deep Archive against {money0(t100['lo'])} to {money0(t100['hi'])} for one LTO-9 tape copy including the drive, "
+    lead_verdict = {"cloud": "For a small archive, cloud cold storage is cheaper; tape becomes cheaper as the archive grows and keeps an offline copy. ",
+                    "level": "Tape and cloud cost about the same at 100 TB; above that, tape is cheaper and keeps an offline copy. ",
+                    "tape": "Tape is cheaper than cloud cold storage from 100 TB up, and it keeps an offline copy. "}[v100]
+    answer = lead_verdict + (f"Over five years, 100 TB costs about {money0(c100)} in AWS S3 Glacier Deep Archive against {money0(t100['lo'])} to {money0(t100['hi'])} for one LTO-9 tape copy including the drive, "
               f"and at 500 TB tape costs {money0(t500['lo'])} to {money0(t500['hi'])} against {money0(c500)} for cloud.")
 
     sections = [
@@ -368,5 +371,81 @@ def build_tco(current):
                    [("Home", "/"), ("Comparisons", "/comparisons"), ("Tape vs cloud 5-year cost", path)])
 
 
+# ---------------------------------------------------------------- how to back up to tape
+
+def build_howto(current):
+    path = "/resources/how-to-back-up-to-tape"
+    l9 = current["generations"]["LTO-9"]
+    src = lambda url, text: f'<a href="{url}" rel="noopener">{text}</a>'
+    sections = [
+        sec("Equipment", "What you need", table(["Part", "Why", "Notes"], [
+            ["LTO tape drive", "Writes and reads the cartridges.", 'Internal, external desktop or in a library. See the <a href="/why-tape/lto-tape-drive">drive buying guide</a>.'],
+            ["SAS host bus adapter (HBA)", "Most standalone drives connect over SAS.", "Use a plain SAS HBA, not a RAID controller. " + src("https://public.dhe.ibm.com/systems/support/system_x_pdf/44r5297.pdf", "IBM's tape troubleshooting guide") + " recommends a dedicated HBA and notes that some backup applications do not support a drive on a RAID controller."],
+            ["Data cartridges", "One set per copy you keep, plus spares.", f'An 18 TB LTO-9 cartridge costs {rng(l9["cartridge"], True)} on {date_text()}. See <a href="/lto-tape-price-trend/lto9-price">LTO-9 prices</a>.'],
+            ["Cleaning cartridge", "The drive asks for cleaning when it needs it.", '<a href="/resources/lto-cleaning-tapes-and-labels">Cleaning tapes and labels</a>'],
+            ["Software", "Something has to write the data and remember where it went.", "Backup software, LTFS, or tar on Linux. The choice is below."],
+        ], "Equipment for a server tape backup")),
+        sec("Method", "Pick a method", table(["Method", "Best for", "Catalogue"], [
+            ["Backup software", "Scheduled backups of servers and virtual machines, retention and rotation.", "Kept by the software. Back up the catalogue too."],
+            ["LTFS", "File archives you want to open later on any machine with LTFS.", "On the tape itself; it mounts like a disk."],
+            ["tar on Linux", "Simple scripted copies from one Linux server.", "None. Label cartridges and keep your own list."],
+        ], "Tape backup methods") + '<p>Compare products in <a href="/best-tape-backup-software">best tape backup software</a>, including free options for small setups.</p>'),
+        sec("Linux with tar", "Linux: write a backup with tar and mt", f"""
+<p>Linux names the first tape drive <code>/dev/st0</code>, which rewinds when it is closed, and <code>/dev/nst0</code>, which does not ({src("https://man7.org/linux/man-pages/man4/st.4.html", "st man page")}). Use <code>/dev/nst0</code> so one command does not undo the position the last one set.</p>
+<pre><code>mt -f /dev/nst0 status          # check the drive sees a cartridge
+mt -f /dev/nst0 setblk 0        # variable block mode
+tar -cvf /dev/nst0 /srv/data    # write the backup
+mt -f /dev/nst0 rewind
+tar -tvf /dev/nst0              # list it back to check it reads
+mt -f /dev/nst0 offline         # rewind and eject</code></pre>
+<p>Commands are from the {src("https://manpages.debian.org/bookworm/mt-st/mt.1.en.html", "mt man page")} and the {src("https://www.gnu.org/software/tar/manual/html_node/list.html", "GNU tar manual")}. To add a second archive to the same tape, move to the end of the data first with <code>mt -f /dev/nst0 eod</code>.</p>"""),
+        sec("Linux with LTFS", "Linux: mount the tape with LTFS", f"""
+<p>LTFS formats a cartridge so it mounts as a folder. Find the drive, format a new tape once, then mount it:</p>
+<pre><code>ltfs -o device_list                      # find the drive, e.g. /dev/sg6
+mkltfs -d /dev/sg6                       # format a new cartridge (once)
+mkdir -p /mnt/ltfs
+ltfs /mnt/ltfs -o devname=/dev/sg6       # mount
+cp -r /srv/projects /mnt/ltfs/
+umount /mnt/ltfs                         # unmount before ejecting</code></pre>
+<p>Syntax from the {src("https://github.com/LinearTapeFileSystem/ltfs", "LTFS reference implementation")} and {src("https://delivery04-mul.dhe.ibm.com/sar/CMA/STA/0dvd1/0/README.10521.txt", "IBM's LTFS readme")}. The LTFS readme warns not to touch the st devices while a tape is mounted, so stop other tape software first. More in <a href="/resources/ltfs">LTFS explained</a>.</p>"""),
+        sec("Windows", "Windows Server: use third-party software", f"""
+<p>Windows Server Backup does not write to tape ({src("https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/cc731602(v=ws.10)", "Microsoft")}), so you need backup software that supports your drive. Options for a single server:</p>
+""" + table(["Software", "Tape support", "Price"], [
+            [src("https://helpcenter.veeam.com/docs/vdp/features/native-tape-support.html", "Veeam Community Edition"), "File to Tape jobs only in the free edition", "Free, up to 10 workloads"],
+            [src("https://www.uranium-backup.com/tape-backup/", "Uranium Backup Pro"), "Single tape drives; libraries and autoloaders not supported", "From 150 EUR, perpetual"],
+            [src("https://www.iperiusbackup.com/tape-backup-software.aspx", "Iperius Backup"), "LTO tape in the Advanced and FULL editions", "From 199 EUR, perpetual"],
+            [src("https://docs.bareos.org/IntroductionAndTutorial/WhatIsBareos.html", "Bareos"), "Drives and autochangers; Windows clients, storage daemon on the tape host", "Open source (AGPLv3)"],
+        ], "Windows tape backup software") + """
+<p>LTFS on Windows has narrowed: Quantum's last Windows LTFS release was 2.4.5, and IBM dropped Windows from its LTFS edition in 2.4.6.0. Check current support before planning an LTFS workflow on Windows.</p>"""),
+        sec("Proxmox", "Proxmox Backup Server: built-in tape backup", f"""
+<p>Proxmox Backup Server writes its datastores to LTO-5 and newer drives and libraries ({src("https://pbs.proxmox.com/docs/tape-backup.html", "Proxmox tape backup docs")}). The steps from the documentation:</p>
+<pre><code>proxmox-tape drive scan
+proxmox-tape drive create mydrive --path /dev/tape/by-id/&lt;your-drive&gt;
+proxmox-tape pool create daily
+proxmox-tape label --changer-id tape01 --pool daily --drive mydrive
+proxmox-tape backup-job create job1 --store store1 --pool daily --drive mydrive --schedule daily
+proxmox-tape backup-job run job1</code></pre>
+<p>New LTO-9 cartridges need a one-time media optimization of 40 to 120 minutes on first use. Libraries add a <code>proxmox-tape changer create</code> step.</p>"""),
+        sec("NAS", "TrueNAS and other NAS systems", f"""
+<p>iXsystems does not document native tape support in TrueNAS. Community guides exist, such as {src("https://forums.truenas.com/t/using-lto-tapes-to-backup-your-truenas/1604", "using LTO tapes to back up TrueNAS")}, but they are not supported by iXsystems. The simpler design is to attach the drive to a separate Linux or Windows server and have it back up the NAS shares over the network.</p>"""),
+        sec("After the backup", "Verify, eject and store", f"""
+<p>LTO drives read each block back while writing and rewrite any block that fails ({src("https://www.lto.org/2022/08/what-makes-lto-technology-so-darn-reliable/", "LTO Program")}). That checks the tape, not your whole setup, so restore a few files from tape on a schedule, from a cartridge that has been off the drive.</p>
+<p>Then eject the cartridge and keep it offline. A cartridge on a shelf is out of reach of ransomware on the network. Store tapes upright in their cases away from heat and magnets, and keep one set offsite. See <a href="/resources/how-to-store-lto-tapes">how to store LTO tapes</a>.</p>"""),
+    ]
+    faqs = [
+        ("Can Windows back up to tape without extra software?", "No. Windows Server Backup does not support tape drives, so you need third-party backup software or an LTFS tool that supports your drive and Windows version."),
+        ("Do I need a RAID controller for an LTO tape drive?", "No. Use a plain SAS host bus adapter. IBM recommends a dedicated HBA and notes that some backup applications do not support a tape drive on a RAID controller."),
+        ("What is the difference between /dev/st0 and /dev/nst0?", "Both are the first tape drive on Linux. /dev/st0 rewinds the tape when the device is closed, and /dev/nst0 does not, which is what you want when writing more than one archive or positioning the tape."),
+        ("Is there free software for tape backup?", "Yes. Bareos and Bacula Community are open source, Proxmox Backup Server has tape backup built in, and Veeam Community Edition is free for up to 10 workloads but only runs File to Tape jobs. LTFS tools let you copy files to tape without backup software."),
+        ("Does TrueNAS support tape drives?", "iXsystems does not document native tape support. Attach the drive to a separate server and back up the NAS over the network, or follow a community guide that iXsystems does not support."),
+    ]
+    return article(path, "How to Back Up a Server to LTO Tape: Step by Step",
+                   "How to back up a server to LTO tape: equipment, method, and commands for Linux tar and LTFS, Windows software, Proxmox Backup Server and TrueNAS.",
+                   "How to Back Up a Server to LTO Tape",
+                   "To back up a server to LTO tape you need an LTO drive on a SAS host adapter (not a RAID controller), cartridges, and software that writes to tape: backup software, LTFS, or tar on Linux. Write the backup, check that it reads back, then eject the cartridge and store it offline.",
+                   "How-to guide", sections, faqs, "2026-12-05",
+                   [("Home", "/"), ("Resources", "/resources"), ("How to back up to tape", path)], modified="2026-12-05")
+
+
 def build_all(current):
-    return [build_migration(current), build_market(current), build_tco(current)]
+    return [build_migration(current), build_market(current), build_tco(current), build_howto(current)]

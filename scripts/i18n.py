@@ -61,6 +61,7 @@ SCOPE_CORE = [
     "/lto-tape", "/lto-tape-capacity", "/lto-tape-library", "/lto-tape-news", "/resources/ltfs", "/resources/lto-tape-data-recovery", "/why-tape/lto-tape-lifespan", "/resources/lto-cleaning-tapes-and-labels",
     # LTO storage pages (docs/seo/lto-storage-keyword-plan-2026-10.md)
     "/lto-storage", "/resources/how-to-store-lto-tapes", "/resources/owc-lto-tape-drives", "/comparisons/lto-vs-object-storage",
+    "/resources/how-to-back-up-to-tape",
 ]
 
 

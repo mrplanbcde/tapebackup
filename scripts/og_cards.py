@@ -91,6 +91,8 @@ def art_migration():
 CARDS = {
     "/lto-tape": ("lto-tape", "What is LTO tape?", "Capacity, generations, drives, price and lifespan", art_cartridges),
     "/lto-tape-library": ("lto-tape-library", "LTO tape libraries", "Drive vs autoloader vs library: how to choose", art_library),
+    "/resources/how-to-back-up-to-tape": ("how-to-back-up-to-tape", "Back up to tape", "Linux, Windows, Proxmox and NAS steps", art_drive),
+    "/why-tape": ("why-tape", "Tape backup", "How it works and what it needs", art_cartridges),
     "/why-tape/lto-tape-drive": ("lto-tape-drive", "LTO tape drives", "Which drive to buy, what it reads, what it costs", art_drive),
     "/resources/ltfs": ("ltfs", "LTFS explained", "LTFS software, setup steps and limits", art_ltfs),
     "/why-tape/lto-tape-lifespan": ("lto-tape-lifespan", "How long LTO tape lasts", "Shelf life, use limits and when to migrate", art_lifespan),

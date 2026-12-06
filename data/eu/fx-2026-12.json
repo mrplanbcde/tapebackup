@@ -1,0 +1,13 @@
+{
+ "source": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+ "date": "2026-12-04",
+ "eur_per": {
+  "USD": 1.0801,
+  "PLN": 4.449
+ },
+ "per_usd": {
+  "USD": 1.0,
+  "EUR": 0.92584,
+  "PLN": 4.119063
+ }
+}

@@ -324,7 +324,7 @@ def build_sitemap(today):
     hist = json.load(open(rel("data", "price-history.json"), encoding="utf-8"))
     for snap in hist["snapshots"]:
         entries.append((f"/lto-tape-price-trend/{snap['slug']}", snap["published"], "0.5", "yearly"))
-    for path in ["/resources/lto-tape-migration", "/resources/tape-storage-market", "/comparisons/tape-vs-cloud-5-year-cost", "/backup-calculator", "/backup-software-finder", "/tape-archive-advisor", "/lto-storage", "/resources/how-to-store-lto-tapes", "/resources/owc-lto-tape-drives", "/comparisons/lto-vs-object-storage", "/best-tape-backup-software", "/why-tape", "/why-tape/lto-tape-drive", "/why-tape/lto-vs-hdd", "/lto-tape", "/lto-tape-capacity", "/lto-tape-library", "/lto-tape-news", "/resources/ltfs", "/resources/lto-tape-data-recovery", "/why-tape/lto-tape-lifespan", "/resources/lto-cleaning-tapes-and-labels",
+    for path in ["/resources/lto-tape-migration", "/resources/tape-storage-market", "/comparisons/tape-vs-cloud-5-year-cost", "/backup-calculator", "/backup-software-finder", "/tape-archive-advisor", "/lto-storage", "/resources/how-to-store-lto-tapes", "/resources/how-to-back-up-to-tape", "/resources/owc-lto-tape-drives", "/comparisons/lto-vs-object-storage", "/best-tape-backup-software", "/why-tape", "/why-tape/lto-tape-drive", "/why-tape/lto-vs-hdd", "/lto-tape", "/lto-tape-capacity", "/lto-tape-library", "/lto-tape-news", "/resources/ltfs", "/resources/lto-tape-data-recovery", "/why-tape/lto-tape-lifespan", "/resources/lto-cleaning-tapes-and-labels",
                 
                  "/comparisons", "/lto-tape-brand", "/resources", "/resources/cheap-lto-tapes", "/resources/tape-backup-software/catalogicdpx", "/about", "/contact"]:
         add(path, idx(path), "0.7", "monthly")

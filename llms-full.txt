@@ -1,14 +1,15 @@
 # TapeBackup.org LTO price data
 
-Checked 23 October 2026. New items, USD, listed price before tax and shipping.
+Checked 5 December 2026. New items, USD, listed price before tax and shipping.
 
 ## LTO-6 (2.5 TB native)
-### Cartridge: $38.00 to $56.60
+### Cartridge: $26.95 to $60.00
 | Part | Seller | Price | Note |
 | --- | --- | --- | --- |
-| 229558 (Maxell) | Tape4Backup | $38.00 | In stock |
+| 229558 (Maxell) | Tape4Backup | $26.95 | Limited stock |
 | LTX2500G (Sony) | Tape4Backup | $41.25 | Limited stock |
 | MR-L6MQN-03 (Quantum) | Tape4Backup | $42.50 | In stock |
+| MR-L6MQN-01 (Quantum) | Tape4Backup | $42.50 | Limited stock |
 | 00V7590 (IBM) | Tape4Backup | $43.25 | In stock |
 | 16310732 (Fujifilm) | Tape4Backup | $44.95 | In stock |
 | MR-L6MQN-03 (Quantum, MP) | TapeandMedia | $48.00 | Out of stock; not counted in the range |
@@ -16,13 +17,15 @@ Checked 23 October 2026. New items, USD, listed price before tax and shipping.
 | C7976A (HPE) | Tape4Backup | $51.15 | In stock |
 | C7976A (HPE) | TapeandMedia | $51.60 | In stock (ships same business day) |
 | C7976A (HPE) | LTO World | $51.75 | In stock |
-| 00V7590 (IBM) | LTO World | $52.25 | In stock |
+| 00V7590 (IBM) | LTO World | $52.26 | In stock |
 | 00V7590 (IBM) | TapeandMedia | $52.35 | In stock (ships same business day) |
 | Fujifilm LTO-6 BaFe | TapeandMedia | $53.95 | In stock (ships same business day) |
 | MR-L6MQN-01 (Quantum, IBM drives only) | LTO World | $56.45 | In stock |
-| Quantum LTO-6 BaFe | TapeandMedia | $56.60 | In stock (ships same business day) |
+| Quantum LTO-6 BaFe | TapeandMedia | $56.75 | In stock (ships same business day) |
+| 16310732 (Fujifilm) | BackupWorks | $60.00 | In stock |
 | MR-L6MQN-03-10PK (Quantum 10-pack) | Tape4Backup | $445.00 | 10-pack = $44.50/unit; not in single range; in stock |
 | Q1G95A (HPE 10-pack library) | Tape4Backup | $515.50 | 10-pack = $51.55/unit; not in single range; in stock |
+| 00V7594 (IBM 20-pack library) | TapeandMedia | $879.00 | 20-pack = $43.95/unit; not in single range; in stock (ships same business day) |
 
 ### WORM cartridge: $69.65 to $95.00
 | Part | Seller | Price | Note |
@@ -34,11 +37,6 @@ Checked 23 October 2026. New items, USD, listed price before tax and shipping.
 | MR-L6WQN-04 (Quantum, MP) | Tape4Backup | $82.50 | Limited stock |
 | 00V7591 (IBM) | LTO World | $91.29 | In stock |
 | C7976W (HPE) | Tape4Backup | $95.00 | In stock |
-
-### External drive: $4,937
-| Part | Seller | Price | Note |
-| --- | --- | --- | --- |
-| 3850-H6S (IBM TS2260 LTO-6 HH SAS external) | LTO World | $4,937.00 | New, in stock; only new LTO-6 standalone drive found |
 
 ## LTO-7 (6 TB native)
 ### Cartridge: $62.75 to $79.99
@@ -57,13 +55,17 @@ Checked 23 October 2026. New items, USD, listed price before tax and shipping.
 | C7977A (HPE) | TapeandMedia | $66.25 | In stock (ships same business day) |
 | C7977A (HPE) | Tape4Backup | $66.55 | In stock |
 | 16456574 (Fujifilm) | Tape4Backup | $66.60 | In stock |
+| 16456574 (Fujifilm) | BackupWorks | $68.00 | In stock |
 | LTX6000G (Sony) | Tape4Backup | $71.15 | Limited stock |
 | C7977B (HP) | Tape4Backup | $71.68 | In stock |
 | 38L7302 (IBM) | MagStor | $75.39 | In stock |
 | C7977A (HPE) | MagStor | $79.99 | In stock |
 | 16456574-5 Pack (Fujifilm 5-pack) | TapeandMedia | $313.75 | 5-pack = $62.75/unit; in stock |
+| 38L7302-5 Pack (IBM 5-pack) | TapeandMedia | $324.75 | 5-pack = $64.95/unit; in stock |
 | QTMMR-L7MQN-01-5PK (Quantum 5-pack) | Tape4Backup | $325.50 | 5-pack = $65.10/unit; in stock |
-| MR-L7MQN-01-10PK (Quantum 10-pack) | Tape4Backup | $605.00 | 10-pack = $60.50/unit; in stock |
+| MR-L7MQN-01-5 Pack (Quantum 5-pack) | TapeandMedia | $327.50 | 5-pack = $65.50/unit; in stock |
+| C7977A-5 Pack (HPE 5-pack) | TapeandMedia | $331.25 | 5-pack = $66.25/unit; in stock |
+| MR-L7MQN-01-10PK (Quantum 10-pack) | Tape4Backup | $605.00 | 10-pack = $60.50/unit; in stock; no longer on the LTO-7 collection page, product page still live |
 | NP-L7-10PK (MagStor NanoPure 10-pack) | MagStor | $849.99 | 10-pack = $85.00/unit; MagStor-branded media; sale, regular $899; in stock |
 
 ### WORM cartridge: $87.95 to $111.72
@@ -79,12 +81,13 @@ Checked 23 October 2026. New items, USD, listed price before tax and shipping.
 | MR-L7MQN-02 (Quantum) | Tape4Backup | $111.72 | In stock |
 | 38L7303 (IBM) | TapeandMedia | $113.71 | Out of stock; not counted in the range |
 
-### Internal drive: $3,419 to $4,253
+### Internal drive: $3,799 to $4,899
 | Part | Seller | Price | Note |
 | --- | --- | --- | --- |
-| SAS-HL7i (MagStor LTO-7 HH SAS internal) | LTO World | $3,419.10 | New, 2-yr warranty option (3-yr $3,799); in stock |
+| SAS-HL7i (MagStor LTO-7 HH SAS internal, 3-yr warranty) | LTO World | $3,799.00 | New, in stock; 3-yr warranty, the only option now listed (2-yr option seen in October is gone) |
 | TD-L72GN-BR (Quantum LTO-7 add-on drive) | BackupWorks | $4,208.00 | New; add-on for 1U rack kit |
 | TD-L72AN-BR (Quantum LTO-7 HH SAS bare) | BackupWorks | $4,253.00 | New |
+| FC-HL7i (MagStor LTO-7 HH 8G FC internal) | LTO World | $4,899.00 | New, Fibre Channel; in stock |
 
 ### External drive: $4,999 to $5,598
 | Part | Seller | Price | Note |
@@ -101,30 +104,31 @@ Checked 23 October 2026. New items, USD, listed price before tax and shipping.
 | 16551221 (Fujifilm) | Tape4Backup | $70.75 | In stock |
 | 16551221 (Fujifilm) | TapeandMedia | $70.75 | In stock (ships same business day) |
 | MR-L8MQN-01 (Quantum) | Tape4Backup | $71.55 | In stock |
-| MR-L8MQN-01 (Quantum) | TapeandMedia | $71.60 | Out of stock; not counted in the range |
-| 01PL041 (IBM) | LTO World | $72.25 | Sale; in stock |
+| MR-L8MQN-01 (Quantum) | TapeandMedia | $71.60 | In stock (ships same business day) |
+| 01PL041 (IBM) | LTO World | $72.18 | Sale; in stock |
+| 16551221 (Fujifilm) | BackupWorks | $72.25 |  |
 | Q2078A (HPE) | Tape4Backup | $72.75 | In stock |
 | Q2078A (HPE) | LTO World | $72.75 | Sale; in stock |
 | 16551221 (Fujifilm) | LTO World | $72.90 | In stock |
 | 01PL041 (IBM) | TapeandMedia | $72.90 | Out of stock; not counted in the range |
 | MR-L8MQN-01 (Quantum) | LTO World | $73.25 | Sale; in stock |
 | Q2078A (HPE) | TapeandMedia | $73.25 | In stock (ships same business day) |
+| MR-L8MQN-01 (Quantum) | BackupWorks | $73.50 |  |
 | 01PL041 (IBM) | Tape4Backup | $73.95 | Limited stock |
-| 16551221 (Fujifilm) | BackupWorks | $75.50 |  |
-| Fujifilm LTO-8 single | DatacenterDisk | $77.99 | Amazon listing |
+| Q2078A (HPE) | BackupWorks | $75.00 |  |
+| 01PL041 (IBM) | BackupWorks | $76.00 |  |
 | 16551221 (Fujifilm) | MagStor | $78.47 | In stock |
-| Q2078A (HPE) | BackupWorks | $80.00 |  |
-| 01PL041 (IBM) | BackupWorks | $81.00 |  |
-| MR-L8MQN-01 (Quantum) | BackupWorks | $81.00 |  |
+| Fujifilm LTO-8 single | DatacenterDisk | $83.99 | Amazon listing |
 | Q2078A (HPE) | MagStor | $84.36 | Sale; in stock |
 | 01PL041 (IBM) | MagStor | $130.00 | In stock; not counted in the range |
 | 16551221-5 Pack (Fujifilm 5-pack) | TapeandMedia | $353.75 | 5-pack = $70.75/unit; in stock |
+| 01PL041-5 Pack (IBM 5-pack) | TapeandMedia | $367.50 | 5-pack = $73.50/unit; in stock |
 | Q2078A-5 Pack (HPE 5-pack) | TapeandMedia | $369.25 | 5-pack = $73.85/unit; in stock |
 | NP-L8-10PK (MagStor NanoPure 10-pack) | MagStor | $899.99 | 10-pack = $90.00/unit; MagStor-branded media; sale, regular $999; in stock |
-| MR-L8LQN-BC (Quantum 20-pack labeled) | Tape4Backup | $1,450.00 | 20-pack = $72.50/unit |
-| Q2078AN (HPE 20-pack) | Tape4Backup | $1,460.00 | 20-pack = $73.00/unit |
-| MR-L8MQN-20 (Quantum 20-pack) | DatacenterDisk | $1,499.99 | 20-pack = $75.00/unit; Amazon listing |
-| 01PL054 (IBM 20-pack) | BackupWorks | $1,560.00 | 20-pack = $78.00/unit |
+| MR-L8LQN-BC (Quantum 20-pack labeled) | Tape4Backup | $1,450.00 | 20-pack = $72.50/unit; limited stock |
+| Q2078AN (HPE 20-pack) | Tape4Backup | $1,460.00 | 20-pack = $73.00/unit; in stock |
+| 01PL054 (IBM 20-pack) | BackupWorks | $1,500.00 | 20-pack = $75.00/unit |
+| MR-L8MQN-20 (Quantum 20-pack) | DatacenterDisk | $1,556.99 | 20-pack = $77.85/unit; Amazon listing |
 | 01PL054 (IBM 20-pack) | DatacenterDisk | $1,639.99 | 20-pack = $82.00/unit; Amazon listing |
 
 ### WORM cartridge: $96.10 to $170.00
@@ -137,7 +141,7 @@ Checked 23 October 2026. New items, USD, listed price before tax and shipping.
 | Q2078W (HPE) | TapeandMedia | $103.25 | In stock (ships same business day) |
 | Q2078W (HPE) | LTO World | $103.54 | Sale; in stock |
 | 16551233 (Fujifilm) | LTO World | $104.00 | In stock |
-| 01PL042 (IBM) | LTO World | $105.54 | Sale; in stock |
+| 01PL042 (IBM) | LTO World | $105.55 | Sale; in stock |
 | Q2078W (HPE) | BackupWorks | $115.25 |  |
 | MR-L8WQN-BC (Quantum) | BackupWorks | $139.00 |  |
 | Q2078W (HPE) | Tape4Backup | $139.95 | Limited stock |
@@ -149,67 +153,69 @@ Checked 23 October 2026. New items, USD, listed price before tax and shipping.
 | Part | Seller | Price | Note |
 | --- | --- | --- | --- |
 | BC022A (HPE StoreEver LTO-8 Ultrium 30750 internal) | StoragePartsDirect | $4,849.95 | New, 90-day warranty, 2 in stock |
-| SAS-HL8i (MagStor LTO-8 HH SAS internal) | LTO World | $5,039.10 | New, 2-yr warranty option; out of stock; not counted in the range |
+| BC022A (HPE StoreEver LTO-8 Ultrium 30750 internal) | LTO World | $5,540.00 | New; out of stock; not counted in the range |
 | TD-L82AN-BR (Quantum LTO-8 HH SAS) | LTO World | $6,629.99 | New, in stock |
 | TD-L82AN-BR (Quantum LTO-8 HH SAS bare) | BackupWorks | $6,763.00 | New |
 | TD-L82AN-EY (Quantum LTO-8 HH SAS kit) | BackupWorks | $6,888.00 | New |
-| SAS-HL8i (MagStor LTO-8 HH SAS internal, 3-yr warranty) | LTO World | $7,899.99 | New, sale (regular $8,299); in stock |
-| SAS-HL8i (MagStor LTO-8 HH SAS internal) | MagStor | $7,899.99 | New, sale (regular $8,299); in stock |
+| SAS-HL8i (MagStor LTO-8 HH SAS internal, 3-yr warranty) | LTO World | $7,249.99 | New, sale (regular $7,599); in stock; 3-yr warranty, the only option now listed |
+| SAS-HL8i (MagStor LTO-8 HH SAS internal) | MagStor | $7,249.99 | New, sale (regular $7,599); in stock |
+| BC024A (HPE StoreEver LTO-8 Ultrium 30750 internal, TAA) | LTO World | $7,499.00 | New, in stock |
 | SAS-HL8i (MagStor LTO-8 HH SAS internal) | BackupWorks | $8,099.00 | New |
 | BC022A (HPE StoreEver LTO-8 Ultrium 30750 internal) | TapeandMedia | $8,985.00 | New, ships in 3-14 days |
 
-### External drive: $7,300 to $10,433
+### External drive: $6,200 to $10,433
 | Part | Seller | Price | Note |
 | --- | --- | --- | --- |
-| SAS-HL8-8644 (MagStor LTO-8 HH SAS desktop) | LTO World | $5,309.10 | New, 2-yr warranty option; out of stock; not counted in the range |
+| LT80H2-USB-SAS (Unitex LTO-8 HH USB/SAS hybrid desktop) | Tape4Backup | $6,200.00 | New, with ArchiveLT Limited licence; limited stock (special order, 1-3 weeks) |
 | BC023A (HPE StoreEver LTO-8 Ultrium 30750 SAS external) | StoragePartsDirect | $7,299.95 | New sealed spare, 1-yr warranty, 3 in stock |
 | TD-L82BN-AR (Quantum LTO-8 SAS desktop) | LTO World | $7,659.99 | New, in stock |
 | SYSAS-DS1L8HH1-BT (Symply LTO-8 HH SAS desktop) | BackupWorks | $7,806.00 | New, sale price |
 | TD-L82BN-AR (Quantum LTO-8 SAS tabletop kit) | BackupWorks | $7,811.00 | New |
+| SAS-HL8-AIR (MagStor LTO-8 HH SAS desktop, AIR) | MagStor | $7,899.99 | New, sale (regular $8,299); in stock; replaces SAS-HL8-8644, no longer listed on magstor.com |
+| SAS-HL8-AIR (MagStor LTO-8 HH SAS desktop, AIR) | LTO World | $7,899.99 | New, sale (regular $8,299); in stock |
 | SYSAS-DS2L8H2B-CT (SymplyLTO XTH LTO-8 HH SAS desktop) | BackupWorks | $8,197.00 | New |
-| SAS-HL8-8644 (MagStor LTO-8 HH SAS desktop, 3-yr warranty) | LTO World | $8,249.99 | New, sale (regular $8,649); in stock |
-| SAS-HL8-8644 (MagStor LTO-8 HH SAS desktop) | MagStor | $8,249.99 | New, sale (regular $8,649); in stock |
+| SAS-HL8-8644 (MagStor LTO-8 HH SAS desktop, 3-yr warranty) | LTO World | $8,249.99 | New, sale (regular $8,649); in stock; 3-yr warranty, the only option now listed |
 | SAS-HL8-8644 (MagStor LTO-8 HH SAS desktop) | TapeandMedia | $8,425.00 | New, ships in 2-5 business days |
 | SAS-HL8-8088 (MagStor LTO-8 HH SAS desktop) | BackupWorks | $8,441.00 | New |
 | SAS-HL8-8644 (MagStor LTO-8 HH SAS desktop) | BackupWorks | $8,441.00 | New |
 | BC023A (HPE StoreEver LTO-8 Ultrium 30750 SAS external) | TapeandMedia | $10,433.00 | New, ships same business day |
 
 ## LTO-9 (18 TB native)
-### Cartridge: $92.45 to $129.00
+### Cartridge: $91.89 to $129.00
 | Part | Seller | Price | Note |
 | --- | --- | --- | --- |
-| Q2079A (HPE) | Tape4Backup | $92.45 | Sale (was $119.00); in stock |
-| Q2079A (HPE) | LTO World | $92.45 | Sale; in stock |
-| MR-L9MQN-01 (Quantum) | Tape4Backup | $95.75 | In stock |
+| Q2079A (HPE) | LTO World | $91.89 | Sale; in stock |
+| MR-L9MQN-01 (Quantum) | Tape4Backup | $92.25 | In stock |
 | MR-L9MQN-01 (Quantum) | LTO World | $95.75 | Sale; in stock |
+| Q2079A (HPE) | DatacenterDisk | $96.99 | Amazon listing |
 | 16659047 (Fujifilm) | Tape4Backup | $98.50 | In stock |
 | 16659047 (Fujifilm) | LTO World | $98.50 | Sale; in stock |
-| Q2079A (HPE) | DatacenterDisk | $98.99 | Amazon listing |
 | MR-L9MQN-01 (Quantum) | TapeandMedia | $99.35 | In stock (ships same business day) |
-| 16659047 (Fujifilm) | TapeandMedia | $99.95 | In stock (ships same business day) |
-| MR-L9MQN-01 (Quantum) | BackupWorks | $101.75 | Now shipping |
+| Q2079A (HPE) | BackupWorks | $100.50 | In stock |
+| MR-L9MQN-01 (Quantum) | BackupWorks | $100.50 | Now shipping |
+| 16659047 (Fujifilm) | TapeandMedia | $101.95 | In stock (ships same business day) |
 | Q2079A (HPE) | TapeandMedia | $102.95 | In stock (ships same business day) |
-| 16659047 (Fujifilm) | BackupWorks | $103.25 |  |
+| 16659047 (Fujifilm) | BackupWorks | $103.25 | In stock |
 | Q2079A (HPE) | MagStor | $105.59 | Sale; in stock |
 | 02XW568 (IBM) | Tape4Backup | $105.99 | In stock |
 | 02XW568 (IBM) | LTO World | $106.25 | Sale; in stock |
-| Q2079A (HPE) | BackupWorks | $107.50 | In stock |
 | 02XW568 (IBM) | TapeandMedia | $111.55 | In stock (ships same business day) |
 | 02XW568 (IBM) | BackupWorks | $115.00 | Now shipping |
+| Q2079A (HPE) | Tape4Backup | $119.00 | In stock; October sale ($92.45) ended |
 | 02XW568 (IBM) | MagStor | $129.00 | In stock |
 | MR-L9MQN-01-5 Pack (Quantum 5-pack) | TapeandMedia | $496.75 | 5-pack = $99.35/unit; in stock |
-| 16659047-5 Pack (Fujifilm 5-pack) | TapeandMedia | $499.75 | 5-pack = $99.95/unit; in stock |
+| 16659047-5 Pack (Fujifilm 5-pack) | TapeandMedia | $509.75 | 5-pack = $101.95/unit; in stock |
 | Q2079A-5 Pack (HPE 5-pack) | TapeandMedia | $514.75 | 5-pack = $102.95/unit; in stock |
 | 02XW568-5 Pack (IBM 5-pack) | TapeandMedia | $557.75 | 5-pack = $111.55/unit; in stock |
-| Fujifilm LTO-9 10-pack | DatacenterDisk | $879.99 | 10-pack = $88.00/unit; Amazon listing |
+| Fujifilm LTO-9 10-pack | DatacenterDisk | $899.99 | 10-pack = $90.00/unit; Amazon listing |
 | NP-L9-10PK (MagStor NanoPure 10-pack) | MagStor | $1,199.99 | 10-pack = $120.00/unit; MagStor-branded media; in stock |
 | Q2079AC (HPE 20-pack custom labeled) | Tape4Backup | $1,890.00 | 20-pack = $94.50/unit; limited stock |
 | MR-L9MQN-01 (Quantum 20-pack) | DatacenterDisk | $1,899.99 | 20-pack = $95.00/unit; Amazon listing |
 | MR-L9MQN-20 (Quantum 20-pack) | Tape4Backup | $1,920.00 | 20-pack = $96.00/unit; limited stock |
 | 16671693 (Fujifilm 20-pack library) | Tape4Backup | $2,000.00 | 20-pack = $100.00/unit; limited stock |
-| Q2079AN (HPE 20-pack) | TapeandMedia | $2,105.00 | 20-pack = $105.25/unit; in stock |
+| Q2079AN (HPE 20-pack) | TapeandMedia | $2,103.00 | 20-pack = $105.15/unit; in stock |
 
-### WORM cartridge: $124.94 to $175.00
+### WORM cartridge: $124.94 to $195.00
 | Part | Seller | Price | Note |
 | --- | --- | --- | --- |
 | 16659059 (Fujifilm) | LTO World | $124.94 | In stock |
@@ -217,114 +223,130 @@ Checked 23 October 2026. New items, USD, listed price before tax and shipping.
 | MR-L9MQN-02 (Quantum) | TapeandMedia | $127.65 | Out of stock; not counted in the range |
 | Q2079W (HPE) | LTO World | $138.70 | Sale; in stock |
 | Q2079W (HPE) | TapeandMedia | $139.00 | Special order |
-| 16659059 (Fujifilm) | TapeandMedia | $142.95 | In stock (ships same business day) |
-| 02XW569 (IBM) | TapeandMedia | $145.95 | In stock (ships same business day) |
+| 16659059 (Fujifilm) | TapeandMedia | $142.95 | Out of stock; not counted in the range |
+| 02XW569 (IBM) | TapeandMedia | $149.95 | In stock (ships same business day) |
 | 02XW569 (IBM) | LTO World | $150.26 | Sale; in stock |
 | 02XW569 (IBM) | Tape4Backup | $175.00 | Limited stock |
+| 16659059 (Fujifilm) | Tape4Backup | $175.00 | Limited stock |
 | MR-L9MQN-02 (Quantum) | Tape4Backup | $185.50 | Out of stock; not counted in the range |
-| 16659059 (Fujifilm) | Tape4Backup | $195.00 | Out of stock; not counted in the range |
-| Q2079W (HPE) | Tape4Backup | $195.00 | Out of stock; not counted in the range |
+| Q2079W (HPE) | Tape4Backup | $195.00 | Limited stock |
 
-### Internal drive: $8,009 to $13,329
+### Internal drive: $10,190 to $13,329
 | Part | Seller | Price | Note |
 | --- | --- | --- | --- |
-| SAS-HL9i (MagStor LTO-9 HH SAS internal) | LTO World | $8,009.10 | New, 2-yr warranty option (3-yr $11,999.99); in stock |
-| TD-L92AN-BR (Quantum LTO-9 HH SAS) | LTO World | $9,989.99 | New, in stock |
+| TD-L92AN-BR (Quantum LTO-9 HH SAS) | LTO World | $10,190.00 | New, in stock |
 | TD-L92AN-BR (Quantum LTO-9 HH SAS bare) | BackupWorks | $10,191.00 | New |
+| TD-L92AN-EY (Quantum LTO-9 HH SAS kit) | BackupWorks | $10,338.00 | New |
 | TD-L92AN-FZ (Quantum LTO-9 HH SAS + HBA bundle) | BackupWorks | $10,963.00 | New |
-| SAS-HL9i (MagStor LTO-9 HH SAS internal) | MagStor | $11,999.99 | New, sale (regular $12,599); in stock |
+| SAS-HL9i (MagStor LTO-9 HH SAS internal, 3-yr warranty) | LTO World | $10,999.99 | New, sale (regular $11,549); in stock; 3-yr warranty, the only option now listed (2-yr option seen in October is gone) |
+| SAS-HL9i (MagStor LTO-9 HH SAS internal) | MagStor | $10,999.99 | New, sale (regular $11,549); in stock |
+| SAS-HL9i (MagStor LTO-9 HH SAS internal) | BackupWorks | $12,296.00 | New |
 | BC040A (HPE StoreEver LTO-9 Ultrium 45000 SAS internal) | TapeandMedia | $13,329.00 | New, ships in 3-14 days |
 
-### External drive: $9,199 to $15,225
+### External drive: $9,199 to $17,500
 | Part | Seller | Price | Note |
 | --- | --- | --- | --- |
 | SAS-HL9-8644 (MagStor LTO-9 HH SAS desktop) | Tape4Backup | $9,199.00 | New, limited stock |
+| LT90H-USB-SAS (Unitex LTO-9 HH USB/SAS hybrid desktop) | Tape4Backup | $11,500.00 | New, limited stock |
+| SAS-HL9-AIR (MagStor LTO-9 HH SAS desktop, AIR) | MagStor | $11,549.99 | New, sale (regular $12,149); in stock; replaces SAS-HL9-8644, no longer listed on magstor.com |
+| SAS-HL9-AIR (MagStor LTO-9 HH SAS desktop, AIR) | LTO World | $11,549.99 | New, sale (regular $12,149); in stock |
 | TD-L92BN-AR (Quantum LTO-9 SAS desktop kit) | LTO World | $11,629.99 | New, in stock |
 | SYSAS-DS2L9H1B-CT (Symply LTO-9 HH SAS desktop) | BackupWorks | $11,710.00 | New |
 | TD-L92BN-AR (Quantum LTO-9 SAS tabletop) | BackupWorks | $11,863.00 | New |
 | TD-L92BN-AR (Quantum LTO-9 SAS tabletop) | TapeandMedia | $12,249.00 | New, ships within 1-2 weeks |
 | SAS-HL9-8644 (MagStor LTO-9 HH SAS desktop) | LTO World | $12,349.99 | New, sale (regular $12,949); in stock |
-| SAS-HL9-8644 (MagStor LTO-9 HH SAS desktop) | MagStor | $12,349.99 | New, sale (regular $12,949); in stock |
 | SAS-HL9-8644 (MagStor LTO-9 HH SAS desktop) | TapeandMedia | $12,611.00 | New, ships in 2-5 business days |
 | SAS-HL9-8644 (MagStor LTO-9 HH SAS desktop) | BackupWorks | $12,637.00 | New |
 | SAS-L9-8644 (MagStor LTO-9 FH SAS desktop) | BackupWorks | $13,233.00 | New, full-height |
 | BC042A (HPE StoreEver LTO-9 Ultrium 45000 external) | TapeandMedia | $15,225.00 | New, ships in 3-14 days |
+| SAS-L9-MAX (MagStor LTO-9 FH SAS desktop) | MagStor | $17,499.99 | New, full-height; sale (regular $18,399); in stock |
 
 ## LTO-10 (30 TB native)
-### Cartridge: $259.00 to $299.99
+### Cartridge: $259.00 to $325.00
 | Part | Seller | Price | Note |
 | --- | --- | --- | --- |
-| Q2080A (HPE, 30TB) | Tape4Backup | $259.00 | Sale (was $319.00); in stock |
-| 03PL170 (IBM, 30TB) | Tape4Backup | $259.95 | Sale (was $319.00); in stock |
-| MR-L10MQN-01 (Quantum, 30TB) | Tape4Backup | $259.95 | Sale (was $325.00); in stock |
+| Q2080A (HPE) | TapeandMedia | $259.00 | Ships same business day |
 | Q2080A (HPE) | LTO World | $259.99 | Sale, regular $449.99; in stock |
 | 03PL170 (IBM) | LTO World | $259.99 | Sale; in stock |
 | MR-L10MQN-01 (Quantum) | LTO World | $259.99 | Sale; in stock |
-| Q2080A (HPE) | MagStor | $259.99 | Sale; in stock |
-| 03PL170 (IBM) | MagStor | $260.98 | Sale; in stock |
-| Q2080A (HPE) | TapeandMedia | $263.00 | Ships same business day |
-| Q2080A (HPE, 30TB) | BackupWorks | $275.00 | Now shipping |
-| 03PL170 (IBM, 30TB) | BackupWorks | $280.00 |  |
-| MR-L10MQN-01 (Quantum) | TapeandMedia | $282.70 |  |
-| 16944686 (Fujifilm, 30TB) | BackupWorks | $285.00 |  |
-| MR-L10MQN-01 (Quantum, 30TB) | BackupWorks | $285.00 |  |
-| 16944686 (Fujifilm) | TapeandMedia | $285.35 | Usually ships same day |
+| 03PL170L (IBM, 30TB, labeled) | Tape4Backup | $264.95 | In stock |
+| 16944686 (Fujifilm) | TapeandMedia | $284.00 | Usually ships same day |
 | 16944686 (Fujifilm, 30TB) | Tape4Backup | $289.00 | Limited stock |
+| Q2080A (HPE, 30TB) | BackupWorks | $295.00 | Now shipping |
 | 16944686 (Fujifilm) | LTO World | $299.99 | Sale; in stock |
 | 16944686 (Fujifilm) | MagStor | $299.99 | Sale; in stock |
+| 03PL170 (IBM, 30TB) | BackupWorks | $300.00 |  |
+| 16944686 (Fujifilm, 30TB) | BackupWorks | $315.00 |  |
+| Q2080A (HPE, 30TB) | Tape4Backup | $319.00 | In stock; October sale ($259.00) ended |
+| 03PL170 (IBM, 30TB) | Tape4Backup | $319.00 | In stock; October sale ($259.95) ended |
+| MR-L10MQN-01 (Quantum, 30TB) | Tape4Backup | $325.00 | In stock; October sale ($259.95) ended |
+| MR-L10MQN-01 (Quantum, 30TB) | BackupWorks | $325.00 |  |
+| MC-L10/30-10PK-ULBL (MagStor's Choice 30TB 10-pack) | LTO World | $3,029.00 | 10-pack = $302.90/unit; mixed original brands; in stock |
 | 16944703 (Fujifilm 20-pack library) | Tape4Backup | $5,120.00 | 20-pack = $256.00/unit; out of stock |
+| Q2080AN (HPE 20-pack, labeled) | TapeandMedia | $5,308.00 | 20-pack = $265.40/unit; in stock (ships same business day) |
 | 03PL172 (IBM 20-pack library) | Tape4Backup | $5,838.00 | 20-pack = $291.90/unit; out of stock |
 | MR-L10MQN-20 (Quantum 20-pack library) | Tape4Backup | $5,946.00 | 20-pack = $297.30/unit; out of stock |
 
-### 40 TB cartridge: $491.00 to $555.00
+### 40 TB cartridge: $491.00 to $575.00
 | Part | Seller | Price | Note |
 | --- | --- | --- | --- |
 | 16978170 (Fujifilm LTO-10 40TB) | Tape4Backup | $491.00 | Limited stock |
 | 16978170 (Fujifilm LTO-10 40TB) | TapeandMedia | $499.95 | Special order |
 | 16978170 (Fujifilm LTO-10 40TB) | MagStor | $499.99 | Sale, regular $888.89; in stock |
-| 16978170 (Fujifilm LTO-10 40TB) | BackupWorks | $535.00 |  |
+| 16978170 (Fujifilm LTO-10 40TB) | LTO World | $499.99 | Sale, regular $888.89; in stock |
 | MR-A10MQN-01 (Quantum LTO-10 40TB) | TapeandMedia | $555.00 | Pre-order |
 | MR-A10MQN-01 (Quantum LTO-10 40TB) | Tape4Backup | $555.00 | Limited stock |
+| 16978170 (Fujifilm LTO-10 40TB) | BackupWorks | $575.00 |  |
+| MC-L10/40-10PK-ULBL (MagStor's Choice 40TB 10-pack) | LTO World | $5,489.00 | 10-pack = $548.90/unit; mixed original brands; in stock |
 
-### WORM cartridge: $420.00 to $460.80
+### WORM cartridge: $385.95
 | Part | Seller | Price | Note |
 | --- | --- | --- | --- |
+| Q2080W (HPE LTO-10 WORM 30TB) | TapeandMedia | $385.95 | Special order (2-3 week ETA) |
 | 03PL171 (IBM LTO-10 WORM 30TB) | Tape4Backup | $420.00 | Out of stock; not counted in the range |
 | Q2080W (HPE LTO-10 WORM 30TB) | Tape4Backup | $432.00 | Out of stock; not counted in the range |
 | MR-L10MQN-02 (Quantum LTO-10 WORM 30TB) | Tape4Backup | $446.50 | Out of stock; not counted in the range |
 | 16944698 (Fujifilm LTO-10 WORM 30TB) | Tape4Backup | $460.80 | Out of stock; not counted in the range |
 
-### External drive: $23,422 to $24,950
+### Internal drive: $21,950
 | Part | Seller | Price | Note |
 | --- | --- | --- | --- |
-| SYSAS-DS2LAF1B-CT (SymplyPro XTF LTO-10 FH SAS desktop) | BackupWorks | $23,422.00 | New, full-height |
+| SAS-L10i-MAX (MagStor LTO-10 FH SAS internal) | MagStor | $21,949.99 | New, full-height; sale (regular $23,099); in stock; first bare internal LTO-10 drive seen |
+| SAS-L10i-MAX (MagStor LTO-10 FH SAS internal) | LTO World | $21,949.99 | New, full-height; sale (regular $23,099); in stock |
+
+### External drive: $22,350 to $24,950
+| Part | Seller | Price | Note |
+| --- | --- | --- | --- |
+| SAS-L10-MAX (MagStor LTO-10 FH SAS desktop) | MagStor | $22,349.99 | New, sale (regular $23,499); in stock |
 | SAS-L10-MAX (MagStor LTO-10 FH SAS desktop) | LTO World | $23,999.99 | New, sale (regular $25,249); in stock |
-| SAS-L10-MAX (MagStor LTO-10 FH SAS desktop) | MagStor | $23,999.99 | New, sale (regular $25,249); in stock |
+| SYSAS-DS2LAF1B-CT (SymplyPro XTF LTO-10 FH SAS desktop) | BackupWorks | $24,260.00 | New, full-height |
 | SAS-L10-MAX (MagStor LTO-10 FH SAS desktop) | BackupWorks | $24,642.00 | New, full-height |
 | SAS-L10-MAX (MagStor LTO-10 FH SAS desktop) | TapeandMedia | $24,950.00 | New, ships 1-2 business days |
 
 ## Cartridge price history
-| Generation | October 2026 | September 2026 | August 2026 | March 2026 | January 2026 | November to December 2025 | September to October 2025 |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| LTO-5 |  |  |  | $25-$35 | $18-$31 | $18-$31 | $18-$31 |
-| LTO-6 | $38.00 to $56.60 | $38.00-$56.45 | $10-$30 | $30-$45 | $30-$47 | $30-$47 | $30-$47 |
-| LTO-7 | $62.75 to $79.99 | $59.99-$79.99 | $20-$45 | $55-$65 | $58-$62 | $59-$62 | $59-$62 |
-| LTO-8 | $70.25 to $84.36 | $69.95-$80.00 | $40-$70 | $60-$70 | $65-$68 | $65-$68 | $65-$68 |
-| LTO-9 | $92.45 to $129.00 | $92.45-$111.55 | $80-$120 | $85-$100 | $85-$102 | $85-$102 | $85-$102 |
-| LTO-10 | $259.00 to $299.99 | $256.00-$299.99 | $265-$295 (30 TB), list prices from $400 | $260-$300 | $265-$300 | $265-$300 | $295-$300 |
+| Generation | December 2026 | October 2026 | September 2026 | August 2026 | March 2026 | January 2026 | November to December 2025 | September to October 2025 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| LTO-5 |  |  |  |  | $25-$35 | $18-$31 | $18-$31 | $18-$31 |
+| LTO-6 | $26.95 to $60.00 | $38.00-$56.60 | $38.00-$56.45 | $10-$30 | $30-$45 | $30-$47 | $30-$47 | $30-$47 |
+| LTO-7 | $62.75 to $79.99 | $62.75-$79.99 | $59.99-$79.99 | $20-$45 | $55-$65 | $58-$62 | $59-$62 | $59-$62 |
+| LTO-8 | $70.25 to $84.36 | $70.25-$84.36 | $69.95-$80.00 | $40-$70 | $60-$70 | $65-$68 | $65-$68 | $65-$68 |
+| LTO-9 | $91.89 to $129.00 | $92.45-$129.00 | $92.45-$111.55 | $80-$120 | $85-$100 | $85-$102 | $85-$102 | $85-$102 |
+| LTO-10 | $259.00 to $325.00 | $259.00-$299.99 | $256.00-$299.99 | $265-$295 (30 TB), list prices from $400 | $260-$300 | $265-$300 | $265-$300 | $295-$300 |
 
 ## Market notes
+- December 2026 (seen 2026-12-05): Tape4Backup's October sale prices have ended. LTO-10 30TB HPE Q2080A went from $259.00 to $319, IBM 03PL170 from $259.95 to $319 and Quantum MR-L10MQN-01 from $259.95 to $325; HPE LTO-9 Q2079A went from $92.45 to $119. Its September price-increase banner is still up. One move the other way: Maxell LTO-6 229558 fell from $38.00 to $26.95 (limited stock). (https://www.tape4backup.com/collections/lto-10-tapes)
+- December 2026 (seen 2026-12-05): BackupWorks raised LTO-10 media again: HPE Q2080A $275 to $295, IBM 03PL170 $280 to $300, Fujifilm 16944686 $285 to $315, Quantum MR-L10MQN-01 $285 to $325, Fujifilm 40TB 16978170 $535 to $575. Its LTO-8 singles fell to $72.25-$76.00 (from $75.50-$81.00) and HPE LTO-9 Q2079A fell from $107.50 to $100.50. (https://www.backupworks.com/LTO-10-Tape-Media.aspx)
+- December 2026 (seen 2026-12-05): MagStor cut its own drive prices and changed its line-up. At magstor.com SAS-HL9i (LTO-9 HH SAS internal) went from $11,999.99 to $10,999.99, SAS-HL8i from $7,899.99 to $7,249.99 and the LTO-10 SAS-L10-MAX desktop from $23,999.99 to $22,349.99 (still $23,999.99 at LTO World). New: SAS-L10i-MAX, a full-height SAS internal LTO-10 drive at $21,949.99, and AIR half-height SAS desktops (LTO-8 $7,899.99, LTO-9 $11,549.99). The SAS-HL8-8644 and SAS-HL9-8644 desktops are no longer listed on magstor.com, and LTO World dropped the cheaper 2-year-warranty options. (https://magstor.com/collections/internal-drives)
+- December 2026 (seen 2026-12-05): an orderable LTO-10 WORM price appeared: TapeandMedia lists HPE Q2080W at $385.95 (special order, 2-3 week ETA). Tape4Backup's four 30TB WORM SKUs ($420-$460.80) are still out of stock. TapeandMedia now also marks Quantum LTO-10 MR-L10MQN-01 'price not accurate', as it did IBM 03PL170 in October. (https://tapeandmedia.com/hpe-lto-10-ultrium-worm-tape-cartridge-q2080w/)
 - October 2026 (seen 2026-10-23): Quantum standalone drives repriced upward. BackupWorks: LTO-8 TD-L82AN-BR $5,635 to $6,763, LTO-9 TD-L92AN-BR $8,480 to $10,191, LTO-9 tabletop TD-L92BN-AR $9,883 to $11,863 (about +20%). LTO World: TD-L92AN-BR $7,699 to $9,989.99, TD-L82BN-AR $5,499 to $7,659.99 (about +30-40%). Symply desktop drives at BackupWorks rose 6-21%; MagStor drive prices were unchanged at BackupWorks, LTO World and MagStor. (https://www.backupworks.com/LTO-9-Tape-Drive.aspx)
 - October 2026 (seen 2026-10-23): HPE StoreEver drives up at TapeandMedia: LTO-8 BC023A external $8,330 to $10,433, LTO-8 BC022A internal $7,695 to $8,985, LTO-9 BC042A external $13,385 to $15,225 (BC040A internal slightly down, $13,500 to $13,329). (https://tapeandmedia.com/Hewlett_Packard_Enterprise_tape_storage_drive)
-- October 2026 (seen 2026-10-23): cartridge prices mostly flat, with small rises at two sellers. BackupWorks LTO-9 HPE Q2079A $98.50 to $107.50 and IBM $104.50 to $115; its LTO-10 30TB singles rose to $275-$285 (from $263.25-$295) and Fujifilm 40TB to $535. TapeandMedia raised HPE LTO-9 Q2079A from $94.95 to $102.95. Tape4Backup, LTO World and MagStor media prices were unchanged or within a few dollars. (https://www.backupworks.com/LTO-9-Tape-Media.aspx)
-- Tape4Backup still shows its banner on 2026-10-23: 'From September 1st, 2026, all LTO Tape prices have increased.' Its single-cartridge prices moved little since 2026-09-17 (LTO-9 $92.45-$105.99, LTO-10 30TB $259-$289), but its 30TB LTO-10 WORM cartridges and LTO-10 20-packs are now all out of stock. (https://www.tape4backup.com/collections/lto-10-tapes)
-- Trend vs early 2026 (updated 2026-10-23): LTO-9 cartridges flat (Symply quoted about $94 in Feb 2026; now $92-$129). LTO-10 30TB roughly flat (Symply ~$280 in Feb 2026; now $259-$300). LTO-10 40TB below the expected launch price (Symply expected ~$570 or $14.25/TB; now $491-$555 or $12.28-$13.88/TB). Symply blamed the 40TB premium on launch pricing, tight Aramid base film supply and hyperscaler deals. (https://gosymply.com/lto-10-40tb-update-is-the-extra-10tb-worth-the-cost/)
+- Trend vs early 2026 (updated 2026-12-05): LTO-9 cartridges flat (Symply quoted about $94 in Feb 2026; now $92-$129). LTO-10 30TB roughly flat (Symply ~$280 in Feb 2026; now $259-$325). LTO-10 40TB below the expected launch price (Symply expected ~$570 or $14.25/TB; now $491-$575 or $12.28-$14.38/TB). Symply blamed the 40TB premium on launch pricing, tight Aramid base film supply and hyperscaler deals. (https://gosymply.com/lto-10-40tb-update-is-the-extra-10tb-worth-the-cost/)
 - DatacenterDisk (published 2026-08-17, data updated 2026-09-17): LTO tape 'largely stable at $4-$6/TB' while HDD prices rose sharply in 2026; tape's $/TB edge over HDD widened from about 2x to 3.5x. The stated reason is an independent supply chain (Fujifilm and Sony in Japan) that avoids the NAND shortage and hyperscale HDD demand. (https://datacenterdisk.com/news/hard-drive-prices-up-50-percent-2026)
 - LTO Program (Sept 2026): 160.3 EB of LTO capacity shipped in 2025 (down 9% from the 176.5 EB record in 2024); Q1 2026 shipped capacity up 57% YoY, driven by LTO-9 adoption and the LTO-10 ramp; 2026 expected to set a new record. (https://www.lto.org/2026/09/lto-capacity-shipments-grow-57-yoy-in-q1-2026-as-ai-and-archive-demand-accelerates/)
 - The Register (2026-09-02): only Sony and Fujifilm make LTO cartridges. Analyst Tom Coughlin tied the 2025 dip to 'the evolving international trade environment' making buyers more cautious (tariff-related caution, but no price figure given). (https://www.theregister.com/storage/2026/09/02/tape-still-isnt-dead-but-shipments-slipped-by-16-exabytes-in-2025/5293813)
 - Blocks & Files (2026-09-04): suggests the 2025 dip may reflect buyers waiting for LTO-10; projects 2026 could reach about 251.67 EB if Q1 pace holds. (https://www.blocksandfiles.com/tape/2026/09/04/tape-capacity-shipments-fell-in-2025-but-2026-could-be-a-boom-year-for-tape/5294464)
 - Fujifilm LTO Ultrium 10 40TB cartridge (16978170) uses an aramid base film and began shipping January 2026; it works in existing LTO-10 drives. IBM 40TB cartridges (models 564/664) available 2026-03-06. (https://www.storagenewsletter.com/2026/01/15/ibm-lto-10-40tb-data-cartridges-models-564-and-664/)
-- Half-height LTO-10 drives: Symply support article said HH drives expected Q2 2026 (FH first because of the new head guide assembly). No HH LTO-10 drive was listed at any seller checked on 2026-09-17 or 2026-10-23. (https://support.gosymply.com/support/solutions/articles/80001179382-about-lto-10)
+- Half-height LTO-10 drives: Symply support article said HH drives expected Q2 2026 (FH first because of the new head guide assembly). No HH LTO-10 drive was listed at any seller checked on 2026-09-17, 2026-10-23 or 2026-12-05. (https://support.gosymply.com/support/solutions/articles/80001179382-about-lto-10)
 
 ## Buyer guides and analysis
 - Tape Backup Solutions: The Four Pieces and 2026 Costs (https://tapebackup.org/blog/tape-backup-solutions, 2026-11-28): width=device-width, initial-scale=1.0" name="viewport"/> <title>Tape Backup Solutions: The Four Pieces and 2026 Costs | TapeBackup.org</title> <meta content="Compare tape backup solutions across drives, libraries, LTO media, software, and vaulting, using 23 October 2026 US prices and five-year cloud costs.

@@ -1,0 +1,3185 @@
+{
+  "asOf": "2026-12-05",
+  "market": "nl",
+  "country": "Netherlands",
+  "currency": "EUR",
+  "vatRate": 0.21,
+  "generations": {
+    "LTO-6": {
+      "nativeTB": 2.5,
+      "cartridge": {
+        "datapoints": [
+          {
+            "seller": "Amazon.nl marketplace: SKYLINE MEDIA",
+            "sku": "16310732 (Fujifilm)",
+            "price": 39.9,
+            "vatIncluded": true,
+            "url": "https://www.amazon.nl/dp/B00ABV3Y7O",
+            "note": "in stock, +9.00 shipping"
+          },
+          {
+            "seller": "Senetic.nl",
+            "sku": "C7976B (HPE)",
+            "price": 49.44,
+            "vatIncluded": true,
+            "url": "https://www.senetic.nl/product/C7976B",
+            "note": "out of stock, enquiry only"
+          },
+          {
+            "seller": "123inkt.nl",
+            "sku": "16310732 (Fujifilm)",
+            "price": 49.5,
+            "vatIncluded": true,
+            "url": "https://www.123inkt.nl/Fujifilm-LTO6-Ultrium-data-cartridge-16310732-4003276C-i112151.html",
+            "note": ""
+          },
+          {
+            "seller": "bol.com (via Beslist)",
+            "sku": "16310732 (Fujifilm)",
+            "price": 51.48,
+            "vatIncluded": true,
+            "url": "https://www.beslist.nl/p/fujifilm-lto6-ultrium-data-cartridge/6/4547410237061/",
+            "note": ""
+          },
+          {
+            "seller": "123inkt.nl",
+            "sku": "C7976A (HPE)",
+            "price": 53.5,
+            "vatIncluded": true,
+            "url": "https://www.123inkt.nl/HP-LTO6-C7976A-Ultrium-RW-data-cartridge-6-25TB-C7976A-i40537.html",
+            "note": ""
+          },
+          {
+            "seller": "Tapes.nl",
+            "sku": "16310732 (Fujifilm)",
+            "price": 55.25,
+            "vatIncluded": true,
+            "url": "https://tapes.nl/product/fuji-lto-ultrium-6-2-5tb-6-25tb/",
+            "note": "ships in 1-3 days"
+          },
+          {
+            "seller": "DigiNet (shop.diginet.pro)",
+            "sku": "16310732 (Fujifilm)",
+            "price": 55.33,
+            "vatIncluded": true,
+            "url": "https://shop.diginet.pro/en-us/editing/storage/tape-storage/fuifilm-lto-ultrium-6-data-cartridge-178458",
+            "note": "5% web discount, backorder"
+          },
+          {
+            "seller": "Inktweb.nl (via Beslist)",
+            "sku": "C7976A (HPE)",
+            "price": 55.5,
+            "vatIncluded": true,
+            "url": "https://www.beslist.nl/p/hp-lto-6-ultrium-rw-data-cartridge-6-25-tb/6/0887111203861/",
+            "note": ""
+          },
+          {
+            "seller": "Alternate.be",
+            "sku": "MR-L6MQN-03 (Quantum)",
+            "price": 55.9,
+            "vatIncluded": true,
+            "url": "https://www.alternate.be/Quantum/LTO6-Medium-tape/html/product/1334815",
+            "note": "in stock"
+          },
+          {
+            "seller": "Senetic.nl",
+            "sku": "C7976A (HPE)",
+            "price": 56.76,
+            "vatIncluded": true,
+            "url": "https://www.senetic.nl/product/C7976A",
+            "note": "in stock"
+          },
+          {
+            "seller": "Alternate.be",
+            "sku": "00V7590 (IBM)",
+            "price": 57.9,
+            "vatIncluded": true,
+            "url": "https://www.alternate.be/IBM/LTO-Ultrium-6-tape/html/product/1062988",
+            "note": "in stock"
+          },
+          {
+            "seller": "DectDirect.nl",
+            "sku": "00V7590 (IBM)",
+            "price": 59.0,
+            "vatIncluded": true,
+            "url": "https://www.dectdirect.nl/nl/lto-ultrium-6-2500gb-6250gb-cartridge.html",
+            "note": "in stock"
+          },
+          {
+            "seller": "DectDirect.nl",
+            "sku": "MR-L6MQN-01 (Quantum)",
+            "price": 59.0,
+            "vatIncluded": true,
+            "url": "https://www.dectdirect.nl/nl/lto-ultrium-6-25-tb-625-tb.html",
+            "note": "in stock"
+          },
+          {
+            "seller": "Kaufland.nl marketplace (via Beslist)",
+            "sku": "MR-L6MQN-01 (Quantum)",
+            "price": 59.0,
+            "vatIncluded": true,
+            "url": "https://www.beslist.nl/p/quantum-lto-ultrium-6-2-5tb-6-25tb-mr-l6mqn-01/6/0768268035881/",
+            "note": ""
+          },
+          {
+            "seller": "DigiNet (shop.diginet.pro)",
+            "sku": "00V7590 (IBM)",
+            "price": 60.35,
+            "vatIncluded": true,
+            "url": "https://shop.diginet.pro/en-us/editing/storage/tape-storage/ibm-lto-6-ultrium-2-5-tb-data-cartridge-bafe-178456",
+            "note": "5% web discount, backorder"
+          },
+          {
+            "seller": "DigiNet (shop.diginet.pro)",
+            "sku": "C7976A (HPE)",
+            "price": 60.35,
+            "vatIncluded": true,
+            "url": "https://shop.diginet.pro/en-us/editing/storage/tape-storage/hpe-lto-6-ultrium-rw-data-cartridge-purple-047529",
+            "note": "5% web discount, backorder"
+          },
+          {
+            "seller": "Bechtle NL",
+            "sku": "MR-L6MQN-01 (Quantum)",
+            "price": 61.7,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/nl/shop/quantum-lto-6-ultrium-tape--792377--p",
+            "note": "limited stock, discontinued, discontinued"
+          },
+          {
+            "seller": "Tapes.nl",
+            "sku": "MR-L6MQN-01 (Quantum)",
+            "price": 62.25,
+            "vatIncluded": true,
+            "url": "https://tapes.nl/product/quantum-lto-ultrium-6-2-5tb-6-25tb/",
+            "note": "ships in 1-3 days"
+          },
+          {
+            "seller": "Tapes.nl",
+            "sku": "00V7590 (IBM)",
+            "price": 62.25,
+            "vatIncluded": true,
+            "url": "https://tapes.nl/product/ibm-lto-ultrium-6-2-5tb-6-25tb/",
+            "note": "ships in 1-3 days"
+          },
+          {
+            "seller": "Tapes.nl",
+            "sku": "C7976A (HPE)",
+            "price": 62.25,
+            "vatIncluded": true,
+            "url": "https://tapes.nl/product/hpe-lto-ultrium-6-tape-25tb-625tb/",
+            "note": "ships in 1-3 days"
+          },
+          {
+            "seller": "DectDirect.nl",
+            "sku": "C7976A (HPE)",
+            "price": 63.0,
+            "vatIncluded": true,
+            "url": "https://www.dectdirect.nl/nl/lto-hp-c7976a-lto6-625tb-ultrium-6.html",
+            "note": "in stock"
+          },
+          {
+            "seller": "Amazon.nl marketplace: geniuzcom",
+            "sku": "C7976A (HPE)",
+            "price": 64.15,
+            "vatIncluded": true,
+            "url": "https://www.amazon.nl/dp/B06XTRVDTB",
+            "note": "in stock, +16.92 shipping"
+          },
+          {
+            "seller": "bol.com (via Beslist)",
+            "sku": "00V7590 (IBM)",
+            "price": 65.0,
+            "vatIncluded": true,
+            "url": "https://www.beslist.nl/p/ibm-lto-6-ultrium-data-cartridge-2-5tb-tape-media/6/0883436347815/",
+            "note": ""
+          },
+          {
+            "seller": "Bechtle NL",
+            "sku": "C7976A (HPE)",
+            "price": 68.96,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/nl/shop/hpe-lto-6-ultrium-mp-tape--790081--p",
+            "note": "in stock"
+          },
+          {
+            "seller": "Amazon.nl marketplace: Maker IT Global",
+            "sku": "00V7590 (IBM)",
+            "price": 69.0,
+            "vatIncluded": true,
+            "url": "https://www.amazon.nl/dp/B00AR3DQRY",
+            "note": "in stock"
+          },
+          {
+            "seller": "Amazon.nl marketplace: BrandOn Store",
+            "sku": "MR-L6MQN-03 (Quantum)",
+            "price": 69.26,
+            "vatIncluded": true,
+            "url": "https://www.amazon.nl/dp/B01N5CRBNA",
+            "note": "in stock"
+          },
+          {
+            "seller": "Senetic.nl",
+            "sku": "440-12078 (Dell)",
+            "price": 73.17,
+            "vatIncluded": true,
+            "url": "https://www.senetic.nl/product/440-12078",
+            "note": "out of stock, enquiry only"
+          },
+          {
+            "seller": "Senetic.nl",
+            "sku": "440-BBEI (Dell)",
+            "price": 73.17,
+            "vatIncluded": true,
+            "url": "https://www.senetic.nl/product/440-BBEI",
+            "note": "out of stock, enquiry only"
+          },
+          {
+            "seller": "Bechtle BE",
+            "sku": "C7976A (HPE)",
+            "price": 75.01,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/be-nl/shop/hpe-lto-6-ultrium-mp-tape--790081--p",
+            "note": "in stock"
+          },
+          {
+            "seller": "Aces Direct (acesdirect.nl)",
+            "sku": "16310732 (Fujifilm)",
+            "price": 95.0,
+            "vatIncluded": false,
+            "url": "https://www.acesdirect.nl/product/9432117/fujifilm_lto6_ultrium_25tb65tb/16310732/",
+            "note": "in stock"
+          },
+          {
+            "seller": "Aces Direct (acesdirect.nl)",
+            "sku": "C7976A (HPE)",
+            "price": 105.0,
+            "vatIncluded": false,
+            "url": "https://www.acesdirect.nl/product/7043751/hewlett_packard_enterprise_lto-6_ultrium_6/C7976A/",
+            "note": "in stock"
+          },
+          {
+            "seller": "Aces Direct (acesdirect.nl)",
+            "sku": "00V7590 (IBM)",
+            "price": 105.0,
+            "vatIncluded": false,
+            "url": "https://www.acesdirect.nl/product/7110625/ibm_00v7590_ibm_dc_ultrium6/00V7590/",
+            "note": "in stock"
+          },
+          {
+            "seller": "Senetic.nl",
+            "sku": "440-12080 (Dell)",
+            "price": 260.74,
+            "vatIncluded": true,
+            "url": "https://www.senetic.nl/product/440-12080",
+            "note": "5-pack, 52.15 per unit, out of stock, enquiry only"
+          },
+          {
+            "seller": "Senetic.nl",
+            "sku": "440-BBEJ (Dell)",
+            "price": 356.41,
+            "vatIncluded": true,
+            "url": "https://www.senetic.nl/product/440-BBEJ",
+            "note": "5-pack, 71.28 per unit, out of stock, enquiry only"
+          },
+          {
+            "seller": "Bechtle BE",
+            "sku": "20__C7976A (HPE)",
+            "price": 925.64,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/be-nl/shop/hpe-lto-6-ultrium-mp-tape-20x--878202--p",
+            "note": "20-pack, 46.28 per unit, in stock"
+          },
+          {
+            "seller": "bol.com (via Beslist)",
+            "sku": "HPE LTO-6 20-pack (no PN shown)",
+            "price": 1083.0,
+            "vatIncluded": true,
+            "url": "https://www.beslist.nl/products/r/lto-6/",
+            "note": "20-pack, 54.15 per unit, sale (was 1137.92)"
+          },
+          {
+            "seller": "Galaxus.nl (via Beslist)",
+            "sku": "IBM LTO-6 20-pack (no PN shown)",
+            "price": 1214.92,
+            "vatIncluded": true,
+            "url": "https://www.beslist.nl/products/r/lto-ultrium-10/",
+            "note": "20-pack, 60.75 per unit"
+          },
+          {
+            "seller": "Bechtle BE",
+            "sku": "C7976AH (HPE)",
+            "price": 1219.68,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/be-nl/shop/hpe-lto-6-ultrium-tape-ecopack--822014--p",
+            "note": "20-pack, 60.98 per unit, backorder"
+          },
+          {
+            "seller": "Senetic.nl",
+            "sku": "C7976AN (HPE)",
+            "price": 1225.95,
+            "vatIncluded": true,
+            "url": "https://www.senetic.nl/product/C7976AN",
+            "note": "20-pack, 61.30 per unit, in stock"
+          },
+          {
+            "seller": "Galaxus.nl (via Beslist)",
+            "sku": "C7976AN (HPE)",
+            "price": 1300.0,
+            "vatIncluded": true,
+            "url": "https://www.beslist.nl/products/r/lto-ultrium-10/",
+            "note": "20-pack, 65.00 per unit"
+          },
+          {
+            "seller": "Bechtle NL",
+            "sku": "C7976AH (HPE)",
+            "price": 1465.31,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/nl/shop/hpe-lto-6-ultrium-tape-ecopack--822014--p",
+            "note": "20-pack, 73.27 per unit, limited stock"
+          },
+          {
+            "seller": "Senetic.nl",
+            "sku": "C7976AH (HPE)",
+            "price": 1655.11,
+            "vatIncluded": true,
+            "url": "https://www.senetic.nl/product/C7976AH",
+            "note": "20-pack, 82.76 per unit, in stock"
+          },
+          {
+            "seller": "Aces Direct (acesdirect.nl)",
+            "sku": "C7976AN (HPE)",
+            "price": 1629.0,
+            "vatIncluded": false,
+            "url": "https://www.acesdirect.nl/product/7043755/hewlett_packard_enterprise_c7976an_lege_da/C7976AN/",
+            "note": "20-pack, 81.45 per unit, in stock"
+          }
+        ]
+      },
+      "worm": {
+        "datapoints": [
+          {
+            "seller": "Senetic.nl",
+            "sku": "C7976BW (HPE)",
+            "price": 76.82,
+            "vatIncluded": true,
+            "url": "https://www.senetic.nl/product/C7976BW",
+            "note": "out of stock, enquiry only"
+          },
+          {
+            "seller": "Galaxus.nl (via Beslist)",
+            "sku": "HPE LTO-6 MP WORM (no PN shown)",
+            "price": 109.0,
+            "vatIncluded": true,
+            "url": "https://www.beslist.nl/products/r/lto-worm/",
+            "note": ""
+          },
+          {
+            "seller": "Bechtle NL",
+            "sku": "C7976W (HPE)",
+            "price": 119.78,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/nl/shop/hpe-lto-6-ultrium-tape-worm--833814--p",
+            "note": "in stock"
+          },
+          {
+            "seller": "Bechtle BE",
+            "sku": "C7976W (HPE)",
+            "price": 122.2,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/be-nl/shop/hpe-lto-6-ultrium-tape-worm--833814--p",
+            "note": "backorder"
+          },
+          {
+            "seller": "Amazon.nl marketplace: EFI Global Store NL",
+            "sku": "C7976W (HPE)",
+            "price": 134.57,
+            "vatIncluded": true,
+            "url": "https://www.amazon.nl/dp/B00CNN2BV8",
+            "note": "ships in 2-3 days, +12.99 shipping"
+          },
+          {
+            "seller": "Galaxus.nl (via Beslist)",
+            "sku": "IBM LTO-6 WORM (no PN shown)",
+            "price": 139.0,
+            "vatIncluded": true,
+            "url": "https://www.beslist.nl/products/r/lto-worm/",
+            "note": ""
+          },
+          {
+            "seller": "Senetic.nl",
+            "sku": "C7976W (HPE)",
+            "price": 143.95,
+            "vatIncluded": true,
+            "url": "https://www.senetic.nl/product/C7976W",
+            "note": "in stock"
+          }
+        ]
+      },
+      "driveInternal": {
+        "datapoints": [
+          {
+            "seller": "Amazon.nl marketplace: Doll-Computer",
+            "sku": "EH969A (HPE)",
+            "price": 2798.0,
+            "vatIncluded": true,
+            "url": "https://www.amazon.nl/dp/B00C8F0QOK",
+            "note": "in stock, +5.00 shipping"
+          },
+          {
+            "seller": "Amazon.nl marketplace: Doll-Computer",
+            "sku": "TC-L62AN-EZ (Quantum)",
+            "price": 2798.0,
+            "vatIncluded": true,
+            "url": "https://www.amazon.nl/dp/B00C8FC56M",
+            "note": "in stock, +5.00 shipping"
+          },
+          {
+            "seller": "Amazon.nl marketplace: IT-Planet GmbH",
+            "sku": "EH969A (HPE)",
+            "price": 5135.52,
+            "vatIncluded": true,
+            "url": "https://www.amazon.nl/dp/B00AKWUWKQ",
+            "note": "new offer, delivery 14-16 Dec, +25.00 shipping"
+          }
+        ]
+      },
+      "driveExternal": {
+        "datapoints": [
+          {
+            "seller": "Amazon.nl marketplace: Doll-Computer",
+            "sku": "EH970A (HPE)",
+            "price": 2798.0,
+            "vatIncluded": true,
+            "url": "https://www.amazon.nl/dp/B00GPJJ62S",
+            "note": "limited stock (3 left), +5.00 shipping"
+          },
+          {
+            "seller": "Amazon.nl marketplace: Doll-Computer",
+            "sku": "TC-L62BN-EZ (Quantum)",
+            "price": 2998.0,
+            "vatIncluded": true,
+            "url": "https://www.amazon.nl/dp/B00AM0P0S0",
+            "note": "limited stock (3 left), +5.00 shipping"
+          },
+          {
+            "seller": "Amazon.nl marketplace: Doll-Computer",
+            "sku": "TC-L62BN-AR-C (Quantum)",
+            "price": 2998.0,
+            "vatIncluded": true,
+            "url": "https://www.amazon.nl/dp/B00NKXDNL2",
+            "note": "limited stock (3 left), +5.00 shipping"
+          },
+          {
+            "seller": "Amazon.nl marketplace (via Beslist)",
+            "sku": "IBM TS2260 H6S (no PN shown)",
+            "price": 2998.0,
+            "vatIncluded": true,
+            "url": "https://www.beslist.nl/products/r/lto-6/",
+            "note": ""
+          },
+          {
+            "seller": "Amazon.nl marketplace: IT-Planet GmbH",
+            "sku": "EH964A (HPE)",
+            "price": 3413.28,
+            "vatIncluded": true,
+            "url": "https://www.amazon.nl/dp/B00AKWUTTK",
+            "note": "in stock, full-height, +25.00 shipping"
+          }
+        ]
+      }
+    },
+    "LTO-7": {
+      "nativeTB": 6,
+      "cartridge": {
+        "datapoints": [
+          {
+            "seller": "Amazon.nl",
+            "sku": "38L7302 (IBM)",
+            "price": 66.7,
+            "vatIncluded": true,
+            "url": "https://www.amazon.nl/dp/B01DP1ZOMO",
+            "note": "in stock, sold by Amazon"
+          },
+          {
+            "seller": "123inkt.nl",
+            "sku": "16456574 (Fujifilm)",
+            "price": 67.5,
+            "vatIncluded": true,
+            "url": "https://www.123inkt.nl/Fujifilm-LTO7-Ultrium-data-cartridge-16310732C-16456574-i112152.html",
+            "note": ""
+          },
+          {
+            "seller": "123inkt.nl",
+            "sku": "C7977A (HPE)",
+            "price": 67.5,
+            "vatIncluded": true,
+            "url": "https://www.123inkt.nl/HP-LTO7-C7977A-Ultrium-RW-data-cartridge-15TB-C7977A-i40538.html",
+            "note": ""
+          },
+          {
+            "seller": "DigiNet (shop.diginet.pro)",
+            "sku": "16456574 (Fujifilm)",
+            "price": 68.97,
+            "vatIncluded": true,
+            "url": "https://shop.diginet.pro/en-us/editing/storage/tape-storage/fuifilm-lto-ultrium-7-data-cartridge-178459",
+            "note": "5% web discount, backorder"
+          },
+          {
+            "seller": "Alternate.be",
+            "sku": "38L7302 (IBM)",
+            "price": 69.9,
+            "vatIncluded": true,
+            "url": "https://www.alternate.be/IBM/LTO-Ultrium-7-tape/html/product/1292743",
+            "note": "in stock"
+          },
+          {
+            "seller": "Tapes.nl",
+            "sku": "16456574 (Fujifilm)",
+            "price": 71.24,
+            "vatIncluded": true,
+            "url": "https://tapes.nl/product/fuji-lto-ultrium-7-6tb-15tb/",
+            "note": "ships in 1-3 days"
+          },
+          {
+            "seller": "bol.com marketplace (via Kieskeurig)",
+            "sku": "16456574 (Fujifilm)",
+            "price": 71.24,
+            "vatIncluded": true,
+            "url": "https://www.kieskeurig.nl/server/product/11376552-fujifilm-lto-ultrium-7-615tb-lto-data-cartridge",
+            "note": "listed in stock"
+          },
+          {
+            "seller": "DigiNet (shop.diginet.pro)",
+            "sku": "MR-L7MQN-01 (Quantum)",
+            "price": 72.57,
+            "vatIncluded": true,
+            "url": "https://shop.diginet.pro/en-us/editing/storage/tape-storage/quantum-lto-7-ultrium-data-tape-cartridge-178484",
+            "note": "5% web discount, backorder"
+          },
+          {
+            "seller": "DigiNet (shop.diginet.pro)",
+            "sku": "38L7302 (IBM)",
+            "price": 73.0,
+            "vatIncluded": true,
+            "url": "https://shop.diginet.pro/en-us/editing/storage/tape-storage/ibm-lto-7-data-cartridge-ultrium-6tb-178462",
+            "note": "5% web discount, backorder"
+          },
+          {
+            "seller": "PrintAbout.nl (via Kieskeurig)",
+            "sku": "16456574 (Fujifilm)",
+            "price": 73.45,
+            "vatIncluded": true,
+            "url": "https://www.kieskeurig.nl/server/product/11376552-fujifilm-lto-ultrium-7-615tb-lto-data-cartridge",
+            "note": "listed in stock"
+          },
+          {
+            "seller": "PrintAbout.be (via Kieskeurig.be)",
+            "sku": "16456574 (Fujifilm)",
+            "price": 73.45,
+            "vatIncluded": true,
+            "url": "https://www.kieskeurig.be/server/product/11376552-fujifilm-lto-ultrium-7-615tb-lto-data-cartridge",
+            "note": "listed in stock"
+          },
+          {
+            "seller": "DectDirect.nl",
+            "sku": "38L7302 (IBM)",
+            "price": 75.0,
+            "vatIncluded": true,
+            "url": "https://www.dectdirect.nl/nl/lto-ultrium-7-6tb-15tb-datacartridge.html",
+            "note": "in stock"
+          },
+          {
+            "seller": "Tapes.nl",
+            "sku": "MR-L7MQN-01 (Quantum)",
+            "price": 75.0,
+            "vatIncluded": true,
+            "url": "https://tapes.nl/product/quantum-lto-ultrium-7-6tb-15tb/",
+            "note": "ships in 1-3 days"
+          },
+          {
+            "seller": "Tapes.nl",
+            "sku": "38L7302 (IBM)",
+            "price": 75.5,
+            "vatIncluded": true,
+            "url": "https://tapes.nl/product/ibm-lto-ultrium-7-6tb-15tb/",
+            "note": "ships in 1-3 days"
+          },
+          {
+            "seller": "DectDirect.nl",
+            "sku": "MR-L7MQN-01 (Quantum)",
+            "price": 77.0,
+            "vatIncluded": true,
+            "url": "https://www.dectdirect.nl/nl/lto7-ultrium-7-6-tb-15-tb.html",
+            "note": "in stock"
+          },
+          {
+            "seller": "bol.com (via Beslist)",
+            "sku": "MR-L7MQN-01 (Quantum)",
+            "price": 78.0,
+            "vatIncluded": true,
+            "url": "https://www.beslist.nl/p/quantum-lto-ultrium-7-6tb-15tb-data-cartridge/6/0768268042223/",
+            "note": ""
+          },
+          {
+            "seller": "bol.com marketplace (via Kieskeurig.be)",
+            "sku": "38L7302 (IBM)",
+            "price": 78.5,
+            "vatIncluded": true,
+            "url": "https://www.kieskeurig.be/server/product/10972008-ibm-lto-ultrium-7-data-cartridge",
+            "note": "listed in stock"
+          },
+          {
+            "seller": "Alternate.be",
+            "sku": "MR-L7MQN-01 (Quantum)",
+            "price": 81.9,
+            "vatIncluded": true,
+            "url": "https://www.alternate.be/Quantum/Ultrium-LTO-7-tape/html/product/1238689",
+            "note": "out of stock"
+          },
+          {
+            "seller": "DectDirect.nl",
+            "sku": "C7977A (HPE)",
+            "price": 82.0,
+            "vatIncluded": true,
+            "url": "https://www.dectdirect.nl/nl/lto-7-ultrium-15-tb-rw-data-cartridge.html",
+            "note": "in stock"
+          },
+          {
+            "seller": "DigiNet (shop.diginet.pro)",
+            "sku": "C7977A (HPE)",
+            "price": 82.62,
+            "vatIncluded": true,
+            "url": "https://shop.diginet.pro/en-us/editing/storage/tape-storage/hpe-lto-7-ultrium-rw-data-cartridge-049111",
+            "note": "5% web discount, backorder"
+          },
+          {
+            "seller": "Alternate.be",
+            "sku": "C7977A (HPE)",
+            "price": 82.9,
+            "vatIncluded": true,
+            "url": "https://www.alternate.be/HP/Ultrium-LTO-7-C7977A-tape/html/product/1238688",
+            "note": "in stock"
+          },
+          {
+            "seller": "Conrad.be (via Kieskeurig.be)",
+            "sku": "C7977A (HPE)",
+            "price": 83.94,
+            "vatIncluded": true,
+            "url": "https://www.kieskeurig.be/server/product/4523159-hp-ultrium-lto-7-c-7977-a",
+            "note": "listed in stock"
+          },
+          {
+            "seller": "Senetic.nl",
+            "sku": "C7977A (HPE)",
+            "price": 84.16,
+            "vatIncluded": true,
+            "url": "https://www.senetic.nl/product/C7977A",
+            "note": "in stock"
+          },
+          {
+            "seller": "Tapes.nl",
+            "sku": "C7977A (HPE)",
+            "price": 85.5,
+            "vatIncluded": true,
+            "url": "https://tapes.nl/product/hpe-lto-ultrium-7-tape-6tb-15tb/",
+            "note": "ships in 1-3 days"
+          },
+          {
+            "seller": "Bechtle NL",
+            "sku": "38L7302 (IBM)",
+            "price": 88.32,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/nl/shop/ibm-lto-7-ultrium-tape--4038754--p",
+            "note": "in stock"
+          },
+          {
+            "seller": "Bechtle NL",
+            "sku": "MR-L7MQN-01 (Quantum)",
+            "price": 89.53,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/nl/shop/quantum-lto-7-ultrium-tape--4038011--p",
+            "note": "in stock"
+          },
+          {
+            "seller": "Bechtle BE",
+            "sku": "MR-L7MQN-01 (Quantum)",
+            "price": 90.74,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/be-nl/shop/quantum-lto-7-ultrium-tape--4038011--p",
+            "note": "in stock"
+          },
+          {
+            "seller": "Bechtle BE",
+            "sku": "C7977A (HPE)",
+            "price": 93.16,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/be-nl/shop/hpe-lto-7-ultrium-tape--4028908--p",
+            "note": "limited stock"
+          },
+          {
+            "seller": "Conrad.nl (via Kieskeurig)",
+            "sku": "C7977A (HPE)",
+            "price": 93.94,
+            "vatIncluded": true,
+            "url": "https://www.kieskeurig.nl/server/product/4523159-hp-ultrium-lto-7-c-7977-a",
+            "note": "listed in stock"
+          },
+          {
+            "seller": "Bechtle NL",
+            "sku": "C7977A (HPE)",
+            "price": 99.21,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/nl/shop/hpe-lto-7-ultrium-tape--4028908--p",
+            "note": "limited stock"
+          },
+          {
+            "seller": "Senetic.nl",
+            "sku": "440-BBHU (Dell)",
+            "price": 101.2,
+            "vatIncluded": true,
+            "url": "https://www.senetic.nl/product/440-BBHU",
+            "note": "out of stock, enquiry only"
+          },
+          {
+            "seller": "Dustin.be",
+            "sku": "440-BBHU (Dell)",
+            "price": 110.35,
+            "vatIncluded": true,
+            "url": "https://www.dustin.be/nl/tape-drives/dell/lto7-tape-media-1-pack-cust-kit-art-440-bbhu-num-175203321/",
+            "note": "in stock"
+          },
+          {
+            "seller": "Aces Direct (acesdirect.nl)",
+            "sku": "16456574 (Fujifilm)",
+            "price": 119.0,
+            "vatIncluded": false,
+            "url": "https://www.acesdirect.nl/product/9081494/hpe_media_tape_lto_7/16456574/",
+            "note": "in stock"
+          },
+          {
+            "seller": "Aces Direct (acesdirect.nl)",
+            "sku": "38L7302 (IBM)",
+            "price": 135.0,
+            "vatIncluded": false,
+            "url": "https://www.acesdirect.nl/product/9033774/ibm_media_tape_lto7/38L7302/",
+            "note": "in stock"
+          },
+          {
+            "seller": "Aces Direct (acesdirect.nl)",
+            "sku": "C7977A (HPE)",
+            "price": 145.0,
+            "vatIncluded": false,
+            "url": "https://www.acesdirect.nl/product/8943960/hewlett_packard_enterprise_lto-7_ultrium_1/C7977A/",
+            "note": "in stock"
+          },
+          {
+            "seller": "Aces Direct (acesdirect.nl)",
+            "sku": "MR-L7MQN-01 (Quantum)",
+            "price": 155.0,
+            "vatIncluded": false,
+            "url": "https://www.acesdirect.nl/product/9479675/quantum_quan_lto7_medium_15_tb/MR-L7MQN-01/",
+            "note": "backorder"
+          },
+          {
+            "seller": "Senetic.nl",
+            "sku": "440-BBHT (Dell)",
+            "price": 510.15,
+            "vatIncluded": true,
+            "url": "https://www.senetic.nl/product/440-BBHT",
+            "note": "5-pack, 102.03 per unit, out of stock, enquiry only"
+          },
+          {
+            "seller": "Tapes.nl",
+            "sku": "16456574-1 (Fujifilm)",
+            "price": 712.5,
+            "vatIncluded": true,
+            "url": "https://tapes.nl/product/fuji-lto-ultrium-7-10-pack-6tb-15tb/",
+            "note": "10-pack, 71.25 per unit, ships in 1-3 days"
+          },
+          {
+            "seller": "Bechtle NL",
+            "sku": "MR-L7MQN-20 (Quantum)",
+            "price": 1442.32,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/nl/shop/quantum-lto-7-ultrium-tape-library-20x--4038030--p",
+            "note": "20-pack, 72.12 per unit, limited stock"
+          },
+          {
+            "seller": "Bechtle BE",
+            "sku": "MR-L7MQN-20 (Quantum)",
+            "price": 1442.32,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/be-nl/shop/quantum-lto-7-ultrium-tape-library-20x--4038030--p",
+            "note": "20-pack, 72.12 per unit, limited stock"
+          },
+          {
+            "seller": "Senetic.nl",
+            "sku": "C7977AH (HPE)",
+            "price": 1716.3,
+            "vatIncluded": true,
+            "url": "https://www.senetic.nl/product/C7977AH",
+            "note": "20-pack, 85.81 per unit, in stock"
+          },
+          {
+            "seller": "Office-deals.nl (via Beslist)",
+            "sku": "C7977AN (HPE)",
+            "price": 1751.45,
+            "vatIncluded": true,
+            "url": "https://www.beslist.nl/p/hpe-c7977an-lto-7-tape-6-tb-20-stuks-ultrium/6/0889894157799/",
+            "note": "20-pack, 87.57 per unit"
+          },
+          {
+            "seller": "Galaxus.nl (via Beslist)",
+            "sku": "C7977AN (HPE)",
+            "price": 1979.18,
+            "vatIncluded": true,
+            "url": "https://www.beslist.nl/p/hpe-c7977an-lto-7-tape-6-tb-20-stuks-ultrium/6/0889894157799/",
+            "note": "20-pack, 98.96 per unit"
+          },
+          {
+            "seller": "Senetic.nl",
+            "sku": "C7977AN (HPE)",
+            "price": 2018.8,
+            "vatIncluded": true,
+            "url": "https://www.senetic.nl/product/C7977AN",
+            "note": "20-pack, 100.94 per unit, in stock"
+          },
+          {
+            "seller": "Aces Direct (acesdirect.nl)",
+            "sku": "C7977AN (HPE)",
+            "price": 2879.0,
+            "vatIncluded": false,
+            "url": "https://www.acesdirect.nl/product/8943970/hp_lto-7_ultrium_non_custom_labeled_data_c/C7977AN/",
+            "note": "20-pack, 143.95 per unit, in stock"
+          }
+        ]
+      },
+      "worm": {
+        "datapoints": [
+          {
+            "seller": "Bechtle NL",
+            "sku": "MR-L7MQN-02 (Quantum)",
+            "price": 110.1,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/nl/shop/quantum-lto-7-ultrium-tape-worm--4038050--p",
+            "note": "in stock"
+          },
+          {
+            "seller": "Bechtle BE",
+            "sku": "C7977W (HPE)",
+            "price": 139.14,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/be-nl/shop/hpe-lto-7-ultrium-tape-worm--4028915--p",
+            "note": "limited stock"
+          },
+          {
+            "seller": "Galaxus.nl (via Beslist)",
+            "sku": "Fujifilm LTO-7 WORM (no PN shown)",
+            "price": 140.35,
+            "vatIncluded": true,
+            "url": "https://www.beslist.nl/products/r/lto-worm/",
+            "note": ""
+          },
+          {
+            "seller": "Bechtle NL",
+            "sku": "38L7303 (IBM)",
+            "price": 141.56,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/nl/shop/ibm-lto-7-ultrium-tape-worm--4038841--p",
+            "note": "in stock"
+          },
+          {
+            "seller": "Galaxus.nl (via Beslist)",
+            "sku": "MR-L7MQN-02 (Quantum)",
+            "price": 142.03,
+            "vatIncluded": true,
+            "url": "https://www.beslist.nl/p/quantum-lto-7-ultrium-datacartridge-6-tb-15-tb-compressed-worm-mr-l7mqn-02/6/0768268042247/",
+            "note": ""
+          },
+          {
+            "seller": "Amazon.nl marketplace: officeservicesrl",
+            "sku": "16495661 (Fujifilm)",
+            "price": 148.68,
+            "vatIncluded": true,
+            "url": "https://www.amazon.nl/dp/B01C3G2XGM",
+            "note": "limited stock (4 left)"
+          },
+          {
+            "seller": "Bechtle NL",
+            "sku": "C7977W (HPE)",
+            "price": 151.24,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/nl/shop/hpe-lto-7-ultrium-tape-worm--4028915--p",
+            "note": "in stock"
+          },
+          {
+            "seller": "Galaxus.nl (via Beslist)",
+            "sku": "IBM LTO-7 WORM (no PN shown)",
+            "price": 153.29,
+            "vatIncluded": true,
+            "url": "https://www.beslist.nl/p/ibm-lto-7-worm-datacartridge-6-tb-15-tb/6/0883436686815/",
+            "note": ""
+          },
+          {
+            "seller": "Vikingdirect.nl (via Beslist)",
+            "sku": "HPE LTO-7 WORM (no PN shown)",
+            "price": 157.29,
+            "vatIncluded": true,
+            "url": "https://www.beslist.nl/products/r/lto-worm/",
+            "note": ""
+          },
+          {
+            "seller": "Senetic.nl",
+            "sku": "C7977W (HPE)",
+            "price": 157.75,
+            "vatIncluded": true,
+            "url": "https://www.senetic.nl/product/C7977W",
+            "note": "in stock"
+          },
+          {
+            "seller": "Amazon.nl marketplace: officeservicesrl",
+            "sku": "38L7303 (IBM)",
+            "price": 208.0,
+            "vatIncluded": true,
+            "url": "https://www.amazon.nl/dp/B01I8O5UBI",
+            "note": "ships in 3-4 days"
+          },
+          {
+            "seller": "Amazon.nl marketplace: ZAR Systems",
+            "sku": "MR-L7MQN-02 (Quantum)",
+            "price": 243.0,
+            "vatIncluded": true,
+            "url": "https://www.amazon.nl/dp/B019JJOPZI",
+            "note": "only offer, delivery mid-January, +17.52 shipping"
+          }
+        ]
+      },
+      "driveInternal": {
+        "datapoints": [
+          {
+            "seller": "Senetic.nl",
+            "sku": "PVLTO-7 (Dell)",
+            "price": 5644.08,
+            "vatIncluded": true,
+            "url": "https://www.senetic.nl/product/PVLTO-7",
+            "note": "out of stock, enquiry only"
+          },
+          {
+            "seller": "Amazon.nl marketplace: IT-Planet GmbH",
+            "sku": "BB873A (HPE)",
+            "price": 6604.0,
+            "vatIncluded": true,
+            "url": "https://www.amazon.nl/dp/B0195S90S0",
+            "note": "limited stock (1 left), +25.00 shipping"
+          },
+          {
+            "seller": "Senetic.nl",
+            "sku": "BB873A (HPE)",
+            "price": 7632.37,
+            "vatIncluded": true,
+            "url": "https://www.senetic.nl/product/BB873A",
+            "note": "out of stock, enquiry only"
+          }
+        ]
+      },
+      "driveExternal": {
+        "datapoints": [
+          {
+            "seller": "Bechtle NL",
+            "sku": "P84140-B25 (HPE)",
+            "price": 5078.37,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/nl/shop/hpe-lto-7-ultrium-external-tape-drive--4947049--p",
+            "note": "backorder"
+          },
+          {
+            "seller": "Bechtle BE",
+            "sku": "P84140-B25 (HPE)",
+            "price": 5253.82,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/be-nl/shop/hpe-lto-7-ultrium-external-tape-drive--4947049--p",
+            "note": "backorder"
+          },
+          {
+            "seller": "Tapes.nl",
+            "sku": "SYSAS-DS1L7HH1-BR (Symply)",
+            "price": 6048.79,
+            "vatIncluded": true,
+            "url": "https://tapes.nl/product/symplylto-desktop-sas-hh-lto-7/",
+            "note": "ships in 3-5 days"
+          },
+          {
+            "seller": "Tapes.nl",
+            "sku": "SYSAS-DS2L7H2B-CR (Symply)",
+            "price": 6532.79,
+            "vatIncluded": true,
+            "url": "https://tapes.nl/product/symplylto-xth-desktop-sas-hh-lto-7/",
+            "note": "ships in 3-5 days"
+          },
+          {
+            "seller": "Tapes.nl",
+            "sku": "SYPRO-DT3L7H1B-A0 (Symply)",
+            "price": 7984.79,
+            "vatIncluded": true,
+            "url": "https://tapes.nl/product/symplypro-lto-desktop-thunderbolt-3-sas-hh-lto-7/",
+            "note": "ships in 3-5 days, Thunderbolt 3 and SAS"
+          },
+          {
+            "seller": "Senetic.nl",
+            "sku": "BB874A (HPE)",
+            "price": 8231.87,
+            "vatIncluded": true,
+            "url": "https://www.senetic.nl/product/BB874A",
+            "note": "out of stock, enquiry only"
+          },
+          {
+            "seller": "Tapes.nl",
+            "sku": "SYPRO-DT3L7H2B-A0 (Symply)",
+            "price": 8468.79,
+            "vatIncluded": true,
+            "url": "https://tapes.nl/product/symplypro-lto-xth-desktop-thunderbolt-3-sas-hh-lto-7/",
+            "note": "ships in 3-5 days, Thunderbolt 3 and SAS"
+          }
+        ]
+      }
+    },
+    "LTO-8": {
+      "nativeTB": 12,
+      "cartridge": {
+        "datapoints": [
+          {
+            "seller": "Proshop.nl (via Beslist)",
+            "sku": "MR-L8MQN-01 (Quantum)",
+            "price": 71.52,
+            "vatIncluded": true,
+            "url": "https://www.beslist.nl/p/quantum-lto-ultrium-8-data-cartridge-12tb-30tb-mr-l8mqn-01/6/0768268045118/",
+            "note": ""
+          },
+          {
+            "seller": "DigiNet (shop.diginet.pro)",
+            "sku": "MR-L8MQN-01 (Quantum)",
+            "price": 77.6,
+            "vatIncluded": true,
+            "url": "https://shop.diginet.pro/en-us/editing/storage/tape-storage/quantum-lto-8-ultrium-data-tape-cartridge-178485",
+            "note": "5% web discount, backorder"
+          },
+          {
+            "seller": "DigiNet (shop.diginet.pro)",
+            "sku": "16551221 (Fujifilm)",
+            "price": 77.6,
+            "vatIncluded": true,
+            "url": "https://shop.diginet.pro/en-us/editing/storage/tape-storage/fuifilm-lto-ultrium-8-data-cartridge-241291",
+            "note": "5% web discount, backorder"
+          },
+          {
+            "seller": "123inkt.nl",
+            "sku": "16551221 (Fujifilm)",
+            "price": 79.5,
+            "vatIncluded": true,
+            "url": "https://www.123inkt.nl/Fujifilm-LTO8-Ultrium-data-cartridge-16456574C-16551221-i112153.html",
+            "note": ""
+          },
+          {
+            "seller": "Alternate.be",
+            "sku": "Q2078A (HPE)",
+            "price": 79.9,
+            "vatIncluded": true,
+            "url": "https://www.alternate.be/Hewlett-Packard-Enterprise/LTO-8-Ultrium-tape/html/product/1414678",
+            "note": "in stock"
+          },
+          {
+            "seller": "Dustin.be",
+            "sku": "01PL041 (IBM)",
+            "price": 80.32,
+            "vatIncluded": true,
+            "url": "https://www.dustin.be/nl/tape-drives/ibm/lto-8-art-01pl041-num-180140042/",
+            "note": "in stock"
+          },
+          {
+            "seller": "Tapes.nl",
+            "sku": "16551221 (Fujifilm)",
+            "price": 81.75,
+            "vatIncluded": true,
+            "url": "https://tapes.nl/product/fuji-lto-ultrium-8-12tb-30tb/",
+            "note": "ships in 1-3 days"
+          },
+          {
+            "seller": "Tapes.nl",
+            "sku": "MR-L8MQN-01 (Quantum)",
+            "price": 81.75,
+            "vatIncluded": true,
+            "url": "https://tapes.nl/product/quantum-lto-ultrium-8-12tb-30tb/",
+            "note": "ships in 1-3 days"
+          },
+          {
+            "seller": "Alternate.be",
+            "sku": "MR-L8MQN-01 (Quantum)",
+            "price": 81.9,
+            "vatIncluded": true,
+            "url": "https://www.alternate.be/Quantum/LTO-8-Medium-12-TB-tape/html/product/1432183",
+            "note": "in stock"
+          },
+          {
+            "seller": "Alternate.be",
+            "sku": "01PL041 (IBM)",
+            "price": 81.9,
+            "vatIncluded": true,
+            "url": "https://www.alternate.be/IBM/LTO-Ultrium-8-tape/html/product/1482832",
+            "note": "in stock"
+          },
+          {
+            "seller": "DigiNet (shop.diginet.pro)",
+            "sku": "01PL041 (IBM)",
+            "price": 83.34,
+            "vatIncluded": true,
+            "url": "https://shop.diginet.pro/en-us/editing/storage/tape-storage/ibm-lto-8-ultrium-data-cartridge-12tb-178457",
+            "note": "5% web discount, backorder"
+          },
+          {
+            "seller": "DigiNet (shop.diginet.pro)",
+            "sku": "Q2078A (HPE)",
+            "price": 83.34,
+            "vatIncluded": true,
+            "url": "https://shop.diginet.pro/en-us/editing/storage/tape-storage/hpe-lto-8-ultrium-rw-data-cartridge-135230",
+            "note": "5% web discount, backorder"
+          },
+          {
+            "seller": "DectDirect.nl",
+            "sku": "01PL041 (IBM)",
+            "price": 84.0,
+            "vatIncluded": true,
+            "url": "https://www.dectdirect.nl/nl/lto-ultrium-8-12-tb-30-tb.html",
+            "note": "in stock"
+          },
+          {
+            "seller": "bol.com marketplace (via Kieskeurig)",
+            "sku": "16551221 (Fujifilm)",
+            "price": 84.75,
+            "vatIncluded": true,
+            "url": "https://www.kieskeurig.nl/tapestations/product/52199561-fujifilm-data-cartridge-lto-ultrium-8",
+            "note": "listed in stock"
+          },
+          {
+            "seller": "bol.com marketplace (via Kieskeurig)",
+            "sku": "MR-L8MQN-01 (Quantum)",
+            "price": 85,
+            "vatIncluded": true,
+            "url": "https://www.kieskeurig.nl/server/product/4521136-quantum-ultrium-8-12000gb-lto",
+            "note": "listed in stock"
+          },
+          {
+            "seller": "DectDirect.nl",
+            "sku": "MR-L8MQN-01 (Quantum)",
+            "price": 86.0,
+            "vatIncluded": true,
+            "url": "https://www.dectdirect.nl/nl/lto-quantum-lto8-ultrium-8-12-tb-30-tb.html",
+            "note": "in stock"
+          },
+          {
+            "seller": "Tapes.nl",
+            "sku": "Q2078A (HPE)",
+            "price": 86.25,
+            "vatIncluded": true,
+            "url": "https://tapes.nl/product/hpe-lto-ultrium-8-tape-12tb-30tb/",
+            "note": "ships in 1-3 days"
+          },
+          {
+            "seller": "Senetic.nl",
+            "sku": "Q2078A (HPE)",
+            "price": 87.64,
+            "vatIncluded": true,
+            "url": "https://www.senetic.nl/product/Q2078A",
+            "note": "in stock"
+          },
+          {
+            "seller": "Tapes.nl",
+            "sku": "01PL041 (IBM)",
+            "price": 87.75,
+            "vatIncluded": true,
+            "url": "https://tapes.nl/product/ibm-lto-ultrium-8-12tb-30tb/",
+            "note": "ships in 1-3 days"
+          },
+          {
+            "seller": "Proshop.nl (via Beslist)",
+            "sku": "Q2078A (HPE)",
+            "price": 89.36,
+            "vatIncluded": true,
+            "url": "https://www.beslist.nl/p/hpe-lto-ultrium-8-data-cartridge-12tb-30tb-capaciteit-betrouwbaar-hoge-prestaties/6/0190017219097/",
+            "note": ""
+          },
+          {
+            "seller": "bol.com marketplace (via Kieskeurig)",
+            "sku": "Q2078A (HPE)",
+            "price": 89.41,
+            "vatIncluded": true,
+            "url": "https://www.kieskeurig.nl/toner-en-inkjetcartridges/product/50220877-hp-lto-ultrium-8-tape-12tb-30tb-q2078a",
+            "note": "listed in stock"
+          },
+          {
+            "seller": "bol.com (via Beslist)",
+            "sku": "Q2078A (HPE)",
+            "price": 89.43,
+            "vatIncluded": true,
+            "url": "https://www.beslist.nl/p/hpe-lto-ultrium-8-data-cartridge-12tb-30tb-capaciteit-betrouwbaar-hoge-prestaties/6/0190017219097/",
+            "note": ""
+          },
+          {
+            "seller": "Amazon.nl marketplace: geniuzcom",
+            "sku": "MR-L8MQN-01 (Quantum)",
+            "price": 89.55,
+            "vatIncluded": true,
+            "url": "https://www.amazon.nl/dp/B077LK25K9",
+            "note": "no Amazon offer; cheapest of 5 marketplace offers, +17.02 shipping"
+          },
+          {
+            "seller": "DectDirect.nl",
+            "sku": "Q2078A (HPE)",
+            "price": 92.0,
+            "vatIncluded": true,
+            "url": "https://www.dectdirect.nl/nl/lto-hp-q2078a-lto8-30-tb-ultrium-8-tape-cartridge.html",
+            "note": "in stock"
+          },
+          {
+            "seller": "bol.com marketplace (via Kieskeurig)",
+            "sku": "01PL041 (IBM)",
+            "price": 92.05,
+            "vatIncluded": true,
+            "url": "https://www.kieskeurig.nl/server/product/12579852-ibm-lto-ultrium-8",
+            "note": "listed in stock"
+          },
+          {
+            "seller": "Bechtle NL",
+            "sku": "MR-L8MQN-01 (Quantum)",
+            "price": 93.16,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/nl/shop/quantum-lto-8-ultrium-tape--4220848--p",
+            "note": "in stock"
+          },
+          {
+            "seller": "Bechtle BE",
+            "sku": "Q2078A (HPE)",
+            "price": 95.58,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/be-nl/shop/hpe-lto-8-ultrium-tape--4220530--p",
+            "note": "in stock"
+          },
+          {
+            "seller": "Galaxus.nl (via Beslist)",
+            "sku": "Q2078A (HPE)",
+            "price": 98.58,
+            "vatIncluded": true,
+            "url": "https://www.beslist.nl/products/r/lto-ultrium-10/",
+            "note": ""
+          },
+          {
+            "seller": "Bechtle BE",
+            "sku": "MR-L8MQN-01 (Quantum)",
+            "price": 99.21,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/be-nl/shop/quantum-lto-8-ultrium-tape--4220848--p",
+            "note": "in stock"
+          },
+          {
+            "seller": "Conrad.be (via Kieskeurig.be)",
+            "sku": "Q2078A (HPE)",
+            "price": 99.94,
+            "vatIncluded": true,
+            "url": "https://www.kieskeurig.be/toner-en-inkjetcartridges/product/50220877-hp-lto-ultrium-8-tape-12tb-30tb-q2078a",
+            "note": "listed in stock"
+          },
+          {
+            "seller": "Conrad.nl (via Kieskeurig)",
+            "sku": "Q2078A (HPE)",
+            "price": 99.94,
+            "vatIncluded": true,
+            "url": "https://www.kieskeurig.nl/toner-en-inkjetcartridges/product/50220877-hp-lto-ultrium-8-tape-12tb-30tb-q2078a",
+            "note": "listed in stock"
+          },
+          {
+            "seller": "Fnac.be (via Kieskeurig.be)",
+            "sku": "01PL041 (IBM)",
+            "price": 102.62,
+            "vatIncluded": true,
+            "url": "https://www.kieskeurig.be/server/product/12579852-ibm-lto-ultrium-8",
+            "note": "listed in stock"
+          },
+          {
+            "seller": "Bechtle NL",
+            "sku": "Q2078A (HPE)",
+            "price": 102.84,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/nl/shop/hpe-lto-8-ultrium-tape--4220530--p",
+            "note": "in stock"
+          },
+          {
+            "seller": "Fnac.be (via Kieskeurig.be)",
+            "sku": "16551221 (Fujifilm)",
+            "price": 150.2,
+            "vatIncluded": true,
+            "url": "https://www.kieskeurig.be/tapestations/product/52199561-fujifilm-data-cartridge-lto-ultrium-8",
+            "note": "listed in stock"
+          },
+          {
+            "seller": "Amazon.nl marketplace: Electronic_System",
+            "sku": "LTO FB UL-8 12.0T J (Fujifilm)",
+            "price": 153.81,
+            "vatIncluded": true,
+            "url": "https://www.amazon.nl/dp/B07X93Z23X",
+            "note": "only offer, +25.72 shipping"
+          },
+          {
+            "seller": "Aces Direct (acesdirect.nl)",
+            "sku": "16551221 (Fujifilm)",
+            "price": 135.0,
+            "vatIncluded": false,
+            "url": "https://www.acesdirect.nl/product/13445886/fujifilm_lto8_without_label_12-30tb_960m/16551221/",
+            "note": "backorder"
+          },
+          {
+            "seller": "Aces Direct (acesdirect.nl)",
+            "sku": "Q2078A (HPE)",
+            "price": 149.0,
+            "vatIncluded": false,
+            "url": "https://www.acesdirect.nl/product/13725728/hp_lto-8_ultrium_30tb_rw_data_cartridge_lt/Q2078A/",
+            "note": "in stock"
+          },
+          {
+            "seller": "Senetic.nl",
+            "sku": "440-BBIU (Dell)",
+            "price": 186.11,
+            "vatIncluded": true,
+            "url": "https://www.senetic.nl/product/440-BBIU",
+            "note": "out of stock, enquiry only"
+          },
+          {
+            "seller": "Aces Direct (acesdirect.nl)",
+            "sku": "MR-L8MQN-01 (Quantum)",
+            "price": 165.0,
+            "vatIncluded": false,
+            "url": "https://www.acesdirect.nl/product/12062451/quantum_lto_ultrium_8_media_cartridge/MR-L8MQN-01/",
+            "note": "backorder"
+          },
+          {
+            "seller": "Senetic.nl",
+            "sku": "440-BBIQ (Dell)",
+            "price": 680.46,
+            "vatIncluded": true,
+            "url": "https://www.senetic.nl/product/440-BBIQ",
+            "note": "5-pack, 136.09 per unit, out of stock, enquiry only"
+          },
+          {
+            "seller": "Tapes.nl",
+            "sku": "16551221-1 (Fujifilm)",
+            "price": 817.5,
+            "vatIncluded": true,
+            "url": "https://tapes.nl/product/fuji-lto-ultrium-8-10-pack-12tb-30tb/",
+            "note": "10-pack, 81.75 per unit, ships in 1-3 days"
+          },
+          {
+            "seller": "Yorcom.nl",
+            "sku": "Q2078AN (HPE)",
+            "price": 1249.0,
+            "vatIncluded": true,
+            "url": "https://www.yorcom.nl/artikel/hp-lto-8-ultrium-30tb-rw-20-pack/STORHPQ2078/",
+            "note": "20-pack, 62.45 per unit, in stock"
+          },
+          {
+            "seller": "Bechtle NL",
+            "sku": "MR-L8MQN-20 (Quantum)",
+            "price": 1545.17,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/nl/shop/quantum-lto-8-ultrium-tape-library-pack--4222266--p",
+            "note": "20-pack, 77.26 per unit, limited stock"
+          },
+          {
+            "seller": "DectDirect.nl",
+            "sku": "Q2078AN (HPE)",
+            "price": 1704.0,
+            "vatIncluded": true,
+            "url": "https://www.dectdirect.nl/nl/data-cart-lto-8-ultrium-30tb-rw.html",
+            "note": "20-pack, 85.20 per unit, in stock"
+          },
+          {
+            "seller": "Senetic.nl",
+            "sku": "Q2078AH (HPE)",
+            "price": 1751.33,
+            "vatIncluded": true,
+            "url": "https://www.senetic.nl/product/Q2078AH",
+            "note": "20-pack, 87.57 per unit, in stock"
+          },
+          {
+            "seller": "Senetic.nl",
+            "sku": "Q2078AN (HPE)",
+            "price": 1751.34,
+            "vatIncluded": true,
+            "url": "https://www.senetic.nl/product/Q2078AN",
+            "note": "20-pack, 87.57 per unit, in stock"
+          },
+          {
+            "seller": "Bechtle BE",
+            "sku": "Q2078AH (HPE)",
+            "price": 1793.22,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/be-nl/shop/hpe-lto-8-ultrium-tape-ecopack--4220571--p",
+            "note": "20-pack, 89.66 per unit, backorder"
+          },
+          {
+            "seller": "Bechtle NL",
+            "sku": "Q2078AH (HPE)",
+            "price": 1981.98,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/nl/shop/hpe-lto-8-ultrium-tape-ecopack--4220571--p",
+            "note": "20-pack, 99.10 per unit, in stock"
+          },
+          {
+            "seller": "Bechtle BE",
+            "sku": "MR-L8MQN-20 (Quantum)",
+            "price": 2130.81,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/be-nl/shop/quantum-lto-8-ultrium-tape-library-pack--4222266--p",
+            "note": "20-pack, 106.54 per unit, limited stock"
+          },
+          {
+            "seller": "Aces Direct (acesdirect.nl)",
+            "sku": "Q2078AN (HPE)",
+            "price": 2859.0,
+            "vatIncluded": false,
+            "url": "https://www.acesdirect.nl/product/18118734/hpe_non_custom_labeled_library_pack_-_tijd/Q2078AN/",
+            "note": "20-pack, 142.95 per unit, backorder"
+          },
+          {
+            "seller": "Aces Direct (acesdirect.nl)",
+            "sku": "Q2078AH (HPE)",
+            "price": 2959.0,
+            "vatIncluded": false,
+            "url": "https://www.acesdirect.nl/product/18703976/hp_q2078ah_dc_ultrium_8/Q2078AH/",
+            "note": "20-pack, 147.95 per unit, in stock"
+          }
+        ]
+      },
+      "worm": {
+        "datapoints": [
+          {
+            "seller": "Bechtle NL",
+            "sku": "01PL042 (IBM)",
+            "price": 111.31,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/nl/shop/ibm-lto-8-ultrium-tape-worm--4232660--p",
+            "note": "backorder"
+          },
+          {
+            "seller": "DectDirect.nl",
+            "sku": "Q2078W (HPE)",
+            "price": 125.0,
+            "vatIncluded": true,
+            "url": "https://www.dectdirect.nl/nl/data-cart-lto-8-ultrium-30tb-worm.html",
+            "note": "in stock"
+          },
+          {
+            "seller": "Galaxus.nl (via Beslist)",
+            "sku": "Fujifilm LTO-8 WORM (no PN shown)",
+            "price": 129.0,
+            "vatIncluded": true,
+            "url": "https://www.beslist.nl/products/r/lto-worm/",
+            "note": ""
+          },
+          {
+            "seller": "Galaxus.nl (via Beslist)",
+            "sku": "Quantum LTO-8 WORM (no PN shown)",
+            "price": 129.0,
+            "vatIncluded": true,
+            "url": "https://www.beslist.nl/products/r/lto-ultrium-10/",
+            "note": ""
+          },
+          {
+            "seller": "Galaxus.nl (via Beslist)",
+            "sku": "IBM LTO-8 WORM (no PN shown)",
+            "price": 129.0,
+            "vatIncluded": true,
+            "url": "https://www.beslist.nl/p/ibm-lto-8-worm-datacartridge-12-tb-30-tb-write-once-read-many/6/0883436693424/",
+            "note": ""
+          },
+          {
+            "seller": "Bechtle BE",
+            "sku": "Q2078W (HPE)",
+            "price": 135.51,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/be-nl/shop/hpe-lto-8-ultrium-tape-worm--4220598--p",
+            "note": "limited stock"
+          },
+          {
+            "seller": "Bechtle NL",
+            "sku": "Q2078W (HPE)",
+            "price": 136.72,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/nl/shop/hpe-lto-8-ultrium-tape-worm--4220598--p",
+            "note": "in stock"
+          },
+          {
+            "seller": "Galaxus.nl (via Beslist)",
+            "sku": "Quantum LTO-8 WORM (no PN shown)",
+            "price": 147.48,
+            "vatIncluded": true,
+            "url": "https://www.beslist.nl/products/r/lto-worm/",
+            "note": ""
+          },
+          {
+            "seller": "Bechtle NL",
+            "sku": "MR-L8MQN-02 (Quantum)",
+            "price": 153.66,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/nl/shop/quantum-lto-8-ultrium-tape-worm--4222268--p",
+            "note": "in stock"
+          },
+          {
+            "seller": "Amazon.nl marketplace: Azerty NL",
+            "sku": "Q2078W (HPE)",
+            "price": 161.48,
+            "vatIncluded": true,
+            "url": "https://www.amazon.nl/dp/B078KGVM84",
+            "note": "cheapest of 2 offers, delivery 8-9 Dec"
+          },
+          {
+            "seller": "Bechtle BE",
+            "sku": "MR-L8MQN-02 (Quantum)",
+            "price": 162.13,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/be-nl/shop/quantum-lto-8-ultrium-tape-worm--4222268--p",
+            "note": "in stock"
+          },
+          {
+            "seller": "Amazon.nl marketplace: A&O-Projekt-GmbH",
+            "sku": "MR-L8MQN-02 (Quantum)",
+            "price": 206.0,
+            "vatIncluded": true,
+            "url": "https://www.amazon.nl/dp/B077LS2Z2C",
+            "note": "limited stock (1 left)"
+          },
+          {
+            "seller": "Aces Direct (acesdirect.nl)",
+            "sku": "Q2078W (HPE)",
+            "price": 215.0,
+            "vatIncluded": false,
+            "url": "https://www.acesdirect.nl/product/12081923/hpe_data_cartlto-8_ultrium_30tb_worm/Q2078W/",
+            "note": "backorder"
+          }
+        ]
+      },
+      "driveInternal": {
+        "datapoints": [
+          {
+            "seller": "Bechtle NL",
+            "sku": "TC-L82AN-EY (Quantum)",
+            "price": 4550.81,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/nl/shop/quantum-lto-8-hh-sas-internal-drive--4214235--p",
+            "note": "backorder"
+          },
+          {
+            "seller": "Amazon.nl marketplace (via Beslist)",
+            "sku": "BC022A (HPE)",
+            "price": 6474.0,
+            "vatIncluded": true,
+            "url": "https://www.beslist.nl/p/hpe-storeever-lto-8-ultrium-30750-interne-tape-drive-back-up-oplossingen/6/0190017217734/",
+            "note": ""
+          },
+          {
+            "seller": "Amazon.nl marketplace: AIMTECH",
+            "sku": "TC-L82AN-BR (Quantum)",
+            "price": 7431.6,
+            "vatIncluded": true,
+            "url": "https://www.amazon.nl/dp/B078BDBYKS",
+            "note": "limited stock (2 left), +145.81 shipping"
+          },
+          {
+            "seller": "Galaxus.nl (via Beslist)",
+            "sku": "TC-L82AN-BR (Quantum)",
+            "price": 7639.0,
+            "vatIncluded": true,
+            "url": "https://www.beslist.nl/p/quantum-lto-8-tape-drive-30000-gb-betrouwbare-gegevensbescherming/6/0768268044647/",
+            "note": ""
+          },
+          {
+            "seller": "Bechtle BE",
+            "sku": "TC-L82AN-BR (Quantum)",
+            "price": 7871.05,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/be-nl/shop/quantum-lto-8-hh-sas-internal-drive--4213704--p",
+            "note": "limited stock"
+          },
+          {
+            "seller": "Bechtle BE",
+            "sku": "TC-L82AN-EY (Quantum)",
+            "price": 8213.48,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/be-nl/shop/quantum-lto-8-hh-sas-internal-drive--4214235--p",
+            "note": "backorder"
+          },
+          {
+            "seller": "Bechtle NL",
+            "sku": "TC-L82AN-BR (Quantum)",
+            "price": 8370.78,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/nl/shop/quantum-lto-8-hh-sas-internal-drive--4213704--p",
+            "note": "backorder"
+          },
+          {
+            "seller": "Galaxus.nl (via Beslist)",
+            "sku": "BC022A (HPE)",
+            "price": 8592.51,
+            "vatIncluded": true,
+            "url": "https://www.beslist.nl/p/hpe-storeever-lto-8-ultrium-30750-interne-tape-drive-back-up-oplossingen/6/0190017217734/",
+            "note": ""
+          },
+          {
+            "seller": "Bechtle NL",
+            "sku": "BC022A (HPE)",
+            "price": 9327.89,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/nl/shop/hpe-storeever-30750-lto-8-tape-drive--4237976--p",
+            "note": "backorder"
+          },
+          {
+            "seller": "Bechtle BE",
+            "sku": "BC022A (HPE)",
+            "price": 9498.5,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/be-nl/shop/hpe-storeever-30750-lto-8-tape-drive--4237976--p",
+            "note": "backorder"
+          },
+          {
+            "seller": "Bechtle NL",
+            "sku": "TC-L82AN-FZ (Quantum)",
+            "price": 9663.06,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/nl/shop/quantum-lto-8-hh-sas-int-drive-plus-hba--4951982--p",
+            "note": "backorder, includes SAS HBA"
+          },
+          {
+            "seller": "Kaufland.nl marketplace (via Beslist)",
+            "sku": "BC022A (HPE)",
+            "price": 10137.9,
+            "vatIncluded": true,
+            "url": "https://www.beslist.nl/p/hpe-storeever-lto-8-ultrium-30750-interne-tape-drive-back-up-oplossingen/6/0190017217734/",
+            "note": ""
+          },
+          {
+            "seller": "HPE Store NL",
+            "sku": "BC022A (HPE)",
+            "price": 8679.53,
+            "vatIncluded": false,
+            "url": "https://buy.hpe.com/nl/en/storage/tape-storage/tape-drives-ultrium/hpe-storage-lto-ultrium-tape-drives/p/4150338",
+            "note": "indicative price excl. VAT, reseller sets final price, in stock"
+          },
+          {
+            "seller": "Bechtle BE",
+            "sku": "TC-L82AN-FZ (Quantum)",
+            "price": 10648.0,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/be-nl/shop/quantum-lto-8-hh-sas-int-drive-plus-hba--4951982--p",
+            "note": "backorder, includes SAS HBA"
+          },
+          {
+            "seller": "Senetic.nl",
+            "sku": "BC022A (HPE)",
+            "price": 10961.39,
+            "vatIncluded": true,
+            "url": "https://www.senetic.nl/product/BC022A",
+            "note": "out of stock, enquiry only"
+          },
+          {
+            "seller": "Vikingdirect.nl (via Beslist)",
+            "sku": "TC-L82AN-BR (Quantum)",
+            "price": 11197.34,
+            "vatIncluded": true,
+            "url": "https://www.beslist.nl/p/quantum-lto-8-tape-drive-30000-gb-betrouwbare-gegevensbescherming/6/0768268044647/",
+            "note": ""
+          },
+          {
+            "seller": "Senetic.nl",
+            "sku": "BC024A (HPE)",
+            "price": 16669.09,
+            "vatIncluded": true,
+            "url": "https://www.senetic.nl/product/BC024A",
+            "note": "out of stock, enquiry only"
+          }
+        ]
+      },
+      "driveExternal": {
+        "datapoints": [
+          {
+            "seller": "Bechtle NL",
+            "sku": "TC-L82BN-FZ (Quantum)",
+            "price": 5526.07,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/nl/shop/quantum-lto-8-hh-sas-ext-drive-plus-hba--4951984--p",
+            "note": "backorder, includes SAS HBA"
+          },
+          {
+            "seller": "Bechtle NL",
+            "sku": "TC-L82BN-AR (Quantum)",
+            "price": 8062.23,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/nl/shop/quantum-lto-8-hh-sas-external-drive--4214290--p",
+            "note": "backorder"
+          },
+          {
+            "seller": "Bechtle BE",
+            "sku": "TC-L82BN-AR (Quantum)",
+            "price": 8062.23,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/be-nl/shop/quantum-lto-8-hh-sas-external-drive--4214290--p",
+            "note": "limited stock"
+          },
+          {
+            "seller": "Galaxus.nl (via Beslist)",
+            "sku": "TC-L82BN-AR (Quantum)",
+            "price": 8131.38,
+            "vatIncluded": true,
+            "url": "https://www.beslist.nl/p/quantum-lto-8-td-halve-hoogte-tafelblad-back-up-oplossingen/6/0768268044593/",
+            "note": ""
+          },
+          {
+            "seller": "Tapes.nl",
+            "sku": "SYSAS-DS1L8HH1-BR (Symply)",
+            "price": 8831.79,
+            "vatIncluded": true,
+            "url": "https://tapes.nl/product/symplylto-desktop-sas-hh-lto-8/",
+            "note": "ships in 3-5 days"
+          },
+          {
+            "seller": "Tapes.nl",
+            "sku": "SYSAS-DS2L8H2B-CR (Symply)",
+            "price": 9194.79,
+            "vatIncluded": true,
+            "url": "https://tapes.nl/product/symplylto-xth-desktop-sas-hh-lto-8/",
+            "note": "ships in 3-5 days"
+          },
+          {
+            "seller": "Galaxus.nl (via Beslist)",
+            "sku": "HPE LTO-8 30750 external (no PN shown)",
+            "price": 9339.49,
+            "vatIncluded": true,
+            "url": "https://www.beslist.nl/products/r/lto-ultrium-10/",
+            "note": "Swiss English-localised SKU"
+          },
+          {
+            "seller": "Bechtle NL",
+            "sku": "6160S8E (IBM TS2280, listed as Lenovo)",
+            "price": 9372.66,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/nl/shop/lenovo-ts2280-tape-drive-lto-8--4285685--p",
+            "note": "backorder"
+          },
+          {
+            "seller": "Bechtle BE",
+            "sku": "6160S8E (IBM TS2280, listed as Lenovo)",
+            "price": 9393.23,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/be-nl/shop/lenovo-ts2280-tape-drive-lto-8--4285685--p",
+            "note": "backorder"
+          },
+          {
+            "seller": "Bechtle NL",
+            "sku": "P84141-B25 (HPE)",
+            "price": 9819.15,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/nl/shop/hpe-lto-8-ultrium-external-tape-drive--4947218--p",
+            "note": "backorder"
+          },
+          {
+            "seller": "Bechtle BE",
+            "sku": "P84141-B25 (HPE)",
+            "price": 10301.94,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/be-nl/shop/hpe-lto-8-ultrium-external-tape-drive--4947218--p",
+            "note": "backorder"
+          },
+          {
+            "seller": "Kaufland.nl marketplace (via Beslist)",
+            "sku": "TC-L82BN-AR (Quantum)",
+            "price": 10312.0,
+            "vatIncluded": true,
+            "url": "https://www.beslist.nl/p/quantum-lto-8-td-halve-hoogte-tafelblad-back-up-oplossingen/6/0768268044593/",
+            "note": ""
+          },
+          {
+            "seller": "Tapes.nl",
+            "sku": "SYPRO-DT3L8H1B-A0 (Symply)",
+            "price": 10404.79,
+            "vatIncluded": true,
+            "url": "https://tapes.nl/product/symplypro-lto-desktop-thunderbolt-3-sas-hh-lto-8/",
+            "note": "ships in 3-5 days, Thunderbolt 3 and SAS"
+          },
+          {
+            "seller": "Galaxus.nl (via Beslist)",
+            "sku": "HPE StoreEver LTO-8 30750 external (no PN shown)",
+            "price": 10614.38,
+            "vatIncluded": true,
+            "url": "https://www.beslist.nl/products/r/lto-ultrium-10/",
+            "note": ""
+          },
+          {
+            "seller": "Tapes.nl",
+            "sku": "SYPRO-DT3L8H2B-A0 (Symply)",
+            "price": 10888.79,
+            "vatIncluded": true,
+            "url": "https://tapes.nl/product/symplypro-lto-xth-desktop-thunderbolt-3-sas-hh-lto-8/",
+            "note": "ships in 3-5 days, Thunderbolt 3 and SAS"
+          },
+          {
+            "seller": "HPE Store NL",
+            "sku": "BC023A (HPE)",
+            "price": 9147.86,
+            "vatIncluded": false,
+            "url": "https://buy.hpe.com/nl/en/storage/tape-storage/tape-drives-ultrium/hpe-storage-lto-ultrium-tape-drives/p/4150338",
+            "note": "indicative price excl. VAT, reseller sets final price, in stock"
+          },
+          {
+            "seller": "Senetic.nl",
+            "sku": "BC023A (HPE)",
+            "price": 12273.38,
+            "vatIncluded": true,
+            "url": "https://www.senetic.nl/product/BC023A",
+            "note": "in stock"
+          }
+        ]
+      }
+    },
+    "LTO-9": {
+      "nativeTB": 18,
+      "cartridge": {
+        "datapoints": [
+          {
+            "seller": "123inkt.nl",
+            "sku": "16659047 (Fujifilm)",
+            "price": 99.5,
+            "vatIncluded": true,
+            "url": "https://www.123inkt.nl/FujiFilm-LTO9-Ultrium-Data-Cartridge-16551221C-16659047-i112154.html",
+            "note": ""
+          },
+          {
+            "seller": "Alternate.be",
+            "sku": "MR-L9MQN-01 (Quantum)",
+            "price": 99.9,
+            "vatIncluded": true,
+            "url": "https://www.alternate.be/Quantum/LTO9-Medium-45-TB-tape/html/product/1794073",
+            "note": "in stock"
+          },
+          {
+            "seller": "Alternate.nl",
+            "sku": "MR-L9MQN-01 (Quantum)",
+            "price": 99.9,
+            "vatIncluded": true,
+            "url": "https://www.alternate.nl/Quantum/LTO9-Medium-45-TB-tape/html/product/1794073",
+            "note": "in stock"
+          },
+          {
+            "seller": "DectDirect.nl",
+            "sku": "MR-L9MQN-01 (Quantum)",
+            "price": 101.0,
+            "vatIncluded": true,
+            "url": "https://www.dectdirect.nl/nl/lto9-mr-l9mqn-01-18tb-45tb-ultrium-lto-tape.html",
+            "note": "in stock"
+          },
+          {
+            "seller": "bol.com (via Beslist)",
+            "sku": "HPE LTO-9 cartridge (no PN shown)",
+            "price": 101.0,
+            "vatIncluded": true,
+            "url": "https://www.beslist.nl/p/hp-lto-ultrium-9-tape-18tb-45tb-verwisselbare-media/6/0190017480527/",
+            "note": ""
+          },
+          {
+            "seller": "Alternate.be",
+            "sku": "Q2079A (HPE)",
+            "price": 103.9,
+            "vatIncluded": true,
+            "url": "https://www.alternate.be/Hewlett-Packard-Enterprise/LTO9-Medium-45-TB-tape/html/product/1507720",
+            "note": "in stock"
+          },
+          {
+            "seller": "Galaxus.nl (via Beslist)",
+            "sku": "HPE LTO-9 cartridge (no PN shown)",
+            "price": 104.03,
+            "vatIncluded": true,
+            "url": "https://www.beslist.nl/products/r/lto-9/",
+            "note": ""
+          },
+          {
+            "seller": "DigiNet (shop.diginet.pro)",
+            "sku": "16659047 (Fujifilm)",
+            "price": 104.18,
+            "vatIncluded": true,
+            "url": "https://shop.diginet.pro/en-us/editing/storage/tape-storage/fuifilm-lto-ultrium-9-data-cartridge-221384",
+            "note": "5% web discount, backorder"
+          },
+          {
+            "seller": "PrintAbout.nl (via Kieskeurig)",
+            "sku": "16659047 (Fujifilm)",
+            "price": 104.45,
+            "vatIncluded": true,
+            "url": "https://www.kieskeurig.nl/tapestations/product/52200201-fujifilm-data-cartridge-fujifilm-lto9-ultrium",
+            "note": "listed in stock"
+          },
+          {
+            "seller": "PrintAbout.be (via Kieskeurig.be)",
+            "sku": "16659047 (Fujifilm)",
+            "price": 104.45,
+            "vatIncluded": true,
+            "url": "https://www.kieskeurig.be/tapestations/product/52200201-fujifilm-data-cartridge-fujifilm-lto9-ultrium",
+            "note": "listed in stock"
+          },
+          {
+            "seller": "DigiNet (shop.diginet.pro)",
+            "sku": "MR-L9MQN-01 (Quantum)",
+            "price": 104.89,
+            "vatIncluded": true,
+            "url": "https://shop.diginet.pro/en-us/editing/storage/tape-storage/quantum-lto-9-ultrium-data-tape-cartridge-with-bar-221385",
+            "note": "5% web discount, backorder"
+          },
+          {
+            "seller": "DectDirect.nl",
+            "sku": "Q2079A (HPE)",
+            "price": 105.0,
+            "vatIncluded": true,
+            "url": "https://www.dectdirect.nl/nl/lto-hp-q2079a-lto9-18tb-45tb-ultrium-9-tape-cartri.html",
+            "note": "in stock"
+          },
+          {
+            "seller": "bol.com marketplace (via Kieskeurig)",
+            "sku": "MR-L9MQN-01 (Quantum)",
+            "price": 105.25,
+            "vatIncluded": true,
+            "url": "https://www.kieskeurig.nl/lege-media/product/52135386-quantum-mr-l9mqn-01-back-up-opslagmedium-lege-gegevenscartridge-18-tb-lto-126-cm",
+            "note": "listed in stock"
+          },
+          {
+            "seller": "Amazon.nl marketplace: geniuzcom",
+            "sku": "Q2079A (HPE)",
+            "price": 106.0,
+            "vatIncluded": true,
+            "url": "https://www.amazon.nl/dp/B09HQXKLPP",
+            "note": "no Amazon offer; cheapest of 7 marketplace offers, +17.02 shipping"
+          },
+          {
+            "seller": "DigiNet (shop.diginet.pro)",
+            "sku": "Q2079A (HPE)",
+            "price": 106.33,
+            "vatIncluded": true,
+            "url": "https://shop.diginet.pro/en-us/editing/storage/tape-storage/hpe-lto-9-ultrium-45tb-rw-data-cartridge-221386",
+            "note": "5% web discount, backorder"
+          },
+          {
+            "seller": "Bechtle NL",
+            "sku": "MR-L9MQN-01 (Quantum)",
+            "price": 106.47,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/nl/shop/quantum-lto-9-ultrium-tape--4606356--p",
+            "note": "in stock"
+          },
+          {
+            "seller": "DectDirect.nl",
+            "sku": "02XW568 (IBM)",
+            "price": 107.0,
+            "vatIncluded": true,
+            "url": "https://www.dectdirect.nl/nl/lto-ultrium-9-18tb-45tb.html",
+            "note": "in stock"
+          },
+          {
+            "seller": "bol.com marketplace (via Kieskeurig)",
+            "sku": "16659047 (Fujifilm)",
+            "price": 107.25,
+            "vatIncluded": true,
+            "url": "https://www.kieskeurig.nl/tapestations/product/52200201-fujifilm-data-cartridge-fujifilm-lto9-ultrium",
+            "note": "listed in stock"
+          },
+          {
+            "seller": "Tapes.nl",
+            "sku": "16659047 (Fujifilm)",
+            "price": 107.5,
+            "vatIncluded": true,
+            "url": "https://tapes.nl/product/fuji-lto-ultrium-9-18tb-45tb/",
+            "note": "ships in 1-3 days"
+          },
+          {
+            "seller": "Alternate.be",
+            "sku": "02XW568 (IBM)",
+            "price": 107.9,
+            "vatIncluded": true,
+            "url": "https://www.alternate.be/IBM/LTO9-Medium-45-TB-tape/html/product/1794064",
+            "note": "in stock"
+          },
+          {
+            "seller": "Tapes.nl",
+            "sku": "MR-L9MQN-01 (Quantum)",
+            "price": 109.0,
+            "vatIncluded": true,
+            "url": "https://tapes.nl/product/quantum-lto-ultrium-9-18tb-45tb/",
+            "note": "ships in 1-3 days"
+          },
+          {
+            "seller": "Senetic.nl",
+            "sku": "Q2079A (HPE)",
+            "price": 109.15,
+            "vatIncluded": true,
+            "url": "https://www.senetic.nl/product/Q2079A",
+            "note": "in stock"
+          },
+          {
+            "seller": "Galaxus.nl (via Beslist)",
+            "sku": "16659047 (Fujifilm)",
+            "price": 110.72,
+            "vatIncluded": true,
+            "url": "https://www.beslist.nl/p/fujifilm-lto9-ultrium-data-cartridge/6/4547410441239/",
+            "note": ""
+          },
+          {
+            "seller": "Bechtle BE",
+            "sku": "MR-L9MQN-01 (Quantum)",
+            "price": 111.31,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/be-nl/shop/quantum-lto-9-ultrium-tape--4606356--p",
+            "note": "in stock"
+          },
+          {
+            "seller": "Tapes.nl",
+            "sku": "Q2079A (HPE)",
+            "price": 112.0,
+            "vatIncluded": true,
+            "url": "https://tapes.nl/product/hpe-lto-ultrium-9-tape-18tb-45tb/",
+            "note": "ships in 1-3 days"
+          },
+          {
+            "seller": "Bechtle NL",
+            "sku": "Q2079A (HPE)",
+            "price": 113.73,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/nl/shop/hpe-lto-9-ultrium-tape--4587600--p",
+            "note": "in stock"
+          },
+          {
+            "seller": "DigiNet (shop.diginet.pro)",
+            "sku": "02XW568 (IBM)",
+            "price": 114.67,
+            "vatIncluded": true,
+            "url": "https://shop.diginet.pro/en-us/editing/storage/tape-storage/ibm-lto-9-ultrium-data-cartridge-with-barium-ferri-221383",
+            "note": "5% web discount, backorder"
+          },
+          {
+            "seller": "Galaxus.nl (via Beslist)",
+            "sku": "MR-L9MQN-01 (Quantum)",
+            "price": 115.4,
+            "vatIncluded": true,
+            "url": "https://www.beslist.nl/p/quantum-lto-ultrium-9-data-cartridge-18tb-45tb/6/0768268045927/",
+            "note": ""
+          },
+          {
+            "seller": "Amazon.nl marketplace: SKYLINE MEDIA",
+            "sku": "02XW568 (IBM)",
+            "price": 115.9,
+            "vatIncluded": true,
+            "url": "https://www.amazon.nl/dp/B09HTNSCVK",
+            "note": "no Amazon offer; cheapest of 10 marketplace offers, +9.00 shipping"
+          },
+          {
+            "seller": "Bechtle BE",
+            "sku": "Q2079A (HPE)",
+            "price": 116.15,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/be-nl/shop/hpe-lto-9-ultrium-tape--4587600--p",
+            "note": "in stock"
+          },
+          {
+            "seller": "bol.com marketplace (via Kieskeurig)",
+            "sku": "02XW568 (IBM)",
+            "price": 117,
+            "vatIncluded": true,
+            "url": "https://www.kieskeurig.nl/server/product/52767429-ibm-lto-ultrium-9-18-tb-45-tb-ongelabeld-groen",
+            "note": "listed in stock"
+          },
+          {
+            "seller": "Bechtle NL",
+            "sku": "02XW568 (IBM)",
+            "price": 118.57,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/nl/shop/ibm-lto-9-ultrium-tape--4661956--p",
+            "note": "in stock"
+          },
+          {
+            "seller": "Tapes.nl",
+            "sku": "02XW568 (IBM)",
+            "price": 120.75,
+            "vatIncluded": true,
+            "url": "https://tapes.nl/product/ibm-lto-ultrium-9-18tb-45tb/",
+            "note": "ships in 1-3 days"
+          },
+          {
+            "seller": "Galaxus.nl (via Beslist)",
+            "sku": "02XW568 (IBM)",
+            "price": 125.08,
+            "vatIncluded": true,
+            "url": "https://www.beslist.nl/p/ibm-lto-ultrium-9-data-cartridge-18tb-45tb-02xw568/6/0883436699426/",
+            "note": ""
+          },
+          {
+            "seller": "Fnac.be (via Kieskeurig.be)",
+            "sku": "02XW568 (IBM)",
+            "price": 131.78,
+            "vatIncluded": true,
+            "url": "https://www.kieskeurig.be/server/product/52767429-ibm-lto-ultrium-9-18-tb-45-tb-ongelabeld-groen",
+            "note": "listed in stock"
+          },
+          {
+            "seller": "Aces Direct (acesdirect.nl)",
+            "sku": "Q2079A (HPE)",
+            "price": 179.0,
+            "vatIncluded": false,
+            "url": "https://www.acesdirect.nl/product/17540554/hpe_lto-9_ultrium_45tb_rw_data_cartridge/Q2079A/",
+            "note": "in stock"
+          },
+          {
+            "seller": "Dustin.be",
+            "sku": "440-BBJU (Dell)",
+            "price": 233.78,
+            "vatIncluded": true,
+            "url": "https://www.dustin.be/nl/tape-drives/dell/lto-9-art-440-bbju-num-182643178/",
+            "note": "in stock"
+          },
+          {
+            "seller": "Aces Direct (acesdirect.nl)",
+            "sku": "MR-L9MQN-01 (Quantum)",
+            "price": 215.0,
+            "vatIncluded": false,
+            "url": "https://www.acesdirect.nl/product/18799899/quantum_mr-l9mqn-01_dc_ultrium_9/MR-L9MQN-01/",
+            "note": "in stock"
+          },
+          {
+            "seller": "Aces Direct (acesdirect.nl)",
+            "sku": "02XW568 (IBM)",
+            "price": 259.0,
+            "vatIncluded": false,
+            "url": "https://www.acesdirect.nl/product/17609624/ibm_media_tape_lto-9/02XW568/",
+            "note": "in stock"
+          },
+          {
+            "seller": "Senetic.nl",
+            "sku": "440-BBJV (Dell)",
+            "price": 763.24,
+            "vatIncluded": true,
+            "url": "https://www.senetic.nl/product/440-BBJV",
+            "note": "5-pack, 152.65 per unit, in stock"
+          },
+          {
+            "seller": "Tapes.nl",
+            "sku": "16659047-1 (Fujifilm)",
+            "price": 1075.0,
+            "vatIncluded": true,
+            "url": "https://tapes.nl/product/fuji-lto-ultrium-9-10-pack-18tb-45tb/",
+            "note": "10-pack, 107.50 per unit, ships in 1-3 days"
+          },
+          {
+            "seller": "Tapes.nl",
+            "sku": "MR-L9MQN-01-1 (Quantum)",
+            "price": 1090.0,
+            "vatIncluded": true,
+            "url": "https://tapes.nl/product/quantum-lto-ultrium-9-10pack-18tb-45tb/",
+            "note": "10-pack, 109.00 per unit, ships in 1-3 days"
+          },
+          {
+            "seller": "Tapes.nl",
+            "sku": "Q2079A-1 (HPE)",
+            "price": 1120.0,
+            "vatIncluded": true,
+            "url": "https://tapes.nl/product/hpe-lto-ultrium-9-tape-10pack-18tb-45tb/",
+            "note": "10-pack, 112.00 per unit, ships in 1-3 days"
+          },
+          {
+            "seller": "Tapes.nl",
+            "sku": "02XW568-1 (IBM)",
+            "price": 1207.5,
+            "vatIncluded": true,
+            "url": "https://tapes.nl/product/ibm-lto-ultrium-9-10pack-18tb-45tb/",
+            "note": "10-pack, 120.75 per unit, ships in 1-3 days"
+          },
+          {
+            "seller": "Bechtle NL",
+            "sku": "Q2079AH (HPE)",
+            "price": 1934.79,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/nl/shop/hpe-lto-9-ultrium-tape-ecopack--4587013--p",
+            "note": "20-pack, 96.74 per unit, limited stock"
+          },
+          {
+            "seller": "Bechtle NL",
+            "sku": "MR-L9MQN-20 (Quantum)",
+            "price": 1974.72,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/nl/shop/quantum-lto-9-ultrium-tape-20-pack--4606396--p",
+            "note": "20-pack, 98.74 per unit, limited stock"
+          },
+          {
+            "seller": "Bechtle BE",
+            "sku": "Q2079AH (HPE)",
+            "price": 2129.6,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/be-nl/shop/hpe-lto-9-ultrium-tape-ecopack--4587013--p",
+            "note": "20-pack, 106.48 per unit, backorder"
+          },
+          {
+            "seller": "Galaxus.nl (via Beslist)",
+            "sku": "Q2079AH (HPE)",
+            "price": 2526.17,
+            "vatIncluded": true,
+            "url": "https://www.beslist.nl/p/hpe-lto-9-ultrium-datacartridge-18-tb-45-tb-compressed-q2079ah-20-stuks/6/0190017480572/",
+            "note": "20-pack, 126.31 per unit"
+          },
+          {
+            "seller": "Senetic.nl",
+            "sku": "Q2079AN (HPE)",
+            "price": 2561.52,
+            "vatIncluded": true,
+            "url": "https://www.senetic.nl/product/Q2079AN",
+            "note": "20-pack, 128.08 per unit, in stock"
+          },
+          {
+            "seller": "Vikingdirect.nl (via Beslist)",
+            "sku": "Q2079AN (HPE)",
+            "price": 2781.79,
+            "vatIncluded": true,
+            "url": "https://www.beslist.nl/products/r/lto-9/",
+            "note": "20-pack, 139.09 per unit"
+          },
+          {
+            "seller": "Amazon.nl marketplace: itstoreit",
+            "sku": "HPE LTO-9 20-pack (no PN shown)",
+            "price": 2917.99,
+            "vatIncluded": true,
+            "url": "https://www.amazon.nl/dp/B09H5B9XKQ",
+            "note": "20-pack, 145.90 per unit, ships in 5-6 days"
+          },
+          {
+            "seller": "Aces Direct (acesdirect.nl)",
+            "sku": "Q2079AN (HPE)",
+            "price": 3489.0,
+            "vatIncluded": false,
+            "url": "https://www.acesdirect.nl/product/17540562/hpe_lto-9_ultrium_45tb_rw_non_custom_pac/Q2079AN/",
+            "note": "20-pack, 174.45 per unit, in stock"
+          }
+        ]
+      },
+      "worm": {
+        "datapoints": [
+          {
+            "seller": "Galaxus.nl (via Beslist)",
+            "sku": "HPE LTO-9 WORM (no PN shown)",
+            "price": 159.0,
+            "vatIncluded": true,
+            "url": "https://www.beslist.nl/products/r/lto-worm/",
+            "note": ""
+          },
+          {
+            "seller": "Amazon.nl marketplace: geniuzcom",
+            "sku": "MR-L9MQN-02 (Quantum)",
+            "price": 163.19,
+            "vatIncluded": true,
+            "url": "https://www.amazon.nl/dp/B09HTLGP1V",
+            "note": "limited stock (1 left), +17.40 shipping"
+          },
+          {
+            "seller": "Dustin.nl (via Beslist)",
+            "sku": "HPE LTO-9 WORM (no PN shown)",
+            "price": 163.23,
+            "vatIncluded": true,
+            "url": "https://www.beslist.nl/products/r/lto-worm/",
+            "note": ""
+          },
+          {
+            "seller": "Bechtle NL",
+            "sku": "Q2079W (HPE)",
+            "price": 175.44,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/nl/shop/hpe-lto-9-ultrium-tape-worm--4587017--p",
+            "note": "limited stock"
+          },
+          {
+            "seller": "Bechtle BE",
+            "sku": "Q2079W (HPE)",
+            "price": 181.49,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/be-nl/shop/hpe-lto-9-ultrium-tape-worm--4587017--p",
+            "note": "limited stock"
+          },
+          {
+            "seller": "Galaxus.nl (via Beslist)",
+            "sku": "Quantum LTO-9 WORM (no PN shown)",
+            "price": 192.84,
+            "vatIncluded": true,
+            "url": "https://www.beslist.nl/products/r/lto-worm/",
+            "note": ""
+          },
+          {
+            "seller": "Bechtle NL",
+            "sku": "MR-L9MQN-02 (Quantum)",
+            "price": 198.43,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/nl/shop/quantum-lto-9-ultrium-worm-tape--4606405--p",
+            "note": "in stock"
+          },
+          {
+            "seller": "Amazon.nl marketplace: itstoreit",
+            "sku": "Q2079W (HPE)",
+            "price": 238.99,
+            "vatIncluded": true,
+            "url": "https://www.amazon.nl/dp/B09H58JXN5",
+            "note": "ships in 5-6 days"
+          },
+          {
+            "seller": "Aces Direct (acesdirect.nl)",
+            "sku": "Q2079W (HPE)",
+            "price": 255.0,
+            "vatIncluded": false,
+            "url": "https://www.acesdirect.nl/product/18703981/hp_q2079w_dc_ultrium_9/Q2079W/",
+            "note": "backorder"
+          },
+          {
+            "seller": "Bechtle BE",
+            "sku": "MR-L9MQN-02 (Quantum)",
+            "price": 333.95,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/be-nl/shop/quantum-lto-9-ultrium-worm-tape--4606405--p",
+            "note": "in stock"
+          }
+        ]
+      },
+      "driveInternal": {
+        "datapoints": [
+          {
+            "seller": "Bechtle NL",
+            "sku": "TC-L92AN-EY (Quantum)",
+            "price": 4912.6,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/nl/shop/quantum-lto-9-hh-sas-internal-drive--4606500--p",
+            "note": "backorder"
+          },
+          {
+            "seller": "Bechtle NL",
+            "sku": "TC-L92AN-FZ (Quantum)",
+            "price": 5567.21,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/nl/shop/quantum-lto-9-hh-sas-internal-drive--4606509--p",
+            "note": "backorder"
+          },
+          {
+            "seller": "Galaxus.nl (via Beslist)",
+            "sku": "TC-L92AN-BR (Quantum)",
+            "price": 10919.0,
+            "vatIncluded": true,
+            "url": "https://www.beslist.nl/p/quantum-lto9-bandstation-hh-int-bare-lto-18000-gb-patroon/6/0768268045712/",
+            "note": ""
+          },
+          {
+            "seller": "Bechtle NL",
+            "sku": "TC-L92AN-BR (Quantum)",
+            "price": 11562.76,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/nl/shop/quantum-lto-9-hh-sas-internal-drive--4606445--p",
+            "note": "backorder"
+          },
+          {
+            "seller": "Bechtle BE",
+            "sku": "TC-L92AN-BR (Quantum)",
+            "price": 11906.4,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/be-nl/shop/quantum-lto-9-hh-sas-internal-drive--4606445--p",
+            "note": "limited stock"
+          },
+          {
+            "seller": "Galaxus.nl (via Beslist)",
+            "sku": "HPE StoreEver LTO-9 45000 internal (no PN shown)",
+            "price": 12299.0,
+            "vatIncluded": true,
+            "url": "https://www.beslist.nl/products/r/lto-9/",
+            "note": ""
+          },
+          {
+            "seller": "Kaufland.nl marketplace (via Beslist)",
+            "sku": "TC-L92AN-BR (Quantum)",
+            "price": 13912.75,
+            "vatIncluded": true,
+            "url": "https://www.beslist.nl/p/quantum-lto9-bandstation-hh-int-bare-lto-18000-gb-patroon/6/0768268045712/",
+            "note": ""
+          },
+          {
+            "seller": "HPE Store NL",
+            "sku": "BC040A (HPE)",
+            "price": 13205.15,
+            "vatIncluded": false,
+            "url": "https://buy.hpe.com/nl/en/storage/tape-storage/tape-drives-ultrium/hpe-storage-lto-ultrium-tape-drives/p/4150338",
+            "note": "indicative price excl. VAT, reseller sets final price, in stock"
+          },
+          {
+            "seller": "Bechtle NL",
+            "sku": "BC040A (HPE)",
+            "price": 16955.73,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/nl/shop/hpe-storeever-45000-lto-9-tape-drive--4644476--p",
+            "note": "backorder"
+          },
+          {
+            "seller": "Bechtle BE",
+            "sku": "BC040A (HPE)",
+            "price": 17260.65,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/be-nl/shop/hpe-storeever-45000-lto-9-tape-drive--4644476--p",
+            "note": "backorder"
+          },
+          {
+            "seller": "Senetic.nl",
+            "sku": "BC040A (HPE)",
+            "price": 27989.59,
+            "vatIncluded": true,
+            "url": "https://www.senetic.nl/product/BC040A",
+            "note": "out of stock, enquiry only"
+          }
+        ]
+      },
+      "driveExternal": {
+        "datapoints": [
+          {
+            "seller": "Bechtle NL",
+            "sku": "TC-L92BN-FZ (Quantum)",
+            "price": 6322.25,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/nl/shop/quantum-lto-9-hh-sas-external-drive--4903637--p",
+            "note": "backorder"
+          },
+          {
+            "seller": "Senetic.nl",
+            "sku": "BC042A (HPE)",
+            "price": 6580.34,
+            "vatIncluded": true,
+            "url": "https://www.senetic.nl/product/BC042A",
+            "note": "out of stock, enquiry only"
+          },
+          {
+            "seller": "Bechtle NL",
+            "sku": "TC-L92BN-AR (Quantum)",
+            "price": 11914.87,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/nl/shop/quantum-lto-9-hh-sas-external-drive--4610492--p",
+            "note": "backorder"
+          },
+          {
+            "seller": "Amazon.nl marketplace: geniuzcom",
+            "sku": "TC-L92BN-AR (Quantum)",
+            "price": 13036.85,
+            "vatIncluded": true,
+            "url": "https://www.amazon.nl/dp/B0BNH8FRR8",
+            "note": "limited stock (1 left), includes 1 LTO-9 cartridge, +17.40 shipping"
+          },
+          {
+            "seller": "Tapes.nl",
+            "sku": "SYSAS-DS2L9H1B-CR (Symply)",
+            "price": 13187.79,
+            "vatIncluded": true,
+            "url": "https://tapes.nl/product/symplylto-desktop-sas-hh-lto-9/",
+            "note": "ships in 3-5 days"
+          },
+          {
+            "seller": "Tapes.nl",
+            "sku": "SYSAS-DS2L9H2B-CR (Symply)",
+            "price": 13671.79,
+            "vatIncluded": true,
+            "url": "https://tapes.nl/product/symplylto-xth-desktop-sas-hh-lto-9/",
+            "note": "ships in 3-5 days"
+          },
+          {
+            "seller": "Bechtle BE",
+            "sku": "P84142-B25 (HPE)",
+            "price": 13691.15,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/be-nl/shop/hpe-lto-9-ultrium-external-tape-drive--4947224--p",
+            "note": "limited stock, includes 5 LTO-9 cartridges"
+          },
+          {
+            "seller": "Bechtle NL",
+            "sku": "P84142-B25 (HPE)",
+            "price": 14234.44,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/nl/shop/hpe-lto-9-ultrium-external-tape-drive--4947224--p",
+            "note": "limited stock, includes 5 LTO-9 cartridges"
+          },
+          {
+            "seller": "Tapes.nl",
+            "sku": "SYPRO-DT3L9H1B-A0 (Symply)",
+            "price": 14881.79,
+            "vatIncluded": true,
+            "url": "https://tapes.nl/product/symplypro-lto-desktop-thunderbolt-3-sas-hh-lto-9/",
+            "note": "ships in 3-5 days, Thunderbolt 3 and SAS"
+          },
+          {
+            "seller": "Dustin.nl (via Beslist)",
+            "sku": "P84142-B25 (HPE)",
+            "price": 14942.9,
+            "vatIncluded": true,
+            "url": "https://www.beslist.nl/products/r/lto-worm/",
+            "note": "includes 5 LTO-9 cartridges"
+          },
+          {
+            "seller": "Galaxus.nl (via Beslist)",
+            "sku": "HPE LTO-9 external + 5 cartridges (no PN shown)",
+            "price": 14993.0,
+            "vatIncluded": true,
+            "url": "https://www.beslist.nl/products/r/lto-tape-drive/",
+            "note": "includes 5 LTO-9 cartridges"
+          },
+          {
+            "seller": "Tapes.nl",
+            "sku": "SYPRO-DT3L9H2B-A0 (Symply)",
+            "price": 15244.79,
+            "vatIncluded": true,
+            "url": "https://tapes.nl/product/symplypro-lto-xth-desktop-thunderbolt-3-sas-hh-lto-9/",
+            "note": "ships in 3-5 days, Thunderbolt 3 and SAS"
+          },
+          {
+            "seller": "Dustin.be",
+            "sku": "P84142-B25 (HPE)",
+            "price": 15283.93,
+            "vatIncluded": true,
+            "url": "https://www.dustin.be/nl/tape-drives/hpe/storage-lto-9-ultrium-external-tape-drive-5x-lto-9-45tb-data-cartridges-art-p84142-b25-num-181338198/",
+            "note": "in stock, includes 5 LTO-9 cartridges"
+          },
+          {
+            "seller": "Bechtle BE",
+            "sku": "TC-L92BN-AR (Quantum)",
+            "price": 16166.81,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/be-nl/shop/quantum-lto-9-hh-sas-external-drive--4610492--p",
+            "note": "limited stock"
+          },
+          {
+            "seller": "HPE Store NL",
+            "sku": "BC042A (HPE)",
+            "price": 13560.02,
+            "vatIncluded": false,
+            "url": "https://buy.hpe.com/nl/en/storage/tape-storage/tape-drives-ultrium/hpe-storeever-lto%e2%80%919-ultrium-45000-external-tape-drive/p/bc042a",
+            "note": "indicative price excl. VAT, reseller sets final price, in stock"
+          },
+          {
+            "seller": "Tapes.nl",
+            "sku": "SYSAS-DS2L9F1B-CR (Symply)",
+            "price": 17059.79,
+            "vatIncluded": true,
+            "url": "https://tapes.nl/product/symplylto-xtf-desktop-sas-fh-lto-9/",
+            "note": "ships in 3-5 days, full-height"
+          },
+          {
+            "seller": "Tapes.nl",
+            "sku": "SYPRO-DT3L9F1B-A0 (Symply)",
+            "price": 18753.79,
+            "vatIncluded": true,
+            "url": "https://tapes.nl/product/symplypro-lto-xtf-desktop-thunderbolt-3-sas-fh-lto-9/",
+            "note": "ships in 3-5 days, full-height, Thunderbolt 3 and SAS"
+          }
+        ]
+      }
+    },
+    "LTO-10": {
+      "nativeTB": 30,
+      "cartridge": {
+        "datapoints": [
+          {
+            "seller": "DigiNet (shop.diginet.pro)",
+            "sku": "03PL170 (IBM)",
+            "price": 293.12,
+            "vatIncluded": true,
+            "url": "https://shop.diginet.pro/en-us/editing/storage/tape-storage/ibm-lto-10-ultrium-data-cartridge-30tb-srfe-375571",
+            "note": "5% web discount, backorder"
+          },
+          {
+            "seller": "DectDirect.nl",
+            "sku": "Q2080A (HPE)",
+            "price": 294.0,
+            "vatIncluded": true,
+            "url": "https://www.dectdirect.nl/nl/lto-10-ultrium-75tb-rw-data-cartridge.html",
+            "note": "in stock"
+          },
+          {
+            "seller": "Amazon.nl marketplace (via Kieskeurig)",
+            "sku": "Q2080A (HPE)",
+            "price": 294.0,
+            "vatIncluded": true,
+            "url": "https://www.kieskeurig.nl/server/product/53348347-hpe-storage-lto-10-ultrium-75tb-rw-data-cartridge-30-tb-126-cm",
+            "note": "listed in stock"
+          },
+          {
+            "seller": "Galaxus.nl (via Beslist)",
+            "sku": "HPE LTO-10 30TB (no PN shown)",
+            "price": 299.0,
+            "vatIncluded": true,
+            "url": "https://www.beslist.nl/products/r/lto-10/",
+            "note": ""
+          },
+          {
+            "seller": "DigiNet (shop.diginet.pro)",
+            "sku": "Q2080A (HPE)",
+            "price": 303.18,
+            "vatIncluded": true,
+            "url": "https://shop.diginet.pro/en-us/editing/storage/tape-storage/hpe-lto-10-ultrium-75tb-rw-data-cartridge-375605",
+            "note": "5% web discount, backorder"
+          },
+          {
+            "seller": "bol.com (via Beslist)",
+            "sku": "03PL170 (IBM)",
+            "price": 307.0,
+            "vatIncluded": true,
+            "url": "https://www.beslist.nl/p/ibm-lto-ultrium-10-30tb-75tb-03pl170/6/0883436699594/",
+            "note": ""
+          },
+          {
+            "seller": "Tapes.nl",
+            "sku": "03PL170 (IBM)",
+            "price": 307.26,
+            "vatIncluded": true,
+            "url": "https://tapes.nl/product/ibm-lto-ultrium-10-30tb-75tb/",
+            "note": "ships in 1-3 days"
+          },
+          {
+            "seller": "Galaxus.nl (via Beslist)",
+            "sku": "03PL170 (IBM)",
+            "price": 308.18,
+            "vatIncluded": true,
+            "url": "https://www.beslist.nl/p/ibm-lto-ultrium-10-30tb-75tb-03pl170/6/0883436699594/",
+            "note": ""
+          },
+          {
+            "seller": "Galaxus.nl (via Beslist)",
+            "sku": "MR-L10MQN-01 (Quantum)",
+            "price": 309.0,
+            "vatIncluded": true,
+            "url": "https://www.beslist.nl/p/quantum-lto-10-ultrium-datacartridge-30-tb-native-75-tb-compressed-zwart/6/0768268047099/",
+            "note": ""
+          },
+          {
+            "seller": "DigiNet (shop.diginet.pro)",
+            "sku": "MR-L10MQN-01 (Quantum)",
+            "price": 314.68,
+            "vatIncluded": true,
+            "url": "https://shop.diginet.pro/en-us/editing/storage/tape-storage/quantum-lto-10-ultrium-data-tape-cartridge-30tb-na-375602",
+            "note": "5% web discount, backorder"
+          },
+          {
+            "seller": "bol.com marketplace (via Kieskeurig)",
+            "sku": "Q2080A (HPE)",
+            "price": 314.93,
+            "vatIncluded": true,
+            "url": "https://www.kieskeurig.nl/server/product/53348347-hpe-storage-lto-10-ultrium-75tb-rw-data-cartridge-30-tb-126-cm",
+            "note": "listed in stock"
+          },
+          {
+            "seller": "Bechtle NL",
+            "sku": "Q2080A (HPE)",
+            "price": 318.22,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/nl/shop/hpe-lto-10-ultrium-tape--4920908--p",
+            "note": "in stock"
+          },
+          {
+            "seller": "Galaxus.nl (via Beslist)",
+            "sku": "16944686 (Fujifilm)",
+            "price": 319.0,
+            "vatIncluded": true,
+            "url": "https://www.beslist.nl/p/fuji-lto-ultrium-10-back-up-data-tape-30tb-75tb-16944686/6/4547410556902/",
+            "note": ""
+          },
+          {
+            "seller": "Tapes.nl",
+            "sku": "Q2080A (HPE)",
+            "price": 319.25,
+            "vatIncluded": true,
+            "url": "https://tapes.nl/product/hpe-lto-ultrium-10-tape-30tb-75tb/",
+            "note": "ships in 1-3 days"
+          },
+          {
+            "seller": "Bechtle BE",
+            "sku": "Q2080A (HPE)",
+            "price": 324.27,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/be-nl/shop/hpe-lto-10-ultrium-tape--4920908--p",
+            "note": "limited stock"
+          },
+          {
+            "seller": "bol.com (via Beslist)",
+            "sku": "16944686 (Fujifilm)",
+            "price": 329.75,
+            "vatIncluded": true,
+            "url": "https://www.beslist.nl/p/fuji-lto-ultrium-10-back-up-data-tape-30tb-75tb-16944686/6/4547410556902/",
+            "note": ""
+          },
+          {
+            "seller": "Tapes.nl",
+            "sku": "16944686 (Fujifilm)",
+            "price": 329.75,
+            "vatIncluded": true,
+            "url": "https://tapes.nl/product/fuji-lto-ultrium-10-30tb-75tb/",
+            "note": "ships in 1-3 days"
+          },
+          {
+            "seller": "Tapes.nl",
+            "sku": "MR-L10MQN-01 (Quantum)",
+            "price": 331.25,
+            "vatIncluded": true,
+            "url": "https://tapes.nl/product/quantum-lto-ultrium-10-30tb-75tb/",
+            "note": "ships in 1-3 days"
+          },
+          {
+            "seller": "Galaxus.nl (via Beslist)",
+            "sku": "Q2080A (HPE)",
+            "price": 333.83,
+            "vatIncluded": true,
+            "url": "https://www.beslist.nl/p/hpe-lto-ultrium-10-back-up-data-tape-30tb-75tb-q2080a/6/0190017789354/",
+            "note": ""
+          },
+          {
+            "seller": "Bechtle NL",
+            "sku": "MR-L10MQN-01 (Quantum)",
+            "price": 350.89,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/nl/shop/quantum-lto-10-ultrium-tape--4918273--p",
+            "note": "backorder"
+          },
+          {
+            "seller": "Bechtle BE",
+            "sku": "MR-L10MQN-01 (Quantum)",
+            "price": 427.12,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/be-nl/shop/quantum-lto-10-ultrium-tape--4918273--p",
+            "note": "limited stock"
+          },
+          {
+            "seller": "Aces Direct (acesdirect.nl)",
+            "sku": "03PL170 (IBM)",
+            "price": 539.0,
+            "vatIncluded": false,
+            "url": "https://www.acesdirect.nl/product/20219813/ibm_03pl170_dc_ultrium_10/03PL170/",
+            "note": "in stock"
+          },
+          {
+            "seller": "Aces Direct (acesdirect.nl)",
+            "sku": "Q2080A (HPE)",
+            "price": 549.0,
+            "vatIncluded": false,
+            "url": "https://www.acesdirect.nl/product/20215049/hpe_lto-10_ultrium_75tb_rw_data_cartridge/Q2080A/",
+            "note": "in stock"
+          },
+          {
+            "seller": "Aces Direct (acesdirect.nl)",
+            "sku": "16944686 (Fujifilm)",
+            "price": 565.0,
+            "vatIncluded": false,
+            "url": "https://www.acesdirect.nl/product/20221965/fujifilm_16944686_ultrium_10/16944686/",
+            "note": "in stock"
+          },
+          {
+            "seller": "Tapes.nl",
+            "sku": "16944686-1 (Fujifilm)",
+            "price": 3297.5,
+            "vatIncluded": true,
+            "url": "https://tapes.nl/product/fuji-lto-ultrium-10-10-pack-30tb-75tb/",
+            "note": "10-pack, 329.75 per unit, ships in 1-3 days"
+          },
+          {
+            "seller": "Bechtle BE",
+            "sku": "MR-L10MQN-20 (Quantum)",
+            "price": 5939.89,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/be-nl/shop/quantum-lto-10-ultrium-tape-20-pack--4918276--p",
+            "note": "20-pack, 296.99 per unit, backorder"
+          },
+          {
+            "seller": "Bechtle NL",
+            "sku": "MR-L10MQN-20 (Quantum)",
+            "price": 5950.78,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/nl/shop/quantum-lto-10-ultrium-tape-20-pack--4918276--p",
+            "note": "20-pack, 297.54 per unit, backorder"
+          },
+          {
+            "seller": "Bechtle NL",
+            "sku": "Q2080AH (HPE)",
+            "price": 6578.77,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/nl/shop/hpe-lto-10-ultrium-tape-library-pack--4920913--p",
+            "note": "20-pack, 328.94 per unit, backorder"
+          },
+          {
+            "seller": "Bechtle BE",
+            "sku": "Q2080AH (HPE)",
+            "price": 7285.41,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/be-nl/shop/hpe-lto-10-ultrium-tape-library-pack--4920913--p",
+            "note": "20-pack, 364.27 per unit, backorder"
+          }
+        ]
+      },
+      "worm": {
+        "datapoints": [
+          {
+            "seller": "Bechtle NL",
+            "sku": "MR-L10MQN-02 (Quantum)",
+            "price": 499.72,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/nl/shop/quantum-lto-10-ultrium-worm-tape--4918279--p",
+            "note": "limited stock"
+          },
+          {
+            "seller": "Bechtle BE",
+            "sku": "Q2080W (HPE)",
+            "price": 529.97,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/be-nl/shop/hpe-lto-10-ultrium-tape-worm--4920918--p",
+            "note": "backorder"
+          },
+          {
+            "seller": "Bechtle NL",
+            "sku": "Q2080W (HPE)",
+            "price": 549.33,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/nl/shop/hpe-lto-10-ultrium-tape-worm--4920918--p",
+            "note": "backorder"
+          },
+          {
+            "seller": "Bechtle BE",
+            "sku": "MR-L10MQN-02 (Quantum)",
+            "price": 567.48,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/be-nl/shop/quantum-lto-10-ultrium-worm-tape--4918279--p",
+            "note": "limited stock"
+          },
+          {
+            "seller": "Galaxus.nl (via Beslist)",
+            "sku": "Quantum LTO-10 WORM (no PN shown)",
+            "price": 619.0,
+            "vatIncluded": true,
+            "url": "https://www.beslist.nl/products/r/lto-10/",
+            "note": ""
+          }
+        ]
+      },
+      "driveInternal": {
+        "datapoints": []
+      },
+      "driveExternal": {
+        "datapoints": [
+          {
+            "seller": "Tapes.nl",
+            "sku": "SYSAS-DS2LAF1B-CT (Symply)",
+            "price": 26376.79,
+            "vatIncluded": true,
+            "url": "https://tapes.nl/product/symplypro-xtf-sas-desktop-lto-10/",
+            "note": "ships in 3-5 days, full-height"
+          },
+          {
+            "seller": "Tapes.nl",
+            "sku": "SYPRO-DT3LAF1B-AT (Symply)",
+            "price": 27465.79,
+            "vatIncluded": true,
+            "url": "https://tapes.nl/product/symplypro-xtf-thunderbolt-desktop-lto-10/",
+            "note": "ships in 3-8 days, full-height, Thunderbolt 3 and SAS"
+          },
+          {
+            "seller": "Tapes.nl",
+            "sku": "SYDIT-DT3LAF1B-AT (Symply)",
+            "price": 27465.79,
+            "vatIncluded": true,
+            "url": "https://tapes.nl/product/symplydit-xtf-thunderbolt-sasfh-desktop-lto-10/",
+            "note": "ships in 3-8 days, full-height, Thunderbolt 3 and SAS"
+          }
+        ]
+      },
+      "cartridge40TB": {
+        "datapoints": [
+          {
+            "seller": "Galaxus.nl (via Beslist)",
+            "sku": "Fujifilm LTO-10 40TB (no PN shown)",
+            "price": 559.0,
+            "vatIncluded": true,
+            "url": "https://www.beslist.nl/products/r/lto-10/",
+            "note": "sale, was 729"
+          },
+          {
+            "seller": "Bechtle BE",
+            "sku": "MR-A10MQN-01 (Quantum)",
+            "price": 677.59,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/be-nl/shop/quantum-lto-10-ultrium-tape-40tb--6013477--p",
+            "note": "backorder"
+          },
+          {
+            "seller": "Bechtle NL",
+            "sku": "MR-A10MQN-01 (Quantum)",
+            "price": 752.61,
+            "vatIncluded": true,
+            "url": "https://www.bechtle.com/nl/shop/quantum-lto-10-ultrium-tape-40tb--6013477--p",
+            "note": "backorder"
+          }
+        ]
+      }
+    }
+  },
+  "sellersTried": [
+    {
+      "seller": "Alternate.nl",
+      "url": "https://www.alternate.nl/listing.xhtml?q=lto",
+      "result": "prices found"
+    },
+    {
+      "seller": "Alternate.be",
+      "url": "https://www.alternate.be/listing.xhtml?q=lto",
+      "result": "prices found"
+    },
+    {
+      "seller": "Azerty.nl",
+      "url": "https://azerty.nl/zoeken?q=lto-9",
+      "result": "blocked"
+    },
+    {
+      "seller": "Informatique.nl",
+      "url": "https://www.informatique.nl/zoeken/?q=lto-9",
+      "result": "blocked"
+    },
+    {
+      "seller": "Megekko.nl",
+      "url": "https://www.megekko.nl/zoeken?q=lto-9",
+      "result": "blocked"
+    },
+    {
+      "seller": "Senetic.nl",
+      "url": "https://www.senetic.nl/category/back-up-opslagmedia-14933/",
+      "result": "prices found"
+    },
+    {
+      "seller": "Paradigit.nl",
+      "url": "https://www.paradigit.nl/hpe-lto-6-ultrium-6-25tb-mp-worm-data-cartridge/20211330/product",
+      "result": "no LTO products"
+    },
+    {
+      "seller": "Centralpoint.nl (now Dustin.nl)",
+      "url": "https://www.centralpoint.nl/zoeken/?q=lto-9",
+      "result": "blocked"
+    },
+    {
+      "seller": "Dustin.be",
+      "url": "https://www.dustin.be/nl/kopen/tape-drives/",
+      "result": "prices found"
+    },
+    {
+      "seller": "Bechtle NL",
+      "url": "https://www.bechtle.com/nl/shop/hardware/components/opslagmedia--10002009--c",
+      "result": "prices found"
+    },
+    {
+      "seller": "Bechtle BE",
+      "url": "https://www.bechtle.com/be-nl/shop/hardware/components/opslagmedia--10002009--c",
+      "result": "prices found"
+    },
+    {
+      "seller": "ARP.nl",
+      "url": "https://www.arp.nl/shop/hpe-lto-9-ultrium-tape--4587600--p",
+      "result": "prices found"
+    },
+    {
+      "seller": "Tweakers Pricewatch",
+      "url": "https://tweakers.net/pricewatch/zoeken/?keyword=lto-9",
+      "result": "blocked"
+    },
+    {
+      "seller": "Kieskeurig.nl",
+      "url": "https://www.kieskeurig.nl/search?q=lto-9",
+      "result": "prices found"
+    },
+    {
+      "seller": "Kieskeurig.be",
+      "url": "https://www.kieskeurig.be/search?q=lto-9",
+      "result": "prices found"
+    },
+    {
+      "seller": "Beslist.nl",
+      "url": "https://www.beslist.nl/products/r/lto-9/",
+      "result": "prices found"
+    },
+    {
+      "seller": "Tapes.nl",
+      "url": "https://tapes.nl/categorie/lto/lto-tape/",
+      "result": "prices found"
+    },
+    {
+      "seller": "DigiNet (shop.diginet.pro)",
+      "url": "https://shop.diginet.pro/en-us/editing/storage/tape-storage/",
+      "result": "prices found"
+    },
+    {
+      "seller": "DectDirect.nl",
+      "url": "https://www.dectdirect.nl/nl/search/ultrium/",
+      "result": "prices found"
+    },
+    {
+      "seller": "Yorcom.nl",
+      "url": "https://www.yorcom.nl/zoeken/?q=lto",
+      "result": "prices found"
+    },
+    {
+      "seller": "123inkt.nl",
+      "url": "https://www.123inkt.nl/Opslagmedia/LTO-Ultrium-tapes-data-cartridges-p224513.html",
+      "result": "prices found"
+    },
+    {
+      "seller": "Amazon.nl",
+      "url": "https://www.amazon.nl/s?k=lto+ultrium+9",
+      "result": "prices found"
+    },
+    {
+      "seller": "Aces Direct",
+      "url": "https://www.acesdirect.nl/categorie/server_-_storage/data_tapes/",
+      "result": "prices found"
+    },
+    {
+      "seller": "bol.com",
+      "url": "https://www.bol.com/nl/nl/s/?searchtext=lto-9",
+      "result": "blocked"
+    },
+    {
+      "seller": "Galaxus.nl",
+      "url": "https://www.galaxus.nl/nl/search?q=lto%209",
+      "result": "blocked"
+    },
+    {
+      "seller": "Kaufland.nl",
+      "url": "https://www.kaufland.nl/s/?search_value=lto%209",
+      "result": "blocked"
+    },
+    {
+      "seller": "Conrad.nl",
+      "url": "https://www.conrad.nl/nl/search.html?search=lto",
+      "result": "blocked"
+    },
+    {
+      "seller": "PrintAbout.nl",
+      "url": "https://www.printabout.nl/accessoires/data-cartridges/1147475-fujifilm-lto-ultrium-8-data-cartridge/",
+      "result": "blocked"
+    },
+    {
+      "seller": "DiscountOffice.nl",
+      "url": "https://discountoffice.nl/g/ultrium-lto-tapes/",
+      "result": "blocked"
+    },
+    {
+      "seller": "Vocas.nl",
+      "url": "https://vocas.nl/symplylto-media-lto-9-pre-optimized-ultrium-data-cartridge-tape-18tb-native-45tb-compressed-ibm.html",
+      "result": "blocked"
+    },
+    {
+      "seller": "HPE Store NL",
+      "url": "https://buy.hpe.com/nl/en/storage/tape-storage/tape-drives-ultrium/hpe-storeever-lto%e2%80%919-ultrium-45000-external-tape-drive/p/bc042a",
+      "result": "prices found"
+    },
+    {
+      "seller": "Lenovo BE",
+      "url": "https://www.lenovo.com/be/nl/p/servers-storage/storage/storage-tape/ibm-ts2290-tape-drive/len22nl0012",
+      "result": "blocked"
+    },
+    {
+      "seller": "Coolblue.nl",
+      "url": "https://www.coolblue.nl/zoeken?query=lto-9",
+      "result": "no LTO products"
+    },
+    {
+      "seller": "Proshop.nl",
+      "url": "https://www.proshop.nl/?s=lto",
+      "result": "blocked"
+    }
+  ],
+  "marketNotes": [
+    {
+      "text": "2026-12-05: Amazon.nl no longer sells the HPE Q2079A or IBM 02XW568 LTO-9 cartridge itself (85.00 and 103.75 in October); the cheapest marketplace offers are now 106.00 plus 17.02 shipping and 115.90 plus 9.00 shipping. The Fujifilm LTO-8 listing that was 71.83 in October has a single offer at 153.81.",
+      "url": "https://www.amazon.nl/dp/B09HQXKLPP"
+    },
+    {
+      "text": "2026-12-05: Bechtle NL raised the HPE Q2080A LTO-10 cartridge from 257.72 to 318.22 incl. VAT; the cheapest LTO-10 30 TB cartridges are now DigiNet IBM 03PL170 at 293.12 (backorder), Amazon.nl marketplace HPE Q2080A at 294 and DectDirect HPE Q2080A at 294.",
+      "url": "https://www.bechtle.com/nl/shop/hpe-lto-10-ultrium-tape--4920908--p"
+    },
+    {
+      "text": "2026-12-05: the HPE Store NL now shows indicative prices excl. VAT for StoreEver drives (BC022A 8,679.53, BC023A 9,147.86, BC040A 13,205.15, BC042A 13,560.02, all 'In Stock'), while Senetic lists BC040A at 27,989.59 incl. VAT against 17,346.52 in October (out of stock, enquiry only).",
+      "url": "https://buy.hpe.com/nl/en/storage/tape-storage/tape-drives-ultrium/hpe-storage-lto-ultrium-tape-drives/p/4150338"
+    },
+    {
+      "text": "2026-12-05: Galaxus (via Beslist) has the Fujifilm LTO-10 40 TB cartridge on sale at 559 (was 729; 749 in October) and raised the Quantum TC-L92AN-BR LTO-9 internal drive from 9,087.42 to 10,919.",
+      "url": "https://www.beslist.nl/products/r/lto-10/"
+    },
+    {
+      "text": "Tweakers Pricewatch, Azerty, Informatique, Megekko, Dustin.nl (ex-Centralpoint), bol.com, Galaxus, Kaufland, Conrad, PrintAbout, Proshop, DiscountOffice, Vocas and Lenovo block scripted access; their offers appear only where Kieskeurig or Beslist listed them, with the comparison URL. Azerty also sells through Amazon.nl marketplace.",
+      "url": "https://tweakers.net/pricewatch/zoeken/?keyword=lto-9"
+    },
+    {
+      "text": "DigiNet and Beslist (AWS WAF challenge) refuse scripted requests but load in a normal browser; those prices were read there. DigiNet lists Symply LTO-7 to LTO-10 desktop drives as 'Price on request'.",
+      "url": "https://shop.diginet.pro/en-us/editing/storage/tape-storage/"
+    },
+    {
+      "text": "Centralpoint.nl now redirects to Dustin.nl; Dustin.be (Belgium) still serves pages with embedded prices.",
+      "url": "https://www.dustin.be/nl/kopen/tape-drives/"
+    },
+    {
+      "text": "ARP.nl (Bechtle group) showed the same price as Bechtle NL for HPE Q2079A (113.73 incl. VAT), so ARP is not listed as separate datapoints.",
+      "url": "https://www.arp.nl/shop/hpe-lto-9-ultrium-tape--4587600--p"
+    },
+    {
+      "text": "Bechtle BE and Bechtle NL price the same SKUs differently (e.g. Quantum MR-L10MQN-01: 427.12 BE vs 350.89 NL incl. VAT).",
+      "url": "https://www.bechtle.com/be-nl/shop/quantum-lto-10-ultrium-tape--4918273--p"
+    },
+    {
+      "text": "Aces Direct lists media at roughly double other Dutch sellers; its prices are recorded excl. VAT as shown in the page's price field.",
+      "url": "https://www.acesdirect.nl/categorie/server_-_storage/data_tapes/"
+    },
+    {
+      "text": "Tapes.nl shows prices for Symply drives only; HPE and Quantum drives there are quote-only.",
+      "url": "https://tapes.nl/categorie/lto/lto-tapedrives/"
+    },
+    {
+      "text": "No LTO-10 half-height or internal drive with a public price was found in NL/BE; the LTO-10 desktop units with a price are full-height Symply models at Tapes.nl.",
+      "url": "https://tapes.nl/product/symplypro-xtf-sas-desktop-lto-10/"
+    },
+    {
+      "text": "HPE's newer external drive SKU P84142-B25 is sold as a bundle with 5 LTO-9 cartridges.",
+      "url": "https://www.dustin.be/nl/tape-drives/hpe/storage-lto-9-ultrium-external-tape-drive-5x-lto-9-45tb-data-cartridges-art-p84142-b25-num-181338198/"
+    },
+    {
+      "text": "LTO-10 40 TB cartridges seen only as Quantum MR-A10MQN-01 at Bechtle NL/BE (backorder) and a Fujifilm 40TB listing at Galaxus.nl.",
+      "url": "https://www.bechtle.com/nl/shop/quantum-lto-10-ultrium-tape-40tb--6013477--p"
+    },
+    {
+      "text": "Many Bechtle drive prices are for items marked 'Bestel nu en we verzenden dit artikel zodra het beschikbaar is' (backorder); some Quantum kit SKUs (-EY, -FZ) are priced far below the bare drive. Bechtle no longer sells the HPE BB873A LTO-7 internal drive.",
+      "url": "https://www.bechtle.com/nl/shop/quantum-lto-9-hh-sas-internal-drive--4606500--p"
+    },
+    {
+      "text": "Senetic.nl carries HPE and Dell LTO media and HPE drives; it lists no Fujifilm, IBM or Quantum LTO-6 to LTO-10 cartridges and no LTO-10 media. Several of its items show 'Niet beschikbaar in het magazijn' and can only be requested.",
+      "url": "https://www.senetic.nl/category/back-up-opslagmedia-14933/"
+    },
+    {
+      "text": "DigiNet shows a 5% web discount off suggested retail price, but its structured data marks all LTO media out of stock.",
+      "url": "https://shop.diginet.pro/en-us/editing/storage/tape-storage/"
+    },
+    {
+      "text": "TopTen Storage (Germany) ships LTO drives to NL/BE but quotes German 19% VAT, so it is excluded from this Dutch layer.",
+      "url": "https://www.toptenstorage.com/en/tape-storage/tape-drives/lto-drives/lto-9/overland-tandberg-02xw809-lto-9-hh-sas-standalone-internal-tape-drive-18tb-45tb_86076"
+    },
+    {
+      "text": "New LTO-6 drives appear only as Amazon.nl marketplace offers, directly or as listed on Beslist.",
+      "url": "https://www.amazon.nl/dp/B00C8F0QOK"
+    },
+    {
+      "text": "Most Amazon.nl LTO offers are now marketplace sellers that add 5 to 25 shipping per order; only the IBM 38L7302 LTO-7 cartridge (66.70) was sold by Amazon itself.",
+      "url": "https://www.amazon.nl/dp/B01DP1ZOMO"
+    }
+  ]
+}

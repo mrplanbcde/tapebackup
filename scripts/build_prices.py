@@ -22,10 +22,10 @@ import re
 from markets import EU_START_LABEL, MARKETS, PREV_LABEL, Market, load_fx, previous_generations
 from site_shell import GENS, ROOT, breadcrumb_ld, esc, faq_html, faq_ld, hubspot_cta, page, slug_for, write
 
-CURRENT_LABEL = "October 2026"
+CURRENT_LABEL = "December 2026"
 CURRENT_SHORT = CURRENT_LABEL.split()[0][:3] + " " + CURRENT_LABEL.split()[1]  # titles are capped at 60 chars
-CURRENT_DATE_TEXT = "23 October 2026"
-CURRENT_ISO = "2026-10-23"
+CURRENT_DATE_TEXT = "5 December 2026"
+CURRENT_ISO = "2026-12-05"
 NATIVE = {"LTO-5": 1.5, "LTO-6": 2.5, "LTO-7": 6, "LTO-8": 12, "LTO-9": 18, "LTO-10": 30}
 COMPRESSED = {"LTO-6": "6.25 TB", "LTO-7": "15 TB", "LTO-8": "30 TB", "LTO-9": "45 TB", "LTO-10": "75 TB"}
 
@@ -348,6 +348,25 @@ def answer_sentence(gen, g):
     return s + ("; " + " and ".join(drives) if drives else "") + "."
 
 
+def cheapest_listing(item):
+    """The single new listing at the low end of the range: (seller, sku, price), or None."""
+    if not item or item.get("low") is None:
+        return None
+    for d in sorted((d for d in item.get("datapoints", []) if not d.get("pack")), key=lambda d: d["price"]):
+        if abs(d["price"] - item["low"]) < 0.01:
+            return d
+    return None
+
+
+def where_to_buy(gen, item):
+    """One sentence naming the cheapest seller found for a new single cartridge."""
+    d = cheapest_listing(item)
+    if not d:
+        return ""
+    sku = f" (part {d['sku']})" if d.get("sku") else ""
+    return f"The cheapest new single {gen} cartridge we found was {money(d['price'], True)} at {d['seller']}{sku}, checked on {date_text()}."
+
+
 def drive_cell(wi, de, sym=None):
     """History-table text for internal and external drive prices."""
     a, b = rng(wi, False, sym), rng(de, False, sym)
@@ -370,6 +389,10 @@ def gen_faqs(gen, g):
         (f"How much does an {gen} tape cost in {CURRENT_LABEL}?",
          f"New single {gen} cartridges were listed at {rng(c, True)} at the specialist {sellers_phrase()} we checked on {date_text()}, which works out to {per_tb(c)} per native terabyte."),
     ]
+    wtb = where_to_buy(gen, c)
+    if wtb:
+        faqs.append((f"Where can I buy {gen} tapes at the lowest price?",
+                     wtb + f" The seller table on this page lists every new single {gen} cartridge we found, sorted by price, with links. Packs are not always cheaper per cartridge, so compare the per-unit price."))
     spread = "differ by several thousand dollars between sellers" if MKT.is_us else "differ widely between sellers"
     if wi.get("low") is not None:
         faqs.append((f"How much is an internal {gen} tape drive?",
@@ -548,7 +571,7 @@ def build_gen_page(gen, g, history, current):
     body = f"""<section class="hero"><div class="container hero-grid"><div class="hero-copy">
 <p class="eyebrow">{gen} price · updated {CURRENT_LABEL}</p>
 <h1>{gen} Tape: Price, Specs and Compatibility</h1>
-<p><strong>{esc(answer_sentence(gen, g))}</strong> {esc(copy['lead'])}</p>
+<p><strong>{esc(answer_sentence(gen, g))}</strong> {esc(where_to_buy(gen, c))} {esc(copy['lead'])}</p>
 <div class="signal-row"><span class="signal-chip">{esc(cap_text)}</span><span class="signal-chip">Tapes {esc(short_rng(c))}</span><span class="signal-chip">Checked {date_text()}</span></div>
 </div>
 <aside class="hero-panel"><p class="panel-label">Buyer summary</p><p class="panel-copy">{esc(copy['verdict'])}</p>
@@ -586,7 +609,7 @@ def build_hub(current, history):
     summary = table(["Generation", "Native", "Cartridge", "Per native TB", "WORM cartridge", "Internal drive", "External drive"], rows, "LTO price summary")
 
     snap_by = {x["slug"]: x for x in history["snapshots"]}
-    compare = [snap_by[k] for k in (("jan-2026", "mar-2026", "sep-2026") if MKT.is_us else ("mar-2026", "sep-2026")) if k in snap_by]
+    compare = [snap_by[k] for k in (("mar-2026", "sep-2026", "oct-2026") if MKT.is_us else ("sep-2026", "oct-2026")) if k in snap_by]
     prev_local = None if MKT.is_us else previous_generations(MKT.code)
     change_rows = []
     for gen in GENS:
@@ -629,17 +652,17 @@ def build_hub(current, history):
         ("How much does an LTO-9 tape drive cost?",
          f"New internal half-height SAS LTO-9 drives were listed at {rng(gens['LTO-9']['driveInternal'], False)} and external desktop SAS drives at {rng(gens['LTO-9']['driveExternal'], False)}."),
         ("Are LTO tape prices going up in 2026?",
-         ("" if MKT.is_us else "At US sellers, ") + ("Cartridge" if MKT.is_us else "cartridge") + " prices are mostly flat: the cheapest LTO-9 and LTO-10 cartridges cost about the same in October as in September 2026, though the top of some ranges rose. Drive prices are rising: several sellers raised Quantum LTO-8 and LTO-9 drives by about 20 to 40% between September and October, and HPE drives rose too." + ("" if MKT.is_us else f" Compare the September and October columns for {MKT.country} in the table on this page.")),
+         ("" if MKT.is_us else "At US sellers, ") + ("Cartridge" if MKT.is_us else "cartridge") + " prices are mostly flat at the low end: the cheapest LTO-9 and 30 TB LTO-10 cartridges cost about the same in December as in October 2026, but one large seller ended its sale and several listings rose, so the top of the ranges went up. Drive prices rose 20 to 40% between September and October and were mixed in December: MagStor cut its own LTO-8, LTO-9 and LTO-10 drive prices, while the cheapest internal LTO-9 listing rose when a lower-cost option was withdrawn." + ("" if MKT.is_us else f" Compare the October and December columns for {MKT.country} in the table on this page.")),
         ("Where can I see older LTO prices?",
          "Every earlier snapshot, from September 2025 onwards, is kept on the LTO price history page with links to the full archived tables."),
     ]
 
     if MKT.is_us:
-        changes_intro = "<p>The January and March 2026 editions were compiled from different sources and rounded, so small differences are noise. The clear moves: LTO-6 and LTO-7 media got more expensive as supply thinned, LTO-8 and LTO-9 rose a little, and LTO-10 30 TB held steady. From September to October 2026 the cheapest cartridges held steady too, while the top of some ranges rose.</p>"
-        drive_para = f"<p>Drives are where prices moved: between September and October several sellers raised Quantum LTO-8 and LTO-9 drives by about 20 to 40%, and HPE drives rose as well. Drive prices also look very different from early 2026. The March 2026 edition estimated LTO-9 internal drives at $4,500 to $6,500; seller listings in {CURRENT_LABEL} run from {rng(gens['LTO-9']['driveInternal'], False)}. Part of that gap is method (estimates versus listings), so treat it as a warning to get quotes rather than a precise increase.</p>"
+        changes_intro = "<p>The January and March 2026 editions were compiled from different sources and rounded, so small differences are noise. The clear moves: LTO-6 and LTO-7 media got more expensive as supply thinned, LTO-8 and LTO-9 rose a little, and LTO-10 30 TB held steady. From September to December 2026 the cheapest cartridges held steady, while the top of some ranges rose as sales ended.</p>"
+        drive_para = f"<p>Drives are where prices moved: between September and October several sellers raised Quantum LTO-8 and LTO-9 drives by about 20 to 40%, and HPE drives rose as well. In December MagStor cut its own drive prices, and the first bare internal LTO-10 drive appeared, a full-height unit at {rng(gens['LTO-10']['driveInternal'], False)}. Drive prices also look very different from early 2026. The March 2026 edition estimated LTO-9 internal drives at $4,500 to $6,500; seller listings in {CURRENT_LABEL} run from {rng(gens['LTO-9']['driveInternal'], False)}. Part of that gap is method (estimates versus listings), so treat it as a warning to get quotes rather than a precise increase.</p>"
         method = "We load product pages at specialist tape resellers (Tape4Backup, LTO World, BackupWorks, TapeandMedia, MagStor, DatacenterDisk and StoragePartsDirect in this edition) and record the listed price, part number and stock note. We exclude listings the seller marks as inaccurate and prices that look like listing errors. Amazon, B&amp;H, CDW, Connection and the HPE Store blocked automated checks or showed no price, so big-box and used-market prices are not included. When a new edition is published, the previous one moves to the price history."
     else:
-        changes_intro = f"<p>Prices in {MKT.country} are tracked from {EU_START_LABEL}; the earlier history comes from US sellers. The January and March 2026 US editions were compiled from different sources and rounded, so small differences are noise. The clear moves: LTO-6 and LTO-7 media got more expensive as supply thinned, LTO-8 and LTO-9 rose a little, and LTO-10 30 TB held steady. Between September and October 2026, drive prices rose at many sellers, in {MKT.country} as in the US, while cartridge prices moved less.</p>"
+        changes_intro = f"<p>Prices in {MKT.country} are tracked from {EU_START_LABEL}; the earlier history comes from US sellers. The January and March 2026 US editions were compiled from different sources and rounded, so small differences are noise. The clear moves: LTO-6 and LTO-7 media got more expensive as supply thinned, LTO-8 and LTO-9 rose a little, and LTO-10 30 TB held steady. Between September and October 2026, drive prices rose at many sellers, in {MKT.country} as in the US, while cartridge prices moved less. Compare the October and December columns for {MKT.country} below.</p>"
         drive_para = f"<p>Drive prices look very different. The March 2026 US edition estimated LTO-9 internal drives at $4,500 to $6,500; US seller listings in {CURRENT_LABEL} run from {rng(US.generations['LTO-9']['driveInternal'], False, '$')}. Part of that gap is method (estimates versus listings), so treat it as a warning to get quotes rather than a precise increase.</p>"
         blocked = blocked_not_used()
         method = (f"We load product pages at sellers in {MKT.seller_region} ({esc(and_list(MKT.sellers_used()))} in this edition) and record the listed price, part number and stock note."
@@ -766,6 +789,7 @@ def build_history(current, history):
 
 
 ARCHIVE_TITLES = {
+    "oct-2026": "LTO Tape Prices October 2026 (Archive) | TapeBackup",
     "sep-2026": "LTO Tape Prices September 2026 (Archive) | TapeBackup",
     "aug-2026": "LTO Tape Prices August 2026 (Archive) | TapeBackup",
     "mar-2026": "LTO Tape and Drive Prices March 2026 (Archive)",
