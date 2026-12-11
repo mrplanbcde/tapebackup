@@ -5,17 +5,17 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>エアギャップ: 物理テープとクラウド | TapeBackup.org</title>
-<meta content="ランサムウェアがクラウドアカウントを狙う中、エアギャップバックアップが急増。物理LTOテープの隔離が、クラウドの論理ロックを回避する攻撃を防ぐ理由。" name="description"/>
+<meta content="ランサムウェアがクラウドアカウントを狙う中、エアギャップバックアップが急増。物理LTOテープの隔離が、クラウドの論理ロックを回避する攻撃を防ぐ理由。別アカウントや保持ポリシーを使うクラウド保護と、取り外したオフラインの副本の性質を比較します。" name="description"/>
 <meta content="index, follow" name="robots"/>
 <link href="https://tapebackup.org/ja/blog/air-gap-backup-physical-tape-vs-cloud" rel="canonical"/>
 <meta content="article" property="og:type"/>
 <meta content="エアギャップバックアップ: 物理テープとクラウド" property="og:title"/>
-<meta content="ランサムウェアがクラウドアカウントを狙う中、エアギャップバックアップが急増。物理LTOテープの隔離が、クラウドの論理ロックを回避する攻撃を防ぐ理由。" property="og:description"/>
+<meta content="ランサムウェアがクラウドアカウントを狙う中、エアギャップバックアップが急増。物理LTOテープの隔離が、クラウドの論理ロックを回避する攻撃を防ぐ理由。別アカウントや保持ポリシーを使うクラウド保護と、取り外したオフラインの副本の性質を比較します。" property="og:description"/>
 <meta content="https://tapebackup.org/ja/blog/air-gap-backup-physical-tape-vs-cloud" property="og:url"/>
 <meta content="https://tapebackup.org/og-image.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="エアギャップバックアップ: 物理テープとクラウド" name="twitter:title"/>
-<meta content="ランサムウェアがクラウドアカウントを狙う中、エアギャップバックアップが急増。物理LTOテープの隔離が、クラウドの論理ロックを回避する攻撃を防ぐ理由。" name="twitter:description"/>
+<meta content="ランサムウェアがクラウドアカウントを狙う中、エアギャップバックアップが急増。物理LTOテープの隔離が、クラウドの論理ロックを回避する攻撃を防ぐ理由。別アカウントや保持ポリシーを使うクラウド保護と、取り外したオフラインの副本の性質を比較します。" name="twitter:description"/>
 <meta content="https://tapebackup.org/og-image.png" name="twitter:image"/>
 <meta content="#183976" name="theme-color"/>
 <link href="/favicon.png" rel="icon" type="image/png"/>
@@ -83,7 +83,7 @@
 <h3>テープの総費用はクラウドのアーカイブ階層とどう違いますか?</h3>
 <p>100テラバイトを超え、二年を超えて保持するアーカイブでは、LTOテープの費用はクラウドのコールドストレージよりも大幅に安くなります。テープメディアは一度購入すれば済み、毎月の容量課金もなく、復元時のエグレス料金もかかりません。</p>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "物理エアギャップと論理エアギャップの違いは何ですか?", "acceptedAnswer": {"@type": "Answer", "text": "物理エアギャップは、取り出したLTOテープのように、記憶媒体を電気的接続とネットワーク接続から完全に切り離します。論理エアギャップは、ストレージをネットワークに接続したまま、ソフトウェアのルール、アクセス制御リスト、イミュータブルなバケットポリシーでアクセスを制限します。管理者の認証情報が侵害されると、論理ギャップは回避される可能性があります。"}}, {"@type": "Question", "name": "ランサムウェアは、マウントされていないテープカートリッジに感染できますか?", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。マウントされていないテープは、電気的接続もプロセッサーもネットワークインターフェースもない状態で、スロットや保管棚に置かれています。リモートのソフトウェアは、マウントされていないカートリッジに対して書き込みも、読み取りも、データの削除もできません。"}}, {"@type": "Question", "name": "テープドライブはハードウェアによる暗号化に対応していますか?", "acceptedAnswer": {"@type": "Answer", "text": "はい。LTO-4からLTO-10までのすべてのLTOテープドライブは、ドライブのASIC上で、ハードウェアレベルの256ビットAES暗号化に対応しています。データはメディアに書き込まれる前に暗号化され、性能への影響はありません。"}}, {"@type": "Question", "name": "テープの総費用はクラウドのアーカイブ階層とどう違いますか?", "acceptedAnswer": {"@type": "Answer", "text": "100テラバイトを超え、二年を超えて保持するアーカイブでは、LTOテープの費用はクラウドのコールドストレージよりも大幅に安くなります。テープメディアは一度購入すれば済み、毎月の容量課金もなく、復元時のエグレス料金もかかりません。"}}], "inLanguage": "ja"}</script>
-<p>現在のメディアの選択肢は<a href="/ja/lto-tape-price-trend">LTO価格トラッカー</a>で比較し、必要な容量は<a href="/ja/backup-calculator">バックアップ計算機</a>で計算できます。<a href="/why-tape/lto-vs-cloud">LTOテープとクラウドストレージ</a>のガイドもご覧ください。</p>
+<p>現在のメディアの選択肢は<a href="/ja/lto-tape-price-trend">LTO価格トラッカー</a>で比較し、必要な容量は<a href="/ja/backup-calculator">バックアップ計算機</a>で計算できます。<a href="/ja/comparisons/tape-vs-cloud-5-year-cost">LTOテープとクラウドストレージ</a>のガイドもご覧ください。</p>
 </section>
 <a class="back-link" href="/ja/blog">ブログ一覧に戻る</a>
 </article>

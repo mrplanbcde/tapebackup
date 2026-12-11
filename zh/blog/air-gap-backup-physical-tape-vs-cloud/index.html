@@ -5,17 +5,17 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>气隙备份：实体磁带与云对比 | TapeBackup.org</title>
-<meta content="多年来，存储团队用云端不可变存储桶和独立的备份账户取代了离线介质。道理看似成立：配置带合规保留的对象锁，把策略锁定三十天，再把存储桶当作气隙副本。" name="description"/>
+<meta content="多年来，存储团队用云端不可变存储桶和独立的备份账户取代了离线介质。道理看似成立：配置带合规保留的对象锁，把策略锁定三十天，再把存储桶当作气隙副本。文章比较这些逻辑保护与卸载磁带后的物理隔离，梳理攻击者控制云账户时面临的风险，以及离线副本在恢复计划中的作用。" name="description"/>
 <meta content="index, follow" name="robots"/>
 <link href="https://tapebackup.org/zh/blog/air-gap-backup-physical-tape-vs-cloud" rel="canonical"/>
 <meta content="article" property="og:type"/>
 <meta content="气隙备份：实体磁带与云对比" property="og:title"/>
-<meta content="多年来，存储团队用云端不可变存储桶和独立的备份账户取代了离线介质。道理看似成立：配置带合规保留的对象锁，把策略锁定三十天，再把存储桶当作气隙副本。" property="og:description"/>
+<meta content="多年来，存储团队用云端不可变存储桶和独立的备份账户取代了离线介质。道理看似成立：配置带合规保留的对象锁，把策略锁定三十天，再把存储桶当作气隙副本。文章比较这些逻辑保护与卸载磁带后的物理隔离，梳理攻击者控制云账户时面临的风险，以及离线副本在恢复计划中的作用。" property="og:description"/>
 <meta content="https://tapebackup.org/zh/blog/air-gap-backup-physical-tape-vs-cloud" property="og:url"/>
 <meta content="https://tapebackup.org/og-image.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="气隙备份：实体磁带与云对比" name="twitter:title"/>
-<meta content="多年来，存储团队用云端不可变存储桶和独立的备份账户取代了离线介质。道理看似成立：配置带合规保留的对象锁，把策略锁定三十天，再把存储桶当作气隙副本。" name="twitter:description"/>
+<meta content="多年来，存储团队用云端不可变存储桶和独立的备份账户取代了离线介质。道理看似成立：配置带合规保留的对象锁，把策略锁定三十天，再把存储桶当作气隙副本。文章比较这些逻辑保护与卸载磁带后的物理隔离，梳理攻击者控制云账户时面临的风险，以及离线副本在恢复计划中的作用。" name="twitter:description"/>
 <meta content="https://tapebackup.org/og-image.png" name="twitter:image"/>
 <meta content="#183976" name="theme-color"/>
 <link href="/favicon.png" rel="icon" type="image/png"/>
@@ -83,7 +83,7 @@
 <h3>磁带的总成本与云归档层相比如何？</h3>
 <p>对于超过 100 TB 且保存超过两年的归档，LTO 磁带的成本明显低于云冷存储。磁带介质是一次性购买，没有按月循环的容量费用，恢复时也没有出口流量费。</p>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "物理气隙与逻辑气隙有什么区别？", "acceptedAnswer": {"@type": "Answer", "text": "勒索软件冲击云账户，气隙备份随之兴起。物理 LTO 磁带隔离为何能挡住绕过云端逻辑锁的攻击。"}}, {"@type": "Question", "name": "磁带的总成本与云归档层相比如何？", "acceptedAnswer": {"@type": "Answer", "text": "物理气隙与逻辑气隙有什么区别？"}}, {"@type": "Question", "name": "在自动磁带库中，机械臂把介质放入被动存储槽。即使攻击者拿到备份服务器的 root 凭据、控制了你的虚拟化主机并攻破了交换机，未挂载的磁带也无法执行命令。它没有 IP 地址、没有操作系统内核、没有远程管理端口，也没有固件监听器。修改离线磁带盒需要有人亲自到机房。", "acceptedAnswer": {"@type": "Answer", "text": "可以。从 LTO-4 到 LTO-10 的所有 LTO 磁带机都在磁带机 ASIC 上直接支持硬件级 256 位 AES 加密。数据在写入介质前加密，没有性能损失。"}}, {"@type": "Question", "name": "磁带的总成本与云归档层相比如何？", "acceptedAnswer": {"@type": "Answer", "text": "对于超过 100 TB 且保存超过两年的归档，LTO 磁带的成本明显低于云冷存储。磁带介质是一次性购买，没有按月循环的容量费用，恢复时也没有出口流量费。"}}], "inLanguage": "zh"}</script>
-<p>可在我们的 <a href="/zh/lto-tape-price-trend">LTO 价格追踪</a>上比较当前介质选项，用<a href="/zh/backup-calculator">备份计算器</a>估算你的容量，或阅读我们的 <a href="/why-tape/lto-vs-cloud">LTO 磁带与云存储</a>指南。</p>
+<p>可在我们的 <a href="/zh/lto-tape-price-trend">LTO 价格追踪</a>上比较当前介质选项，用<a href="/zh/backup-calculator">备份计算器</a>估算你的容量，或阅读我们的 <a href="/zh/comparisons/tape-vs-cloud-5-year-cost">LTO 磁带与云存储</a>指南。</p>
 </section>
 <a class="back-link" href="/zh/blog">返回博客</a>
 </article>

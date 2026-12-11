@@ -140,6 +140,36 @@ def apply_meta_overrides():
     return changed
 
 
+def apply_metadata_adjustments():
+    """Apply route-specific metadata after market and language rendering."""
+    adjustments = json.loads(Path(rel("data", "seo-metadata.json")).read_text(encoding="utf-8"))
+    for path, meta in adjustments.items():
+        file = Path(rel(path.lstrip("/"), "index.html"))
+        source = file.read_text(encoding="utf-8")
+        head, rest = source.split("</head>", 1)
+        title = meta.get("title")
+        description = meta.get("description")
+        if suffix := meta.get("description_suffix"):
+            tag = re.search(r'<meta\b(?=[^>]*\bname="description")[^>]*\bcontent="([^"]*)"', head)
+            if not tag:
+                raise ValueError(f"Missing description on {path}")
+            current = html.unescape(tag[1]).strip()
+            if len(current) < 120:
+                separator = "" if current.endswith(("。", "！", "？")) else " "
+                description = current + separator + suffix
+        if title:
+            head = re.sub(r"<title>.*?</title>", lambda _: f"<title>{esc(title)}</title>", head, count=1, flags=re.S)
+        if description is not None:
+            for attr, key in (("property", "og:description"), ("name", "twitter:description"), ("name", "description")):
+                head = re.sub(
+                    rf'(<meta\b(?=[^>]*\b{attr}="{key}")[^>]*\bcontent=")[^"]*(")',
+                    lambda m: m[1] + esc(description) + m[2], head, count=1,
+                )
+        updated = head + "</head>" + rest
+        if updated != source:
+            file.write_text(updated, encoding="utf-8")
+
+
 def apply_qa_noindex():
     """Noindex off-topic Q&A pages listed in data/qa-noindex.json (reversible: remove a slug and rebuild)."""
     slugs = set(json.load(open(rel("data", "qa-noindex.json"), encoding="utf-8"))["slugs"])
@@ -258,40 +288,22 @@ def network_footer(root=ROOT):
     return n
 
 
-def qa_page_schema():
-    """Each Q&A page is one question with one answer: mark it up as QAPage so answer engines can use it."""
-    n = 0
-    for f in glob.glob(rel("tape-q-and-a", "*", "index.html")):
-        s = open(f, encoding="utf-8").read()
-        q = re.search(r"<h1>(.*?)</h1>", s, re.S)
-        block = re.search(r'<div class="answer-copy">(.*?)</div>', s, re.S)
-        if not q or not block:
-            continue
-        question = html.unescape(re.sub(r"<[^>]+>", "", q.group(1))).strip()
-        answer = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", block.group(1)))).strip()
-        slug = f.split(os.sep)[-2]
-        published = first_git_date(f) or "2026-06-08"
-        author = {"@type": "Organization", "name": "TapeBackup.org", "url": SITE}
-        ld = {"@context": "https://schema.org", "@type": "QAPage", "mainEntity": {"@type": "Question", "name": question,
-              "text": question, "answerCount": 1, "upvoteCount": 0, "datePublished": published, "author": author,
-              "acceptedAnswer": {"@type": "Answer", "text": answer, "upvoteCount": 0, "datePublished": published,
-                                 "author": author, "url": f"{SITE}/tape-q-and-a/{slug}"}}}
-        tag = '<script type="application/ld+json" data-qa-schema>' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + "</script>"
-        s2 = re.sub(r'[ \t]*<script type="application/ld\+json" data-qa-schema>.*?</script>\n?', "", s, flags=re.S)
-        s2 = s2.replace("</head>", tag + "\n  </head>", 1)
-        if s2 != s:
-            open(f, "w", encoding="utf-8").write(s2)
-            n += 1
-    return n
+LEGACY_QA_SCHEMA = re.compile(
+    r'[ \t]*<script\b(?=[^>]*\sdata-qa-schema(?:\s|=|>))[^>]*>.*?</script>\n?',
+    re.S,
+)
 
 
-def first_git_date(file):
-    """Date the file was first committed (YYYY-MM-DD), or None."""
-    try:
-        out = subprocess.run(["git", "log", "--diff-filter=A", "--follow", "--format=%cs", "--", file], cwd=ROOT, capture_output=True, text=True).stdout.split()
-        return out[-1] if out else None
-    except Exception:
-        return None
+def remove_legacy_qa_schema():
+    """Keep the FAQ markup generated for editorial answers and drop legacy QAPage blocks."""
+    changed = 0
+    for file in Path(rel("tape-q-and-a")).glob("*/index.html"):
+        source = file.read_text(encoding="utf-8")
+        updated = LEGACY_QA_SCHEMA.sub("", source)
+        if updated != source:
+            file.write_text(updated, encoding="utf-8")
+            changed += 1
+    return changed
 
 
 def git_date(file):
@@ -515,15 +527,16 @@ def main():
     print(f"figure files: {page_figures.write_files()}, figures placed on pages: {page_figures.add_figures(ROOT)}, JS clips: {jsvideo.add_clips(ROOT)}")
     print(f"blog fixes: {blog_fixes()}, blog headers: {blog_site_header()}")
     apply_qa_noindex()
-    print(f"QAPage schema: {qa_page_schema()}")
+    print(f"legacy QAPage markup removed from: {remove_legacy_qa_schema()} pages")
     print(f"answer-first panels: {answer_first_panels()}, blog posts with related links: {blog_related_links()}")
     print(f"sister-site footer row added to: {network_footer()} pages")
+    for line in build_languages():
+        print(line)
+    apply_metadata_adjustments()
     for f in glob.glob(rel("blog", "*", "index.html")) + glob.glob(rel("tape-q-and-a", "*", "index.html")):
         t = re.search(r"<title>(.*?)</title>", open(f, encoding="utf-8").read(), re.S)
         if t and len(html.unescape(t.group(1))) > 60:
             print(f"warning: title over 60 chars, add it to data/meta-overrides.json: {os.path.relpath(f, ROOT)}")
-    for line in build_languages():
-        print(line)
     print(f"video embeds: {videos.embed_all(i18n.LANGS)}")
     count = build_sitemap(build_prices.CURRENT_ISO)
     build_llms(current)

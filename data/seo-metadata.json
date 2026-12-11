@@ -1,0 +1,545 @@
+{
+  "/blog/tape-backup-solutions": {
+    "title": "Tape Backup Solutions: Components and 2026 Costs"
+  },
+  "/es/lto-tape-price-trend": {
+    "description_suffix": "Consulta las cotizaciones por generación."
+  },
+  "/es/lto-tape-price-trend/lto10-price": {
+    "description_suffix": "Consulta las ofertas por capacidad."
+  },
+  "/es/lto-tape-price-trend/lto6-price": {
+    "description_suffix": "Consulta las ofertas por tipo de cartucho."
+  },
+  "/es/lto-tape-price-trend/lto7-price": {
+    "description_suffix": "Compara los precios de los cartuchos."
+  },
+  "/es/why-tape/lto-tape-drive": {
+    "description_suffix": "Consulta las opciones de conexión."
+  },
+  "/ja": {
+    "description_suffix": "世代別の価格ガイドに加え、ドライブの互換性、テープの保管方法、バックアップソフトを比較する記事も参照できます。"
+  },
+  "/ja/about": {
+    "description_suffix": "運営サイトが扱う情報の範囲を紹介し、バックアップと長期保存を検討するときに参照できる主なガイドや価格情報について説明します。"
+  },
+  "/ja/backup-calculator": {
+    "description_suffix": "カートリッジ本数と費用の目安を確認でき、コピーの持ち方や復旧の条件を変えた場合の比較にも使えます。"
+  },
+  "/ja/backup-software-finder": {
+    "description_suffix": "利用環境と求める運用を整理し、候補を絞り込むための確認事項を把握できます。導入前のチェックリストも用意しています。"
+  },
+  "/ja/best-tape-backup-software": {
+    "description_suffix": "製品ごとの運用方法を見比べ、既存設備に合う候補を絞り込めます。製品ごとの違いを確認できます。"
+  },
+  "/ja/blog": {
+    "description_suffix": "機器の選び方から長期保管の費用、復元の手順まで、現場でテープを使う際に直面する課題を取り上げた記事を読めます。中古のテープ機器を扱った事例もあります。"
+  },
+  "/ja/blog/500-dreams-and-magnetic-tape-fantasies-the-addictive-illusion-of-cheap-lto-storage": {
+    "description_suffix": "メディア以外に必要な機器や運用の手間をたどり、ドライブの購入価格だけでは長期保管の総費用を見積もれない理由を紹介します。中古機器の導入を検討する際の事例です。"
+  },
+  "/ja/blog/6-000-for-a-paperweight-when-enterprise-grade-storage-quietly-fails-you": {
+    "description_suffix": "購入時の期待と実際の故障を振り返り、機器の価格や区分だけでバックアップの復元を保証できない事情を考えます。機器の信頼性を見直す事例です。"
+  },
+  "/ja/blog/air-gap-backup-physical-tape-vs-cloud": {
+    "description_suffix": "別アカウントや保持ポリシーを使うクラウド保護と、取り外したオフラインの副本の性質を比較します。"
+  },
+  "/ja/blog/backup-strategy-gets-serious-when-your-archive-outgrows-disks": {
+    "description_suffix": "容量が膨らむと変わる機器管理や復元の課題をたどり、長期保管と日常のバックアップをどう組み合わせるか考えます。"
+  },
+  "/ja/blog/best-value-per-terabyte-tape-backup-us": {
+    "description_suffix": "カートリッジの容量と単価を確認し、ドライブの導入費も含めて、保管規模に応じた選択肢を検討できます。"
+  },
+  "/ja/blog/buying-a-few-cheap-lto-tapes-is-how-the-rabbit-hole-starts": {
+    "description_suffix": "カートリッジだけの買い物から、ドライブや保管、復元の仕組みまで予算と手間が広がる過程を追います。中古機器を検討するときの事例です。"
+  },
+  "/ja/blog/fujifilm-lto-tape-production-increase": {
+    "description_suffix": "製造設備の増強と市場の供給を整理し、メディア調達の判断材料を示します。"
+  },
+  "/ja/blog/i-built-it-because-nothing-else-worked-the-raw-messy-reality-of-reinventing-tape-backup-software": {
+    "description_suffix": "既製品で何がうまくいかなかったかをたどり、書き込みや復元の要件を自作ソフトに落とし込むときの負担と判断を紹介します。開発者が直面した課題をたどります。"
+  },
+  "/ja/blog/i-replaced-hard-drives-with-tape-and-accidentally-signed-up-for-a-lifetime-of-noise-bugs-and-obs": {
+    "description_suffix": "機器の購入費だけでは見えない設置や保守の手間を通して、ディスクから移行した後の日常運用を振り返ります。"
+  },
+  "/ja/blog/lto-10-price-compatibility-buyers-guide": {
+    "description": "2026年10月23日の米国価格をもとに、LTO-10ドライブ、30 TBと40 TBのメディア、LTO-9のTB単価を比較します。容量別のメディア費用に加え、既存のテープを読み出す計画に新しいドライブがどう関わるかも確認できます。購入前の判断材料を整理します。"
+  },
+  "/ja/blog/lto-roadmap-365tb-tape-cartridge-capacity": {
+    "description_suffix": "将来の容量目標と現行世代を区別して、長期保管での設備費やクラウド利用料を比べる視点を整理します。"
+  },
+  "/ja/blog/lto-tape-backup-costs-workflow-reality": {
+    "description_suffix": "メディアの単価に含まれない初期費用と、運用を続けるために発生する作業を分けて検討できます。現場で必要になる人手も費用の一部です。"
+  },
+  "/ja/blog/mlogic-vault-lto-thunderbolt-5-desktop-tape-drive": {
+    "description_suffix": "対応するLTO世代と、作業用端末への接続方法も確認できます。"
+  },
+  "/ja/blog/offsite-tape-backups-still-beat-most-good-enough-plans": {
+    "description_suffix": "施設内のコピーで対応できる障害と、別の場所に保管する副本が役立つ障害を分け、持ち出しと復元の流れを確認できます。保管場所の選び方にも触れます。"
+  },
+  "/ja/blog/one-bad-archive-and-it-s-gone-forever-the-brutal-trade-off-nobody-warns-you-about-in-tape-storag": {
+    "description_suffix": "格納のしやすさと、破損したときに復元へ影響するファイルの範囲を比べ、保存単位を決めるための材料を示します。アーカイブ形式を選ぶ際の比較です。"
+  },
+  "/ja/blog/scriptable-linux-tape-backups-still-have-a-process-problem": {
+    "description_suffix": "コマンドが動くことに加え、手順の記録や引き継ぎ、他の運用者が復元できる仕組みまで考えます。属人化を防ぐための実例を取り上げます。"
+  },
+  "/ja/blog/tape-backup-5-year-total-cost-of-ownership": {
+    "description_suffix": "比較表の初期費用と運用費の前提を読み、保管量を変えると装置とメディア、クラウド保存の費用の関係がどう変わるかを確認できます。モデルの条件も掲載しています。"
+  },
+  "/ja/blog/tape-backup-encryption-security-compared": {
+    "description_suffix": "各方式が守る範囲を確認し、暗号化したバックアップを後から復元する際に必要な鍵の扱いも検討できます。保護の仕組みを用途別に整理します。"
+  },
+  "/ja/blog/tape-backup-energy-use-and-operating-cost": {
+    "description_suffix": "データの置き方や通電時間の前提を見ながら、長期保存時の電力負担と運用費の違いを比較できます。比較に使った保管容量も確認できます。"
+  },
+  "/ja/blog/tape-backup-software-integration-tradeoffs": {
+    "description_suffix": "既存の環境に接続する方法を比べ、移行時や復元時に必要になるソフトと機器を整理します。バックアップ形式による違いも確認できます。"
+  },
+  "/ja/blog/tape-backup-solutions": {
+    "description_suffix": "構成に含める機器と運用を確認し、どの費用が購入時と長期保管で発生するかを比べられます。米国向けの比較です。"
+  },
+  "/ja/blog/tape-is-dead-right-then-why-are-people-quietly-building-backup-systems-around-it-again": {
+    "description_suffix": "安価なメディアの魅力と、装置や運用に必要な準備を整理し、長期保存のためにテープを使い続ける背景を考えます。オフライン副本の位置づけを考える際にも参照できます。"
+  },
+  "/ja/blog/the-best-lto-backup-software-is-usually-the-one-youll-actually-test": {
+    "description_suffix": "ソフト選びを機能表だけで終わらせず、カタログやメディアが手元にある状態で復元を試す意味を説明します。復元テストを重視した記事です。"
+  },
+  "/ja/blog/the-day-my-tape-drive-went-rogue-inside-the-frustrating-reality-of-lto-6-failures": {
+    "description_suffix": "機器の不調と向き合った経験を通して、アーカイブを一台のドライブに頼ることや、障害時の読み出し手段について考えます。故障したときの運用を考える事例です。"
+  },
+  "/ja/blog/the-home-lto-setup-gets-real-when-you-stop-treating-it-like-a-toy": {
+    "description_suffix": "家庭で機器を揃えた後に必要になる、保管、メディア管理、復元の確認といった日常作業を取り上げます。家庭でテープ運用を続ける場合の負担も考えます。"
+  },
+  "/ja/blog/used-lto-libraries-are-chaos-and-thats-why-people-love-them": {
+    "description_suffix": "安い購入価格だけでは見えない設置や管理の負担と、長期保管の容量を確保できる利点をあわせて紹介します。中古ライブラリを配置する前の判断にも役立ちます。"
+  },
+  "/ja/blog/which-lto-drive-should-you-buy-without-regretting-it-later": {
+    "description_suffix": "中古ドライブの本体価格に加え、手持ちのテープを読めるか、運用開始後も必要なメディアを調達できるかを確認します。中古市場での機器選びの参考にできます。"
+  },
+  "/ja/blog/your-used-lto-8-drive-isnt-broken-until-the-sas-path-stops-lying": {
+    "description_suffix": "接続経路の各部を点検し、ドライブ本体の交換を判断する前に、構成に原因がないか確認する視点をまとめています。"
+  },
+  "/ja/comparisons": {
+    "description_suffix": "各媒体の比較ページから、長期アーカイブにかかる費用や復元までの時間、オフラインの副本に適した構成も確認できます。用途ごとに比較できます。"
+  },
+  "/ja/comparisons/lto-vs-object-storage": {
+    "description_suffix": "復旧までの待ち時間や保存方式の違いが、長期保管先を選ぶ判断にどう関わるかも確認できます。"
+  },
+  "/ja/comparisons/tape-vs-cloud-5-year-cost": {
+    "description_suffix": "保管容量別の前提と、費用に含めた項目も確認できます。クラウドのサービス別に比べられます。"
+  },
+  "/ja/contact": {
+    "description_suffix": "価格調査で気づいた点やテープ運用について、サイトの運営者に問い合わせるためのページです。価格表の入手方法も案内しています。"
+  },
+  "/ja/lto-storage": {
+    "description_suffix": "LTOを初めて検討する方向けに、メディア、ドライブ、ライブラリ、バックアップソフトの役割を整理し、長期保管への使い方を紹介します。"
+  },
+  "/ja/lto-tape": {
+    "description_suffix": "最初にそろえる機器や用途に応じた世代の選び方を整理し、テープ価格やドライブ購入ガイドなどの詳しい資料へ案内します。"
+  },
+  "/ja/lto-tape-brand": {
+    "description_suffix": "製造元と販売ブランドを区別し、世代と互換性を確認しながらメディアを比較できます。カートリッジの違いを確認できます。"
+  },
+  "/ja/lto-tape-capacity": {
+    "description_suffix": "カタログの非圧縮容量と圧縮時の数値を分けて確認し、データ量に対して必要なカートリッジの数を見積もる際に参照できます。世代別の仕様を一覧で確認できます。"
+  },
+  "/ja/lto-tape-library": {
+    "description_suffix": "保存量や運用規模に応じて構成を選ぶために、装填の自動化と、購入前に確認する接続やソフトウェアの条件を整理します。"
+  },
+  "/ja/lto-tape-news": {
+    "description_suffix": "メディアと機器のニュースを追いながら、現行の価格表から購入費用を確認できます。"
+  },
+  "/ja/lto-tape-price-trend": {
+    "description_suffix": "各世代の価格表で、カートリッジとドライブを分けて確認できます。"
+  },
+  "/ja/lto-tape-price-trend/aug-2026": {
+    "description_suffix": "この期間に記録されたメディア価格を世代別に確認できます。価格履歴から前後のスナップショットへ移動し、同じ世代の相場を比較できます。"
+  },
+  "/ja/lto-tape-price-trend/history": {
+    "description_suffix": "年月別に当時の価格表を開き、カートリッジとドライブの掲載範囲を確認できます。最新の値は現行トラッカーで確認できます。"
+  },
+  "/ja/lto-tape-price-trend/jan-2026": {
+    "description_suffix": "版の公開月と価格データの対象期間を区別して確認できます。各世代の掲載価格は、価格履歴にある別の版と比較できます。"
+  },
+  "/ja/lto-tape-price-trend/lto10-price": {
+    "description_suffix": "容量別のテープ価格を確認し、ドライブ費用と合わせて比較できます。"
+  },
+  "/ja/lto-tape-price-trend/lto6-price": {
+    "description_suffix": "メディアとドライブの費用を分け、容量と価格を見比べられます。"
+  },
+  "/ja/lto-tape-price-trend/lto7-price": {
+    "description_suffix": "カートリッジ容量と販売店別の価格から、既存環境の補充費用を見積もれます。"
+  },
+  "/ja/lto-tape-price-trend/lto8-price": {
+    "description_suffix": "メディアの種類ごとに、容量と販売店の価格を比較できます。"
+  },
+  "/ja/lto-tape-price-trend/lto9-price": {
+    "description_suffix": "通常のデータ用メディアと書き換え防止用のWORMを区別して比較できます。"
+  },
+  "/ja/lto-tape-price-trend/mar-2026": {
+    "description_suffix": "四半期の記録から世代別の掲載価格を確認し、他の時期のスナップショットと比較できます。最新の値は現行トラッカーを参照できます。"
+  },
+  "/ja/lto-tape-price-trend/nov-dec-2025": {
+    "description_suffix": "年末の価格表から当時のメディア価格を世代別に確認できます。価格履歴の一覧から別の期間のスナップショットと比較できます。"
+  },
+  "/ja/lto-tape-price-trend/oct-2026": {
+    "description_suffix": "この月の掲載範囲を確認し、対象世代ごとのメディアとドライブの価格を別の月のスナップショットと照合できます。"
+  },
+  "/ja/lto-tape-price-trend/sep-2026": {
+    "description_suffix": "世代ごとの掲載価格を確認し、アーカイブ一覧から他の月のメディアやドライブの価格表と見比べられます。掲載データは当時の記録です。"
+  },
+  "/ja/lto-tape-price-trend/sep-oct-2025": {
+    "description_suffix": "秋の記録に含まれるカートリッジを世代別に確認できます。後のスナップショットと比較すると、同じ世代の価格の違いを追えます。掲載値は当時の記録です。"
+  },
+  "/ja/resources": {
+    "description_suffix": "世代別の価格調査や、ライブラリ、移行、保管方法を調べるためのガイドを探せます。テープ導入前の情報収集に使えます。主な資料を用途別に探せます。"
+  },
+  "/ja/resources/cheap-lto-tapes": {
+    "description_suffix": "中古の購入前に見るべきメディアの状態や履歴、長期保管用のテープを選ぶ際の注意点を紹介します。保存用のメディアを予算と状態の両面から選ぶ際に役立ちます。"
+  },
+  "/ja/resources/how-to-back-up-to-tape": {
+    "description_suffix": "機器の準備から書き込み後の復元確認まで、作業の流れを押さえられます。"
+  },
+  "/ja/resources/how-to-store-lto-tapes": {
+    "description_suffix": "長期保管するテープの取り扱いと、保管場所を選ぶ際の温湿度管理の要点を確認できます。"
+  },
+  "/ja/resources/ltfs": {
+    "description_suffix": "OSごとの選択肢を見比べ、対応ドライブと実際の読み書きに必要な手順を確認できます。"
+  },
+  "/ja/resources/lto-cleaning-tapes-and-labels": {
+    "description_suffix": "データ用テープとの違いを整理し、清掃時期の判断、ライブラリ用ラベルの選び方、日常の取り扱いに役立つ情報をまとめています。保管用のケースも紹介します。"
+  },
+  "/ja/resources/lto-tape-data-recovery": {
+    "description_suffix": "まず対応機種を特定し、必要なカタログや鍵を確認してから、安全に読み出せる環境で復元を試す手順を整理します。古いバックアップの形式にも注意が必要です。"
+  },
+  "/ja/resources/lto-tape-migration": {
+    "description_suffix": "旧メディアを読み出す機材の選び方から、新しいテープに移したデータを照合するまでの作業を順を追って確認できます。"
+  },
+  "/ja/resources/owc-lto-tape-drives": {
+    "description_suffix": "購入前に接続方式と対応メディアを確認できます。"
+  },
+  "/ja/resources/tape-backup-software/catalogicdpx": {
+    "description_suffix": "既存のバックアップ構成と照らし合わせ、ディスクからテープへの連携やデータ保護に必要な機能を確認できます。"
+  },
+  "/ja/resources/tape-storage-market": {
+    "description_suffix": "出荷容量の数字が何を表すかを確認し、製造元と販売ブランドの違い、現行のメディア価格をあわせて把握できます。"
+  },
+  "/ja/tape-q-and-a": {
+    "description_suffix": "保管計画の考え方やバックアップの階層化、テープを輸送する際の梱包、購入後の保守対応を質問ごとに確認できます。質問から各回答を開けます。"
+  },
+  "/ja/tape-q-and-a/mainframe-open-systems-archive": {
+    "description_suffix": "短期バックアップと長期保存の役割を分け、異なるシステムのデータを一つの保護計画にまとめる考え方を解説します。"
+  },
+  "/ja/tape-q-and-a/multi-tier-data-protection-strategy": {
+    "description_suffix": "復旧までの時間、保管期間、障害時に守りたいデータを整理し、それぞれの目的をどの層が受け持つか説明します。復元と長期保管の役割を比較できます。"
+  },
+  "/ja/tape-q-and-a/what-are-the-recommended-packaging-practices-for-shipping-enterprise-tape-cartridges-safely-for-return-or-transport": {
+    "description_suffix": "箱の中でカートリッジが動かないように固定し、持ち運びや配送中に外箱が受ける衝撃から守るために、梱包前と封をする前に確認する項目を紹介します。"
+  },
+  "/ja/tape-q-and-a/what-warranty-coverage-is-typically-offered-for-enterprise-tape-media-cartridges-used-in-backup-and-archival-storage": {
+    "description_suffix": "材料や製造の欠陥が疑われる場合に、購入記録を確認し、どのような対応を販売元に求められるかを整理します。書類を確認する際の要点もまとめています。"
+  },
+  "/ja/tape-q-and-a/what-warranty-protections-are-commonly-provided-for-enterprise-tape-media-cartridges-used-in-backup-and-archival-storage-systems": {
+    "description_suffix": "保管や使用の条件が保証にどう関わるかを確認し、申請前に用意する資料と販売元への連絡の流れを把握できます。申請時に保管状況と購入時の記録を確認する際の参考になります。"
+  },
+  "/ja/why-tape": {
+    "description_suffix": "カートリッジとドライブの役割を説明し、ディスクと組み合わせて、取り外した副本を長期保存する際の考え方を紹介します。"
+  },
+  "/ja/why-tape/lto-tape-drive": {
+    "description_suffix": "内蔵型と外付け型を比較し、購入前に機器との接続条件を確認できます。"
+  },
+  "/ja/why-tape/lto-tape-lifespan": {
+    "description_suffix": "保管中の環境と運用での摩耗を分けて考え、アーカイブを維持するために確認しておく項目を紹介します。保管条件とドライブの互換性も確認できます。"
+  },
+  "/ja/why-tape/lto-vs-hdd": {
+    "description_suffix": "初期導入と長期保管を分け、どちらに直近のデータや離れた場所での予備コピーを置くか検討できます。"
+  },
+  "/lto-tape-price-trend/aug-2026": {
+    "description_suffix": "Compare listings by generation."
+  },
+  "/lto-tape-price-trend/mar-2026": {
+    "description_suffix": "Compare listings by generation."
+  },
+  "/lto-tape-price-trend/nov-dec-2025": {
+    "description_suffix": "Compare listings by generation."
+  },
+  "/lto-tape-price-trend/oct-2026": {
+    "description_suffix": "Compare listings by generation."
+  },
+  "/lto-tape-price-trend/sep-2026": {
+    "description_suffix": "Compare listings by generation."
+  },
+  "/lto-tape-price-trend/sep-oct-2025": {
+    "description_suffix": "Compare listings by generation."
+  },
+  "/nl/blog/6-000-for-a-paperweight-when-enterprise-grade-storage-quietly-fails-you": {
+    "title": "Een LTO-7-drive van $ 6.000 die het begaf"
+  },
+  "/nl/blog/tape-backup-5-year-total-cost-of-ownership": {
+    "description_suffix": "Bekijk de aannames per opslagscenario."
+  },
+  "/nl/lto-tape-price-trend/jan-2026": {
+    "description_suffix": "Bekijk de prijzen per generatie."
+  },
+  "/pl/blog/tape-backup-5-year-total-cost-of-ownership": {
+    "description_suffix": "Sprawdź założenia dla każdej pojemności."
+  },
+  "/pl/lto-tape-price-trend": {
+    "description_suffix": "Sprawdź zestawienia według generacji."
+  },
+  "/pl/lto-tape-price-trend/aug-2026": {
+    "description_suffix": "Porównaj ceny według generacji."
+  },
+  "/pl/lto-tape-price-trend/mar-2026": {
+    "description_suffix": "Sprawdź zestawienie według generacji."
+  },
+  "/pl/lto-tape-price-trend/nov-dec-2025": {
+    "description_suffix": "Sprawdź zestawienie według generacji."
+  },
+  "/pl/lto-tape-price-trend/oct-2026": {
+    "description_suffix": "Sprawdź zestawienie według generacji."
+  },
+  "/pl/lto-tape-price-trend/sep-2026": {
+    "description_suffix": "Sprawdź zestawienie według generacji."
+  },
+  "/pl/lto-tape-price-trend/sep-oct-2025": {
+    "description_suffix": "Sprawdź zestawienie według generacji."
+  },
+  "/zh": {
+    "description_suffix": "可按代际查看各款介质的报价，了解磁带盒容量和驱动器兼容性。站内还提供磁带库选型、归档迁移、离线副本和备份软件的实用指南，方便在采购之前梳理设备与日常运维需求。"
+  },
+  "/zh/about": {
+    "description_suffix": "可了解网站涵盖的介质价格、设备规格与使用指南，并找到进一步查阅磁带备份、采购和归档流程的入口，适合刚开始研究离线存储的读者。"
+  },
+  "/zh/backup-calculator": {
+    "description_suffix": "可根据归档规模估算所需的磁带盒数量和介质预算，并对照磁盘、云归档及离线磁带副本的用途。调整副本数量和恢复要求，即可查看这些条件对方案选择的影响。"
+  },
+  "/zh/backup-software-finder": {
+    "description_suffix": "根据现有硬件与计划中的备份流程筛选候选软件，并查看选型时应核对的兼容性、目录管理和恢复要求。可结合驱动器类型进行比较。"
+  },
+  "/zh/best-tape-backup-software": {
+    "description_suffix": "查看各产品如何接入现有磁带设备、管理备份任务与支持恢复，并了解选择商业软件或其他工具时需要核对的功能与限制。"
+  },
+  "/zh/blog": {
+    "description_suffix": "文章讨论旧设备选购、介质费用、备份目录、恢复验证和异地轮换，涵盖家庭实验室与组织级归档中常见的设备配置、长期投入及日常维护问题。可按主题浏览独立文章。"
+  },
+  "/zh/blog/500-dreams-and-magnetic-tape-fantasies-the-addictive-illusion-of-cheap-lto-storage": {
+    "description_suffix": "文章从一台二手磁带机的标价谈起，梳理入门之后仍需考虑的磁带盒、连接设备、软件和维护时间，帮助读者从全套归档配置的角度理解二手设备的真实成本。"
+  },
+  "/zh/blog/6-000-for-a-paperweight-when-enterprise-grade-storage-quietly-fails-you": {
+    "description_suffix": "从购买与故障的经过出发，讨论企业级标签能说明什么，以及怎样把设备故障纳入备份规划。也提醒读者在依赖磁带归档之前关注恢复验证和备用设备。可从中了解选用二手企业设备的风险。"
+  },
+  "/zh/blog/air-gap-backup-physical-tape-vs-cloud": {
+    "description_suffix": "文章比较这些逻辑保护与卸载磁带后的物理隔离，梳理攻击者控制云账户时面临的风险，以及离线副本在恢复计划中的作用。"
+  },
+  "/zh/blog/backup-strategy-gets-serious-when-your-archive-outgrows-disks": {
+    "description_suffix": "文章讨论不断增加的磁盘如何加重日常管理，并解释为什么在数据规模进一步增长时，管理员会开始考虑磁带归档、介质轮换和恢复工作流程。也可了解为何扩容会改变备份策略。"
+  },
+  "/zh/blog/best-value-per-terabyte-tape-backup-us": {
+    "description_suffix": "可把介质容量与报价放在一起比较，再计入磁带机和其他设备的初始费用，了解归档规模如何影响每 TB 成本及各代技术的选型。可按需求比较三代介质。"
+  },
+  "/zh/blog/buying-a-few-cheap-lto-tapes-is-how-the-rabbit-hole-starts": {
+    "description_suffix": "文章沿着从购买几盒磁带到配置驱动器、管理介质与维护目录的过程，说明初次采购的低价如何转化为需要持续投入的归档工作。也可借此核对部署前容易漏算的开支。"
+  },
+  "/zh/blog/fujifilm-lto-tape-production-increase": {
+    "description_suffix": "结合制造产能和代际供给讨论采购时机，梳理增产计划对磁带市场可能产生的影响。文章同时区分厂商计划与当期采购情况。"
+  },
+  "/zh/blog/i-built-it-because-nothing-else-worked-the-raw-messy-reality-of-reinventing-tape-backup-software": {
+    "description_suffix": "文章回顾现成工具无法满足需求时的选择，以及如何从日常备份与恢复的实际问题出发设计软件。它也讨论自己承担测试、排障和维护后的工作量。可了解自建备份流程的实际取舍。"
+  },
+  "/zh/blog/i-replaced-hard-drives-with-tape-and-accidentally-signed-up-for-a-lifetime-of-noise-bugs-and-obs": {
+    "description_suffix": "沿着这次从磁盘迁移到磁带的经历，了解装机、排障和日常维护怎样影响家庭存储的投入，以及为什么便宜的介质无法概括整个系统的开支。"
+  },
+  "/zh/blog/lto-10-price-compatibility-buyers-guide": {
+    "description": "根据2026年10月23日的美国报价，比较 LTO-10 磁带机、30 TB 和 40 TB 磁带盒以及 LTO-9 的每 TB 成本。选购前可按磁带盒容量对照驱动器与介质的开支，同时确认现有磁带是否还能读取，以及更换代际后需要怎样规划归档迁移。"
+  },
+  "/zh/blog/lto-roadmap-365tb-tape-cartridge-capacity": {
+    "description": "解读 LTO 技术路线图中的 365 TB 原生容量目标，区分未来规划与现有产品的实际规格。文章从数据密度、离线存放时的用电和长期云归档费用出发，解释这些因素为何影响企业冷数据的归档方案，并讨论比较本地磁带和云存储时应采用哪些成本口径。适合正在评估冷归档架构的读者。"
+  },
+  "/zh/blog/lto-tape-backup-costs-workflow-reality": {
+    "description_suffix": "文章把介质开支与安装设备、管理目录和定期验证恢复的投入分开，帮助估算部署后继续运行这套备份系统需要的资源和时间。读者也可借此核算操作时间。"
+  },
+  "/zh/blog/mlogic-vault-lto-thunderbolt-5-desktop-tape-drive": {
+    "description_suffix": "可查看桌面系统的连接方式、磁带代际及设备规格，了解它是否适合把媒体项目归档到离线介质。"
+  },
+  "/zh/blog/offsite-tape-backups-still-beat-most-good-enough-plans": {
+    "description_suffix": "讨论设备灾害和业务中断时本地副本面临的风险，以及运往另一个保管地点的磁带可以怎样加入备份与恢复计划。文章也涉及搬运、轮换和取回介质的日常工作。可作为规划异地副本时的参考。"
+  },
+  "/zh/blog/one-bad-archive-and-it-s-gone-forever-the-brutal-trade-off-nobody-warns-you-about-in-tape-storag": {
+    "description_suffix": "文章比较逐个写入文件与先将文件打包的操作便利性，并讨论单个归档对象损坏后可能影响哪些数据。读者可以据此思考打包粒度和恢复验证的安排。也可了解归档结构与恢复风险的关系。"
+  },
+  "/zh/blog/scriptable-linux-tape-backups-still-have-a-process-problem": {
+    "description_suffix": "文章将命令和脚本的灵活性放到团队运维中考察，讨论记录操作步骤、安排交接与确保他人能完成恢复所需要的流程。也可了解为何自动化仍然需要明确的恢复流程。"
+  },
+  "/zh/blog/tape-backup-5-year-total-cost-of-ownership": {
+    "description_suffix": "可按数据规模查阅不同系统的五年费用，区分购买设备与持续存放的开支，并对照比较时使用的假设，了解归档容量变化如何影响总成本。适合需要比较本地归档与云存放的读者。"
+  },
+  "/zh/blog/tape-backup-encryption-security-compared": {
+    "description_suffix": "了解各类机制分别保护哪些环节，把介质加密、密钥保管、防改写与物理离线放在同一套流程中衡量，并关注日后读取归档时的密钥可用性。可按保护目标对照各项功能。"
+  },
+  "/zh/blog/tape-backup-energy-use-and-operating-cost": {
+    "description_suffix": "查看模型采用的设备与通电时间假设，把介质闲置时的功耗和持续运行的设备开支分开考察，再对照不同存储方式的长期能源成本。也可查看采用这些假设时不同方案的开支。"
+  },
+  "/zh/blog/tape-backup-software-integration-tradeoffs": {
+    "description_suffix": "可对照各工具管理磁带与目录的方式，了解现有存储环境如何接入，以及为长期可恢复性需要预留哪些软件、设备和运维条件。"
+  },
+  "/zh/blog/tape-backup-solutions": {
+    "description_suffix": "文章区分采购时的硬件及介质投入与长期存放的费用，帮助读者按归档规模比较构成，并厘清软件、离线保管和恢复安排各自的开支。适合规划磁带备份采购时查阅。"
+  },
+  "/zh/blog/tape-is-dead-right-then-why-are-people-quietly-building-backup-systems-around-it-again": {
+    "description_suffix": "文章从介质的单位成本出发，进一步讨论设备配置、维护时间和恢复安排，解释为什么仍有团队愿意为长期归档建立并维持磁带系统。也谈到离线介质在备份中的角色。"
+  },
+  "/zh/blog/the-best-lto-backup-software-is-usually-the-one-youll-actually-test": {
+    "description_suffix": "文章讨论如何把真实的恢复测试纳入选型，核对目录、介质和执行步骤是否齐全，并用实际能恢复的数据来验证拟采用的方案。"
+  },
+  "/zh/blog/the-day-my-tape-drive-went-rogue-inside-the-frustrating-reality-of-lto-6-failures": {
+    "description_suffix": "文章从设备异常与排查经历谈到长期归档的可读性，讨论为什么应在磁带机出现故障之前就考虑维修或替换方案，并验证介质能否恢复所需的数据。也可了解使用旧设备时为何要预留故障应对时间。"
+  },
+  "/zh/blog/the-home-lto-setup-gets-real-when-you-stop-treating-it-like-a-toy": {
+    "description_suffix": "文章讨论家用或实验室环境中将设备组装完成后要面对的工作，包括管理磁带、维护备份记录和确认恢复流程，并阐明长期使用需要哪些运维习惯。"
+  },
+  "/zh/blog/used-lto-libraries-are-chaos-and-thats-why-people-love-them": {
+    "description_suffix": "讨论购置旧设备后的空间、噪声和维护负担，并解释为什么运行这些设备所需的投入仍可能适合需要大量离线归档容量的使用者。可用来了解二手磁带库的部署取舍。"
+  },
+  "/zh/blog/which-lto-drive-should-you-buy-without-regretting-it-later": {
+    "description_suffix": "从磁带盒价格和读写兼容性入手核对现有设备，再结合未来的恢复计划比较不同代际。文章也讨论二手驱动器的售价之外仍应考虑哪些开支。适合已有磁带并准备增购设备的读者。"
+  },
+  "/zh/blog/your-used-lto-8-drive-isnt-broken-until-the-sas-path-stops-lying": {
+    "description_suffix": "文章以二手 LTO-8 设备为例，梳理主机到驱动器之间的连接检查。可在考虑更换磁带机之前逐项核对接线、适配器与连接模式。可作为判断设备是否故障的参考。"
+  },
+  "/zh/comparisons": {
+    "description_suffix": "通过各项对比进一步查看多年度的归档费用和恢复等待时间，了解三种介质怎样服务于不同的保管周期，以及如何为日常恢复与长期离线存档安排不同副本。也可按用途查看具体比较。"
+  },
+  "/zh/comparisons/lto-vs-object-storage": {
+    "description_suffix": "按归档费用、读取等待时间和数据隔离方式对照两种架构，了解怎样结合预算与恢复要求选型，以及继续使用对象存储接口时可考虑哪些连接方式。"
+  },
+  "/zh/comparisons/tape-vs-cloud-5-year-cost": {
+    "description_suffix": "可查看各容量情景采用的费用假设，按存储规模比较长期归档成本，并了解哪些费用项目会影响结论。"
+  },
+  "/zh/contact": {
+    "description_suffix": "这是本站的联系页面，可就磁带采购、备份工作流程或价格跟踪记录提出问题。若发现报价或来源信息需要更正，也可说明对应的资料，供网站维护时核对。"
+  },
+  "/zh/lto-storage": {
+    "description_suffix": "这份入门指南梳理磁带盒、驱动器、磁带库和备份软件各自的作用，说明不同代际的原生容量如何影响介质数量，以及估算长期保存费用时需要考虑哪些项目。"
+  },
+  "/zh/lto-tape": {
+    "description_suffix": "面向初次了解线性磁带的读者，说明 LTO 各代的容量如何影响采购与归档，磁带盒怎样与兼容的驱动器配合使用，以及为什么离线存放的磁带副本适用于长期归档。页面也提供详细规格与报价的入口。"
+  },
+  "/zh/lto-tape-brand": {
+    "description_suffix": "选购时可按介质代际和所需规格对照不同品牌，了解制造来源、销售标签与采购时需要核对的项目。"
+  },
+  "/zh/lto-tape-capacity": {
+    "description_suffix": "查阅历代规格表时可将原生和压缩容量分开比较，结合归档数据量估算磁带盒数量。页面也将已上市的产品与路线图上的后续代际分开展示。"
+  },
+  "/zh/lto-tape-library": {
+    "description_suffix": "了解批量换带如何由磁带库或自动加载设备完成，按归档规模考虑槽位和驱动器配置，并在选购前核对主机连接、软件支持及后续扩充所需的条件。也可对照典型机型了解各项规格。"
+  },
+  "/zh/lto-tape-news": {
+    "description_suffix": "汇总近期与介质供应、磁带机及归档设备相关的消息。了解行业和产品变化后，可通过页面链接转到价格跟踪表核对各代介质的报价。"
+  },
+  "/zh/lto-tape-price-trend": {
+    "description_suffix": "按代际查看磁带盒与驱动器的报价，结合原生容量和每 TB 成本估算采购预算。"
+  },
+  "/zh/lto-tape-price-trend/aug-2026": {
+    "description_suffix": "查看这一期间按代际归档的介质报价，查明当时的记录覆盖哪些产品。价格历史还可用来定位其他采集时期的快照，以便对照同一代产品的报价并回看长期变化。"
+  },
+  "/zh/lto-tape-price-trend/history": {
+    "description_suffix": "按归档日期打开各期报价表，确认各代磁带盒与驱动器在每一期的收录范围。历史快照适合回看当时的报价，近期采购则可另查当前的价格跟踪页。"
+  },
+  "/zh/lto-tape-price-trend/jan-2026": {
+    "description_suffix": "报价的采集区间与归档版本的月份分别标注。可逐代查看磁带盒的记录，并从价格历史索引查找其他版本，比较同一代介质在不同采集期间的报价。"
+  },
+  "/zh/lto-tape-price-trend/lto10-price": {
+    "description_suffix": "按容量查看不同规格的磁带盒报价，并将介质费用与驱动器采购费用分开比较。"
+  },
+  "/zh/lto-tape-price-trend/lto6-price": {
+    "description_suffix": "可按介质类型查看容量与报价，结合驱动器成本评估现有 LTO-6 归档的补货或维护计划。"
+  },
+  "/zh/lto-tape-price-trend/lto7-price": {
+    "description_suffix": "查看磁带盒容量、零售商报价和历史记录，结合现有设备的读写兼容性安排介质补货。也可对照各类磁带的报价。"
+  },
+  "/zh/lto-tape-price-trend/lto8-price": {
+    "description_suffix": "按容量和介质类型对照零售商报价，并把磁带盒与驱动器的采购开支分开估算。"
+  },
+  "/zh/lto-tape-price-trend/lto9-price": {
+    "description_suffix": "对照普通数据磁带和 WORM 磁带的报价，按原生容量比较每 TB 成本，再查看驱动器开支。"
+  },
+  "/zh/lto-tape-price-trend/mar-2026": {
+    "description_suffix": "按代际回看第一季度收录的报价，将磁带盒与驱动器的历史费用分别列入比较。价格历史索引也可用于查找相邻时期的快照，以对照相同代际的产品。"
+  },
+  "/zh/lto-tape-price-trend/nov-dec-2025": {
+    "description_suffix": "回看年末各代磁带盒的历史报价，确认这期价格表收录的代际范围。可通过价格历史索引打开其他时期的快照，在同一代介质之间对照当时的采购报价。"
+  },
+  "/zh/lto-tape-price-trend/oct-2026": {
+    "description_suffix": "按代际对照这一期所收录的介质和驱动器报价。通过价格历史可查找前后各期的快照，比较同代产品在不同采集时间的报价，或返回当前跟踪页查看近期行情。"
+  },
+  "/zh/lto-tape-price-trend/sep-2026": {
+    "description_suffix": "这期快照可用于回顾当月的磁带盒与驱动器报价，并按世代与其他归档月份对照。需要为当下的采购估算成本时，可返回当前价格跟踪页查看更新的数据。"
+  },
+  "/zh/lto-tape-price-trend/sep-oct-2025": {
+    "description_suffix": "按代际查阅这个秋季归档时期所收录的磁带盒报价，并在价格历史索引中找到之后的快照。适合回顾早期的介质采购成本，或跟踪同代产品的价格变化。"
+  },
+  "/zh/resources": {
+    "description": "查找 LTO 磁带备份的价格指南、二手介质采购建议、备份软件评测、厂商信息和官方资料。资源索引也可用于查找磁带库、归档迁移与介质保管等实践指南，方便对照现有设备、了解各代产品，并在设计长期归档或离线副本之前核对采购和运维所需的信息。也可按具体问题查阅相关解答。"
+  },
+  "/zh/resources/cheap-lto-tapes": {
+    "description_suffix": "在比较不同卖家之前，先核对磁带代际、读写兼容性和介质的使用记录。指南也讨论哪些风险会影响备份可靠性，以及哪些场景更适合选用新带。"
+  },
+  "/zh/resources/how-to-back-up-to-tape": {
+    "description": "了解怎样把服务器数据备份到 LTO 磁带。指南涵盖所需的磁带机、介质和软件，按步骤说明如何写入磁带、保留索引并验证恢复。可对照 Linux 的 tar 和 LTFS、Windows 备份工具以及 Proxmox Backup Server 和 TrueNAS 环境中的操作要点。"
+  },
+  "/zh/resources/how-to-store-lto-tapes": {
+    "description_suffix": "查阅长期归档时的温湿度要求、介质搬运方法与收纳设备选择，了解磁带运往异地之前应检查哪些项目，以及如何安排轮换和定期检查。也可用来核对归档磁带在长期存放时需要的环境条件。"
+  },
+  "/zh/resources/ltfs": {
+    "description_suffix": "查看不同操作系统可使用的工具，在准备读写前核对磁带机支持情况，并了解将磁带作为可访问文件的卷使用时要注意的操作和性能限制。"
+  },
+  "/zh/resources/lto-cleaning-tapes-and-labels": {
+    "description_suffix": "判断驱动器何时需要清洗，查阅为磁带库选择正确条码的注意事项，并了解介质的日常搬运、存放和淘汰流程。可将清洁和标签管理纳入日常维护，便于查找和轮换介质。"
+  },
+  "/zh/resources/lto-tape-data-recovery": {
+    "description_suffix": "从识别磁带代际开始，核对可以读取介质的磁带机，确认是否还持有原有备份目录和加密密钥，再决定应在本地恢复还是交给专业机构。可按现有设备的读取能力判断下一步。"
+  },
+  "/zh/resources/lto-tape-migration": {
+    "description_suffix": "从盘点现有介质与数据量开始，核对源磁带和目标磁带机是否相容，再估算设备、耗材及人工时间。指南也说明如何检查复制结果，为旧归档切换到新介质做准备。"
+  },
+  "/zh/resources/owc-lto-tape-drives": {
+    "description_suffix": "可查阅各款机型的主机接口与适用的磁带代际，了解直接连接工作站与通过网络访问归档的区别。"
+  },
+  "/zh/resources/tape-backup-software/catalogicdpx": {
+    "description_suffix": "结合已有备份架构，查看这款软件如何对接磁带硬件并安排从磁盘到磁带的任务，了解选型时应核对的设备支持、数据保护与恢复条件。"
+  },
+  "/zh/resources/tape-storage-market": {
+    "description_suffix": "结合发布的出货容量数据理解市场规模，并区分实际制造商与贴牌销售的品牌。也可对照介质报价，了解新一代磁带在长期归档采购中的位置。"
+  },
+  "/zh/tape-q-and-a": {
+    "description_suffix": "可按问题查看从离线副本规划、不同存储层的分工，到磁带盒运输包装、购买证明及保修范围等主题的说明。每个问题均有独立页面，可以直接打开所需的答案。"
+  },
+  "/zh/tape-q-and-a/mainframe-open-systems-archive": {
+    "description_suffix": "说明如何协调两类系统的归档流程，区分需要快速恢复的备份与长期存放的数据，并把保留要求、重复数据删除和存储开支纳入统一规划。可据此了解整合归档时要权衡的主要目标。"
+  },
+  "/zh/tape-q-and-a/multi-tier-data-protection-strategy": {
+    "description_suffix": "按恢复时间和数据保留期限说明各层存储的分工，讨论哪一层适合近期恢复、哪一层用于长期存放，以及怎样把不同副本纳入同一个保护方案。适合正在设计分层备份流程的读者查阅。"
+  },
+  "/zh/tape-q-and-a/what-are-the-recommended-packaging-practices-for-shipping-enterprise-tape-cartridges-safely-for-return-or-transport": {
+    "description_suffix": "说明怎样为磁带盒选择外箱和缓冲材料，如何让每个磁带盒在箱内保持固定，以及封箱前应检查哪些空隙。相关做法适用于将介质送回供应商或在不同地点之间运输。可用来核对出运前的包装步骤。"
+  },
+  "/zh/tape-q-and-a/what-warranty-coverage-is-typically-offered-for-enterprise-tape-media-cartridges-used-in-backup-and-archival-storage": {
+    "description_suffix": "了解归档或备份用磁带盒出现材料或制造缺陷时通常可寻求哪些处理方式，比较维修、更换或退款的条件，并查看联系卖方之前应准备的购买凭证。可同时核对哪些问题属于产品本身的缺陷。"
+  },
+  "/zh/tape-q-and-a/what-warranty-protections-are-commonly-provided-for-enterprise-tape-media-cartridges-used-in-backup-and-archival-storage-systems": {
+    "description_suffix": "了解保修条款怎样区分产品缺陷与存放或使用不当造成的问题。可在提出保修申请之前核对适用条件，备齐交易记录，并了解联系供应商时会用到的信息。还可了解保留购货记录以及阅读供应商保证条款的重要性。"
+  },
+  "/zh/why-tape": {
+    "description_suffix": "从磁带盒、驱动器和软件的分工入手，理解磁带如何保存长期归档。还可了解将磁带从设备中取出后如何保留离线副本，以及磁盘和磁带如何分担不同的备份任务。"
+  },
+  "/zh/why-tape/lto-tape-drive": {
+    "description_suffix": "从内置和外置机型入手查询报价，结合主机接口、磁带代际和读写兼容性核对现有设备。"
+  },
+  "/zh/why-tape/lto-tape-lifespan": {
+    "description_suffix": "区分标称保存年限与日常使用造成的磨损，查看温湿度、装卸和读写等因素如何影响保管。还可了解长期档案需要怎样安排介质检查与兼容设备。也可将装卸次数及保存条件纳入介质管理记录。"
+  },
+  "/zh/why-tape/lto-vs-hdd": {
+    "description_suffix": "既考虑初次部署的设备和介质，也比较长期存放的用电与更换开支。了解两种介质如何配合，以便为日常快速恢复和异地长期保管分别安排副本。"
+  }
+}
