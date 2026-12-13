@@ -51,8 +51,11 @@ def faq(items):
 POSTS = []
 
 # ------------------------------------------------------------------ 1. value per TB
+# Two-copy comparison: data/prices-2026-12.json (LTO-8) and the Hackaday
+# item dated 2026-10-12 in data/research/drives-news-2026-10.json (as of 2026-10-18).
 POSTS.append(dict(
     slug="best-value-per-terabyte-tape-backup-us",
+    modified=date(2026, 12, 13),
     title="Best Value per TB in Tape Backup, US 2026",
     description="Which tape backup systems give the best value per terabyte for long-term storage in the US? LTO-8, LTO-9 and LTO-10 compared on media and total cost.",
     category="Pricing",
@@ -79,6 +82,19 @@ POSTS.append(dict(
 ])}
 {fig("blog-value-cost-per-tb.svg", "Total cost per TB stored for LTO-8, LTO-9 and LTO-10 from 50 TB to 2,000 TB", "Counting the drive, LTO-8 stays cheapest per terabyte stored at every size we checked, and the gap to LTO-9 narrows as the archive grows.")}
 <p>LTO-9 saves about $0.58 per terabyte on media against LTO-8 at midpoint prices, while its drive costs about $4,100 more. It takes roughly 7 PB per drive before the media saving pays back the drive.</p>
+<h2>Is disk backup cheaper than tape per protected terabyte?</h2>
+<p>Yes, for a small archive if you need to buy a tape drive. With two copies of 100 TB, hard disks cost about $32 per protected TB before enclosure costs, compared with $83 for LTO-8 including the drive. At 1 PB, LTO-8 falls to about $27 per protected TB.</p>
+<p>A <strong>protected terabyte</strong> is a terabyte of source data with all its backup copies. Here we keep two copies, one offline or offsite. Add the cost of both copies and the equipment that writes them, then divide by the source TB.</p>
+<p>We follow the <a href="/blog/tape-backup-5-year-total-cost-of-ownership">five-year tape cost model</a> and count one tape drive at 100 TB and two at 500 TB and above. We round each tape copy up to whole 12 TB cartridges. The disk estimate covers raw capacity only.</p>
+<p>Hackaday put the cheapest new hard drives at about $16 per raw TB on 12 October 2026. We use that estimate from our 18 October 2026 research and the rounded US midpoints from the <a href="/lto-tape-price-trend">LTO price tracker</a> on 5 December 2026 ($6.44 per native TB and $6,917 per internal drive).</p>
+{tbl(["Source data", "Hard disks per protected TB", "LTO-8 per protected TB"], [
+    ["100 TB", "2 × 100 TB × $16 ÷ 100 ≈ <strong>$32</strong>", "(2 × 108 TB × $6.44 + $6,917) ÷ 100 ≈ <strong>$83</strong>"],
+    ["500 TB", "2 × 500 TB × $16 ÷ 500 ≈ <strong>$32</strong>", "(2 × 504 TB × $6.44 + 2 × $6,917) ÷ 500 ≈ <strong>$41</strong>"],
+    ["1 PB (1,000 TB)", "2 × 1,000 TB × $16 ÷ 1,000 ≈ <strong>$32</strong>", "(2 × 1,008 TB × $6.44 + 2 × $6,917) ÷ 1,000 ≈ <strong>$27</strong>"],
+])}
+<p>At 500 TB, check whether disk still costs less after you allow for formatting and add the price of any enclosure or server you need. Use the <a href="/why-tape/lto-vs-hdd">disk and tape comparison</a> to see how much extra capacity to allow.</p>
+<p>Disk suits fast, frequent restores because it can read individual files directly. Tape suits larger archives and long retention. You spread the drive cost over more data and can keep a copy offline for years without powering the cartridges.</p>
+<p>Use the <a href="/backup-calculator">backup calculator</a> to size your copies. If you also need an offsite option, compare <a href="/comparisons/tape-vs-cloud-5-year-cost">five years of tape and cloud costs</a>.</p>
 <h2>Why many buyers still pick LTO-9</h2>
 <p>Price per terabyte is not the only measure of value. LTO-9 needs 56 cartridges per petabyte against 84 for LTO-8, which means fewer library slots, fewer labels and less handling. An LTO-9 drive also reads and writes LTO-8 cartridges, so it carries an existing LTO-8 archive forward, while an LTO-8 drive reads back only to LTO-7. If you expect to grow past a few hundred terabytes or to buy a library, LTO-9 is usually the safer long-term choice. See the <a href="/lto-tape-price-trend/lto9-price">LTO-9 price guide</a> and the <a href="/lto-tape-price-trend/lto8-price">LTO-8 price guide</a>.</p>
 <h2>Where LTO-10 fits</h2>
@@ -90,6 +106,7 @@ POSTS.append(dict(
     ("Is LTO-8 still worth buying in 2026?", "For an archive below a few petabytes, yes on cost: the drive is about $4,100 cheaper than LTO-9. LTO-9 is the better long-term choice if you need fewer cartridges or want to read LTO-8 tapes in future."),
     ("When does LTO-10 give the best value?", "When library slots or floor space are the constraint. Per terabyte, LTO-10 media and drives cost more than LTO-9 at current prices."),
     ("Does compression change the cost per terabyte?", "Only for data that compresses. Vendors quote 2.5 to 1, but video, images and encrypted files store close to native capacity, so plan on native figures."),
+    ("Is disk backup cheaper than tape per protected terabyte?", "Disk usually costs less for small backups if you would have to buy a tape drive. With two copies of 1 PB, LTO-8 costs about $27 per protected TB including drives, compared with about $32 for hard disks before enclosure costs. Disk is faster for frequent file restores."),
 ]) }
 <p>Size your own archive with the <a href="/backup-calculator">backup calculator</a>, or ask us for a <a href="/contact">volume quote on cartridges</a>.</p>""",
 ))
@@ -253,7 +270,11 @@ def main():
                       published=PUBLISHED, minutes=max(3, round(words / 200)), body_html=p["body"])
         d = ROOT / "blog" / post.slug
         d.mkdir(parents=True, exist_ok=True)
-        (d / "index.html").write_text(G.render_article(post))
+        article = G.render_article(post)
+        if "modified" in p:
+            article = article.replace(f'"dateModified":"{post.published.isoformat()}"',
+                                      f'"dateModified":"{p["modified"].isoformat()}"', 1)
+        (d / "index.html").write_text(article)
         new.append(post)
         assert len(post.title) + len(" | TapeBackup.org") <= 60, post.title
         assert len(post.description) <= 155, (post.slug, len(post.description))

@@ -1,1 +1,125 @@
-[]
+[
+ {
+  "key": "Is disk backup cheaper than tape per protected terabyte?",
+  "ctx": [
+   "h2",
+   "h3",
+   "json-ld name"
+  ],
+  "pages": [
+   "/blog/best-value-per-terabyte-tape-backup-us"
+  ],
+  "example": "Is disk backup cheaper than tape per protected terabyte?"
+ },
+ {
+  "key": "Yes, for a small archive if you need to buy a tape drive. With two copies of {0} TB, hard disks cost about {1} per protected TB before enclosure costs, compared with {2} for {3} including the drive. At {4} PB, {5} falls to about {6} per protected TB.",
+  "ctx": [
+   "p"
+  ],
+  "pages": [
+   "/blog/best-value-per-terabyte-tape-backup-us"
+  ],
+  "example": "Yes, for a small archive if you need to buy a tape drive. With two copies of 100 TB, hard disks cost about $32 per protected TB before enclosure costs, compared with $83 for LTO-8 including the drive. At 1 PB, LTO-8 falls to about $27 per protected TB."
+ },
+ {
+  "key": "A <b1>protected terabyte</b1> is a terabyte of source data with all its backup copies. Here we keep two copies, one offline or offsite. Add the cost of both copies and the equipment that writes them, then divide by the source TB.",
+  "ctx": [
+   "p"
+  ],
+  "pages": [
+   "/blog/best-value-per-terabyte-tape-backup-us"
+  ],
+  "example": "A protected terabyte is a terabyte of source data with all its backup copies. Here we keep two copies, one offline or offsite. Add the cost of both copies and the equipment that writes them, then divide by the source TB."
+ },
+ {
+  "key": "We follow the <a1>five-year tape cost model</a1> and count one tape drive at {0} TB and two at {1} TB and above. We round each tape copy up to whole {2} TB cartridges. The disk estimate covers raw capacity only.",
+  "ctx": [
+   "p"
+  ],
+  "pages": [
+   "/blog/best-value-per-terabyte-tape-backup-us"
+  ],
+  "example": "We follow the five-year tape cost model and count one tape drive at 100 TB and two at 500 TB and above. We round each tape copy up to whole 12 TB cartridges. The disk estimate covers raw capacity only."
+ },
+ {
+  "key": "Hackaday put the cheapest new hard drives at about {0} per raw TB on {1} October {2}. We use that estimate from our {3} October {4} research and the rounded US midpoints from the <a1>LTO price tracker</a1> on {5} December {6} ({7} per native TB and {8} per internal drive).",
+  "ctx": [
+   "p"
+  ],
+  "pages": [
+   "/blog/best-value-per-terabyte-tape-backup-us"
+  ],
+  "example": "Hackaday put the cheapest new hard drives at about $16 per raw TB on 12 October 2026. We use that estimate from our 18 October 2026 research and the rounded US midpoints from the LTO price tracker on 5 December 2026 ($6.44 per native TB and $6,917 per internal drive)."
+ },
+ {
+  "key": "Source data",
+  "ctx": [
+   "th"
+  ],
+  "pages": [
+   "/blog/best-value-per-terabyte-tape-backup-us"
+  ],
+  "example": "Source data"
+ },
+ {
+  "key": "Hard disks per protected TB",
+  "ctx": [
+   "th"
+  ],
+  "pages": [
+   "/blog/best-value-per-terabyte-tape-backup-us"
+  ],
+  "example": "Hard disks per protected TB"
+ },
+ {
+  "key": "{0} per protected TB",
+  "ctx": [
+   "th"
+  ],
+  "pages": [
+   "/blog/best-value-per-terabyte-tape-backup-us"
+  ],
+  "example": "LTO-8 per protected TB"
+ },
+ {
+  "key": "At {0} TB, check whether disk still costs less after you allow for formatting and add the price of any enclosure or server you need. Use the <a1>disk and tape comparison</a1> to see how much extra capacity to allow.",
+  "ctx": [
+   "p"
+  ],
+  "pages": [
+   "/blog/best-value-per-terabyte-tape-backup-us"
+  ],
+  "example": "At 500 TB, check whether disk still costs less after you allow for formatting and add the price of any enclosure or server you need. Use the disk and tape comparison to see how much extra capacity to allow."
+ },
+ {
+  "key": "Disk suits fast, frequent restores because it can read individual files directly. Tape suits larger archives and long retention. You spread the drive cost over more data and can keep a copy offline for years without powering the cartridges.",
+  "ctx": [
+   "p"
+  ],
+  "pages": [
+   "/blog/best-value-per-terabyte-tape-backup-us"
+  ],
+  "example": "Disk suits fast, frequent restores because it can read individual files directly. Tape suits larger archives and long retention. You spread the drive cost over more data and can keep a copy offline for years without powering the cartridges."
+ },
+ {
+  "key": "Use the <a1>backup calculator</a1> to size your copies. If you also need an offsite option, compare <a2>five years of tape and cloud costs</a2>.",
+  "ctx": [
+   "p"
+  ],
+  "pages": [
+   "/blog/best-value-per-terabyte-tape-backup-us"
+  ],
+  "example": "Use the backup calculator to size your copies. If you also need an offsite option, compare five years of tape and cloud costs ."
+ },
+ {
+  "key": "Disk usually costs less for small backups if you would have to buy a tape drive. With two copies of {0} PB, {1} costs about {2} per protected TB including drives, compared with about {3} for hard disks before enclosure costs. Disk is faster for frequent file restores.",
+  "ctx": [
+   "json-ld text",
+   "p"
+  ],
+  "pages": [
+   "/blog/best-value-per-terabyte-tape-backup-us"
+  ],
+  "example": "Disk usually costs less for small backups if you would have to buy a tape drive. With two copies of 1 PB, LTO-8 costs about $27 per protected TB including drives, compared with about $32 for hard disks before enclosure costs. Disk is faster for frequent file restores."
+ }
+]
