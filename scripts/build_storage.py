@@ -95,7 +95,7 @@ def build_pillar(current):
         ("Is LTO storage still used?", "Yes. LTO shipped 160.3 exabytes of capacity in 2025 and shipments rose 57% in the first quarter of 2026, mainly for archives, AI training data and offline backup copies."),
     ]
     return article(path, "LTO Storage: How LTO Tape Stores Data, Capacity and Cost",
-                   "What LTO storage is, how LTO tape storage works, the parts of an LTO storage system, capacity by generation and the 2026 cost per TB.",
+                   f"LTO tape storage explained: how it works, the parts of an LTO storage system, capacity by generation and the cost, from {per_tb(l9['cartridge']).split(' to ')[0]} per TB in {BP.CURRENT_LABEL}.",
                    "LTO Storage Explained",
                    f"LTO storage keeps data on LTO tape cartridges that sit powered off in a library or on a shelf: an LTO-9 cartridge stores 18 TB native for about {per_tb(l9['cartridge'])} per TB{where}, cartridges are rated for 30 years, and a copy on the shelf is out of reach of ransomware.",
                    "LTO storage guide", sections, faqs, PUBLISHED, [("Home", "/"), ("LTO storage", path)])

@@ -31,7 +31,7 @@ LEGACY = {
     "/about": ("about", "About TapeBackup.org: Independent LTO Tape Resource", "About TapeBackup.org, an independent LTO tape resource, plus a plain guide to what LTO means, how linear tape works and why it is still used."),
     "/comparisons": ("comparisons", "Tape vs Disk vs Cloud Backup Compared | TapeBackup", "LTO tape, disk and cloud backup compared on cost per TB, recovery speed, ransomware protection, lifespan and energy use, with guidance on each."),
     "/lto-tape-brand": ("lto-tape-brand", "LTO Tape Brands: Who Really Makes Your Cartridges", "Only Fujifilm and Sony make LTO tape. See how HPE, IBM, Quantum and Dell cartridges compare, and whether the brand on the label matters."),
-    "/best-tape-backup-software": ("best-tape-backup-software", "Best Tape Backup Software 2026: LTO Drives and Libraries", "The best tape backup software for LTO in 2026 compared: Catalogic DPX, Veeam, Commvault and others on drive and library support and licensing."),
+    "/best-tape-backup-software": ("best-tape-backup-software", "Tape Backup Software 2026: Best LTO Options Compared", "Tape backup software for LTO drives and libraries compared: Catalogic DPX, Veeam, Commvault, and Bacula, Bareos or Proxmox Backup Server for small setups."),
 }
 
 def fx_round(usd, step):

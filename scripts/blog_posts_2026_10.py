@@ -114,7 +114,7 @@ POSTS.append(dict(
 # ------------------------------------------------------------------ 2. five-year TCO
 POSTS.append(dict(
     slug="tape-backup-5-year-total-cost-of-ownership",
-    title="Tape Backup 5-Year TCO: Systems Compared",
+    title="Tape Backup Cost: 5-Year TCO Compared",
     description="The tape backup systems with the lowest 5-year total cost of ownership, compared at 100 TB, 500 TB and 1 PB against cloud archive storage.",
     category="Pricing",
     body=f"""<p><strong>Over five years, an LTO-8 or LTO-9 system holding two copies is the cheapest way to keep 500 TB or more in the US: about $19,200 for LTO-8 and $26,900 for LTO-9 at September 2026 prices, against $27,660 for five years of Glacier Deep Archive before any restore. Below about 100 TB, cloud archive storage usually costs less unless you restore often.</strong></p>

@@ -108,7 +108,7 @@ def build_pillar(current):
         ("Do I need special software for LTO tape?", "Yes, either backup software that supports tape drives or LTFS, which lets the operating system mount a tape like a disk. Windows, macOS and Linux all have free LTFS tools."),
     ]
     return article(path, "LTO Tape: What It Is, Capacity, Price and Lifespan",
-                   "What LTO tape is, how cartridges and drives work, capacity by generation, current tracker prices, cartridge types and archival lifespan.",
+                   f"What LTO tape is, how cartridges and drives work, capacity by generation (up to 40 TB native), {CURRENT_LABEL} prices from {per_tb(l9['cartridge']).split(' to ')[0]} per TB, and lifespan.",
                    "What Is LTO Tape?",
                    f"LTO tape is magnetic tape storage for backups and archives. LTO stands for Linear Tape-Open; its tape format is called Ultrium. An LTO-9 cartridge holds {SPECS['LTO-9']['native']} native and costs {rng(l9['cartridge'], True)}{where}. Reading it needs a compatible LTO tape drive and software.",
                    "LTO tape guide", sections, faqs, PUBLISHED, [("Home", "/"), ("LTO tape", path)], modified="2026-12-01")
@@ -154,6 +154,17 @@ def build_capacity(current):
 
 
 # ---------------------------------------------------------------- drive buying guide
+
+def drive_meta(g):
+    """Meta description: cheapest new internal drive per generation, shortened to fit 155 chars."""
+    lows = [(gen, BP.money0((g[gen].get("driveInternal") or {}).get("low"))) for gen in ("LTO-7", "LTO-8", "LTO-9", "LTO-10")
+            if (g[gen].get("driveInternal") or {}).get("low") is not None]
+    base = f"LTO tape drive prices, {CURRENT_LABEL}: new internal drives from " + ", ".join(f"{p} ({gen})" for gen, p in lows) + "."
+    for tail in (" Which drive reads which tape, and setup costs.", " Compatibility and setup costs.", ""):
+        if len(base + tail) <= 155:
+            return base + tail
+    return f"LTO tape drive prices, {CURRENT_LABEL}: LTO-9 internal {BP.short_rng(g['LTO-9']['driveInternal'])}. Which drive reads which tape, and setup costs."
+
 
 def build_drive_guide(current):
     path = "/why-tape/lto-tape-drive"
@@ -255,7 +266,7 @@ def build_drive_guide(current):
     if len(guide_title) > 60:
         guide_title = f"LTO Tape Drive Prices & Guide {BP.CURRENT_SHORT}"
     return article(path, guide_title,
-                   f"LTO tape drive prices, {CURRENT_LABEL}: LTO-9 internal {BP.short_rng(l9['driveInternal'])}, LTO-10 external {BP.short_rng(g['LTO-10']['driveExternal'])}. Which drive reads which tape, and setup costs.",
+                   drive_meta(g),
                    "LTO Tape Drive Buying Guide",
                    f"For most buyers the right LTO tape drive in 2026 is LTO-9: new internal drives cost {drive_rng(l9.get('driveInternal'))}, it uses the cheapest media per terabyte and it reads LTO-8 tapes; LTO-10 suits very large archives but reads no older generation.",
                    "Drive buying guide", sections, faqs, PUBLISHED, [("Home", "/"), ("Why tape", "/why-tape"), ("LTO tape drive", path)], modified="2026-12-01")
@@ -317,7 +328,7 @@ def build_library(current):
         ("How do I calculate LTO tape library capacity?", f"Multiply usable data slots by native cartridge capacity. LTO-9 is {SPECS['LTO-9']['native']} per cartridge, so the documented 40-slot base module holds up to {40 * native_tb:g} TB before allowing for cleaning media or mail slots."),
         ("Is a rack of standalone drives a tape library?", "No. Rack mounting holds the drives in place. A library also has cartridge storage and a robot that loads tapes."),
     ]
-    return article(path, "LTO Tape Library: Compare Equipment and Choose a Model",
+    return article(path, "Tape Library Guide: LTO Autoloaders and Libraries Compared",
                    "Compare an LTO tape library with a standalone drive and an autoloader: slots, drives, capacity, interfaces, common models and what to check.",
                    "LTO Tape Library: Equipment and Buying Guide",
                    "An LTO tape library stores cartridges in slots and loads them into its drives with a robot. An autoloader has one drive and about 8 to 16 slots; a library has one or more drives and 25 or more slots per module. Move to one when a backup spans several cartridges or nobody is there to change tapes.",

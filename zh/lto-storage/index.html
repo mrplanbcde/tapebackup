@@ -7,18 +7,18 @@
 <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-L2S102SRML"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-L2S102SRML');</script>
 <title>LTO 存储：数据存放方式、容量与成本</title>
-<meta content="什么是 LTO 存储、LTO 磁带存储如何工作、LTO 存储系统的组成、各世代容量，以及2026年每 TB 成本。这份入门指南梳理磁带盒、驱动器、磁带库和备份软件各自的作用，说明不同代际的原生容量如何影响介质数量，以及估算长期保存费用时需要考虑哪些项目。" name="description"/>
+<meta content="LTO 磁带存储详解：工作原理、系统组成、各代容量与成本，2026年12月起每 TB $ 5.11。这份入门指南梳理磁带盒、驱动器、磁带库和备份软件各自的作用，说明不同代际的原生容量如何影响介质数量，以及估算长期保存费用时需要考虑哪些项目。" name="description"/>
 <meta content="index, follow" name="robots"/>
 <link href="https://tapebackup.org/zh/lto-storage" rel="canonical"/>
 <meta content="article" property="og:type"/>
 <meta content="TapeBackup.org" property="og:site_name"/>
 <meta content="LTO 存储：数据存放方式、容量与成本" property="og:title"/>
-<meta content="什么是 LTO 存储、LTO 磁带存储如何工作、LTO 存储系统的组成、各世代容量，以及2026年每 TB 成本。这份入门指南梳理磁带盒、驱动器、磁带库和备份软件各自的作用，说明不同代际的原生容量如何影响介质数量，以及估算长期保存费用时需要考虑哪些项目。" property="og:description"/>
+<meta content="LTO 磁带存储详解：工作原理、系统组成、各代容量与成本，2026年12月起每 TB $ 5.11。这份入门指南梳理磁带盒、驱动器、磁带库和备份软件各自的作用，说明不同代际的原生容量如何影响介质数量，以及估算长期保存费用时需要考虑哪些项目。" property="og:description"/>
 <meta content="https://tapebackup.org/zh/lto-storage" property="og:url"/>
 <meta content="https://tapebackup.org/og-image.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="LTO 存储：数据存放方式、容量与成本" name="twitter:title"/>
-<meta content="什么是 LTO 存储、LTO 磁带存储如何工作、LTO 存储系统的组成、各世代容量，以及2026年每 TB 成本。这份入门指南梳理磁带盒、驱动器、磁带库和备份软件各自的作用，说明不同代际的原生容量如何影响介质数量，以及估算长期保存费用时需要考虑哪些项目。" name="twitter:description"/>
+<meta content="LTO 磁带存储详解：工作原理、系统组成、各代容量与成本，2026年12月起每 TB $ 5.11。这份入门指南梳理磁带盒、驱动器、磁带库和备份软件各自的作用，说明不同代际的原生容量如何影响介质数量，以及估算长期保存费用时需要考虑哪些项目。" name="twitter:description"/>
 <meta content="https://tapebackup.org/og-image.png" name="twitter:image"/>
 <meta content="#5b27d6" name="theme-color"/>
 <link href="/favicon.png" rel="icon" type="image/png"/>
@@ -28,7 +28,7 @@
 <link href="/pages.css" rel="stylesheet"/>
 <script defer="" src="/assets/outbound-links.js"></script>
 <script defer="" src="https://js-eu1.hsforms.net/forms/embed/147689578.js"></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "LTO 存储详解", "description": "什么是 LTO 存储、LTO 磁带存储如何工作、LTO 存储系统的组成、各世代容量，以及2026年每 TB 成本。", "datePublished": "2026-10-17", "dateModified": "2026-09-20", "author": {"@type": "Organization", "name": "TapeBackup.org"}, "publisher": {"@type": "Organization", "name": "TapeBackup.org", "url": "https://tapebackup.org"}, "mainEntityOfPage": "https://tapebackup.org/zh/lto-storage", "inLanguage": "zh"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "LTO 存储详解", "description": "LTO 磁带存储详解：工作原理、系统组成、各代容量与成本，2026年12月起每 TB $ 5.11。", "datePublished": "2026-10-17", "dateModified": "2026-09-20", "author": {"@type": "Organization", "name": "TapeBackup.org"}, "publisher": {"@type": "Organization", "name": "TapeBackup.org", "url": "https://tapebackup.org"}, "mainEntityOfPage": "https://tapebackup.org/zh/lto-storage", "inLanguage": "zh"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "首页", "item": "https://tapebackup.org/zh"}, {"@type": "ListItem", "position": 2, "name": "LTO 存储", "item": "https://tapebackup.org/zh/lto-storage"}], "inLanguage": "zh"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "什么是 LTO 存储？", "acceptedAnswer": {"@type": "Answer", "text": "LTO 存储是把数据保存在 LTO（Linear Tape-Open）磁带盒中。磁带机写入数据，磁带盒则断电放在磁带库或货架上，直到需要用数据时再取用。它用于归档、长期备份副本和离线副本。"}}, {"@type": "Question", "name": "LTO 磁带存储如何工作？", "acceptedAnswer": {"@type": "Answer", "text": "磁带机把磁带从盒中拉出，经过磁头，沿整条磁带写入并行磁道，然后反向，在出厂写入的伺服磁道引导下写下一条磁道带。写入时逐块校验，并可对数据压缩和加密。"}}, {"@type": "Question", "name": "LTO 存储能容纳多少数据？", "acceptedAnswer": {"@type": "Answer", "text": "LTO-9磁带盒原生容量 18 TB，LTO-10磁带盒为 30 TB，新一代磁带盒为 40 TB。LTO-8为 12 TB，LTO-6为 2.5 TB。磁带库的容量是它的槽位数乘以上述数值。"}}, {"@type": "Question", "name": "2026年 LTO 磁带存储每 TB 成本是多少？", "acceptedAnswer": {"@type": "Answer", "text": "截至2026年十二月5日，LTO-9介质每 TB 约 $ 5.11 至 $ 7.17，是各世代中最低的，LTO-10约为 $ 8.63 至 $ 10.83。新的内置LTO-9磁带机还要增加 $ 10,190 至 $ 13,329 的固定成本。"}}, {"@type": "Question", "name": "什么是 LTO 存储系统？", "acceptedAnswer": {"@type": "Answer", "text": "磁带盒、磁带机或磁带库、通过 SAS、Fibre Channel 或 Thunderbolt 连接的服务器、备份或归档软件或 LTFS，以及存放第二份异地副本的地方。"}}, {"@type": "Question", "name": "LTO 存储现在还有人用吗？", "acceptedAnswer": {"@type": "Answer", "text": "是的。2025年 LTO 出货容量达 160.3 EB，2026年第一季度出货量增长 57%，主要用于归档、AI 训练数据和离线备份副本。"}}], "inLanguage": "zh"}</script>
 <meta content="zh_CN" property="og:locale"/><link href="https://tapebackup.org/lto-storage" hreflang="en" rel="alternate"/><link href="https://tapebackup.org/de/lto-storage" hreflang="de" rel="alternate"/><link href="https://tapebackup.org/fr/lto-storage" hreflang="fr" rel="alternate"/><link href="https://tapebackup.org/it/lto-storage" hreflang="it" rel="alternate"/><link href="https://tapebackup.org/es/lto-storage" hreflang="es" rel="alternate"/><link href="https://tapebackup.org/nl/lto-storage" hreflang="nl" rel="alternate"/><link href="https://tapebackup.org/pl/lto-storage" hreflang="pl" rel="alternate"/><link href="https://tapebackup.org/ja/lto-storage" hreflang="ja" rel="alternate"/><link href="https://tapebackup.org/zh/lto-storage" hreflang="zh-Hans" rel="alternate"/><link href="https://tapebackup.org/lto-storage" hreflang="x-default" rel="alternate"/></head>
