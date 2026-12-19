@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Can a $2,000 Tape Drive Protect 100 TB? | TapeBackup.org</title>
+<meta content="A two copy LTO-8 math check showing how drive price, usable native capacity and transfer time change the real cost of protecting 100 TB." name="description"/>
+<meta content="index, follow" name="robots"/>
+<link href="https://tapebackup.org/blog/100tb-lto-two-copy-cost" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Can a $2,000 Tape Drive Protect 100 TB?" property="og:title"/>
+<meta content="A two copy LTO-8 math check showing how drive price, usable native capacity and transfer time change the real cost of protecting 100 TB." property="og:description"/>
+<meta content="https://tapebackup.org/blog/100tb-lto-two-copy-cost" property="og:url"/>
+<meta content="https://tapebackup.org/assets/og/blog-100tb-lto-two-copy-cost.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Can a $2,000 Tape Drive Protect 100 TB?" name="twitter:title"/>
+<meta content="A two copy LTO-8 math check showing how drive price, usable native capacity and transfer time change the real cost of protecting 100 TB." name="twitter:description"/>
+<meta content="https://tapebackup.org/assets/og/blog-100tb-lto-two-copy-cost.png" name="twitter:image"/>
+<meta content="#183976" name="theme-color"/>
+<link href="/favicon.png" rel="icon" type="image/png"/>
+<link href="/blog-header.css" rel="stylesheet"/>
+<link href="/blog-static.css" rel="stylesheet"/>
+<script defer="" src="/assets/outbound-links.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Can a $2,000 Tape Drive Protect 100 TB?","description":"A two copy LTO-8 math check showing how drive price, usable native capacity and transfer time change the real cost of protecting 100 TB.","datePublished":"2026-12-19","dateModified":"2026-12-19","mainEntityOfPage":"https://tapebackup.org/blog/100tb-lto-two-copy-cost","url":"https://tapebackup.org/blog/100tb-lto-two-copy-cost","author":{"@type":"Organization","name":"TapeBackup.org"},"publisher":{"@type":"Organization","name":"TapeBackup.org","logo":{"@type":"ImageObject","url":"https://tapebackup.org/favicon.png"}},"articleSection":"Guide"}</script>
+<meta content="en_US" property="og:locale"/><link href="https://tapebackup.org/blog/100tb-lto-two-copy-cost" hreflang="en" rel="alternate"/><link href="https://tapebackup.org/de/blog/100tb-lto-two-copy-cost" hreflang="de" rel="alternate"/><link href="https://tapebackup.org/fr/blog/100tb-lto-two-copy-cost" hreflang="fr" rel="alternate"/><link href="https://tapebackup.org/it/blog/100tb-lto-two-copy-cost" hreflang="it" rel="alternate"/><link href="https://tapebackup.org/es/blog/100tb-lto-two-copy-cost" hreflang="es" rel="alternate"/><link href="https://tapebackup.org/nl/blog/100tb-lto-two-copy-cost" hreflang="nl" rel="alternate"/><link href="https://tapebackup.org/pl/blog/100tb-lto-two-copy-cost" hreflang="pl" rel="alternate"/><link href="https://tapebackup.org/ja/blog/100tb-lto-two-copy-cost" hreflang="ja" rel="alternate"/><link href="https://tapebackup.org/zh/blog/100tb-lto-two-copy-cost" hreflang="zh-Hans" rel="alternate"/><link href="https://tapebackup.org/blog/100tb-lto-two-copy-cost" hreflang="x-default" rel="alternate"/></head>
+<body>
+<div class="site-shell">
+<div class="topbar"><div class="wrap"><a href="/tape-q-and-a">Tape Q&amp;A</a><span class="sep"></span><a href="/lto-tape-price-trend">LTO Prices</a><span class="sep"></span><a href="/contact">Contact Us</a><span aria-label="Language" class="lang-switch" data-i18n-skip=""><a aria-current="page" class="on" href="/blog/100tb-lto-two-copy-cost" hreflang="en" lang="en">EN</a><a href="/de/blog/100tb-lto-two-copy-cost" hreflang="de" lang="de">DE</a><a href="/fr/blog/100tb-lto-two-copy-cost" hreflang="fr" lang="fr">FR</a><a href="/it/blog/100tb-lto-two-copy-cost" hreflang="it" lang="it">IT</a><a href="/es/blog/100tb-lto-two-copy-cost" hreflang="es" lang="es">ES</a><a href="/nl/blog/100tb-lto-two-copy-cost" hreflang="nl" lang="nl">NL</a><a href="/pl/blog/100tb-lto-two-copy-cost" hreflang="pl" lang="pl">PL</a><a href="/ja/blog/100tb-lto-two-copy-cost" hreflang="ja" lang="ja">JA</a><a href="/zh/blog/100tb-lto-two-copy-cost" hreflang="zh-Hans" lang="zh-Hans">ZH</a></span></div></div>
+<header class="site-header"><div class="wrap"><a aria-label="TapeBackup.org home" class="brand" href="/"><span class="mark"><svg aria-hidden="true" fill="none" height="20" viewbox="0 0 24 24" width="20"><rect height="12" rx="3" stroke="#fff" stroke-width="1.8" width="18" x="3" y="6"></rect><circle cx="8" cy="12" fill="#fff" r="2.2"></circle><circle cx="16" cy="12" fill="#fff" r="2.2"></circle><line stroke="#fff" stroke-width="1.4" x1="10.2" x2="13.8" y1="12" y2="12"></line></svg></span><span class="wm"><span class="t1">TapeBackup</span><span class="t2">LTO Tape Info</span></span></a>
+<nav aria-label="Primary" class="topnav">
+<div class="price-dropdown"><a href="/lto-tape">LTO Tape</a><div class="price-dropdown-menu"><a href="/lto-tape">What is LTO tape<span>The format in one page</span></a><a href="/lto-storage">LTO storage<span>How tape storage works and costs</span></a><a href="/lto-tape-capacity">Capacity chart<span>LTO-1 to LTO-14</span></a><a href="/why-tape/lto-tape-drive">Drive buying guide<span>Which drive to buy</span></a><a href="/lto-tape-library">Libraries<span>Autoloaders and libraries</span></a><a href="/why-tape/lto-tape-lifespan">Lifespan<span>How long tapes last</span></a><a href="/resources/ltfs">LTFS<span>Tape as a file system</span></a><a href="/resources/lto-tape-data-recovery">Data recovery<span>Reading old tapes</span></a><a href="/lto-tape-news">News<span>What changed this month</span></a><a href="/why-tape">Why tape<span>Cost, air gap and lifespan</span></a></div></div>
+<div class="price-dropdown"><a href="/lto-tape-price-trend">LTO Prices</a><div class="price-dropdown-menu"><a href="/lto-tape-price-trend">All generations<span>Current prices, updated monthly</span></a><a href="/lto-tape-price-trend/lto6-price">LTO-6 Price<span>2.5 TB native</span></a><a href="/lto-tape-price-trend/lto7-price">LTO-7 Price<span>6 TB native</span></a><a href="/lto-tape-price-trend/lto8-price">LTO-8 Price<span>12 TB native</span></a><a href="/lto-tape-price-trend/lto9-price">LTO-9 Price<span>18 TB native</span></a><a href="/lto-tape-price-trend/lto10-price">LTO-10 Price<span>30 / 40 TB native</span></a><a href="/lto-tape-price-trend/history">Price history<span>Archived snapshots since 2025</span></a></div></div>
+<div class="price-dropdown"><a href="/backup-calculator">Tools</a><div class="price-dropdown-menu"><a href="/backup-calculator">Backup calculator<span>Media and cost estimate</span></a><a href="/backup-software-finder">Software finder<span>Match software to your tape use</span></a><a href="/tape-archive-advisor">Tape archive advisor<span>Shortlist from Ledger scores</span></a><a href="/best-tape-backup-software">Best tape backup software<span>2026 comparison</span></a></div></div>
+<a href="/blog">Blog</a>
+<a href="/tape-q-and-a">Q&amp;A</a>
+</nav>
+<div class="header-right"><a class="btn btn-primary btn-sm" href="/contact">Get Pricebook</a></div>
+</div></header>
+<section class="hero">
+<div class="container hero-grid">
+<div class="hero-copy">
+<p class="eyebrow">Guide article</p>
+<h1>Can a $2,000 Tape Drive Protect 100 TB?</h1>
+<p>A two copy LTO-8 math check showing how drive price, usable native capacity and transfer time change the real cost of protecting 100 TB.</p>
+<div class="signal-row">
+<span class="signal-chip">Guide</span>
+<span class="signal-chip">3 min read</span>
+<span class="signal-chip">December 19, 2026</span>
+</div>
+</div>
+<aside class="hero-panel">
+<p class="panel-label">In short</p>
+<p class="panel-copy">A two copy LTO-8 math check showing how drive price, usable native capacity and transfer time change the real cost of protecting 100 TB.</p>
+</aside>
+</div>
+</section>
+<main class="page">
+<div class="container article-layout">
+<article class="article-card">
+<div class="breadcrumbs"><a href="/home">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span><span>Guide</span></div>
+<header class="article-header">
+<div class="detail-meta">
+<span class="pill">Guide</span>
+<span class="pill alt">3 min read</span>
+<span class="pill alt">December 19, 2026</span>
+</div>
+<h2 class="detail-title">Can a $2,000 Tape Drive Protect 100 TB?</h2>
+<p class="lead">A two copy LTO-8 math check showing how drive price, usable native capacity and transfer time change the real cost of protecting 100 TB.</p>
+</header>
+<section class="article-body"><figure class="post-cover"><img alt="Can a $2,000 Tape Drive Protect 100 TB?" height="630" loading="eager" src="/assets/og/blog-100tb-lto-two-copy-cost.svg" style="width:100%;height:auto;border-radius:14px" width="1200"/></figure><p>I keep coming back to a $2,000 question. If a small AI team or studio can put a working standalone LTO drive on a desk for $2,000, does tape become an obvious financial win for its first 100 TB?</p>
+<p>Before running the math, one reality check belongs at the top. A $2,000 drive is a round planning assumption, not a current new hardware quote. On TapeBackup.org in December 2026, new internal LTO-8 drives list from $4,850 to $8,985, and new internal LTO-9 drives list from $10,190 to $13,329. Hitting $2,000 in practice implies buying a used or refurbished drive, which brings warranty, firmware and host cabling risks that I discuss in <a href="/blog/your-used-lto-8-drive-isnt-broken-until-the-sas-path-stops-lying">our guide to used LTO-8 drives and SAS path issues</a>. I have no $2,000 offer to advertise.</p>
+<h2>Counting cartridges at native capacity</h2>
+<p>Suppose a team holds 100 TB of stable source data and wants two independently stored tape copies in addition to the working originals. I plan strictly on native capacity with zero assumed compression and decimal terabytes throughout, because datasets of compressed video, images or model weights rarely shrink much further.</p>
+<p>LTO-8 cartridges hold 12 TB native. One complete set of 100 TB requires at least nine cartridges because eight hold only 96 TB. Two independent sets require at least 18 cartridges. At a round planning assumption of $70 per cartridge, media costs $1,260. That planning figure sits right at the bottom of December 2026 US pricing on our <a href="/lto-tape-price-trend/lto8-price">LTO-8 price trend page</a>, where new LTO-8 cartridges run $70.25 to $84.36 ($5.85 to $7.03 per TB native). For broader comparison against LTO-9, where 18 TB native cartridges run $91.89 to $129.00 ($5.11 to $7.17 per TB) in December 2026, see our <a href="/blog/best-value-per-terabyte-tape-backup-us">US best value per terabyte analysis</a>.</p>
+<h2>How drive cost shifts the budget</h2>
+<p>Here is how three illustrative drive budgets change the initial hardware and media outlay for two 100 TB copies at 18 cartridges and $70 per tape:</p>
+<table>
+<thead>
+<tr>
+<th>Assumed drive cost</th>
+<th>Media for two sets</th>
+<th>Initial drive and media</th>
+<th>Per TB of original data</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$2,000</td>
+<td>$1,260</td>
+<td>$3,260</td>
+<td>$32.60</td>
+</tr>
+<tr>
+<td>$4,000</td>
+<td>$1,260</td>
+<td>$5,260</td>
+<td>$52.60</td>
+</tr>
+<tr>
+<td>$6,000</td>
+<td>$1,260</td>
+<td>$7,260</td>
+<td>$72.60</td>
+</tr>
+</tbody>
+</table>
+<p>Compare those planning rows with December 2026 new internal LTO-8 pricing ($4,850 to $8,985). With $1,260 in media, a new internal drive puts the starting outlay between $6,110 and $10,245, before an external enclosure, a SAS host bus adapter, cables or tax.</p>
+<p>Nine cartridges per set is also a strict floor. If I leave 10% headroom on every tape for directory boundaries and operational margin, each LTO-8 cartridge carries 10.8 TB of payload. That pushes each set to ten cartridges, or 20 cartridges for two sets, raising the round media figure to $1,400 and moving the $2,000 drive scenario to $3,400.</p>
+<h2>Put drive hours and verification on the quote</h2>
+<p>Hardware invoices leave out the clock. LTO-8 has a manufacturer native transfer rate specification of up to 360 MB/s, though real sustained rates depend on how consistently the host storage feeds the drive.</p>
+<p>Suppose a workstation sustains an average write rate of 200 MB/s. Writing 100 TB twice means moving 200 TB, which occupies a single drive for roughly 278 hours, or 11.6 days of continuous writing. A full readback for integrity verification at the same rate adds roughly another 278 hours. That is pure arithmetic under an assumed speed, not a measured benchmark.</p>
+<p>Archive creation, integrity verification and application recovery all draw on staff time differently from raw drive hours. Before choosing tape over disk or cloud, add host interface hardware, cleaning cartridges, spare tapes, transport, off-site storage, replacement drive access and future generation migration. Our <a href="/blog/tape-backup-5-year-total-cost-of-ownership">five-year tape TCO breakdown</a> and <a href="/why-tape/lto-vs-hdd">LTO versus hard drive comparison</a> walk through those multi-year costs. If your retention window is short or you need rapid random restores, disk or cloud can still come out ahead.</p>
+<p><strong>Run your own numbers.</strong> Start with the <a href="/backup-calculator">backup calculator</a>, plug in a dated quote for a compatible drive and measure the total cost of a system you could actually recover from.</p></section>
+<a class="back-link" href="/blog">Back to Blog</a>
+</article>
+<aside class="sidebar">
+<section class="sidebar-card">
+<h2>Article signal</h2>
+<p>Recent tape-storage discussion distilled into a standalone TapeBackup.org article page with direct indexing metadata and a stable canonical URL.</p>
+</section>
+<section class="sidebar-card">
+<h2>Need a deeper LTO plan?</h2>
+<p>Browse the site resources, compare storage approaches, or contact the team for help deciding when tape belongs in your backup workflow.</p>
+<a class="cta" href="/contact">Talk to TapeBackup</a>
+</section>
+</aside>
+</div>
+<!-- related:start --><section class="related-reading" style="max-width:760px;margin:2.5rem auto 0;padding:0 1rem"><h2>Related on TapeBackup</h2><ul><li><a href="/blog/your-used-lto-8-drive-isnt-broken-until-the-sas-path-stops-lying">Your Used LTO-8 Drive Is Not Broken Until the SAS Path Stops Lying to You</a></li><li><a href="/blog/which-lto-drive-should-you-buy-without-regretting-it-later">Which LTO Drive Should You Buy Without Regretting It Later?</a></li><li><a href="/blog/the-day-my-tape-drive-went-rogue-inside-the-frustrating-reality-of-lto-6-failures">The Day My Tape Drive Went Rogue: Inside the Frustrating Reality of LTO-6 Failures</a></li><li><a href="/lto-tape-price-trend">Current LTO tape prices</a></li></ul></section><!-- related:end -->
+</main>
+</div>
+<footer class="footer footer-slim"><div class="wrap"><div class="footer-net"><span class="lbl">Our other sites</span><div class="links"><a href="https://servertoohot.com/">servertoohot.com</a><a href="https://rack-density.com/">rack-density.com</a><a href="https://www.mrplanb.com/">mrplanb.com</a><a href="https://outagecost.org/">outagecost.org</a><a href="https://sensaka.com/">sensaka.com</a></div></div></div></footer>
+<script src="/chat-widget.js" defer></script>
+</body>
+</html>

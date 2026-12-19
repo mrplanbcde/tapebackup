@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Un lecteur à 2 000 $ protège-t-il 100 To ? | TapeBackup.org</title>
+<meta content="Un calcul à deux copies LTO-8 : comment prix du lecteur, capacité native utile et temps de transfert changent le coût réel de protection de 100 To." name="description"/>
+<meta content="index, follow" name="robots"/>
+<link href="https://tapebackup.org/fr/blog/100tb-lto-two-copy-cost" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Un lecteur de bandes 2 000 $ protège-t-il 100 To ?" property="og:title"/>
+<meta content="Un calcul à deux copies LTO-8 : comment prix du lecteur, capacité native utile et temps de transfert changent le coût réel de protection de 100 To." property="og:description"/>
+<meta content="https://tapebackup.org/fr/blog/100tb-lto-two-copy-cost" property="og:url"/>
+<meta content="https://tapebackup.org/assets/og/blog-100tb-lto-two-copy-cost.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Un lecteur de bandes 2 000 $ protège-t-il 100 To ?" name="twitter:title"/>
+<meta content="Un calcul à deux copies LTO-8 : comment prix du lecteur, capacité native utile et temps de transfert changent le coût réel de protection de 100 To." name="twitter:description"/>
+<meta content="https://tapebackup.org/assets/og/blog-100tb-lto-two-copy-cost.png" name="twitter:image"/>
+<meta content="#183976" name="theme-color"/>
+<link href="/favicon.png" rel="icon" type="image/png"/>
+<link href="/blog-header.css" rel="stylesheet"/>
+<link href="/blog-static.css" rel="stylesheet"/>
+<script defer="" src="/assets/outbound-links.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Un lecteur de bandes 2 000 $ protège-t-il 100 To ?", "description": "Un calcul à deux copies LTO-8 : comment prix du lecteur, capacité native utile et temps de transfert changent le coût réel de protection de 100 To.", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "mainEntityOfPage": "https://tapebackup.org/fr/blog/100tb-lto-two-copy-cost", "url": "https://tapebackup.org/fr/blog/100tb-lto-two-copy-cost", "author": {"@type": "Organization", "name": "TapeBackup.org"}, "publisher": {"@type": "Organization", "name": "TapeBackup.org", "logo": {"@type": "ImageObject", "url": "https://tapebackup.org/favicon.png"}}, "articleSection": "Guide"}</script>
+<meta content="fr_FR" property="og:locale"/><link href="https://tapebackup.org/blog/100tb-lto-two-copy-cost" hreflang="en" rel="alternate"/><link href="https://tapebackup.org/de/blog/100tb-lto-two-copy-cost" hreflang="de" rel="alternate"/><link href="https://tapebackup.org/fr/blog/100tb-lto-two-copy-cost" hreflang="fr" rel="alternate"/><link href="https://tapebackup.org/it/blog/100tb-lto-two-copy-cost" hreflang="it" rel="alternate"/><link href="https://tapebackup.org/es/blog/100tb-lto-two-copy-cost" hreflang="es" rel="alternate"/><link href="https://tapebackup.org/nl/blog/100tb-lto-two-copy-cost" hreflang="nl" rel="alternate"/><link href="https://tapebackup.org/pl/blog/100tb-lto-two-copy-cost" hreflang="pl" rel="alternate"/><link href="https://tapebackup.org/ja/blog/100tb-lto-two-copy-cost" hreflang="ja" rel="alternate"/><link href="https://tapebackup.org/zh/blog/100tb-lto-two-copy-cost" hreflang="zh-Hans" rel="alternate"/><link href="https://tapebackup.org/blog/100tb-lto-two-copy-cost" hreflang="x-default" rel="alternate"/></head>
+<body>
+<div class="site-shell">
+<div class="topbar"><div class="wrap"><a href="/fr/tape-q-and-a">Q&amp;R bandes</a><span class="sep"></span><a href="/fr/lto-tape-price-trend">Prix LTO</a><span class="sep"></span><a href="/fr/contact">Nous contacter</a><span aria-label="Language" class="lang-switch" data-i18n-skip=""><a href="/blog/100tb-lto-two-copy-cost" hreflang="en" lang="en">EN</a><a href="/de/blog/100tb-lto-two-copy-cost" hreflang="de" lang="de">DE</a><a aria-current="page" class="on" href="/fr/blog/100tb-lto-two-copy-cost" hreflang="fr" lang="fr">FR</a><a href="/it/blog/100tb-lto-two-copy-cost" hreflang="it" lang="it">IT</a><a href="/es/blog/100tb-lto-two-copy-cost" hreflang="es" lang="es">ES</a><a href="/nl/blog/100tb-lto-two-copy-cost" hreflang="nl" lang="nl">NL</a><a href="/pl/blog/100tb-lto-two-copy-cost" hreflang="pl" lang="pl">PL</a><a href="/ja/blog/100tb-lto-two-copy-cost" hreflang="ja" lang="ja">JA</a><a href="/zh/blog/100tb-lto-two-copy-cost" hreflang="zh-Hans" lang="zh-Hans">ZH</a></span></div></div>
+<header class="site-header"><div class="wrap"><a aria-label="Accueil TapeBackup.org" class="brand" href="/fr"><span class="mark"><svg aria-hidden="true" fill="none" height="20" viewbox="0 0 24 24" width="20"><rect height="12" rx="3" stroke="#fff" stroke-width="1.8" width="18" x="3" y="6"></rect><circle cx="8" cy="12" fill="#fff" r="2.2"></circle><circle cx="16" cy="12" fill="#fff" r="2.2"></circle><line stroke="#fff" stroke-width="1.4" x1="10.2" x2="13.8" y1="12" y2="12"></line></svg></span><span class="wm"><span class="t1">TapeBackup</span><span class="t2">LTO Tape Info</span></span></a>
+<nav aria-label="Navigation principale" class="topnav">
+<div class="price-dropdown"><a href="/fr/lto-tape">Bande LTO</a><div class="price-dropdown-menu"><a href="/fr/lto-tape">Qu'est-ce que la bande LTO<span>Le format en une page</span></a><a href="/fr/lto-storage">Stockage LTO<span>Fonctionnement et coût du stockage sur bande</span></a><a href="/fr/lto-tape-capacity">Tableau des capacités<span>LTO-1 à LTO-14</span></a><a href="/fr/why-tape/lto-tape-drive">Guide d'achat des lecteurs<span>Quel lecteur acheter</span></a><a href="/fr/lto-tape-library">Bibliothèques<span>Chargeurs et bibliothèques</span></a><a href="/fr/why-tape/lto-tape-lifespan">Durée de vie<span>Combien de temps durent les bandes</span></a><a href="/fr/resources/ltfs">LTFS<span>La bande comme système de fichiers</span></a><a href="/fr/resources/lto-tape-data-recovery">Récupération de données<span>Relire d'anciennes bandes</span></a><a href="/fr/lto-tape-news">Actualités<span>Ce qui a changé ce mois-ci</span></a><a href="/fr/why-tape">Pourquoi la bande<span>Coût, air gap et durée de vie</span></a></div></div>
+<div class="price-dropdown"><a href="/fr/lto-tape-price-trend">Prix LTO</a><div class="price-dropdown-menu"><a href="/fr/lto-tape-price-trend">Toutes les générations<span>Prix actuels, mis à jour chaque mois</span></a><a href="/fr/lto-tape-price-trend/lto6-price">LTO-6 Prix<span>2,5 To natifs</span></a><a href="/fr/lto-tape-price-trend/lto7-price">LTO-7 Prix<span>6 To natifs</span></a><a href="/fr/lto-tape-price-trend/lto8-price">LTO-8 Prix<span>12 To natifs</span></a><a href="/fr/lto-tape-price-trend/lto9-price">LTO-9 Prix<span>18 To natifs</span></a><a href="/fr/lto-tape-price-trend/lto10-price">LTO-10 Prix<span>30 / 40 To natifs</span></a><a href="/fr/lto-tape-price-trend/history">Historique des prix<span>Relevés archivés depuis 2025</span></a></div></div>
+<div class="price-dropdown"><a href="/fr/backup-calculator">Outils</a><div class="price-dropdown-menu"><a href="/fr/backup-calculator">Calculateur de sauvegarde<span>Estimation des supports et du coût</span></a><a href="/fr/backup-software-finder">Sélecteur de logiciels<span>Le logiciel adapté à votre usage de la bande</span></a><a href="/tape-archive-advisor">Conseiller archivage sur bande<span>Sélection selon les notes du Ledger</span></a><a href="/fr/best-tape-backup-software">Meilleurs logiciels de sauvegarde sur bande<span>Comparatif 2026</span></a></div></div>
+<a href="/fr/blog">Blog</a>
+<a href="/fr/tape-q-and-a">Q&amp;A</a>
+</nav>
+<div class="header-right"><a class="btn btn-primary btn-sm" href="/fr/contact">Obtenir la grille tarifaire</a></div>
+</div></header>
+<section class="hero">
+<div class="container hero-grid">
+<div class="hero-copy">
+<p class="eyebrow">Article guide</p>
+<h1>Un lecteur de bandes 2 000 $ protège-t-il 100 To ?</h1>
+<p>Un calcul à deux copies LTO-8 : comment prix du lecteur, capacité native utile et temps de transfert changent le coût réel de protection de 100 To.</p>
+<div class="signal-row"><span class="signal-chip">Guide</span> <span class="signal-chip">3 min de lecture</span> <span class="signal-chip">19 décembre 2026</span></div>
+</div>
+<aside class="hero-panel">
+<p class="panel-label">En résumé</p>
+<p class="panel-copy">Un calcul à deux copies LTO-8 : comment prix du lecteur, capacité native utile et temps de transfert changent le coût réel de protection de 100 To.</p>
+</aside>
+</div>
+</section>
+<main class="page">
+<div class="container article-layout">
+<article class="article-card">
+<div class="breadcrumbs"><a href="/home">Accueil</a><span>/</span><a href="/fr/blog">Blog</a><span>/</span><span>Guide</span></div>
+<header class="article-header">
+<div class="detail-meta"><span class="pill">Guide</span> <span class="pill alt">3 min de lecture</span> <span class="pill alt">19 décembre 2026</span></div>
+<h2 class="detail-title">Un lecteur de bandes 2 000 $ protège-t-il 100 To ?</h2>
+<p class="lead">Un calcul à deux copies LTO-8 : comment prix du lecteur, capacité native utile et temps de transfert changent le coût réel de protection de 100 To.</p>
+</header>
+<section class="article-body"><figure class="post-cover"><img alt="Un lecteur de bandes 2 000 $ protège-t-il 100 To ?" height="630" loading="eager" src="/assets/og/blog-100tb-lto-two-copy-cost.svg" style="width:100%;height:auto;border-radius:14px" width="1200"/></figure><p>Je reviens sans cesse à une question à 2 000 $. Si une petite équipe IA ou un studio peut poser sur un bureau un lecteur LTO autonome fonctionnel pour 2 000 $, la bande devient-elle un gain financier évident pour ses premiers 100 To ?</p>
+<p>Avant les calculs, un rappel de réalité s'impose. Un lecteur à 2 000 $ est une hypothèse de planification arrondie, pas un devis actuel pour du matériel neuf. Sur TapeBackup.org en décembre 2026, les lecteurs internes LTO-8 neufs sont proposés de 4 850 $ à 8 985 $, et les lecteurs internes LTO-9 neufs de 10 190 $ à 13 329 $. Atteindre 2 000 $ en pratique suppose d'acheter un lecteur d'occasion ou reconditionné, avec des risques de garantie, de firmware et de câblage hôte que j'aborde dans <a href="/fr/blog/your-used-lto-8-drive-isnt-broken-until-the-sas-path-stops-lying">notre guide des lecteurs LTO-8 d'occasion et des problèmes de chemin SAS</a>. Je n'ai aucune offre 2 000 $ à promouvoir.</p>
+<h2>Compter les cartouches en capacité native</h2>
+<p>Supposons qu'une équipe détienne 100 To de données sources stables et veuille deux copies sur bande stockées indépendamment, en plus des originaux de travail. Je planifie strictement sur la capacité native, sans aucune compression supposée et en téraoctets décimaux partout, car les vidéos, images ou poids de modèles déjà compressés se réduisent rarement davantage.</p>
+<p>Les cartouches LTO-8 contiennent 12 To en natif. Un jeu complet de 100 To exige au moins neuf cartouches, car huit ne contiennent que 96 To. Deux jeux indépendants exigent au moins 18 cartouches. Avec une hypothèse de planification arrondie de 70 $ par cartouche, les supports coûtent 1 260 $. Cette valeur se situe tout en bas des prix américains de décembre 2026 sur notre <a href="/fr/lto-tape-price-trend/lto8-price">page de tendance des prix LTO-8</a>, où les cartouches LTO-8 neuves valent de 70,25 $ à 84,36 $ (5,85 $ à 7,03 $ par To natif). Pour une comparaison plus large avec LTO-9, dont les cartouches de 18 To natifs valent de 91,89 $ à 129,00 $ (5,11 $ à 7,17 $ par To) en décembre 2026, consultez notre <a href="/fr/blog/best-value-per-terabyte-tape-backup-us">analyse américaine du meilleur rapport par téraoctet</a>.</p>
+<h2>Comment le coût du lecteur déplace le budget</h2>
+<p>Voici comment trois budgets de lecteur illustratifs changent la dépense initiale en matériel et en supports pour deux copies de 100 To avec 18 cartouches et 70 $ par bande :</p>
+<table>
+<thead>
+<tr>
+<th>Coût de lecteur supposé</th>
+<th>Supports pour deux jeux</th>
+<th>Lecteur et supports initiaux</th>
+<th>Par To de données d'origine</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2 000 $</td>
+<td>1 260 $</td>
+<td>3 260 $</td>
+<td>32,60 $</td>
+</tr>
+<tr>
+<td>4 000 $</td>
+<td>1 260 $</td>
+<td>5 260 $</td>
+<td>52,60 $</td>
+</tr>
+<tr>
+<td>6 000 $</td>
+<td>1 260 $</td>
+<td>7 260 $</td>
+<td>72,60 $</td>
+</tr>
+</tbody>
+</table>
+<p>Comparez ces lignes de planification aux prix de décembre 2026 des lecteurs internes LTO-8 neufs (4 850 $ à 8 985 $). Avec 1 260 $ de supports, un lecteur interne neuf porte la dépense initiale entre 6 110 $ et 10 245 $, avant boîtier externe, carte hôte SAS, câbles ou taxes.</p>
+<p>Neuf cartouches par jeu constituent aussi un strict minimum. Si je laisse 10 % de marge sur chaque bande pour les limites de répertoire et la marge opérationnelle, chaque cartouche LTO-8 porte 10,8 To de données utiles. Chaque jeu passe alors à dix cartouches, soit 20 cartouches pour deux jeux, ce qui fait monter le chiffre arrondi des supports à 1 400 $ et le scénario du lecteur 2 000 $ à 3 400 $.</p>
+<h2>Mettre les heures de lecteur et la vérification dans le devis</h2>
+<p>Les factures de matériel oublient l'horloge. LTO-8 affiche selon le constructeur un débit de transfert natif allant jusqu'à 360 Mo/s, mais les débits soutenus réels dépendent de la régularité avec laquelle le stockage hôte alimente le lecteur.</p>
+<p>Supposons qu'un poste de travail soutienne un débit d'écriture moyen de 200 Mo/s. Écrire deux fois 100 To revient à déplacer 200 To, ce qui occupe un seul lecteur pendant environ 278 heures, soit 11,6 jours d'écriture continue. Une relecture complète pour vérifier l'intégrité au même débit ajoute environ 278 heures. C'est de l'arithmétique pure sous une vitesse supposée, pas un test mesuré.</p>
+<p>La création de l'archive, la vérification d'intégrité et la reprise applicative sollicitent le temps du personnel autrement que les simples heures de lecteur. Avant de choisir la bande plutôt que le disque ou le cloud, ajoutez le matériel d'interface côté hôte, les cartouches de nettoyage, les bandes de rechange, le transport, le stockage externe, l'accès à un lecteur de remplacement et la migration vers les générations futures. Notre <a href="/fr/blog/tape-backup-5-year-total-cost-of-ownership">détail du TCO de la bande sur cinq ans</a> et notre <a href="/fr/why-tape/lto-vs-hdd">comparatif LTO et disque dur</a> présentent ces coûts pluriannuels. Si votre durée de conservation est courte ou si vous avez besoin de restaurations aléatoires rapides, le disque ou le cloud peuvent rester plus avantageux.</p>
+<p><strong>Faites vos propres calculs.</strong> Commencez par le <a href="/fr/backup-calculator">calculateur de sauvegarde</a>, saisissez un devis daté pour un lecteur compatible et mesurez le coût total d'un système à partir duquel vous pourriez réellement restaurer.</p></section>
+<a class="back-link" href="/fr/blog">Retour au blog</a>
+</article>
+<aside class="sidebar">
+<section class="sidebar-card">
+<h2>Signal de l'article</h2>
+<p>Discussion récente sur le stockage sur bande synthétisée en un article dédié sur TapeBackup.org avec métadonnées d'indexation et URL stable.</p>
+</section>
+<section class="sidebar-card">
+<h2>Besoin d'un plan LTO plus approfondi ?</h2>
+<p>Parcourez les ressources du site, comparez les approches de stockage ou contactez notre équipe pour évaluer l'intérêt de la bande dans vos sauvegardes.</p>
+<a class="cta" href="/fr/contact">Contacter TapeBackup</a>
+</section>
+</aside>
+</div>
+<!-- related:start --><section class="related-reading" style="max-width:760px;margin:2.5rem auto 0;padding:0 1rem"><h2>Sur le même thème sur TapeBackup</h2><ul><li><a href="/fr/blog/your-used-lto-8-drive-isnt-broken-until-the-sas-path-stops-lying">Votre lecteur LTO-8 d'occasion n'est pas mort tant que le lien SAS n'a pas été vérifié</a></li><li><a href="/fr/blog/which-lto-drive-should-you-buy-without-regretting-it-later">Quel lecteur LTO devriez-vous acheter sans le regretter plus tard ?</a></li><li><a href="/fr/blog/the-day-my-tape-drive-went-rogue-inside-the-frustrating-reality-of-lto-6-failures">Le jour où mon lecteur de bandes a déraillé : la frustrante réalité des pannes LTO-6</a></li><li><a href="/fr/lto-tape-price-trend">Prix actuels des bandes LTO</a></li></ul></section><!-- related:end -->
+</main>
+</div>
+<footer class="footer footer-slim"><div class="wrap"><div class="footer-net"><span class="lbl">Nos autres sites</span><div class="links"><a href="https://servertoohot.com/">servertoohot.com</a><a href="https://rack-density.com/">rack-density.com</a><a href="https://www.mrplanb.com/">mrplanb.com</a><a href="https://outagecost.org/">outagecost.org</a><a href="https://sensaka.com/">sensaka.com</a></div></div></div></footer>
+<script src="/chat-widget.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>¿Puede una unidad 2000 $ proteger 100 TB? | TapeBackup.org</title>
+<meta content="Un cálculo con LTO-8 y dos copias: cómo el precio de la unidad, la capacidad nativa útil y el tiempo de transferencia cambian el coste de proteger 100 TB." name="description"/>
+<meta content="index, follow" name="robots"/>
+<link href="https://tapebackup.org/es/blog/100tb-lto-two-copy-cost" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="¿Puede una unidad 2000 $ proteger 100 TB?" property="og:title"/>
+<meta content="Un cálculo con LTO-8 y dos copias: cómo el precio de la unidad, la capacidad nativa útil y el tiempo de transferencia cambian el coste de proteger 100 TB." property="og:description"/>
+<meta content="https://tapebackup.org/es/blog/100tb-lto-two-copy-cost" property="og:url"/>
+<meta content="https://tapebackup.org/assets/og/blog-100tb-lto-two-copy-cost.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="¿Puede una unidad 2000 $ proteger 100 TB?" name="twitter:title"/>
+<meta content="Un cálculo con LTO-8 y dos copias: cómo el precio de la unidad, la capacidad nativa útil y el tiempo de transferencia cambian el coste de proteger 100 TB." name="twitter:description"/>
+<meta content="https://tapebackup.org/assets/og/blog-100tb-lto-two-copy-cost.png" name="twitter:image"/>
+<meta content="#183976" name="theme-color"/>
+<link href="/favicon.png" rel="icon" type="image/png"/>
+<link href="/blog-header.css" rel="stylesheet"/>
+<link href="/blog-static.css" rel="stylesheet"/>
+<script defer="" src="/assets/outbound-links.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "¿Puede una unidad 2000 $ proteger 100 TB?", "description": "Un cálculo con LTO-8 y dos copias: cómo el precio de la unidad, la capacidad nativa útil y el tiempo de transferencia cambian el coste de proteger 100 TB.", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "mainEntityOfPage": "https://tapebackup.org/es/blog/100tb-lto-two-copy-cost", "url": "https://tapebackup.org/es/blog/100tb-lto-two-copy-cost", "author": {"@type": "Organization", "name": "TapeBackup.org"}, "publisher": {"@type": "Organization", "name": "TapeBackup.org", "logo": {"@type": "ImageObject", "url": "https://tapebackup.org/favicon.png"}}, "articleSection": "Guide"}</script>
+<meta content="es_ES" property="og:locale"/><link href="https://tapebackup.org/blog/100tb-lto-two-copy-cost" hreflang="en" rel="alternate"/><link href="https://tapebackup.org/de/blog/100tb-lto-two-copy-cost" hreflang="de" rel="alternate"/><link href="https://tapebackup.org/fr/blog/100tb-lto-two-copy-cost" hreflang="fr" rel="alternate"/><link href="https://tapebackup.org/it/blog/100tb-lto-two-copy-cost" hreflang="it" rel="alternate"/><link href="https://tapebackup.org/es/blog/100tb-lto-two-copy-cost" hreflang="es" rel="alternate"/><link href="https://tapebackup.org/nl/blog/100tb-lto-two-copy-cost" hreflang="nl" rel="alternate"/><link href="https://tapebackup.org/pl/blog/100tb-lto-two-copy-cost" hreflang="pl" rel="alternate"/><link href="https://tapebackup.org/ja/blog/100tb-lto-two-copy-cost" hreflang="ja" rel="alternate"/><link href="https://tapebackup.org/zh/blog/100tb-lto-two-copy-cost" hreflang="zh-Hans" rel="alternate"/><link href="https://tapebackup.org/blog/100tb-lto-two-copy-cost" hreflang="x-default" rel="alternate"/></head>
+<body>
+<div class="site-shell">
+<div class="topbar"><div class="wrap"><a href="/es/tape-q-and-a">Preguntas y respuestas</a><span class="sep"></span><a href="/es/lto-tape-price-trend">Precios LTO</a><span class="sep"></span><a href="/es/contact">Contacto</a><span aria-label="Language" class="lang-switch" data-i18n-skip=""><a href="/blog/100tb-lto-two-copy-cost" hreflang="en" lang="en">EN</a><a href="/de/blog/100tb-lto-two-copy-cost" hreflang="de" lang="de">DE</a><a href="/fr/blog/100tb-lto-two-copy-cost" hreflang="fr" lang="fr">FR</a><a href="/it/blog/100tb-lto-two-copy-cost" hreflang="it" lang="it">IT</a><a aria-current="page" class="on" href="/es/blog/100tb-lto-two-copy-cost" hreflang="es" lang="es">ES</a><a href="/nl/blog/100tb-lto-two-copy-cost" hreflang="nl" lang="nl">NL</a><a href="/pl/blog/100tb-lto-two-copy-cost" hreflang="pl" lang="pl">PL</a><a href="/ja/blog/100tb-lto-two-copy-cost" hreflang="ja" lang="ja">JA</a><a href="/zh/blog/100tb-lto-two-copy-cost" hreflang="zh-Hans" lang="zh-Hans">ZH</a></span></div></div>
+<header class="site-header"><div class="wrap"><a aria-label="Inicio de TapeBackup.org" class="brand" href="/es"><span class="mark"><svg aria-hidden="true" fill="none" height="20" viewbox="0 0 24 24" width="20"><rect height="12" rx="3" stroke="#fff" stroke-width="1.8" width="18" x="3" y="6"></rect><circle cx="8" cy="12" fill="#fff" r="2.2"></circle><circle cx="16" cy="12" fill="#fff" r="2.2"></circle><line stroke="#fff" stroke-width="1.4" x1="10.2" x2="13.8" y1="12" y2="12"></line></svg></span><span class="wm"><span class="t1">TapeBackup</span><span class="t2">LTO Tape Info</span></span></a>
+<nav aria-label="Principal" class="topnav">
+<div class="price-dropdown"><a href="/es/lto-tape">Cinta LTO</a><div class="price-dropdown-menu"><a href="/es/lto-tape">Qué es la cinta LTO<span>El formato en una página</span></a><a href="/es/lto-storage">Almacenamiento LTO<span>Cómo funciona y cuánto cuesta el almacenamiento en cinta</span></a><a href="/es/lto-tape-capacity">Tabla de capacidades<span>de LTO-1 a LTO-14</span></a><a href="/es/why-tape/lto-tape-drive">Guía de compra de unidades<span>Qué unidad comprar</span></a><a href="/es/lto-tape-library">Bibliotecas<span>Autocargadores y bibliotecas</span></a><a href="/es/why-tape/lto-tape-lifespan">Vida útil<span>Cuánto duran las cintas</span></a><a href="/es/resources/ltfs">LTFS<span>La cinta como sistema de archivos</span></a><a href="/es/resources/lto-tape-data-recovery">Recuperación de datos<span>Lectura de cintas antiguas</span></a><a href="/es/lto-tape-news">Noticias<span>Qué ha cambiado este mes</span></a><a href="/es/why-tape">Por qué la cinta<span>Coste, air gap y vida útil</span></a></div></div>
+<div class="price-dropdown"><a href="/es/lto-tape-price-trend">Precios LTO</a><div class="price-dropdown-menu"><a href="/es/lto-tape-price-trend">Todas las generaciones<span>Precios actuales, actualizados cada mes</span></a><a href="/es/lto-tape-price-trend/lto6-price">Precio LTO-6<span>2,5 TB nativos</span></a><a href="/es/lto-tape-price-trend/lto7-price">Precio LTO-7<span>6 TB nativos</span></a><a href="/es/lto-tape-price-trend/lto8-price">Precio LTO-8<span>12 TB nativos</span></a><a href="/es/lto-tape-price-trend/lto9-price">Precio LTO-9<span>18 TB nativos</span></a><a href="/es/lto-tape-price-trend/lto10-price">Precio LTO-10<span>30 / 40 TB nativos</span></a><a href="/es/lto-tape-price-trend/history">Historial de precios<span>Ediciones archivadas desde 2025</span></a></div></div>
+<div class="price-dropdown"><a href="/es/backup-calculator">Herramientas</a><div class="price-dropdown-menu"><a href="/es/backup-calculator">Calculadora de copias de seguridad<span>Estimación de soportes y coste</span></a><a href="/es/backup-software-finder">Buscador de software<span>Software adecuado para su uso de la cinta</span></a><a href="/tape-archive-advisor">Asesor de archivo en cinta<span>Selección según las puntuaciones del Ledger</span></a><a href="/es/best-tape-backup-software">Mejor software de copia de seguridad en cinta<span>Comparativa 2026</span></a></div></div>
+<a href="/es/blog">Blog</a>
+<a href="/es/tape-q-and-a">Q&amp;A</a>
+</nav>
+<div class="header-right"><a class="btn btn-primary btn-sm" href="/es/contact">Solicitar lista de precios</a></div>
+</div></header>
+<section class="hero">
+<div class="container hero-grid">
+<div class="hero-copy">
+<p class="eyebrow">Artículo guía</p>
+<h1>¿Puede una unidad 2000 $ proteger 100 TB?</h1>
+<p>Un cálculo con LTO-8 y dos copias: cómo el precio de la unidad, la capacidad nativa útil y el tiempo de transferencia cambian el coste de proteger 100 TB.</p>
+<div class="signal-row"><span class="signal-chip">Guía</span> <span class="signal-chip">3 min de lectura</span> <span class="signal-chip">19 de diciembre de 2026</span></div>
+</div>
+<aside class="hero-panel">
+<p class="panel-label">En resumen</p>
+<p class="panel-copy">Un cálculo con LTO-8 y dos copias: cómo el precio de la unidad, la capacidad nativa útil y el tiempo de transferencia cambian el coste de proteger 100 TB.</p>
+</aside>
+</div>
+</section>
+<main class="page">
+<div class="container article-layout">
+<article class="article-card">
+<div class="breadcrumbs"><a href="/home">Inicio</a><span>/</span><a href="/es/blog">Blog</a><span>/</span><span>Guía</span></div>
+<header class="article-header">
+<div class="detail-meta"><span class="pill">Guía</span> <span class="pill alt">3 min de lectura</span> <span class="pill alt">19 de diciembre de 2026</span></div>
+<h2 class="detail-title">¿Puede una unidad 2000 $ proteger 100 TB?</h2>
+<p class="lead">Un cálculo con LTO-8 y dos copias: cómo el precio de la unidad, la capacidad nativa útil y el tiempo de transferencia cambian el coste de proteger 100 TB.</p>
+</header>
+<section class="article-body"><figure class="post-cover"><img alt="¿Puede una unidad 2000 $ proteger 100 TB?" height="630" loading="eager" src="/assets/og/blog-100tb-lto-two-copy-cost.svg" style="width:100%;height:auto;border-radius:14px" width="1200"/></figure><p>Siempre vuelvo a una pregunta sobre 2000 $. Si un equipo o estudio pequeño de IA puede poner una unidad LTO independiente y funcional sobre su mesa por 2000 $, ¿se vuelve la cinta una ventaja financiera evidente para sus primeros 100 TB?</p>
+<p>Antes de calcular, conviene una comprobación de realidad. Una unidad de 2000 $ es un supuesto de planificación redondo, no un presupuesto actual de hardware nuevo. En TapeBackup.org, en diciembre de 2026, las unidades internas LTO-8 nuevas se ofrecen de 4850 $ a 8985 $, y las unidades internas LTO-9 nuevas de 10.190 $ a 13.329 $. Llegar a 2000 $ en la práctica implica comprar una unidad usada o reacondicionada, con riesgos de garantía, firmware y cableado del host que trato en <a href="/es/blog/your-used-lto-8-drive-isnt-broken-until-the-sas-path-stops-lying">nuestra guía de unidades LTO-8 usadas y problemas de ruta SAS</a>. No tengo ninguna oferta de 2000 $ que anunciar.</p>
+<h2>Contar cartuchos a capacidad nativa</h2>
+<p>Suponga que un equipo tiene 100 TB de datos fuente estables y quiere dos copias en cinta almacenadas de forma independiente, además de los originales de trabajo. Planifico estrictamente con capacidad nativa, sin compresión supuesta y con terabytes decimales en todo momento, porque los conjuntos de datos de vídeo comprimido, imágenes o pesos de modelos rara vez se reducen mucho más.</p>
+<p>LTO-8 cartuchos alojan 12 TB nativos. Un juego completo de 100 TB requiere al menos nueve cartuchos, porque ocho solo alojan 96 TB. Dos juegos independientes requieren al menos 18 cartuchos. Con un supuesto de planificación redondo de 70 $ por cartucho, los soportes cuestan 1260 $. Esa cifra está justo en el extremo bajo de los precios de EE. UU. de diciembre de 2026 en nuestra <a href="/es/lto-tape-price-trend/lto8-price">página de tendencia de precios de LTO-8</a>, donde los cartuchos LTO-8 nuevos cuestan de 70,25 $ a 84,36 $ (de 5,85 $ a 7,03 $ por TB nativo). Para una comparación más amplia con LTO-9, donde los cartuchos de 18 TB nativos cuestan de 91,89 $ a 129,00 $ (de 5,11 $ a 7,17 $ por TB) en diciembre de 2026, consulte nuestro <a href="/es/blog/best-value-per-terabyte-tape-backup-us">análisis de EE. UU. del mejor valor por terabyte</a>.</p>
+<h2>Cómo el coste de la unidad mueve el presupuesto</h2>
+<p>Así cambian tres presupuestos ilustrativos de unidad el desembolso inicial en hardware y soportes para dos copias de 100 TB con 18 cartuchos y 70 $ por cinta:</p>
+<table>
+<thead>
+<tr>
+<th>Coste supuesto de la unidad</th>
+<th>Soportes para dos juegos</th>
+<th>Unidad y soportes iniciales</th>
+<th>Por TB de datos originales</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2000 $</td>
+<td>1260 $</td>
+<td>3260 $</td>
+<td>32,60 $</td>
+</tr>
+<tr>
+<td>4000 $</td>
+<td>1260 $</td>
+<td>5260 $</td>
+<td>52,60 $</td>
+</tr>
+<tr>
+<td>6000 $</td>
+<td>1260 $</td>
+<td>7260 $</td>
+<td>72,60 $</td>
+</tr>
+</tbody>
+</table>
+<p>Compare esas filas de planificación con los precios de unidades internas LTO-8 nuevas de diciembre de 2026 (4850 $ a 8985 $). Con 1260 $ en soportes, una unidad interna nueva sitúa el desembolso inicial entre 6110 $ y 10.245 $, antes de una carcasa externa, una HBA SAS, cables o impuestos.</p>
+<p>Nueve cartuchos por juego es además un mínimo estricto. Si dejo un margen del 10% en cada cinta para los límites de directorios y el margen operativo, cada cartucho LTO-8 aloja 10,8 TB de datos útiles. Eso lleva cada juego a diez cartuchos, o 20 cartuchos para dos juegos, y sube la cifra redonda de soportes a 1400 $ y el escenario de la unidad de 2000 $ a 3400 $.</p>
+<h2>Ponga las horas de unidad y la verificación en el presupuesto</h2>
+<p>Las facturas de hardware no incluyen el reloj. LTO-8 tiene una velocidad de transferencia nativa especificada por el fabricante de hasta 360 MB/s, aunque las velocidades sostenidas reales dependen de lo constante que sea el almacenamiento del host al alimentar la unidad.</p>
+<p>Suponga que una estación de trabajo mantiene una velocidad media de escritura de 200 MB/s. Escribir 100 TB dos veces significa mover 200 TB, lo que ocupa una sola unidad unas 278 horas, o 11,6 días de escritura continua. Una relectura completa para verificar la integridad a la misma velocidad añade otras 278 horas aproximadamente. Es aritmética pura sobre una velocidad supuesta, no una medición.</p>
+<p>La creación del archivo, la verificación de integridad y la recuperación de la aplicación consumen tiempo del personal de forma distinta a las horas brutas de unidad. Antes de elegir cinta frente a disco o nube, sume el hardware de interfaz del host, cartuchos de limpieza, cintas de repuesto, transporte, almacenamiento externo, acceso a una unidad de sustitución y migración a futuras generaciones. Nuestro <a href="/es/blog/tape-backup-5-year-total-cost-of-ownership">desglose del TCO de cinta a cinco años</a> y la <a href="/es/why-tape/lto-vs-hdd">comparativa de LTO frente a disco duro</a> explican esos costes plurianuales. Si su plazo de retención es corto o necesita restauraciones aleatorias rápidas, el disco o la nube pueden seguir saliendo mejor.</p>
+<p><strong>Haga sus propios cálculos.</strong> Empiece con la <a href="/es/backup-calculator">calculadora de copias de seguridad</a>, introduzca un presupuesto fechado de una unidad compatible y mida el coste total de un sistema del que realmente pueda recuperarse.</p></section>
+<a class="back-link" href="/es/blog">Volver al blog</a>
+</article>
+<aside class="sidebar">
+<section class="sidebar-card">
+<h2>Señal del artículo</h2>
+<p>Reciente debate sobre almacenamiento en cinta sintetizado en un artículo independiente de TapeBackup.org con metadatos de indexación directa y URL canónica estable.</p>
+</section>
+<section class="sidebar-card">
+<h2>¿Necesita un plan LTO más detallado?</h2>
+<p>Explore los recursos del sitio, compare métodos de almacenamiento o contacte con el equipo para determinar el papel de la cinta en su estrategia de copias.</p>
+<a class="cta" href="/es/contact">Contacte con TapeBackup</a>
+</section>
+</aside>
+</div>
+<!-- related:start --><section class="related-reading" style="max-width:760px;margin:2.5rem auto 0;padding:0 1rem"><h2>Relacionado en TapeBackup</h2><ul><li><a href="/es/blog/your-used-lto-8-drive-isnt-broken-until-the-sas-path-stops-lying">Su unidad LTO-8 usada no está averiada hasta descartar los engaños del bus SAS</a></li><li><a href="/es/blog/which-lto-drive-should-you-buy-without-regretting-it-later">¿Qué unidad LTO comprar sin lamentarlo después?</a></li><li><a href="/es/blog/the-day-my-tape-drive-went-rogue-inside-the-frustrating-reality-of-lto-6-failures">El día en que mi unidad de cinta se rebeló: la frustrante realidad de los fallos de LTO-6</a></li><li><a href="/es/lto-tape-price-trend">Precios actuales de cintas LTO</a></li></ul></section><!-- related:end -->
+</main>
+</div>
+<footer class="footer footer-slim"><div class="wrap"><div class="footer-net"><span class="lbl">Nuestros otros sitios</span><div class="links"><a href="https://servertoohot.com/">servertoohot.com</a><a href="https://rack-density.com/">rack-density.com</a><a href="https://www.mrplanb.com/">mrplanb.com</a><a href="https://outagecost.org/">outagecost.org</a><a href="https://sensaka.com/">sensaka.com</a></div></div></div></footer>
+<script src="/chat-widget.js" defer></script>
+</body>
+</html>

@@ -216,7 +216,7 @@ def answer_first_panels():
                 continue
             label, text = "Short answer", first_sentences(" ".join(paras))
         else:
-            m = re.search(r'<meta name="description" content="([^"]*)"', s)
+            m = re.search(r'<meta name="description" content="([^"]*)"', s) or re.search(r'<meta content="([^"]*)" name="description"', s)
             label, text = "In short", html.unescape(m.group(1)) if m else ""
         new = PANEL_RE.sub(lambda _: f'<p class="panel-label">{label}</p>\n            <p class="panel-copy">{esc(text)}</p>', s, count=1)
         if new != s:

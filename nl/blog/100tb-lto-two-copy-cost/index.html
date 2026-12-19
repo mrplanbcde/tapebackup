@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+
+<html lang="nl">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kan een $ 2.000-tapedrive 100 TB beschermen? | TapeBackup.org</title>
+<meta content="Rekencheck met twee kopieën op LTO-8: zo bepalen drive-prijs, native capaciteit en overdrachtstijd de echte kosten van het beschermen van 100 TB." name="description"/>
+<meta content="index, follow" name="robots"/>
+<link href="https://tapebackup.org/nl/blog/100tb-lto-two-copy-cost" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Kan een $ 2.000-tapedrive 100 TB beschermen?" property="og:title"/>
+<meta content="Rekencheck met twee kopieën op LTO-8: zo bepalen drive-prijs, native capaciteit en overdrachtstijd de echte kosten van het beschermen van 100 TB." property="og:description"/>
+<meta content="https://tapebackup.org/nl/blog/100tb-lto-two-copy-cost" property="og:url"/>
+<meta content="https://tapebackup.org/assets/og/blog-100tb-lto-two-copy-cost.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Kan een $ 2.000-tapedrive 100 TB beschermen?" name="twitter:title"/>
+<meta content="Rekencheck met twee kopieën op LTO-8: zo bepalen drive-prijs, native capaciteit en overdrachtstijd de echte kosten van het beschermen van 100 TB." name="twitter:description"/>
+<meta content="https://tapebackup.org/assets/og/blog-100tb-lto-two-copy-cost.png" name="twitter:image"/>
+<meta content="#183976" name="theme-color"/>
+<link href="/favicon.png" rel="icon" type="image/png"/>
+<link href="/blog-header.css" rel="stylesheet"/>
+<link href="/blog-static.css" rel="stylesheet"/>
+<script defer="" src="/assets/outbound-links.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Kan een $ 2.000-tapedrive 100 TB beschermen?", "description": "Rekencheck met twee kopieën op LTO-8: zo bepalen drive-prijs, native capaciteit en overdrachtstijd de echte kosten van het beschermen van 100 TB.", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "mainEntityOfPage": "https://tapebackup.org/nl/blog/100tb-lto-two-copy-cost", "url": "https://tapebackup.org/nl/blog/100tb-lto-two-copy-cost", "author": {"@type": "Organization", "name": "TapeBackup.org"}, "publisher": {"@type": "Organization", "name": "TapeBackup.org", "logo": {"@type": "ImageObject", "url": "https://tapebackup.org/favicon.png"}}, "articleSection": "Guide"}</script>
+<meta content="nl_NL" property="og:locale"/><link href="https://tapebackup.org/blog/100tb-lto-two-copy-cost" hreflang="en" rel="alternate"/><link href="https://tapebackup.org/de/blog/100tb-lto-two-copy-cost" hreflang="de" rel="alternate"/><link href="https://tapebackup.org/fr/blog/100tb-lto-two-copy-cost" hreflang="fr" rel="alternate"/><link href="https://tapebackup.org/it/blog/100tb-lto-two-copy-cost" hreflang="it" rel="alternate"/><link href="https://tapebackup.org/es/blog/100tb-lto-two-copy-cost" hreflang="es" rel="alternate"/><link href="https://tapebackup.org/nl/blog/100tb-lto-two-copy-cost" hreflang="nl" rel="alternate"/><link href="https://tapebackup.org/pl/blog/100tb-lto-two-copy-cost" hreflang="pl" rel="alternate"/><link href="https://tapebackup.org/ja/blog/100tb-lto-two-copy-cost" hreflang="ja" rel="alternate"/><link href="https://tapebackup.org/zh/blog/100tb-lto-two-copy-cost" hreflang="zh-Hans" rel="alternate"/><link href="https://tapebackup.org/blog/100tb-lto-two-copy-cost" hreflang="x-default" rel="alternate"/></head>
+<body>
+<div class="site-shell">
+<div class="topbar"><div class="wrap"><a href="/nl/tape-q-and-a">Tape-vragen</a><span class="sep"></span><a href="/nl/lto-tape-price-trend">LTO-prijzen</a><span class="sep"></span><a href="/nl/contact">Contact</a><span aria-label="Language" class="lang-switch" data-i18n-skip=""><a href="/blog/100tb-lto-two-copy-cost" hreflang="en" lang="en">EN</a><a href="/de/blog/100tb-lto-two-copy-cost" hreflang="de" lang="de">DE</a><a href="/fr/blog/100tb-lto-two-copy-cost" hreflang="fr" lang="fr">FR</a><a href="/it/blog/100tb-lto-two-copy-cost" hreflang="it" lang="it">IT</a><a href="/es/blog/100tb-lto-two-copy-cost" hreflang="es" lang="es">ES</a><a aria-current="page" class="on" href="/nl/blog/100tb-lto-two-copy-cost" hreflang="nl" lang="nl">NL</a><a href="/pl/blog/100tb-lto-two-copy-cost" hreflang="pl" lang="pl">PL</a><a href="/ja/blog/100tb-lto-two-copy-cost" hreflang="ja" lang="ja">JA</a><a href="/zh/blog/100tb-lto-two-copy-cost" hreflang="zh-Hans" lang="zh-Hans">ZH</a></span></div></div>
+<header class="site-header"><div class="wrap"><a aria-label="Startpagina van TapeBackup.org" class="brand" href="/nl"><span class="mark"><svg aria-hidden="true" fill="none" height="20" viewbox="0 0 24 24" width="20"><rect height="12" rx="3" stroke="#fff" stroke-width="1.8" width="18" x="3" y="6"></rect><circle cx="8" cy="12" fill="#fff" r="2.2"></circle><circle cx="16" cy="12" fill="#fff" r="2.2"></circle><line stroke="#fff" stroke-width="1.4" x1="10.2" x2="13.8" y1="12" y2="12"></line></svg></span><span class="wm"><span class="t1">TapeBackup</span><span class="t2">LTO Tape Info</span></span></a>
+<nav aria-label="Hoofdnavigatie" class="topnav">
+<div class="price-dropdown"><a href="/nl/lto-tape">LTO-tape</a><div class="price-dropdown-menu"><a href="/nl/lto-tape">Wat is LTO-tape<span>Het formaat op één pagina</span></a><a href="/nl/lto-storage">LTO-opslag<span>Hoe tapeopslag werkt en wat het kost</span></a><a href="/nl/lto-tape-capacity">Capaciteitsoverzicht<span>LTO-1 tot LTO-14</span></a><a href="/nl/why-tape/lto-tape-drive">Koopgids voor drives<span>Welke drive u moet kopen</span></a><a href="/nl/lto-tape-library">Bibliotheken<span>Autoloaders en bibliotheken</span></a><a href="/nl/why-tape/lto-tape-lifespan">Levensduur<span>Hoe lang tapes meegaan</span></a><a href="/nl/resources/ltfs">LTFS<span>Tape als bestandssysteem</span></a><a href="/nl/resources/lto-tape-data-recovery">Gegevensherstel<span>Oude tapes uitlezen</span></a><a href="/nl/lto-tape-news">Nieuws<span>Wat er deze maand veranderde</span></a><a href="/nl/why-tape">Waarom tape<span>Kosten, air gap en levensduur</span></a></div></div>
+<div class="price-dropdown"><a href="/nl/lto-tape-price-trend">LTO-prijzen</a><div class="price-dropdown-menu"><a href="/nl/lto-tape-price-trend">Alle generaties<span>Actuele prijzen, maandelijks bijgewerkt</span></a><a href="/nl/lto-tape-price-trend/lto6-price">Prijs LTO-6<span>2,5 TB native</span></a><a href="/nl/lto-tape-price-trend/lto7-price">Prijs LTO-7<span>6 TB native</span></a><a href="/nl/lto-tape-price-trend/lto8-price">Prijs LTO-8<span>12 TB native</span></a><a href="/nl/lto-tape-price-trend/lto9-price">Prijs LTO-9<span>18 TB native</span></a><a href="/nl/lto-tape-price-trend/lto10-price">Prijs LTO-10<span>30 / 40 TB native</span></a><a href="/nl/lto-tape-price-trend/history">Prijsgeschiedenis<span>Gearchiveerde momentopnamen sinds 2025</span></a></div></div>
+<div class="price-dropdown"><a href="/nl/backup-calculator">Tools</a><div class="price-dropdown-menu"><a href="/nl/backup-calculator">Back-upcalculator<span>Schatting van media en kosten</span></a><a href="/nl/backup-software-finder">Softwarewijzer<span>Software die past bij uw tapegebruik</span></a><a href="/tape-archive-advisor">Tape-archiefadviseur<span>Selectie op basis van Ledger-scores</span></a><a href="/nl/best-tape-backup-software">Beste back-upsoftware voor tape<span>Vergelijking 2026</span></a></div></div>
+<a href="/nl/blog">Blog</a>
+<a href="/nl/tape-q-and-a">Q&amp;A</a>
+</nav>
+<div class="header-right"><a class="btn btn-primary btn-sm" href="/nl/contact">Prijslijst opvragen</a></div>
+</div></header>
+<section class="hero">
+<div class="container hero-grid">
+<div class="hero-copy">
+<p class="eyebrow">Gidsartikel</p>
+<h1>Kan een $ 2.000-tapedrive 100 TB beschermen?</h1>
+<p>Rekencheck met twee kopieën op LTO-8: zo bepalen drive-prijs, native capaciteit en overdrachtstijd de echte kosten van het beschermen van 100 TB.</p>
+<div class="signal-row"><span class="signal-chip">Gids</span> <span class="signal-chip">3 min leestijd</span> <span class="signal-chip">19 december 2026</span></div>
+</div>
+<aside class="hero-panel">
+<p class="panel-label">Kortom</p>
+<p class="panel-copy">Rekencheck met twee kopieën op LTO-8: zo bepalen drive-prijs, native capaciteit en overdrachtstijd de echte kosten van het beschermen van 100 TB.</p>
+</aside>
+</div>
+</section>
+<main class="page">
+<div class="container article-layout">
+<article class="article-card">
+<div class="breadcrumbs"><a href="/home">Home</a><span>/</span><a href="/nl/blog">Blog</a><span>/</span><span>Gids</span></div>
+<header class="article-header">
+<div class="detail-meta"><span class="pill">Gids</span> <span class="pill alt">3 min leestijd</span> <span class="pill alt">19 december 2026</span></div>
+<h2 class="detail-title">Kan een $ 2.000-tapedrive 100 TB beschermen?</h2>
+<p class="lead">Rekencheck met twee kopieën op LTO-8: zo bepalen drive-prijs, native capaciteit en overdrachtstijd de echte kosten van het beschermen van 100 TB.</p>
+</header>
+<section class="article-body"><figure class="post-cover"><img alt="Kan een $ 2.000-tapedrive 100 TB beschermen?" height="630" loading="eager" src="/assets/og/blog-100tb-lto-two-copy-cost.svg" style="width:100%;height:auto;border-radius:14px" width="1200"/></figure><p>Ik kom steeds terug op één vraag over $ 2.000. Als een klein AI-team of een studio voor $ 2.000 een werkende standalone LTO-drive op een bureau kan zetten, wordt tape dan een duidelijke financiële winst voor de eerste 100 TB?</p>
+<p>Eén realiteitscheck vooraf, voordat de berekening begint. Een $ 2.000-drive is een afgeronde planningsaanname, geen actuele offerte voor nieuwe hardware. Op TapeBackup.org kosten nieuwe interne LTO-8-drives in december 2026 van $ 4.850 tot $ 8.985, en nieuwe interne LTO-9-drives van $ 10.190 tot $ 13.329. Om $ 2.000 te halen moet u in de praktijk een gebruikte of gereviseerde drive kopen, met garantie-, firmware- en kabelrisico's op de host, die ik bespreek in <a href="/nl/blog/your-used-lto-8-drive-isnt-broken-until-the-sas-path-stops-lying">onze gids over gebruikte LTO-8-drives en SAS-padproblemen</a>. Ik heb geen $ 2.000-aanbieding om te tonen.</p>
+<h2>Cartridges tellen op native capaciteit</h2>
+<p>Stel dat een team 100 TB aan stabiele brondata heeft en naast de werkende originelen twee onafhankelijk opgeslagen tapekopieën wil. Ik plan strikt op native capaciteit, zonder aangenomen compressie en met decimale terabytes, omdat datasets van gecomprimeerde video, afbeeldingen of modelgewichten zelden nog veel krimpen.</p>
+<p>LTO-8 cartridges bevatten 12 TB native. Eén volledige set van 100 TB vraagt minstens negen cartridges, omdat acht er maar 96 TB bevatten. Twee onafhankelijke sets vragen minstens 18 cartridges. Bij een afgeronde planningsaanname van $ 70 per cartridge kosten de media $ 1.260. Dat planningsbedrag zit precies onderaan de Amerikaanse prijzen van december 2026 op onze <a href="/nl/lto-tape-price-trend/lto8-price">prijstrendpagina voor LTO-8</a>, waar nieuwe LTO-8-cartridges $ 70,25 tot $ 84,36 kosten ($ 5,85 tot $ 7,03 per native TB). Voor een bredere vergelijking met LTO-9, waar cartridges van 18 TB native in december 2026 $ 91,89 tot $ 129,00 kosten ($ 5,11 tot $ 7,17 per TB), zie onze <a href="/nl/blog/best-value-per-terabyte-tape-backup-us">Amerikaanse analyse van de beste waarde per terabyte</a>.</p>
+<h2>Hoe drivekosten het budget verschuiven</h2>
+<p>Zo veranderen drie illustratieve drivebudgetten de initiële uitgave aan hardware en media voor twee kopieën van 100 TB op 18 cartridges en $ 70 per tape:</p>
+<table>
+<thead>
+<tr>
+<th>Aangenomen drivekosten</th>
+<th>Media voor twee sets</th>
+<th>Initiële drive en media</th>
+<th>Per TB originele data</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$ 2.000</td>
+<td>$ 1.260</td>
+<td>$ 3.260</td>
+<td>$ 32,60</td>
+</tr>
+<tr>
+<td>$ 4.000</td>
+<td>$ 1.260</td>
+<td>$ 5.260</td>
+<td>$ 52,60</td>
+</tr>
+<tr>
+<td>$ 6.000</td>
+<td>$ 1.260</td>
+<td>$ 7.260</td>
+<td>$ 72,60</td>
+</tr>
+</tbody>
+</table>
+<p>Vergelijk die planningsrijen met de prijzen voor nieuwe interne LTO-8-drives in december 2026 ($ 4.850 tot $ 8.985). Met $ 1.260 aan media komt een nieuwe interne drive uit op een startbedrag tussen $ 6.110 en $ 10.245, nog zonder externe behuizing, SAS-hostbusadapter, kabels of belasting.</p>
+<p>Negen cartridges per set is ook een strikte ondergrens. Als ik op elke tape 10% ruimte overlaat voor directorygrenzen en operationele marge, bevat elke LTO-8-cartridge 10,8 TB aan nuttige data. Dat brengt elke set op tien cartridges, ofwel 20 cartridges voor twee sets, waardoor het afgeronde mediabedrag stijgt naar $ 1.400 en het scenario met de $ 2.000-drive uitkomt op $ 3.400.</p>
+<h2>Zet driveuren en verificatie in de offerte</h2>
+<p>Hardwarefacturen laten de klok buiten beschouwing. LTO-8 heeft volgens de fabrikant een native overdrachtssnelheid van maximaal 360 MB/s, maar de werkelijk aanhoudende snelheid hangt af van hoe consistent de hostopslag de drive voedt.</p>
+<p>Stel dat een werkplek gemiddeld 200 MB/s schrijft. Twee keer 100 TB schrijven betekent 200 TB verplaatsen, wat een enkele drive ongeveer 278 uur bezighoudt, ofwel 11,6 dagen onafgebroken schrijven. Een volledige terugleesronde voor integriteitsverificatie met dezelfde snelheid kost ruwweg nog eens 278 uur. Dat is pure rekenkunde onder een aangenomen snelheid, geen gemeten benchmark.</p>
+<p>Het aanmaken van archieven, integriteitsverificatie en applicatieherstel kosten elk op een andere manier personeelstijd, los van de pure driveuren. Tel voordat u voor tape boven disk of cloud kiest ook de hostinterface-hardware, reinigingscartridges, reservetapes, transport, off-site opslag, toegang tot een vervangende drive en migratie naar toekomstige generaties mee. Onze <a href="/nl/blog/tape-backup-5-year-total-cost-of-ownership">vijfjaars-TCO-uitsplitsing voor tape</a> en de <a href="/nl/why-tape/lto-vs-hdd">vergelijking van LTO en harde schijven</a> lopen die meerjarige kosten door. Is uw bewaartermijn kort of hebt u snel willekeurige restores nodig, dan kan disk of cloud nog steeds goedkoper uitpakken.</p>
+<p><strong>Reken zelf na.</strong> Begin met de <a href="/nl/backup-calculator">back-upcalculator</a>, vul een gedateerde offerte voor een compatibele drive in en meet de totale kosten van een systeem waarmee u echt kunt herstellen.</p></section>
+<a class="back-link" href="/nl/blog">Terug naar blog</a>
+</article>
+<aside class="sidebar">
+<section class="sidebar-card">
+<h2>Artikelsignaal</h2>
+<p>Recente discussie over tapeopslag samengevat in een zelfstandig TapeBackup.org-artikel met directe indexeringsmetadata en een stabiele canonieke URL.</p>
+</section>
+<section class="sidebar-card">
+<h2>Behoefte aan een grondiger LTO-plan?</h2>
+<p>Blader door de bronnen op de site, vergelijk opslagbenaderingen of neem contact op met het team voor advies over de rol van tape in uw back-upworkflow.</p>
+<a class="cta" href="/nl/contact">Neem contact op met TapeBackup</a>
+</section>
+</aside>
+</div>
+<!-- related:start --><section class="related-reading" style="max-width:760px;margin:2.5rem auto 0;padding:0 1rem"><h2>Gerelateerd op TapeBackup</h2><ul><li><a href="/nl/blog/your-used-lto-8-drive-isnt-broken-until-the-sas-path-stops-lying">Uw gebruikte LTO-8-drive is niet kapot totdat het SAS-pad stopt met liegen</a></li><li><a href="/nl/blog/which-lto-drive-should-you-buy-without-regretting-it-later">Welke LTO-drive moet u kopen zonder er later spijt van te krijgen?</a></li><li><a href="/nl/blog/the-day-my-tape-drive-went-rogue-inside-the-frustrating-reality-of-lto-6-failures">De dag dat mijn tapedrive ontspoorde: de frustrerende realiteit van LTO-6-storingen</a></li><li><a href="/nl/lto-tape-price-trend">Actuele LTO-tapeprijzen</a></li></ul></section><!-- related:end -->
+</main>
+</div>
+<footer class="footer footer-slim"><div class="wrap"><div class="footer-net"><span class="lbl">Onze andere sites</span><div class="links"><a href="https://servertoohot.com/">servertoohot.com</a><a href="https://rack-density.com/">rack-density.com</a><a href="https://www.mrplanb.com/">mrplanb.com</a><a href="https://outagecost.org/">outagecost.org</a><a href="https://sensaka.com/">sensaka.com</a></div></div></div></footer>
+<script src="/chat-widget.js" defer></script>
+</body>
+</html>

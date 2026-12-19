@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+
+<html lang="pl">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Czy napęd taśmowy 2000 $ ochroni 100 TB? | TapeBackup.org</title>
+<meta content="Sprawdzenie obliczeń dla dwóch kopii na LTO-8: cena napędu, użyteczna pojemność natywna i czas transferu zmieniają realny koszt ochrony 100 TB." name="description"/>
+<meta content="index, follow" name="robots"/>
+<link href="https://tapebackup.org/pl/blog/100tb-lto-two-copy-cost" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Czy napęd taśmowy 2000 $ ochroni 100 TB?" property="og:title"/>
+<meta content="Sprawdzenie obliczeń dla dwóch kopii na LTO-8: cena napędu, użyteczna pojemność natywna i czas transferu zmieniają realny koszt ochrony 100 TB." property="og:description"/>
+<meta content="https://tapebackup.org/pl/blog/100tb-lto-two-copy-cost" property="og:url"/>
+<meta content="https://tapebackup.org/assets/og/blog-100tb-lto-two-copy-cost.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Czy napęd taśmowy 2000 $ ochroni 100 TB?" name="twitter:title"/>
+<meta content="Sprawdzenie obliczeń dla dwóch kopii na LTO-8: cena napędu, użyteczna pojemność natywna i czas transferu zmieniają realny koszt ochrony 100 TB." name="twitter:description"/>
+<meta content="https://tapebackup.org/assets/og/blog-100tb-lto-two-copy-cost.png" name="twitter:image"/>
+<meta content="#183976" name="theme-color"/>
+<link href="/favicon.png" rel="icon" type="image/png"/>
+<link href="/blog-header.css" rel="stylesheet"/>
+<link href="/blog-static.css" rel="stylesheet"/>
+<script defer="" src="/assets/outbound-links.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Czy napęd taśmowy 2000 $ ochroni 100 TB?", "description": "Sprawdzenie obliczeń dla dwóch kopii na LTO-8: cena napędu, użyteczna pojemność natywna i czas transferu zmieniają realny koszt ochrony 100 TB.", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "mainEntityOfPage": "https://tapebackup.org/pl/blog/100tb-lto-two-copy-cost", "url": "https://tapebackup.org/pl/blog/100tb-lto-two-copy-cost", "author": {"@type": "Organization", "name": "TapeBackup.org"}, "publisher": {"@type": "Organization", "name": "TapeBackup.org", "logo": {"@type": "ImageObject", "url": "https://tapebackup.org/favicon.png"}}, "articleSection": "Guide"}</script>
+<meta content="pl_PL" property="og:locale"/><link href="https://tapebackup.org/blog/100tb-lto-two-copy-cost" hreflang="en" rel="alternate"/><link href="https://tapebackup.org/de/blog/100tb-lto-two-copy-cost" hreflang="de" rel="alternate"/><link href="https://tapebackup.org/fr/blog/100tb-lto-two-copy-cost" hreflang="fr" rel="alternate"/><link href="https://tapebackup.org/it/blog/100tb-lto-two-copy-cost" hreflang="it" rel="alternate"/><link href="https://tapebackup.org/es/blog/100tb-lto-two-copy-cost" hreflang="es" rel="alternate"/><link href="https://tapebackup.org/nl/blog/100tb-lto-two-copy-cost" hreflang="nl" rel="alternate"/><link href="https://tapebackup.org/pl/blog/100tb-lto-two-copy-cost" hreflang="pl" rel="alternate"/><link href="https://tapebackup.org/ja/blog/100tb-lto-two-copy-cost" hreflang="ja" rel="alternate"/><link href="https://tapebackup.org/zh/blog/100tb-lto-two-copy-cost" hreflang="zh-Hans" rel="alternate"/><link href="https://tapebackup.org/blog/100tb-lto-two-copy-cost" hreflang="x-default" rel="alternate"/></head>
+<body>
+<div class="site-shell">
+<div class="topbar"><div class="wrap"><a href="/pl/tape-q-and-a">Pytania i odpowiedzi</a><span class="sep"></span><a href="/pl/lto-tape-price-trend">Ceny LTO</a><span class="sep"></span><a href="/pl/contact">Kontakt</a><span aria-label="Language" class="lang-switch" data-i18n-skip=""><a href="/blog/100tb-lto-two-copy-cost" hreflang="en" lang="en">EN</a><a href="/de/blog/100tb-lto-two-copy-cost" hreflang="de" lang="de">DE</a><a href="/fr/blog/100tb-lto-two-copy-cost" hreflang="fr" lang="fr">FR</a><a href="/it/blog/100tb-lto-two-copy-cost" hreflang="it" lang="it">IT</a><a href="/es/blog/100tb-lto-two-copy-cost" hreflang="es" lang="es">ES</a><a href="/nl/blog/100tb-lto-two-copy-cost" hreflang="nl" lang="nl">NL</a><a aria-current="page" class="on" href="/pl/blog/100tb-lto-two-copy-cost" hreflang="pl" lang="pl">PL</a><a href="/ja/blog/100tb-lto-two-copy-cost" hreflang="ja" lang="ja">JA</a><a href="/zh/blog/100tb-lto-two-copy-cost" hreflang="zh-Hans" lang="zh-Hans">ZH</a></span></div></div>
+<header class="site-header"><div class="wrap"><a aria-label="Strona główna TapeBackup.org" class="brand" href="/pl"><span class="mark"><svg aria-hidden="true" fill="none" height="20" viewbox="0 0 24 24" width="20"><rect height="12" rx="3" stroke="#fff" stroke-width="1.8" width="18" x="3" y="6"></rect><circle cx="8" cy="12" fill="#fff" r="2.2"></circle><circle cx="16" cy="12" fill="#fff" r="2.2"></circle><line stroke="#fff" stroke-width="1.4" x1="10.2" x2="13.8" y1="12" y2="12"></line></svg></span><span class="wm"><span class="t1">TapeBackup</span><span class="t2">LTO Tape Info</span></span></a>
+<nav aria-label="Nawigacja główna" class="topnav">
+<div class="price-dropdown"><a href="/pl/lto-tape">Taśma LTO</a><div class="price-dropdown-menu"><a href="/pl/lto-tape">Czym jest taśma LTO<span>Format na jednej stronie</span></a><a href="/pl/lto-storage">Przechowywanie danych na LTO<span>Jak działa pamięć taśmowa i ile kosztuje</span></a><a href="/pl/lto-tape-capacity">Tabela pojemności<span>Od LTO-1 do LTO-14</span></a><a href="/pl/why-tape/lto-tape-drive">Poradnik zakupu napędu<span>Jaki napęd kupić</span></a><a href="/pl/lto-tape-library">Biblioteki<span>Autoloadery i biblioteki</span></a><a href="/pl/why-tape/lto-tape-lifespan">Trwałość<span>Jak długo wytrzymują taśmy</span></a><a href="/pl/resources/ltfs">LTFS<span>Taśma jako system plików</span></a><a href="/pl/resources/lto-tape-data-recovery">Odzyskiwanie danych<span>Odczyt starych taśm</span></a><a href="/pl/lto-tape-news">Aktualności<span>Co zmieniło się w tym miesiącu</span></a><a href="/pl/why-tape">Dlaczego taśma<span>Koszt, air gap i trwałość</span></a></div></div>
+<div class="price-dropdown"><a href="/pl/lto-tape-price-trend">Ceny LTO</a><div class="price-dropdown-menu"><a href="/pl/lto-tape-price-trend">Wszystkie generacje<span>Aktualne ceny, aktualizowane co miesiąc</span></a><a href="/pl/lto-tape-price-trend/lto6-price">Cena LTO-6<span>2,5 TB natywnie</span></a><a href="/pl/lto-tape-price-trend/lto7-price">Cena LTO-7<span>6 TB natywnie</span></a><a href="/pl/lto-tape-price-trend/lto8-price">Cena LTO-8<span>12 TB natywnie</span></a><a href="/pl/lto-tape-price-trend/lto9-price">Cena LTO-9<span>18 TB natywnie</span></a><a href="/pl/lto-tape-price-trend/lto10-price">Cena LTO-10<span>30 / 40 TB natywnie</span></a><a href="/pl/lto-tape-price-trend/history">Historia cen<span>Zestawienia archiwalne od 2025</span></a></div></div>
+<div class="price-dropdown"><a href="/pl/backup-calculator">Narzędzia</a><div class="price-dropdown-menu"><a href="/pl/backup-calculator">Kalkulator kopii zapasowych<span>Szacowanie nośników i kosztów</span></a><a href="/pl/backup-software-finder">Wyszukiwarka oprogramowania<span>Dobór oprogramowania do pracy z taśmami</span></a><a href="/tape-archive-advisor">Doradca archiwum taśmowego<span>Wybór na podstawie ocen Ledgera</span></a><a href="/pl/best-tape-backup-software">Najlepsze oprogramowanie do kopii zapasowych na taśmach<span>Porównanie 2026</span></a></div></div>
+<a href="/pl/blog">Blog</a>
+<a href="/pl/tape-q-and-a">Q&amp;A</a>
+</nav>
+<div class="header-right"><a class="btn btn-primary btn-sm" href="/pl/contact">Pobierz cennik</a></div>
+</div></header>
+<section class="hero">
+<div class="container hero-grid">
+<div class="hero-copy">
+<p class="eyebrow">Artykuł poradnikowy</p>
+<h1>Czy napęd taśmowy 2000 $ ochroni 100 TB?</h1>
+<p>Sprawdzenie obliczeń dla dwóch kopii na LTO-8: cena napędu, użyteczna pojemność natywna i czas transferu zmieniają realny koszt ochrony 100 TB.</p>
+<div class="signal-row"><span class="signal-chip">Poradnik</span> <span class="signal-chip">3 min czytania</span> <span class="signal-chip">19 grudnia 2026</span></div>
+</div>
+<aside class="hero-panel">
+<p class="panel-label">W skrócie</p>
+<p class="panel-copy">Sprawdzenie obliczeń dla dwóch kopii na LTO-8: cena napędu, użyteczna pojemność natywna i czas transferu zmieniają realny koszt ochrony 100 TB.</p>
+</aside>
+</div>
+</section>
+<main class="page">
+<div class="container article-layout">
+<article class="article-card">
+<div class="breadcrumbs"><a href="/home">Strona główna</a><span>/</span><a href="/pl/blog">Blog</a><span>/</span><span>Poradnik</span></div>
+<header class="article-header">
+<div class="detail-meta"><span class="pill">Poradnik</span> <span class="pill alt">3 min czytania</span> <span class="pill alt">19 grudnia 2026</span></div>
+<h2 class="detail-title">Czy napęd taśmowy 2000 $ ochroni 100 TB?</h2>
+<p class="lead">Sprawdzenie obliczeń dla dwóch kopii na LTO-8: cena napędu, użyteczna pojemność natywna i czas transferu zmieniają realny koszt ochrony 100 TB.</p>
+</header>
+<section class="article-body"><figure class="post-cover"><img alt="Czy napęd taśmowy 2000 $ ochroni 100 TB?" height="630" loading="eager" src="/assets/og/blog-100tb-lto-two-copy-cost.svg" style="width:100%;height:auto;border-radius:14px" width="1200"/></figure><p>Wciąż wracam do jednego pytania o 2000 $. Jeśli mały zespół AI lub studio może postawić na biurku działający samodzielny napęd LTO za 2000 $, czy taśma staje się oczywistą finansową wygraną już dla pierwszych 100 TB?</p>
+<p>Zanim zaczniemy liczyć, jedna kontrola rzeczywistości. Napęd za 2000 $ to okrągłe założenie planistyczne, a nie bieżąca wycena nowego sprzętu. Na TapeBackup.org w grudniu 2026 nowe napędy wewnętrzne LTO-8 kosztują od 4850 $ do 8985 $, a nowe napędy wewnętrzne LTO-9 od 10 190 $ do 13 329 $. Osiągnięcie 2000 $ w praktyce oznacza zakup napędu używanego lub odnowionego, co wiąże się z ryzykiem gwarancji, firmware'u i okablowania hosta, które omawiam w <a href="/pl/blog/your-used-lto-8-drive-isnt-broken-until-the-sas-path-stops-lying">naszym poradniku o używanych napędach LTO-8 i problemach ze ścieżką SAS</a>. Nie mam żadnej oferty 2000 $ do polecenia.</p>
+<h2>Liczenie kaset według pojemności natywnej</h2>
+<p>Załóżmy, że zespół ma 100 TB stabilnych danych źródłowych i chce dwóch niezależnie przechowywanych kopii na taśmie, oprócz roboczych oryginałów. Planuję ściśle według pojemności natywnej, bez założonej kompresji i z terabajtami dziesiętnymi, ponieważ zbiory skompresowanego wideo, obrazów czy wag modeli rzadko dają się dalej znacząco zmniejszyć.</p>
+<p>LTO-8 kaset mieści 12 TB natywnie. Jeden pełny komplet 100 TB wymaga co najmniej dziewięciu kaset, bo osiem mieści tylko 96 TB. Dwa niezależne komplety wymagają co najmniej 18 kaset. Przy okrągłym założeniu planistycznym 70 $ za kasetę nośniki kosztują 1260 $. Ta kwota planistyczna leży na samym dole grudniowych cen amerykańskich z 2026 na naszej <a href="/pl/lto-tape-price-trend/lto8-price">stronie trendu cen LTO-8</a>, gdzie nowe kasety LTO-8 kosztują od 70,25 $ do 84,36 $ (5,85 $ do 7,03 $ za natywny TB). Szerszego porównania z LTO-9, gdzie kasety 18 TB natywnie kosztują w grudniu 2026 od 91,89 $ do 129,00 $ (5,11 $ do 7,17 $ za TB), szukaj w naszej <a href="/pl/blog/best-value-per-terabyte-tape-backup-us">amerykańskiej analizie najlepszej ceny za terabajt</a>.</p>
+<h2>Jak koszt napędu zmienia budżet</h2>
+<p>Oto jak trzy przykładowe budżety napędu zmieniają początkowy wydatek na sprzęt i nośniki dla dwóch kopii po 100 TB na 18 kasetach po 70 $ za taśmę:</p>
+<table>
+<thead>
+<tr>
+<th>Przyjęty koszt napędu</th>
+<th>Nośniki dla dwóch kompletów</th>
+<th>Początkowy koszt napędu i nośników</th>
+<th>Za TB danych oryginalnych</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2000 $</td>
+<td>1260 $</td>
+<td>3260 $</td>
+<td>32,60 $</td>
+</tr>
+<tr>
+<td>4000 $</td>
+<td>1260 $</td>
+<td>5260 $</td>
+<td>52,60 $</td>
+</tr>
+<tr>
+<td>6000 $</td>
+<td>1260 $</td>
+<td>7260 $</td>
+<td>72,60 $</td>
+</tr>
+</tbody>
+</table>
+<p>Porównaj te wiersze planistyczne z grudniowymi cenami nowych napędów wewnętrznych LTO-8 z 2026 (4850 $ do 8985 $). Przy 1260 $ na nośniki nowy napęd wewnętrzny daje koszt początkowy między 6110 $ a 10 245 $, jeszcze bez obudowy zewnętrznej, kontrolera SAS HBA, kabli i podatku.</p>
+<p>Dziewięć kaset na komplet to też twarda dolna granica. Jeśli zostawię 10% zapasu na każdej taśmie na granice katalogów i margines operacyjny, każda kaseta LTO-8 pomieści 10,8 TB danych. Wtedy każdy komplet to dziesięć kaset, czyli 20 kaset na dwa komplety, co podnosi okrągłą kwotę za nośniki do 1400 $ i przesuwa scenariusz z napędem 2000 $ do 3400 $.</p>
+<h2>Wpisz godziny pracy napędu i weryfikację do wyceny</h2>
+<p>Faktury za sprzęt pomijają zegar. LTO-8 ma według producenta natywną prędkość transferu do 360 MB/s, choć rzeczywiste utrzymywane tempo zależy od tego, jak równomiernie pamięć hosta zasila napęd.</p>
+<p>Załóżmy, że stacja robocza utrzymuje średnią prędkość zapisu 200 MB/s. Dwukrotny zapis 100 TB oznacza przeniesienie 200 TB, co zajmuje pojedynczy napęd na około 278 godz., czyli 11,6 dni ciągłego zapisu. Pełny odczyt kontrolny w celu weryfikacji integralności przy tej samej prędkości dodaje mniej więcej kolejne 278 godz. To czysta arytmetyka przy założonej prędkości, a nie zmierzony test wydajności.</p>
+<p>Tworzenie archiwum, weryfikacja integralności i odtworzenie aplikacji inaczej angażują czas pracowników niż same godziny pracy napędu. Zanim wybierzesz taśmę zamiast dysku lub chmury, dolicz sprzęt interfejsu hosta, kasety czyszczące, zapasowe taśmy, transport, przechowywanie poza siedzibą, dostęp do napędu zastępczego i migrację do przyszłych generacji. Nasze <a href="/pl/blog/tape-backup-5-year-total-cost-of-ownership">pięcioletnie zestawienie TCO taśmy</a> i <a href="/pl/why-tape/lto-vs-hdd">porównanie LTO z dyskami twardymi</a> omawiają te wieloletnie koszty. Jeśli okres retencji jest krótki albo potrzebne są szybkie losowe przywracania, dysk lub chmura nadal mogą wyjść taniej.</p>
+<p><strong>Policz własne liczby.</strong> Zacznij od <a href="/pl/backup-calculator">kalkulatora backupu</a>, wpisz datowaną wycenę zgodnego napędu i zmierz całkowity koszt systemu, z którego naprawdę można odzyskać dane.</p></section>
+<a class="back-link" href="/pl/blog">Powrót do bloga</a>
+</article>
+<aside class="sidebar">
+<section class="sidebar-card">
+<h2>Sygnał artykułu</h2>
+<p>Niedawna dyskusja o pamięciach taśmowych zebrana w samodzielnym artykule na TapeBackup.org z metadanymi indeksowania i stałym adresem kanonicznym.</p>
+</section>
+<section class="sidebar-card">
+<h2>Potrzebujesz bardziej szczegółowego planu LTO?</h2>
+<p>Zapraszamy do przejrzenia zasobów serwisu, porównania metod przechowywania danych lub kontaktu z nami w celu oceny, kiedy taśma sprawdzi się w Państwa środowisku.</p>
+<a class="cta" href="/pl/contact">Kontakt z TapeBackup</a>
+</section>
+</aside>
+</div>
+<!-- related:start --><section class="related-reading" style="max-width:760px;margin:2.5rem auto 0;padding:0 1rem"><h2>Powiązane na TapeBackup</h2><ul><li><a href="/pl/blog/your-used-lto-8-drive-isnt-broken-until-the-sas-path-stops-lying">Używany napęd LTO-8 nie jest zepsuty, dopóki tor SAS nie przestanie wprowadzać w błąd</a></li><li><a href="/pl/blog/which-lto-drive-should-you-buy-without-regretting-it-later">Jaki napęd LTO kupić, aby nie żałować decyzji w przyszłości?</a></li><li><a href="/pl/blog/the-day-my-tape-drive-went-rogue-inside-the-frustrating-reality-of-lto-6-failures">Dzień, w którym mój napęd oszalał: frustrująca rzeczywistość awarii LTO-6</a></li><li><a href="/pl/lto-tape-price-trend">Aktualne ceny taśm LTO</a></li></ul></section><!-- related:end -->
+</main>
+</div>
+<footer class="footer footer-slim"><div class="wrap"><div class="footer-net"><span class="lbl">Nasze inne serwisy</span><div class="links"><a href="https://servertoohot.com/">servertoohot.com</a><a href="https://rack-density.com/">rack-density.com</a><a href="https://www.mrplanb.com/">mrplanb.com</a><a href="https://outagecost.org/">outagecost.org</a><a href="https://sensaka.com/">sensaka.com</a></div></div></div></footer>
+<script src="/chat-widget.js" defer></script>
+</body>
+</html>

@@ -99,6 +99,15 @@ CARDS = {
     "/why-tape/lto-vs-hdd": ("lto-vs-hdd", "LTO tape vs hard drive", "Cost, lifespan and restore speed for backup", art_vs_hdd),
     "/best-tape-backup-software": ("tape-backup-software", "Tape backup software", "Products compared on LTO drive and library support", art_software),
     "/resources/lto-tape-migration": ("lto-tape-migration", "LTO tape migration", "Tools and steps to move an old tape archive", art_migration),
+    # December 2026 series for small AI teams (scripts/blog_posts_2026_12_ai.py)
+    "/blog/ai-agents-offline-tape-copy": ("blog-ai-agents-offline-tape-copy", "One copy AI cannot touch", "An offline LTO copy for small AI teams", art_cartridges),
+    "/blog/lto-archive-without-commercial-backup-software": ("blog-lto-archive-without-software", "Tape without paid software", "When a simple tar archive is enough", art_software),
+    "/blog/ai-assisted-tar-recovery-test": ("blog-ai-assisted-tar-recovery-test", "The second operator restore", "Test a tar archive without the chat", art_drive),
+    "/blog/ai-project-archive-checklist": ("blog-ai-project-archive-checklist", "What to keep from an AI run", "Weights, checkpoints and evaluation records", art_cartridges),
+    "/blog/100tb-lto-two-copy-cost": ("blog-100tb-lto-two-copy-cost", "100 TB on two tape sets", "Drive price, media and drive hours", art_vs_hdd),
+    "/blog/usb-lto-linux-compatibility": ("blog-usb-lto-linux-compatibility", "USB and USB4 LTO drives", "What to ask before you order", art_drive),
+    "/blog/ai-startup-rent-or-buy-tape-drive": ("blog-rent-or-buy-tape-drive", "Rent or buy a tape drive?", "36 TB, two copies, restore deadlines", art_drive),
+    "/blog/open-lto-recovery-challenge": ("blog-open-lto-recovery-challenge", "The second operator test", "An open invitation to LTO suppliers", art_library),
 }
 
 
@@ -133,7 +142,10 @@ def cover(title, sub, art):
 def render_png(svg_paths):
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
-        br = p.chromium.launch()
+        try:
+            br = p.chromium.launch()
+        except Exception:  # bundled browser missing: use installed Chrome
+            br = p.chromium.launch(channel="chrome")
         pg = br.new_page(viewport={"width": W, "height": H})
         for sp in svg_paths:
             with open(sp, encoding="utf-8") as f:

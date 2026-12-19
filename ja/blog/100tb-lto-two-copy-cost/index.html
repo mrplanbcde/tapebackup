@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>$ 2,000テープドライブで100 TBを守れますか？ | TapeBackup.org</title>
+<meta content="LTO-8で二つのコピーを作る場合に、ドライブ価格、使用可能なネイティブ容量、転送時間が100 TBの保護コストをどう変えるかを計算で確認します。" name="description"/>
+<meta content="index, follow" name="robots"/>
+<link href="https://tapebackup.org/ja/blog/100tb-lto-two-copy-cost" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="$ 2,000テープドライブで100 TBを守れますか？" property="og:title"/>
+<meta content="LTO-8で二つのコピーを作る場合に、ドライブ価格、使用可能なネイティブ容量、転送時間が100 TBの保護コストをどう変えるかを計算で確認します。" property="og:description"/>
+<meta content="https://tapebackup.org/ja/blog/100tb-lto-two-copy-cost" property="og:url"/>
+<meta content="https://tapebackup.org/assets/og/blog-100tb-lto-two-copy-cost.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="$ 2,000テープドライブで100 TBを守れますか？" name="twitter:title"/>
+<meta content="LTO-8で二つのコピーを作る場合に、ドライブ価格、使用可能なネイティブ容量、転送時間が100 TBの保護コストをどう変えるかを計算で確認します。" name="twitter:description"/>
+<meta content="https://tapebackup.org/assets/og/blog-100tb-lto-two-copy-cost.png" name="twitter:image"/>
+<meta content="#183976" name="theme-color"/>
+<link href="/favicon.png" rel="icon" type="image/png"/>
+<link href="/blog-header.css" rel="stylesheet"/>
+<link href="/blog-static.css" rel="stylesheet"/>
+<script defer="" src="/assets/outbound-links.js"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "$ 2,000テープドライブで100 TBを守れますか？", "description": "LTO-8で二つのコピーを作る場合に、ドライブ価格、使用可能なネイティブ容量、転送時間が100 TBの保護コストをどう変えるかを計算で確認します。", "datePublished": "2026-12-19", "dateModified": "2026-12-19", "mainEntityOfPage": "https://tapebackup.org/ja/blog/100tb-lto-two-copy-cost", "url": "https://tapebackup.org/ja/blog/100tb-lto-two-copy-cost", "author": {"@type": "Organization", "name": "TapeBackup.org"}, "publisher": {"@type": "Organization", "name": "TapeBackup.org", "logo": {"@type": "ImageObject", "url": "https://tapebackup.org/favicon.png"}}, "articleSection": "Guide"}</script>
+<meta content="ja_JP" property="og:locale"/><link href="https://tapebackup.org/blog/100tb-lto-two-copy-cost" hreflang="en" rel="alternate"/><link href="https://tapebackup.org/de/blog/100tb-lto-two-copy-cost" hreflang="de" rel="alternate"/><link href="https://tapebackup.org/fr/blog/100tb-lto-two-copy-cost" hreflang="fr" rel="alternate"/><link href="https://tapebackup.org/it/blog/100tb-lto-two-copy-cost" hreflang="it" rel="alternate"/><link href="https://tapebackup.org/es/blog/100tb-lto-two-copy-cost" hreflang="es" rel="alternate"/><link href="https://tapebackup.org/nl/blog/100tb-lto-two-copy-cost" hreflang="nl" rel="alternate"/><link href="https://tapebackup.org/pl/blog/100tb-lto-two-copy-cost" hreflang="pl" rel="alternate"/><link href="https://tapebackup.org/ja/blog/100tb-lto-two-copy-cost" hreflang="ja" rel="alternate"/><link href="https://tapebackup.org/zh/blog/100tb-lto-two-copy-cost" hreflang="zh-Hans" rel="alternate"/><link href="https://tapebackup.org/blog/100tb-lto-two-copy-cost" hreflang="x-default" rel="alternate"/></head>
+<body>
+<div class="site-shell">
+<div class="topbar"><div class="wrap"><a href="/ja/tape-q-and-a">テープQ&amp;A</a><span class="sep"></span><a href="/ja/lto-tape-price-trend">LTO価格</a><span class="sep"></span><a href="/ja/contact">お問い合わせ</a><span aria-label="Language" class="lang-switch" data-i18n-skip=""><a href="/blog/100tb-lto-two-copy-cost" hreflang="en" lang="en">EN</a><a href="/de/blog/100tb-lto-two-copy-cost" hreflang="de" lang="de">DE</a><a href="/fr/blog/100tb-lto-two-copy-cost" hreflang="fr" lang="fr">FR</a><a href="/it/blog/100tb-lto-two-copy-cost" hreflang="it" lang="it">IT</a><a href="/es/blog/100tb-lto-two-copy-cost" hreflang="es" lang="es">ES</a><a href="/nl/blog/100tb-lto-two-copy-cost" hreflang="nl" lang="nl">NL</a><a href="/pl/blog/100tb-lto-two-copy-cost" hreflang="pl" lang="pl">PL</a><a aria-current="page" class="on" href="/ja/blog/100tb-lto-two-copy-cost" hreflang="ja" lang="ja">JA</a><a href="/zh/blog/100tb-lto-two-copy-cost" hreflang="zh-Hans" lang="zh-Hans">ZH</a></span></div></div>
+<header class="site-header"><div class="wrap"><a aria-label="TapeBackup.org ホーム" class="brand" href="/ja"><span class="mark"><svg aria-hidden="true" fill="none" height="20" viewbox="0 0 24 24" width="20"><rect height="12" rx="3" stroke="#fff" stroke-width="1.8" width="18" x="3" y="6"></rect><circle cx="8" cy="12" fill="#fff" r="2.2"></circle><circle cx="16" cy="12" fill="#fff" r="2.2"></circle><line stroke="#fff" stroke-width="1.4" x1="10.2" x2="13.8" y1="12" y2="12"></line></svg></span><span class="wm"><span class="t1">TapeBackup</span><span class="t2">LTO Tape Info</span></span></a>
+<nav aria-label="プライマリ" class="topnav">
+<div class="price-dropdown"><a href="/ja/lto-tape">LTOテープ</a><div class="price-dropdown-menu"><a href="/ja/lto-tape">LTOテープとは<span>規格を一ページで解説</span></a><a href="/ja/lto-storage">LTOストレージ<span>テープストレージの仕組みと費用</span></a><a href="/ja/lto-tape-capacity">容量表<span>LTO-1からLTO-14</span></a><a href="/ja/why-tape/lto-tape-drive">ドライブ購入ガイド<span>どのドライブを選ぶか</span></a><a href="/ja/lto-tape-library">ライブラリ<span>オートローダーとライブラリ</span></a><a href="/ja/why-tape/lto-tape-lifespan">寿命<span>テープの保存期間</span></a><a href="/ja/resources/ltfs">LTFS<span>テープをファイルシステムとして使う</span></a><a href="/ja/resources/lto-tape-data-recovery">データ復旧<span>古いテープの読み取り</span></a><a href="/ja/lto-tape-news">ニュース<span>今月の変更点</span></a><a href="/ja/why-tape">テープを選ぶ理由<span>費用、エアギャップ、寿命</span></a></div></div>
+<div class="price-dropdown"><a href="/ja/lto-tape-price-trend">LTO価格</a><div class="price-dropdown-menu"><a href="/ja/lto-tape-price-trend">全世代<span>現行価格、毎月更新</span></a><a href="/ja/lto-tape-price-trend/lto6-price">LTO-6価格<span>ネイティブ2.5 TB</span></a><a href="/ja/lto-tape-price-trend/lto7-price">LTO-7価格<span>ネイティブ6 TB</span></a><a href="/ja/lto-tape-price-trend/lto8-price">LTO-8価格<span>ネイティブ12 TB</span></a><a href="/ja/lto-tape-price-trend/lto9-price">LTO-9価格<span>ネイティブ18 TB</span></a><a href="/ja/lto-tape-price-trend/lto10-price">LTO-10価格<span>ネイティブ30 / 40 TB</span></a><a href="/ja/lto-tape-price-trend/history">価格履歴<span>2025年からのアーカイブ済みスナップショット</span></a></div></div>
+<div class="price-dropdown"><a href="/ja/backup-calculator">ツール</a><div class="price-dropdown-menu"><a href="/ja/backup-calculator">バックアップ計算機<span>メディアと費用の見積もり</span></a><a href="/ja/backup-software-finder">ソフトウェアファインダー<span>テープ用途に合ったソフトウェアの選定</span></a><a href="/tape-archive-advisor">テープアーカイブ・アドバイザー<span>Ledger の評価から候補を提示</span></a><a href="/ja/best-tape-backup-software">おすすめのテープバックアップソフトウェア<span>2026の比較</span></a></div></div>
+<a href="/ja/blog">Blog</a>
+<a href="/ja/tape-q-and-a">Q&amp;A</a>
+</nav>
+<div class="header-right"><a class="btn btn-primary btn-sm" href="/ja/contact">価格表を入手する</a></div>
+</div></header>
+<section class="hero">
+<div class="container hero-grid">
+<div class="hero-copy">
+<p class="eyebrow">ガイド記事</p>
+<h1>$ 2,000テープドライブで100 TBを守れますか？</h1>
+<p>LTO-8で二つのコピーを作る場合に、ドライブ価格、使用可能なネイティブ容量、転送時間が100 TBの保護コストをどう変えるかを計算で確認します。</p>
+<div class="signal-row"><span class="signal-chip">ガイド</span> <span class="signal-chip">読了目安3分</span> <span class="signal-chip">2026年十二月19日</span></div>
+</div>
+<aside class="hero-panel">
+<p class="panel-label">要約</p>
+<p class="panel-copy">LTO-8で二つのコピーを作る場合に、ドライブ価格、使用可能なネイティブ容量、転送時間が100 TBの保護コストをどう変えるかを計算で確認します。</p>
+</aside>
+</div>
+</section>
+<main class="page">
+<div class="container article-layout">
+<article class="article-card">
+<div class="breadcrumbs"><a href="/home">ホーム</a><span>/</span><a href="/ja/blog">ブログ</a><span>/</span><span>ガイド</span></div>
+<header class="article-header">
+<div class="detail-meta"><span class="pill">ガイド</span> <span class="pill alt">読了目安3分</span> <span class="pill alt">2026年十二月19日</span></div>
+<h2 class="detail-title">$ 2,000テープドライブで100 TBを守れますか？</h2>
+<p class="lead">LTO-8で二つのコピーを作る場合に、ドライブ価格、使用可能なネイティブ容量、転送時間が100 TBの保護コストをどう変えるかを計算で確認します。</p>
+</header>
+<section class="article-body"><figure class="post-cover"><img alt="$ 2,000テープドライブで100 TBを守れますか？" height="630" loading="eager" src="/assets/og/blog-100tb-lto-two-copy-cost.svg" style="width:100%;height:auto;border-radius:14px" width="1200"/></figure><p>私は$ 2,000についての疑問に何度も立ち返ります。小規模なAIチームやスタジオが、動作するスタンドアロンのLTOドライブを$ 2,000で机に置けるなら、最初の100 TBではテープが明らかに経済的な勝ちになるのでしょうか。</p>
+<p>計算の前に、最初に確認しておきたい現実があります。$ 2,000のドライブは概算の計画値であり、現在の新品ハードウェアの見積もりではありません。TapeBackup.orgでは2026年十二月時点で、新品の内蔵LTO-8ドライブは$ 4,850から$ 8,985、新品の内蔵LTO-9ドライブは$ 10,190から$ 13,329で掲載されています。実際に$ 2,000で手に入れるには中古品か再生品を買うことになり、保証、ファームウェア、ホスト側ケーブルのリスクが伴います。これについては<a href="/ja/blog/your-used-lto-8-drive-isnt-broken-until-the-sas-path-stops-lying">中古LTO-8ドライブとSAS経路の問題に関するガイド</a>で説明しています。$ 2,000の掲載オファーはありません。</p>
+<h2>カートリッジをネイティブ容量で数える</h2>
+<p>チームが安定したソースデータ100 TBを保持し、作業用の原本とは別に、独立して保管するテープコピーを二つ欲しいとします。圧縮動画、画像、モデルの重みはそれ以上ほとんど縮まないため、圧縮は想定せず、すべて十進のテラバイトとネイティブ容量だけで計画します。</p>
+<p>LTO-8カートリッジはネイティブで12 TBを保持します。100 TBの完全な一セットには少なくとも九本が必要で、八本では96 TBしか入りません。独立した二セットなら少なくとも18本です。一本あたり$ 70という概算の計画値では、メディア費用は$ 1,260です。この計画値は、<a href="/ja/lto-tape-price-trend/lto8-price">LTO-8の価格推移ページ</a>にある2026年十二月の米国価格の下限と一致しており、新品のLTO-8カートリッジは$ 70.25から$ 84.36（ネイティブ一TBあたり$ 5.85から$ 7.03）です。LTO-9との幅広い比較については、2026年十二月に18 TBネイティブカートリッジが$ 91.89から$ 129.00（一TBあたり$ 5.11から$ 7.17）となっている<a href="/ja/blog/best-value-per-terabyte-tape-backup-us">米国のTB単価ベストバリュー分析</a>を参照してください。</p>
+<h2>ドライブ費用が予算に与える影響</h2>
+<p>100 TBのコピーを二つ作る場合に、三通りのドライブ予算が初期のハードウェアとメディアの支出をどう変えるかを、18本のカートリッジ、一本あたり$ 70で示します。</p>
+<table>
+<thead>
+<tr>
+<th>想定するドライブ費用</th>
+<th>二セット分のメディア</th>
+<th>初期のドライブとメディア</th>
+<th>元データ一TBあたり</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$ 2,000</td>
+<td>$ 1,260</td>
+<td>$ 3,260</td>
+<td>$ 32.60</td>
+</tr>
+<tr>
+<td>$ 4,000</td>
+<td>$ 1,260</td>
+<td>$ 5,260</td>
+<td>$ 52.60</td>
+</tr>
+<tr>
+<td>$ 6,000</td>
+<td>$ 1,260</td>
+<td>$ 7,260</td>
+<td>$ 72.60</td>
+</tr>
+</tbody>
+</table>
+<p>これらの計画値を、2026年十二月時点の新品内蔵LTO-8の価格（$ 4,850から$ 8,985）と比べてください。メディアが$ 1,260かかる場合、新品の内蔵ドライブでは、外付けエンクロージャ、SASホストバスアダプタ、ケーブル、税金を除いても、初期費用は$ 6,110から$ 10,245になります。</p>
+<p>一セット九本というのは、あくまで下限です。ディレクトリ境界と運用上の余裕のために、各テープに10%の空きを残すと、LTO-8カートリッジ一本あたりのペイロードは10.8 TBになります。その場合、一セットは十本、二セットでは20本となり、メディア費用の概算は$ 1,400に上がり、$ 2,000ドライブのシナリオは$ 3,400に移ります。</p>
+<h2>ドライブの稼働時間と検証時間を見積もりに含める</h2>
+<p>ハードウェアの請求書には時間が含まれません。LTO-8のメーカー公称のネイティブ転送速度は最大360 MB/sですが、実際の持続速度はホスト側のストレージがどれだけ安定してデータを供給できるかに左右されます。</p>
+<p>ワークステーションが平均200 MB/sの書き込み速度を維持できるとします。100 TBを二回書き込むと200 TBを移動することになり、一台のドライブで約278時間、連続書き込みで11.6日かかります。同じ速度で整合性検証のために全体を読み戻すと、さらに約278時間加わります。これは想定速度に基づく単なる算術であり、実測のベンチマークではありません。</p>
+<p>アーカイブの作成、整合性の検証、アプリケーションの復旧では、それぞれスタッフの工数のかかり方がドライブの稼働時間とは異なります。ディスクやクラウドではなくテープを選ぶ前に、ホストインターフェースのハードウェア、クリーニングカートリッジ、予備のテープ、輸送、オフサイト保管、交換ドライブの入手、将来の世代への移行を加えてください。<a href="/ja/blog/tape-backup-5-year-total-cost-of-ownership">五年間のテープTCO内訳</a>と<a href="/ja/why-tape/lto-vs-hdd">LTOとハードドライブの比較</a>で、こうした複数年のコストを順に見ていきます。保持期間が短い場合や、ランダムな復元を素早く行う必要がある場合は、ディスクやクラウドのほうが有利になることもあります。</p>
+<p><strong>自分の数字で計算してください。</strong><a href="/ja/backup-calculator">バックアップ計算機</a>から始め、互換性のあるドライブの日付入り見積もりを入力して、実際に復旧できるシステムの総コストを測ります。</p></section>
+<a class="back-link" href="/ja/blog">ブログ一覧に戻る</a>
+</article>
+<aside class="sidebar">
+<section class="sidebar-card">
+<h2>記事のポイント</h2>
+<p>直近のテープストレージに関する議論を、直接インデックス可能なメタデータと恒久的な正規URLを備えた独立したTapeBackup.orgの記事ページにまとめました。</p>
+</section>
+<section class="sidebar-card">
+<h2>より詳細なLTO導入計画が必要ですか？</h2>
+<p>サイト内の各種リソースを閲覧し、ストレージ手法を比較するか、バックアップ運用にテープを組み込むべきかの判断について担当チームにお問い合わせください。</p>
+<a class="cta" href="/ja/contact">TapeBackupに相談する</a>
+</section>
+</aside>
+</div>
+<!-- related:start --><section class="related-reading" style="max-width:760px;margin:2.5rem auto 0;padding:0 1rem"><h2>TapeBackupの関連記事</h2><ul><li><a href="/ja/blog/your-used-lto-8-drive-isnt-broken-until-the-sas-path-stops-lying">SAS経路の嘘を排除するまで、中古LTO-8ドライブの故障を決めつけてはならない</a></li><li><a href="/ja/blog/which-lto-drive-should-you-buy-without-regretting-it-later">後悔しないために選ぶべきLTOドライブとは？</a></li><li><a href="/ja/blog/the-day-my-tape-drive-went-rogue-inside-the-frustrating-reality-of-lto-6-failures">テープドライブが暴走した日：LTO-6障害のもどかしい現実の内側</a></li><li><a href="/ja/lto-tape-price-trend">LTOテープの現行価格</a></li></ul></section><!-- related:end -->
+</main>
+</div>
+<footer class="footer footer-slim"><div class="wrap"><div class="footer-net"><span class="lbl">姉妹サイト</span><div class="links"><a href="https://servertoohot.com/">servertoohot.com</a><a href="https://rack-density.com/">rack-density.com</a><a href="https://www.mrplanb.com/">mrplanb.com</a><a href="https://outagecost.org/">outagecost.org</a><a href="https://sensaka.com/">sensaka.com</a></div></div></div></footer>
+<script src="/chat-widget.js" defer></script>
+</body>
+</html>

@@ -176,6 +176,12 @@ def parse_existing_post(path: Path) -> Post:
     )
 
 
+def _og(post) -> str:
+    """Per-post social card from assets/og/cards.json (scripts/og_cards.py), else the site card."""
+    from site_shell import og_image
+    return og_image(f"/blog/{post.slug}") if post is not None else f"{SITE}/og-image.png"
+
+
 def render_article(post: Post) -> str:
     title = html.escape(post.title)
     description = html.escape(post.description)
@@ -196,11 +202,11 @@ def render_article(post: Post) -> str:
     <meta property="og:title" content="{title}" />
     <meta property="og:description" content="{description}" />
     <meta property="og:url" content="{url}" />
-    <meta property="og:image" content="{SITE}/og-image.png" />
+    <meta property="og:image" content="{_og(post)}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="{title}" />
     <meta name="twitter:description" content="{description}" />
-    <meta name="twitter:image" content="{SITE}/og-image.png" />
+    <meta name="twitter:image" content="{_og(post)}" />
     <meta name="theme-color" content="#183976" />
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="stylesheet" href="/blog-static.css" />
@@ -316,11 +322,11 @@ def render_listing(posts: list[Post]) -> str:
     <meta property="og:title" content="TapeBackup.org Blog" />
     <meta property="og:description" content="Recent TapeBackup.org articles about LTO tape backup, archive workflows, offsite copies, and real-world tape operations." />
     <meta property="og:url" content="{SITE}/blog" />
-    <meta property="og:image" content="{SITE}/og-image.png" />
+    <meta property="og:image" content="{_og(post)}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="TapeBackup.org Blog" />
     <meta name="twitter:description" content="Recent TapeBackup.org articles about LTO tape backup, archive workflows, offsite copies, and real-world tape operations." />
-    <meta name="twitter:image" content="{SITE}/og-image.png" />
+    <meta name="twitter:image" content="{_og(post)}" />
     <meta name="theme-color" content="#183976" />
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="stylesheet" href="/blog-static.css" />

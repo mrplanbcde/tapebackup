@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Can a Tape Drive Pass the Second Operator? | TapeBackup.org</title>
+<meta content="TapeBackup.org invites desktop LTO suppliers to a documented recovery test using a second operator, a clean workstation and a synthetic AI project." name="description"/>
+<meta content="index, follow" name="robots"/>
+<link href="https://tapebackup.org/blog/open-lto-recovery-challenge" rel="canonical"/>
+<meta content="article" property="og:type"/>
+<meta content="Can a Tape Drive Pass the Second Operator?" property="og:title"/>
+<meta content="TapeBackup.org invites desktop LTO suppliers to a documented recovery test using a second operator, a clean workstation and a synthetic AI project." property="og:description"/>
+<meta content="https://tapebackup.org/blog/open-lto-recovery-challenge" property="og:url"/>
+<meta content="https://tapebackup.org/assets/og/blog-open-lto-recovery-challenge.png" property="og:image"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="Can a Tape Drive Pass the Second Operator?" name="twitter:title"/>
+<meta content="TapeBackup.org invites desktop LTO suppliers to a documented recovery test using a second operator, a clean workstation and a synthetic AI project." name="twitter:description"/>
+<meta content="https://tapebackup.org/assets/og/blog-open-lto-recovery-challenge.png" name="twitter:image"/>
+<meta content="#183976" name="theme-color"/>
+<link href="/favicon.png" rel="icon" type="image/png"/>
+<link href="/blog-header.css" rel="stylesheet"/>
+<link href="/blog-static.css" rel="stylesheet"/>
+<script defer="" src="/assets/outbound-links.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Can a Tape Drive Pass the Second Operator?","description":"TapeBackup.org invites desktop LTO suppliers to a documented recovery test using a second operator, a clean workstation and a synthetic AI project.","datePublished":"2026-12-19","dateModified":"2026-12-19","mainEntityOfPage":"https://tapebackup.org/blog/open-lto-recovery-challenge","url":"https://tapebackup.org/blog/open-lto-recovery-challenge","author":{"@type":"Organization","name":"TapeBackup.org"},"publisher":{"@type":"Organization","name":"TapeBackup.org","logo":{"@type":"ImageObject","url":"https://tapebackup.org/favicon.png"}},"articleSection":"Guide"}</script>
+<meta content="en_US" property="og:locale"/><link href="https://tapebackup.org/blog/open-lto-recovery-challenge" hreflang="en" rel="alternate"/><link href="https://tapebackup.org/de/blog/open-lto-recovery-challenge" hreflang="de" rel="alternate"/><link href="https://tapebackup.org/fr/blog/open-lto-recovery-challenge" hreflang="fr" rel="alternate"/><link href="https://tapebackup.org/it/blog/open-lto-recovery-challenge" hreflang="it" rel="alternate"/><link href="https://tapebackup.org/es/blog/open-lto-recovery-challenge" hreflang="es" rel="alternate"/><link href="https://tapebackup.org/nl/blog/open-lto-recovery-challenge" hreflang="nl" rel="alternate"/><link href="https://tapebackup.org/pl/blog/open-lto-recovery-challenge" hreflang="pl" rel="alternate"/><link href="https://tapebackup.org/ja/blog/open-lto-recovery-challenge" hreflang="ja" rel="alternate"/><link href="https://tapebackup.org/zh/blog/open-lto-recovery-challenge" hreflang="zh-Hans" rel="alternate"/><link href="https://tapebackup.org/blog/open-lto-recovery-challenge" hreflang="x-default" rel="alternate"/></head>
+<body>
+<div class="site-shell">
+<div class="topbar"><div class="wrap"><a href="/tape-q-and-a">Tape Q&amp;A</a><span class="sep"></span><a href="/lto-tape-price-trend">LTO Prices</a><span class="sep"></span><a href="/contact">Contact Us</a><span aria-label="Language" class="lang-switch" data-i18n-skip=""><a aria-current="page" class="on" href="/blog/open-lto-recovery-challenge" hreflang="en" lang="en">EN</a><a href="/de/blog/open-lto-recovery-challenge" hreflang="de" lang="de">DE</a><a href="/fr/blog/open-lto-recovery-challenge" hreflang="fr" lang="fr">FR</a><a href="/it/blog/open-lto-recovery-challenge" hreflang="it" lang="it">IT</a><a href="/es/blog/open-lto-recovery-challenge" hreflang="es" lang="es">ES</a><a href="/nl/blog/open-lto-recovery-challenge" hreflang="nl" lang="nl">NL</a><a href="/pl/blog/open-lto-recovery-challenge" hreflang="pl" lang="pl">PL</a><a href="/ja/blog/open-lto-recovery-challenge" hreflang="ja" lang="ja">JA</a><a href="/zh/blog/open-lto-recovery-challenge" hreflang="zh-Hans" lang="zh-Hans">ZH</a></span></div></div>
+<header class="site-header"><div class="wrap"><a aria-label="TapeBackup.org home" class="brand" href="/"><span class="mark"><svg aria-hidden="true" fill="none" height="20" viewbox="0 0 24 24" width="20"><rect height="12" rx="3" stroke="#fff" stroke-width="1.8" width="18" x="3" y="6"></rect><circle cx="8" cy="12" fill="#fff" r="2.2"></circle><circle cx="16" cy="12" fill="#fff" r="2.2"></circle><line stroke="#fff" stroke-width="1.4" x1="10.2" x2="13.8" y1="12" y2="12"></line></svg></span><span class="wm"><span class="t1">TapeBackup</span><span class="t2">LTO Tape Info</span></span></a>
+<nav aria-label="Primary" class="topnav">
+<div class="price-dropdown"><a href="/lto-tape">LTO Tape</a><div class="price-dropdown-menu"><a href="/lto-tape">What is LTO tape<span>The format in one page</span></a><a href="/lto-storage">LTO storage<span>How tape storage works and costs</span></a><a href="/lto-tape-capacity">Capacity chart<span>LTO-1 to LTO-14</span></a><a href="/why-tape/lto-tape-drive">Drive buying guide<span>Which drive to buy</span></a><a href="/lto-tape-library">Libraries<span>Autoloaders and libraries</span></a><a href="/why-tape/lto-tape-lifespan">Lifespan<span>How long tapes last</span></a><a href="/resources/ltfs">LTFS<span>Tape as a file system</span></a><a href="/resources/lto-tape-data-recovery">Data recovery<span>Reading old tapes</span></a><a href="/lto-tape-news">News<span>What changed this month</span></a><a href="/why-tape">Why tape<span>Cost, air gap and lifespan</span></a></div></div>
+<div class="price-dropdown"><a href="/lto-tape-price-trend">LTO Prices</a><div class="price-dropdown-menu"><a href="/lto-tape-price-trend">All generations<span>Current prices, updated monthly</span></a><a href="/lto-tape-price-trend/lto6-price">LTO-6 Price<span>2.5 TB native</span></a><a href="/lto-tape-price-trend/lto7-price">LTO-7 Price<span>6 TB native</span></a><a href="/lto-tape-price-trend/lto8-price">LTO-8 Price<span>12 TB native</span></a><a href="/lto-tape-price-trend/lto9-price">LTO-9 Price<span>18 TB native</span></a><a href="/lto-tape-price-trend/lto10-price">LTO-10 Price<span>30 / 40 TB native</span></a><a href="/lto-tape-price-trend/history">Price history<span>Archived snapshots since 2025</span></a></div></div>
+<div class="price-dropdown"><a href="/backup-calculator">Tools</a><div class="price-dropdown-menu"><a href="/backup-calculator">Backup calculator<span>Media and cost estimate</span></a><a href="/backup-software-finder">Software finder<span>Match software to your tape use</span></a><a href="/tape-archive-advisor">Tape archive advisor<span>Shortlist from Ledger scores</span></a><a href="/best-tape-backup-software">Best tape backup software<span>2026 comparison</span></a></div></div>
+<a href="/blog">Blog</a>
+<a href="/tape-q-and-a">Q&amp;A</a>
+</nav>
+<div class="header-right"><a class="btn btn-primary btn-sm" href="/contact">Get Pricebook</a></div>
+</div></header>
+<section class="hero">
+<div class="container hero-grid">
+<div class="hero-copy">
+<p class="eyebrow">Guide article</p>
+<h1>Can a Tape Drive Pass the Second Operator?</h1>
+<p>TapeBackup.org invites desktop LTO suppliers to a documented recovery test using a second operator, a clean workstation and a synthetic AI project.</p>
+<div class="signal-row">
+<span class="signal-chip">Guide</span>
+<span class="signal-chip">3 min read</span>
+<span class="signal-chip">December 19, 2026</span>
+</div>
+</div>
+<aside class="hero-panel">
+<p class="panel-label">In short</p>
+<p class="panel-copy">TapeBackup.org invites desktop LTO suppliers to a documented recovery test using a second operator, a clean workstation and a synthetic AI project.</p>
+</aside>
+</div>
+</section>
+<main class="page">
+<div class="container article-layout">
+<article class="article-card">
+<div class="breadcrumbs"><a href="/home">Home</a><span>/</span><a href="/blog">Blog</a><span>/</span><span>Guide</span></div>
+<header class="article-header">
+<div class="detail-meta">
+<span class="pill">Guide</span>
+<span class="pill alt">3 min read</span>
+<span class="pill alt">December 19, 2026</span>
+</div>
+<h2 class="detail-title">Can a Tape Drive Pass the Second Operator?</h2>
+<p class="lead">TapeBackup.org invites desktop LTO suppliers to a documented recovery test using a second operator, a clean workstation and a synthetic AI project.</p>
+</header>
+<section class="article-body"><figure class="post-cover"><img alt="Can a Tape Drive Pass the Second Operator?" height="630" loading="eager" src="/assets/og/blog-open-lto-recovery-challenge.svg" style="width:100%;height:auto;border-radius:14px" width="1200"/></figure><p>I would like to borrow a desktop LTO tape drive in Warsaw. The part of the test that matters most to readers will begin after the person who wrote the tape leaves the room.</p>
+<p>Right now, no hardware loan, vendor partnership or lab run has been confirmed. This post sets out the public test protocol I am proposing to LTO manufacturers, distributors and resellers so readers and suppliers can see the exact terms before any equipment ships.</p>
+<h2>The two operator test protocol</h2>
+<p>The test splits archive creation, integrity verification and application recovery across two people and two separate host environments.</p>
+<p>Operator one receives a frozen, synthetic AI project made entirely of disposable files. The package includes a small sample dataset, two closely named versions of the label files, a compact model checkpoint and a reference evaluation script. An AI assistant may help draft the written archive and recovery procedure, while a human reviews every line, confirms the target device and supervises writing to clearly labeled scratch cartridges. No automated tool will ever select a live tape, format media or overwrite data.</p>
+<p>Operator two sits down at a clean, compatible workstation with four items: the labeled cartridge, a separately stored manifest, the written recovery notes and whatever public documentation or prerequisites those notes list. Operator two gets no access to the first workstation, no access to the original AI chat and no verbal coaching from operator one.</p>
+<p>The job is complete only when operator two recovers the intended label version, passes integrity verification against the manifest and completes application recovery by running the reference evaluation cleanly. If the workflow depends on proprietary software, an exported catalog or a license key, the written procedure has to explain how to obtain it on a fresh machine. Any missing dependency goes straight into the report.</p>
+<h2>What the public report will record</h2>
+<p>Too many storage demos stop at peak sequential write speed. Readers buying a desktop drive need to know how recovery feels under normal constraints. Every published test record will separate initial setup time from raw writing time and measure how long it takes from requesting a named file to opening the verified copy.</p>
+<p>I will log the exact drive model, firmware, interface, host workstation, operating system, driver, software version, archive format, synthetic file count and total size. I will also record every manual intervention, mismatch, unclear instruction and dated retail price for the tested configuration. Both a failed first attempt and a successful retry belong in the published article, because recovery friction is the whole point of the test.</p>
+<p>If a submitted drive exposes a native tape device for GNU tar, I will test that workflow directly. If the unit relies on bundled vendor software or another supported format, I will test and document the supplier's supported path instead. Readers can compare that protocol with our <a href="/why-tape/lto-tape-drive">LTO tape drive buying guide</a> and our <a href="/resources/lto-tape-data-recovery">LTO tape data recovery guide</a>.</p>
+<h2>An open invitation to LTO suppliers</h2>
+<p>I am looking for a time limited loan of a desktop LTO drive, two blank scratch cartridges, all required cables and accessories and a technical contact who can confirm host compatibility ahead of delivery. I am also open to a paid educational video and article alongside the test. Any hardware loan or sponsorship will be disclosed prominently, and TapeBackup.org will retain final editorial control over findings and conclusions.</p>
+<p>For readers deciding on hardware before lab results are published, start with our guide on <a href="/blog/which-lto-drive-should-you-buy-without-regretting-it-later">which LTO drive to buy without regretting it later</a>.</p>
+<p><strong><a href="/contact">Contact TapeBackup.org</a></strong> with the exact drive model, supported host operating systems and whether a demonstration unit can be shipped within Europe. Please mention "second operator test" in your message so I can identify the proposal.</p></section>
+<a class="back-link" href="/blog">Back to Blog</a>
+</article>
+<aside class="sidebar">
+<section class="sidebar-card">
+<h2>Article signal</h2>
+<p>Recent tape-storage discussion distilled into a standalone TapeBackup.org article page with direct indexing metadata and a stable canonical URL.</p>
+</section>
+<section class="sidebar-card">
+<h2>Need a deeper LTO plan?</h2>
+<p>Browse the site resources, compare storage approaches, or contact the team for help deciding when tape belongs in your backup workflow.</p>
+<a class="cta" href="/contact">Talk to TapeBackup</a>
+</section>
+</aside>
+</div>
+<!-- related:start --><section class="related-reading" style="max-width:760px;margin:2.5rem auto 0;padding:0 1rem"><h2>Related on TapeBackup</h2><ul><li><a href="/blog/your-used-lto-8-drive-isnt-broken-until-the-sas-path-stops-lying">Your Used LTO-8 Drive Is Not Broken Until the SAS Path Stops Lying to You</a></li><li><a href="/blog/which-lto-drive-should-you-buy-without-regretting-it-later">Which LTO Drive Should You Buy Without Regretting It Later?</a></li><li><a href="/blog/the-day-my-tape-drive-went-rogue-inside-the-frustrating-reality-of-lto-6-failures">The Day My Tape Drive Went Rogue: Inside the Frustrating Reality of LTO-6 Failures</a></li><li><a href="/lto-tape-price-trend">Current LTO tape prices</a></li><li><a href="/why-tape">Why use tape storage</a></li></ul></section><!-- related:end -->
+</main>
+</div>
+<footer class="footer footer-slim"><div class="wrap"><div class="footer-net"><span class="lbl">Our other sites</span><div class="links"><a href="https://servertoohot.com/">servertoohot.com</a><a href="https://rack-density.com/">rack-density.com</a><a href="https://www.mrplanb.com/">mrplanb.com</a><a href="https://outagecost.org/">outagecost.org</a><a href="https://sensaka.com/">sensaka.com</a></div></div></div></footer>
+<script src="/chat-widget.js" defer></script>
+</body>
+</html>

@@ -8,5 +8,13 @@
  "/why-tape/lto-tape-lifespan": "/assets/og/lto-tape-lifespan.png",
  "/why-tape/lto-vs-hdd": "/assets/og/lto-vs-hdd.png",
  "/best-tape-backup-software": "/assets/og/tape-backup-software.png",
- "/resources/lto-tape-migration": "/assets/og/lto-tape-migration.png"
+ "/resources/lto-tape-migration": "/assets/og/lto-tape-migration.png",
+ "/blog/ai-agents-offline-tape-copy": "/assets/og/blog-ai-agents-offline-tape-copy.png",
+ "/blog/lto-archive-without-commercial-backup-software": "/assets/og/blog-lto-archive-without-software.png",
+ "/blog/ai-assisted-tar-recovery-test": "/assets/og/blog-ai-assisted-tar-recovery-test.png",
+ "/blog/ai-project-archive-checklist": "/assets/og/blog-ai-project-archive-checklist.png",
+ "/blog/100tb-lto-two-copy-cost": "/assets/og/blog-100tb-lto-two-copy-cost.png",
+ "/blog/usb-lto-linux-compatibility": "/assets/og/blog-usb-lto-linux-compatibility.png",
+ "/blog/ai-startup-rent-or-buy-tape-drive": "/assets/og/blog-rent-or-buy-tape-drive.png",
+ "/blog/open-lto-recovery-challenge": "/assets/og/blog-open-lto-recovery-challenge.png"
 }
