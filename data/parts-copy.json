@@ -1,0 +1,423 @@
+{
+ "pages": {
+  "/lto-part-numbers": {
+   "title": "LTO Tape Part Numbers: HPE, IBM, Quantum, Fujifilm, Dell",
+   "description": "Look up LTO-4 to LTO-10 cartridge, drive, and cleaning part numbers across HPE, IBM, Quantum, Fujifilm, Sony, and Dell, plus RDX look-alikes.",
+   "h1": "LTO Tape Part Number Lookup",
+   "answer": "Enter an LTO part number to check its vendor, generation, data, WORM, or cleaning type, and native capacity. This guide covers HPE, IBM, Quantum, Fujifilm, Sony, and Dell cartridges, HPE and IBM drive codes, and RDX disk parts that look like tape. Tables below show current seller prices.",
+   "sections": [
+    {
+     "eyebrow": "HPE Cartridges",
+     "heading": "How to read HPE part numbers",
+     "paragraphs": [
+      "HPE LTO data cartridges use a base code that maps to the generation: C7974A is LTO-4 (0.8 TB native), C7975A is LTO-5 (1.5 TB), C7976A is LTO-6 (2.5 TB), C7977A is LTO-7 (6 TB), Q2078A is LTO-8 (12 TB), Q2079A is LTO-9 (18 TB), and Q2080A is LTO-10 (30 TB). HPE names include compressed ratings such as 45TB for LTO-9 and 75TB for LTO-10, while native capacities are 18 TB and 30 TB. HPE's media QuickSpecs V32 (September 2026) lists only 30 TB LTO-10 SKUs in the Q2080A family, with no HPE LTO-10 40 TB cartridge part number found.",
+      "The trailing suffix defines packaging, labeling, and media type. Suffix A is a single RW data cartridge, AH is a 20-cartridge library pack without cases (called an Eco Case 20 pack on LTO-7), AB is a 960-cartridge pallet without cases, and AD is a 960-cartridge pallet with cases. Suffix AC is a custom-labeled 20-cartridge library pack without cases, AL is a custom-labeled 20 pack with cases, and AN is a non-custom-labeled 20 pack with HPE-assigned barcodes and cases. Suffix W is a single WORM cartridge and WL is a WORM custom-labeled 20 pack with cases; no AW suffix appears in HPE's media QuickSpecs, and C7975W is confirmed as LTO-5 WORM via PartSurfer.",
+      "Separate codes cover older status changes and labels only. C7974A (LTO-4) was removed from HPE's media QuickSpecs in V26 (September 2021) following end of life, C7975W is absent from current QuickSpecs V32, and C7975AN is marked in V32 as an obsolete or not supported SKU removed. Barcode label packs carry no cartridges: Q2011A (LTO-5), Q2013A (LTO-6), Q2014A (LTO-7), Q2015A (LTO-8), Q2017A (LTO-9), and Q2018A (LTO-10). Library chassis numbers such as AK379B (MSL2024 G4) are separate hardware SKUs, and TapeBackup.org tracks US and EU seller prices for matched cartridge SKUs monthly."
+     ]
+    },
+    {
+     "eyebrow": "Other Vendors",
+     "heading": "How IBM, Quantum, Fujifilm, Sony, and Dell number cartridges",
+     "paragraphs": [
+      "IBM uses 7-character codes with machine type and model (MTM) entries in the 3589 family, and appends L for labeled versions. Core single data cartridges include 46X1290 (LTO-5, labels pre-applied), 00V7590 (LTO-6, 00V7590L labeled), 38L7302 (LTO-7), 01PL041 (LTO-8), and 02XW568 (LTO-9), alongside WORM, library pack, and unattached-label 5-pack SKUs (35P1902, 38L7189, 01PL340). For LTO-10, the same IBM LTO Ultrium Product Guide contains conflicting numbers between its header and MTM table: 03PL170 versus 03PL172 for 30 TB LA (with 03PL172 also shown as the 30 TB Lib Pack in the header) and 03PL413 versus 03PL143 for 40 TB PA. Confirm those IBM LTO-10 codes directly before ordering, and note that WORM (03PL171 and 03PL171L) is offered only for 30 TB.",
+      "Quantum part numbers follow an MR-L prefix for standard generations (MR-L6MQN-03, MR-L7MQN-01, MR-L8MQN-01, MR-L9MQN-01, and MR-L10MQN-01 for LTO-10 30 TB LA), switching to MR-A10MQN-01 for LTO-10 40 TB PA. On LTO-10 30 TB, resellers list MR-L10MQN-BC (barcode labeled), MR-L10MQN-20 (20 pack), MR-L10LQN-BC (labeled 20 pack), MR-L10MQN-02 (WORM), and MR-L10WQN-BC (labeled WORM), plus MR-LUCQN-01 for universal cleaning. All Quantum part numbers listed here are confirmed only on reseller listings, because Quantum's own media page and datasheet DS00383A-v11 list no SKUs.",
+      "Fujifilm uses 8-digit material numbers for standard packs and 11-digit 8111000-series numbers for barcode-labeled items. LTO-6 (16310732) and LTO-7 (16456574) numbers come from reseller sources only, while verified sheets cover LTO-8 (16551221 data, 16551233 WORM, 16567799 library pack, 81110001585 barcode), LTO-9 (16659047 data, 16659059 WORM, 16671693 LIB, 81110001744 barcode), and LTO-10 30 TB (16944686, 16944698 WORM, 16944703) and 40 TB (16978170 with 1,337 m tape and 4.0 um, 16978182). Fujifilm regional LTO-9 pages carry a replacement-action notice for some LTO-9 cartridges (affected lots were not checked), and cleaning cartridge numbers differ across sellers (600004292, 81110000009, 549621, older 26200014) with no Fujifilm material sheet found.",
+      "Sony lists LTX2500G (LTO-6, reseller sources only) and LTX6000G (LTO-7, 6 TB native; Sony Japan states production ended 23 May 2018), with no confirmed Sony or reseller listings for LTO-8, LTO-9, or LTO-10 because Sony Japan URLs redirect to not-found pages. Dell's LTO Media Handbook (November 2015) records 341-4640 and 341-4647 (LTO-4 data and WORM), 342-1103 and 342-1105 (LTO-5), 342-5450 and 342-5452 (LTO-6), 440-BBHU and 440-BBHS (LTO-7; printed across a line break as 440- BBHU in the table), and 310-5084 (universal cleaning for Ultrium 1 to 7). That Dell handbook contains no LTO-8 or newer media numbers."
+     ]
+    },
+    {
+     "eyebrow": "Media Types",
+     "heading": "Data, WORM, and cleaning cartridges",
+     "paragraphs": [
+      "Standard RW data cartridges can be overwritten and reused, whereas WORM cartridges prevent rewriting once data is written. Across HPE, IBM, Quantum, Fujifilm, and Dell, WORM SKUs are distinct from RW SKUs, so check the suffix or separate code before buying for compliance archives. On LTO-10, both IBM's product guide and Fujifilm's sheet note that WORM is available only on 30 TB cartridges, not on 40 TB cartridges.",
+      "LTO-7 RW and WORM cartridges carry 6 TB native capacity, and HPE's notes state they can be formatted as Type M for 9 TB native capacity in LTO-8 drives. HPE's BC022A LTO-8 drive reads and writes LTO-7, LTO-7 Type M, and LTO-8 media. Separate barcode label packs such as HPE Q2017A (LTO-9) and Q2018A (LTO-10) supply adhesive labels only and contain no tape cartridges.",
+      "Universal cleaning cartridges are cross-generation, though vendor documents differ in stated upper range. HPE lists C7978A in its September 2026 QuickSpecs V32 for LTO-1 to LTO-10, while IBM lists 35L2086 (35L2087 labeled) as LTO-1 to LTO-10 in its product guide and Ultrium 1 to 7 on an older support page. Quantum's reseller-listed MR-LUCQN-01 corresponds to the universal cleaning cartridge rated for a max of 50 cleanings in datasheet DS00383A-v11 (no SKU printed), and Dell's 2015 handbook labels 310-5084 for Ultrium 1 to 7 drives."
+     ]
+    },
+    {
+     "eyebrow": "Drive Hardware",
+     "heading": "HPE and IBM drive part numbers",
+     "paragraphs": [
+      "HPE's tape drives QuickSpecs V53 (17 August 2026) lists current standalone LTO-8 and LTO-9 half-height SAS drives. LTO-9 Ultrium 45000 (18 TB native, 300 MB/s native, 12Gb/s SAS) covers BC040A (internal), BC041A (internal TAA-compliant, not external), and BC042A (external, mini-SAS HD SFF8644; #ABA is US-English). LTO-8 Ultrium 30750 (12 TB native, 300 MB/s native, 6Gb/s SAS) covers BC022A (internal), BC023A (external, mini-SAS SFF8088; #ABA is US-English), and BC024A (internal TAA-compliant).",
+      "Older HPE standalone drives are no longer in QuickSpecs V53. LTO-7 Ultrium 15000 drives BB873A (internal) and BB874A (external) were removed in V53, and LTO-6 Ultrium 6250 drives EH969A (internal) and EH970A (external) appear via HPE PartSurfer only (SAS speeds were not stated in checked sources). For HPE libraries, half-height upgrade kits fit the MSL 1/8 Autoloader, MSL2024, MSL3040, and MSL6480: R6Q74A (LTO-9 8Gb/s FC), R6Q75A (LTO-9 12Gb/s SAS), Q6Q67A (LTO-8 8Gb/s FC), and Q6Q68A (LTO-8 6Gb/s SAS). No HPE LTO-10 drive SKU was found in QuickSpecs V53, V37, or V52.",
+      "For IBM TS4300 libraries sold by Lenovo, the product guide updated 9 December 2026 lists 4 IBM drive part numbers. LTO-9 drives are 02JH837 (full-height 8Gb FC, 1 per module), 02JH835 (half-height 8Gb FC, up to 3 per module), and 02JH836 (half-height 12Gb SAS, up to 3 per module). The only orderable LTO-10 drive is 02JH841 (full-height FC, 1 per module), though the guide lists 32Gb in 1 table and 16Gb in another and marks half-height LTO-10 as future support."
+     ]
+    },
+    {
+     "eyebrow": "Avoid Mistakes",
+     "heading": "Look-alike parts that are not tape",
+     "paragraphs": [
+      "HPE Q2044A and Q2046A sit in the Q20xx numbering range alongside LTO-8, LTO-9, and LTO-10 cartridges, which causes frequent mix-ups in buyer searches. They are not LTO tape cartridges: Q2044A is the HPE RDX 1 TB Removable Disk Cartridge and Q2046A is the HPE RDX 2 TB Removable Disk Cartridge. HPE's RDX QuickSpecs (c04111633, V35, 4 December 2023) marks RDX as retired and obsolete.",
+      "Dell PowerVault RD1000 is another common search collision. Like HPE RDX, the Dell PowerVault RD1000 is a removable disk system, not an LTO tape drive or library. Check whether a listing specifies LTO Ultrium tape media or removable disk cartridges before comparing cost per TB, since disk cartridges and tape drives are incompatible."
+     ]
+    }
+   ],
+   "faqs": [
+    [
+     "What is HPE C7975A?",
+     "HPE C7975A is a single HPE LTO-5 Ultrium RW data cartridge with 1.5 TB native capacity (3 TB compressed in HPE's naming). It is an older generation cartridge; HPE's LTO-5 non-custom-labeled 20 pack C7975AN was removed from media QuickSpecs V32 (September 2026) as obsolete or unsupported."
+    ],
+    [
+     "What is Q2078A?",
+     "Q2078A is a single HPE LTO-8 Ultrium RW data cartridge with 12 TB native capacity (30 TB compressed in HPE's naming). Related suffixes cover 20 packs (Q2078AH, Q2078AL, Q2078AN, Q2078AC), 960-cartridge pallets (Q2078AB, Q2078AD), and WORM versions (Q2078W, Q2078WL)."
+    ],
+    [
+     "Is C7978A a cleaning cartridge?",
+     "Yes. HPE C7978A is the HPE Ultrium Universal Cleaning Cartridge, listed in HPE's current media QuickSpecs V32 (21 September 2026) for LTO-1 to LTO-10 drives. It is a cleaning cartridge, not a data storage cartridge."
+    ],
+    [
+     "What does the AN suffix mean?",
+     "On HPE LTO data cartridges, the AN suffix identifies a non-custom-labeled 20-cartridge pack with cases and HPE-assigned barcode labels. For example, Q2079AN is 20 labeled LTO-9 data cartridges with cases, and Q2080AN is the LTO-10 30 TB equivalent."
+    ],
+    [
+     "What is IBM 00V7590?",
+     "IBM 00V7590 is an IBM LTO Ultrium 6 data cartridge with 2.5 TB native capacity (MTM 3589-650). The labeled version is 00V7590L (MTM 3589-550), the aftermarket WORM cartridge is 00V7591, and 35P1902 is a 5-pack with unattached labels."
+    ],
+    [
+     "Which HPE part is LTO-9?",
+     "HPE's LTO-9 data cartridge base is Q2079A (18 TB native single cartridge), with Q2079AH/AL/AN/AC for 20 packs, Q2079AB/AD for 960-cartridge pallets, Q2079W/WL for WORM, and Q2017A for barcode labels only. HPE LTO-9 drives are BC040A (internal), BC041A (internal TAA), BC042A (external), R6Q74A (MSL FC kit), and R6Q75A (MSL SAS kit)."
+    ],
+    [
+     "What is HPE BC022A?",
+     "HPE BC022A is the HPE StoreEver LTO-8 Ultrium 30750 Internal Tape Drive, a half-height 6Gb/s dual-port SAS drive (mini-SAS SFF8482). It writes 12 TB native at 300 MB/s native and reads/writes LTO-7, LTO-7 Type M, and LTO-8 cartridges."
+    ]
+   ]
+  },
+  "/lto-tape-library/hpe-msl2024": {
+   "title": "HPE MSL2024 G4 Tape Library: Specs, Parts & Buying Guide",
+   "description": "HPE MSL2024 G4 (AK379B) 2U, 24-slot LTO-8 and LTO-9 library guide: drive kits, interfaces, magazines, and buying checks from August 2026 QuickSpecs.",
+   "h1": "HPE Storage MSL2024 G4 Tape Library",
+   "answer": "The HPE Storage MSL2024 G4 (base AK379B) is a 2U rack tape library with 24 slots and up to 2 half-height drives. Per HPE's QuickSpecs (August 2026), it is current and supports LTO-8 and LTO-9, with no expansion option.",
+   "sections": [
+    {
+     "eyebrow": "Sizing",
+     "heading": "Who it fits",
+     "paragraphs": [
+      "The MSL2024 G4 fits teams that need automated rotation across 24 LTO-8 or LTO-9 cartridges and dual-drive throughput or redundancy in a 2U chassis (3.4 in / 8.7 cm high). It supports up to 2 partitions and reaches 1.08 PB compressed capacity with LTO-9 media. Because it holds 2 removable magazines with 0 or 3 user-configurable mail slots, operators can swap batches without opening the whole rack.",
+      "It is not the right fit if you expect slot growth later, because 24 slots is fixed and cannot expand. Smaller backups needing only 8 slots and 1 half-height drive can use the 1U HPE Storage MSL 1/8 G3 autoloader (R1R75B), which uses the same drive kits. If you do not need robotic loading at all, a standalone external drive such as BC042A (LTO-9) or BC023A (LTO-8) avoids library overhead; if you need expansion beyond 24 slots, step up to the 3U modular HPE MSL3040 (Q6Q62C)."
+     ]
+    },
+    {
+     "eyebrow": "Hardware Details",
+     "heading": "Specs that matter when buying",
+     "paragraphs": [
+      "The current G4 base module AK379B was added in March 2026 as a 0-drive, 24-slot TAA-compliant chassis, so you order drive kits separately. Compatible HPE MSL half-height drive upgrade kits are R6Q74A (LTO-9 8Gb FC), R6Q75A (LTO-9 12Gb SAS), Q6Q67A (LTO-8 8Gb FC), and Q6Q68A (LTO-8 6Gb SAS). Check host cabling before ordering SAS kits: R6Q75A uses 2x mini-SAS HD SFF8644 ports.",
+      "HPE's QuickSpecs V7 (3 August 2026) removed LTO-7 and LTO-6 references, so current supported generations are LTO-8 and LTO-9 only. The library uses 2 removable magazines, with replacement magazine kits listed as AG119B and AG120B. Verify whether your mail-slot configuration uses 0 or 3 mail slots, since enabling 3 mail slots changes active storage slot count inside the 24-slot chassis."
+     ]
+    },
+    {
+     "eyebrow": "Lifecycle & Used Units",
+     "heading": "Buying used or end of sale",
+     "paragraphs": [
+      "The MSL2024 G4 is current per HPE's QuickSpecs V7 (August 2026), though older MSL2024 generations appear frequently on the used market alongside LTO-6 or LTO-7 drives. Because V7 dropped LTO-6 and LTO-7 references, verify whether a used chassis still meets your support requirements and match its drive generation to the tape media you plan to buy. Remember that LTO-8 drives (Q6Q67A/Q6Q68A) can read and write LTO-7, LTO-7 Type M, and LTO-8, while LTO-9 drives (R6Q74A/R6Q75A) require LTO-9 or supported backward media.",
+      "Before paying for a used MSL2024, inspect the exact interface on the installed drive sled (8Gb FC, 12Gb SAS, or 6Gb SAS) and confirm both removable magazines (AG119B/AG120B) are present and undamaged. Ask the seller for the firmware revision and chassis part number so you know whether it is the March 2026 G4 base AK379B or an earlier revision. Check warranty or third-party maintenance options if installing discontinued LTO-6 or LTO-7 drives."
+     ]
+    }
+   ],
+   "faqs": [
+    [
+     "What is the HPE MSL2024 part number?",
+     "The current HPE Storage MSL2024 G4 base chassis is AK379B (0-drive, 24-slot, TAA compliant), added in March 2026. Magazine kits are AG119B and AG120B, and drive upgrade kits are ordered separately."
+    ],
+    [
+     "Which drive kits fit the HPE MSL2024?",
+     "The MSL2024 takes up to 2 half-height MSL drive upgrade kits: R6Q74A (LTO-9 8Gb FC), R6Q75A (LTO-9 12Gb SAS), Q6Q67A (LTO-8 8Gb FC), and Q6Q68A (LTO-8 6Gb SAS). These are the same kits used in the MSL 1/8 G3, MSL3040, and MSL6480."
+    ],
+    [
+     "Can the HPE MSL2024 expand beyond 24 slots?",
+     "No. The MSL2024 is fixed at 24 slots across 2 removable magazines (with 0 or 3 configurable mail slots) and up to 2 half-height drives. If you need expansion, HPE positions the 3U modular MSL3040 (40 to 640 slots) above it."
+    ],
+    [
+     "Does the MSL2024 support LTO-6, LTO-7, or LTO-10?",
+     "Per HPE's QuickSpecs V7 (3 August 2026), current supported generations are LTO-8 and LTO-9 only; LTO-7 and LTO-6 references were removed. No HPE LTO-10 drive SKU was found in QuickSpecs V53 (August 2026)."
+    ],
+    [
+     "How does the MSL2024 differ from the MSL 1/8 G3?",
+     "The MSL2024 G4 (AK379B) is 2U with 24 slots, up to 2 half-height drives, and up to 2 partitions. The MSL 1/8 G3 (R1R75B) is 1U with 8 slots and 1 half-height drive, using the same drive kits."
+    ]
+   ]
+  },
+  "/lto-tape-library/hpe-msl3040": {
+   "title": "HPE MSL3040 Tape Library: Specs, Parts & Buying Guide",
+   "description": "HPE MSL3040 (Q6Q62C) 3U modular LTO-8 and LTO-9 tape library guide: expansion to 640 slots, drive kits, LTO-10 status, and used-unit checks.",
+   "h1": "HPE Storage MSL3040 Tape Library",
+   "answer": "The HPE Storage MSL3040 (base Q6Q62C) is a 3U modular tape library with 40 slots per module, scaling to 640 slots and 48 half-height drives. Per HPE's QuickSpecs (September 2026), it is current and supports LTO-8 and LTO-9 after LTO-10 rows were removed.",
+   "sections": [
+    {
+     "eyebrow": "Sizing",
+     "heading": "Who it fits",
+     "paragraphs": [
+      "The MSL3040 fits growing data centers that want to start in a 3U base module (40 slots, 5 mail slots, up to 3 half-height drives) and add 3U expansion modules as capacity grows. Fully expanded with 15 expansion modules (48U total), it holds 640 slots and up to 48 half-height drives, reaching 28.8 PB compressed with LTO-9. Up to 6 expansion modules can be factory-integrated at 21U.",
+      "If your archive will stay at 24 slots and 2 drives, the smaller 2U MSL2024 G4 (AK379B) avoids paying for modular scalability. For higher module density (80 slots, 10 mail slots, and up to 6 drives per 6U module), look at the HPE MSL6480 (QU625A), although the MSL6480 tops out at 560 slots instead of 640. If you require an orderable LTO-10 drive today, IBM's TS4300 machine type 5544 (5544-L8A) lists the full-height FC LTO-10 drive 02JH841."
+     ]
+    },
+    {
+     "eyebrow": "Hardware Details",
+     "heading": "Specs that matter when buying",
+     "paragraphs": [
+      "Current ordering revolves around 3 chassis and power SKUs: Q6Q62C (Scalable Base Module), Q6Q63A (Expansion Module), and Q6Q64A (power supply kit). Each module provides 40 slots, 5 mail slots, and bays for up to 3 half-height drives. Compatible HPE MSL drive kits are R6Q74A (LTO-9 8Gb FC), R6Q75A (LTO-9 12Gb SAS), Q6Q67A (LTO-8 8Gb FC), and Q6Q68A (LTO-8 6Gb SAS).",
+      "Host connectivity depends on the drive generation you install: 8Gb FC across LTO-8 and LTO-9, 12Gb SAS for LTO-9, and 6Gb SAS for LTO-8 and earlier. Confirm your base module letter revision before planning maximum expansion. Older bases Q6Q62A and Q6Q62B max out at 272 or 280 slots unless upgraded to 632 or 640 slots with S0D78A."
+     ]
+    },
+    {
+     "eyebrow": "Lifecycle & Used Units",
+     "heading": "Buying used or end of sale",
+     "paragraphs": [
+      "The MSL3040 is current in HPE's QuickSpecs V37 (8 September 2026), which removed earlier LTO-10 rows. That means no HPE LTO-10 drive SKU is available in current QuickSpecs V53 or V37, so plan around LTO-8 and LTO-9 if you standardize on HPE. Check older Q6Q62A or Q6Q62B listings carefully: if you expect more than 272 or 280 slots, factor in whether S0D78A is included or required.",
+      "When buying used base or expansion modules, verify drive generation versus your cartridge stock, SAS speed (6Gb vs 12Gb) or 8Gb FC interface, and whether power supply kits (Q6Q64A) and magazines are complete. Confirm firmware compatibility across mixed base and expansion modules before adding Q6Q63A units to an existing stack. Review HPE support eligibility if older LTO-7 or earlier drives are installed."
+     ]
+    }
+   ],
+   "faqs": [
+    [
+     "What is the HPE MSL3040 part number?",
+     "The current Scalable Base Module is Q6Q62C, the Expansion Module is Q6Q63A, and the power supply kit is Q6Q64A. Older base modules Q6Q62A and Q6Q62B are limited to 272 or 280 slots unless upgraded with S0D78A."
+    ],
+    [
+     "Does the MSL3040 support LTO-10?",
+     "No HPE LTO-10 drive SKU was found, and HPE removed LTO-10 rows in MSL3040 QuickSpecs V37 (8 September 2026). Current supported generations listed are LTO-8 and LTO-9."
+    ],
+    [
+     "How many slots and drives does the MSL3040 support?",
+     "Each 3U module has 40 slots, 5 mail slots, and up to 3 half-height drives. Adding 15 expansion modules (16 modules, 48U) scales the library to 640 slots and 48 half-height drives (28.8 PB compressed with LTO-9)."
+    ],
+    [
+     "Which drive kits work in the MSL3040?",
+     "Current HPE MSL drive kits for the MSL3040 are R6Q74A (LTO-9 8Gb FC), R6Q75A (LTO-9 12Gb SAS), Q6Q67A (LTO-8 8Gb FC), and Q6Q68A (LTO-8 6Gb SAS)."
+    ],
+    [
+     "What is the difference between Q6Q62C and Q6Q62A or Q6Q62B?",
+     "Q6Q62C is the current Scalable Base Module supporting up to 640 slots with 15 expansion modules. Older Q6Q62A and Q6Q62B bases max out at 272 or 280 slots, or 632 or 640 slots when paired with S0D78A."
+    ]
+   ]
+  },
+  "/lto-tape-library/hpe-msl4048": {
+   "title": "HPE MSL4048 Tape Library: Specs, EOL & Used Buying Guide",
+   "description": "HPE StoreEver MSL4048 (AK381A) 4U, 48-slot library guide: reseller specs, LTO-6 configs, third-party EOL dates, and what to check before buying used.",
+   "h1": "HPE StoreEver MSL4048 Tape Library",
+   "answer": "The HPE StoreEver MSL4048 (AK381A per resellers) is a 4U, 48-slot tape library supporting up to 4 drives, seen with up to LTO-6 in HPE-branded configs. It is end of sale with no current HPE QuickSpecs, and Park Place (third party) lists 28 February 2024 EOSL for LTO-5 models.",
+   "sections": [
+    {
+     "eyebrow": "Sizing",
+     "heading": "Who it fits",
+     "paragraphs": [
+      "The MSL4048 fits organizations maintaining existing LTO-5 or LTO-6 archives that need a direct like-for-like 4U replacement chassis, spares, or drives without redesigning their backup job layout. Per reseller listings, it offers 48 slots and up to 4 drives in a non-expandable 4U rack enclosure. Its larger bay count lets legacy sites consolidate more drives than a 2U MSL2024 without moving to a modular frame.",
+      "For any new deployment, the MSL4048 is not recommended because it is end of sale and lacks current HPE QuickSpecs. Based on HPE positioning (inferred, not stated in an official source), the 3U modular HPE MSL3040 (Q6Q62C) fills its successor role with 40 slots per module and current LTO-8 and LTO-9 support. Sites needing only 24 slots and 2 drives can use the current MSL2024 G4 (AK379B)."
+     ]
+    },
+    {
+     "eyebrow": "Hardware Details",
+     "heading": "Specs that matter when buying",
+     "paragraphs": [
+      "Because no current HPE document exists for the MSL4048, published specs come from reseller and third-party maintainer pages only. Resellers list base part number AK381A as a 0-drive, 4U rack library with 48 slots (not expandable) and up to 4 drives. Model-dependent interfaces cover Fibre Channel and SAS.",
+      "HPE-branded configurations seen in listings go up to LTO-6 (for example, MSL4048 LTO-6 Ultrium 6250 FC). Verify whether a listing includes half-height or other installed drives and check exact FC or SAS cabling before committing. Because LTO-6 Ultrium 6250 reads and writes LTO-5 and LTO-6 media, confirm that the installed drive matches your tape inventory."
+     ]
+    },
+    {
+     "eyebrow": "Lifecycle & Used Units",
+     "heading": "Buying used or end of sale",
+     "paragraphs": [
+      "The MSL4048 is no longer listed in HPE MSL QuickSpecs, appearing only in the change history of HPE's MSL Entry-level QuickSpecs. Official HPE end-of-sale and end-of-support dates were not found (HPE community EOL threads returned 403). Park Place, a third-party maintainer, lists end of service life as 28 February 2024 for LTO-5 FC and SAS MSL4048 models.",
+      "When buying a used MSL4048, verify the exact chassis part number (AK381A for 0-drive per resellers), confirm all magazines are included and intact, and check the firmware revision of both library and drives. Inspect drive generation against your media (up to LTO-6 in seen HPE-branded builds) and confirm whether your host HBA uses FC or SAS. Plan for third-party maintenance or spare parts stock, since official HPE support status for legacy models is past typical service horizons."
+     ]
+    }
+   ],
+   "faqs": [
+    [
+     "What is the HPE MSL4048 part number?",
+     "Reseller listings identify AK381A as the 0-drive MSL4048 base unit. No current HPE document or QuickSpecs was found to confirm factory bundle SKUs."
+    ],
+    [
+     "Is the HPE MSL4048 end of sale and end of life?",
+     "Yes, it is end of sale and no longer appears in HPE MSL QuickSpecs, though official HPE end-of-sale and end-of-support dates were not found. Third-party maintainer Park Place lists end of service life as 28 February 2024 for LTO-5 FC and SAS models."
+    ],
+    [
+     "How many slots and drives does the MSL4048 have?",
+     "Per reseller listings only, the MSL4048 is a 4U rack library with 48 fixed slots (not expandable) and up to 4 drives."
+    ],
+    [
+     "What LTO generations does the MSL4048 support?",
+     "HPE-branded configurations seen in listings go up to LTO-6 (such as MSL4048 LTO-6 Ultrium 6250 FC), with FC or SAS interfaces depending on the model."
+    ],
+    [
+     "What replaced the HPE MSL4048?",
+     "No source states an official successor, though HPE positioning points to the current 3U modular HPE MSL3040 (Q6Q62C, 40 slots per module, LTO-8 and LTO-9) for sites moving beyond 24 slots."
+    ]
+   ]
+  },
+  "/lto-tape-library/hpe-msl6480": {
+   "title": "HPE MSL6480 Tape Library: Specs, Parts & Buying Guide",
+   "description": "HPE MSL6480 (QU625A) 6U modular LTO-8 and LTO-9 tape library guide: 80 to 560 slots, up to 42 drives, partitions, and September 2026 QuickSpecs notes.",
+   "h1": "HPE Storage MSL6480 Tape Library",
+   "answer": "The HPE Storage MSL6480 (base QU625A) is a 6U modular tape library with 80 slots per module, scaling to 560 slots and 42 half-height drives. Per HPE's QuickSpecs (September 2026), it is current and supports LTO-8 and LTO-9, with no HPE LTO-10 drive listed.",
+   "sections": [
+    {
+     "eyebrow": "Sizing",
+     "heading": "Who it fits",
+     "paragraphs": [
+      "The MSL6480 fits midsize-to-large environments that want denser 6U building blocks, more mail slots per module, and up to 20 logical partitions. Each module carries 80 slots, 10 mail slots, and up to 6 half-height drives, scaling with 6 expansion modules to 560 slots and 42 drives (25.2 PB compressed with LTO-9). That higher drive-to-slot ratio per frame suits throughput-heavy backup windows and multi-tenant partitioning.",
+      "Compare carefully with the 3U HPE MSL3040 (Q6Q62C) before choosing a chassis. Although the MSL6480 packs more slots and drives into a single 6U module, the MSL3040 scales higher overall to 640 slots and 48 drives across 16 3U modules (48U). If you need an orderable LTO-10 drive today, IBM's TS4300 machine type 5544 (5544-L8A) offers full-height FC drive 02JH841."
+     ]
+    },
+    {
+     "eyebrow": "Hardware Details",
+     "heading": "Specs that matter when buying",
+     "paragraphs": [
+      "The MSL6480 uses 2 core module SKUs: QU625A (Scalable Base Module) and QU626A (Scalable Expansion Module). It uses the same half-height MSL drive upgrade kits as the MSL2024 and MSL3040: R6Q74A (LTO-9 8Gb FC), R6Q75A (LTO-9 12Gb SAS), Q6Q67A (LTO-8 8Gb FC), and Q6Q68A (LTO-8 6Gb SAS). Interfaces match the installed drive generation: 8Gb FC, 12Gb SAS for LTO-9, and 6Gb SAS for LTO-8 and earlier.",
+      "Watch for a documentation quirk when reviewing vendor PDFs. HPE's MSL6480 QuickSpecs V52 (8 September 2026) contains a scalability paragraph repeating MSL3040 figures (40 to 640 slots), which is a copy error in HPE's document. Plan your rack and slot budgets around the MSL6480's actual 80-slot module size and 560-slot maximum across base plus 6 expansion modules."
+     ]
+    },
+    {
+     "eyebrow": "Lifecycle & Used Units",
+     "heading": "Buying used or end of sale",
+     "paragraphs": [
+      "The MSL6480 remains current in HPE's QuickSpecs V52 (8 September 2026), which removed an earlier unsupported LTO-10 row. No HPE LTO-10 drive SKU was found in QuickSpecs V53, V37, or V52, so new purchases rely on LTO-8 and LTO-9 media. If you are budgeting for long-term growth beyond LTO-9, verify HPE's roadmap before buying expansion modules.",
+      "On the secondary market, MSL6480 modules frequently appear with older drives or partial magazine sets. Confirm drive generation against your existing cartridges, check whether each drive sled is 8Gb FC, 12Gb SAS, or 6Gb SAS, and inspect all removable magazines and mail-slot bays. Verify matching firmware across QU625A and QU626A modules and confirm active HPE or third-party support coverage."
+     ]
+    }
+   ],
+   "faqs": [
+    [
+     "What is the HPE MSL6480 part number?",
+     "The Scalable Base Module is QU625A and the Scalable Expansion Module is QU626A. Half-height drive upgrade kits (R6Q74A, R6Q75A, Q6Q67A, Q6Q68A) are ordered separately."
+    ],
+    [
+     "How many slots and drives does the MSL6480 hold?",
+     "Each 6U module holds 80 slots, 10 mail slots, and up to 6 half-height drives. With 1 base and 6 expansion modules, the maximum is 560 slots and 42 half-height drives (25.2 PB compressed with LTO-9), supporting up to 20 logical partitions."
+    ],
+    [
+     "Does the MSL6480 support LTO-10?",
+     "No HPE LTO-10 drive SKU was found. HPE's QuickSpecs V52 (8 September 2026) removed the earlier unsupported LTO-10 row and lists LTO-8 and LTO-9."
+    ],
+    [
+     "Why does HPE's QuickSpecs mention 40 to 640 slots for MSL6480?",
+     "HPE's MSL6480 QuickSpecs V52 contains a copy error in its scalability paragraph that repeats MSL3040 figures (40 to 640 slots). The MSL6480 itself uses 80-slot modules up to 560 slots."
+    ],
+    [
+     "Which drive kits fit the HPE MSL6480?",
+     "Current kits are R6Q74A (LTO-9 8Gb FC), R6Q75A (LTO-9 12Gb SAS), Q6Q67A (LTO-8 8Gb FC), and Q6Q68A (LTO-8 6Gb SAS), matching the MSL 1/8 G3, MSL2024, and MSL3040."
+    ]
+   ]
+  },
+  "/lto-tape-library/ibm-ts2900": {
+   "title": "IBM TS2900 Tape Autoloader: Specs, Models & Buying Guide",
+   "description": "IBM TS2900 (3572-S9H, S8H, S7H, S6H) 1U, 9-slot autoloader guide: SAS interfaces, third-party withdrawal dates, and checks for buying used units.",
+   "h1": "IBM TS2900 Tape Autoloader",
+   "answer": "The IBM TS2900 (3572-S9H, S8H, S7H, S6H) is a 1U, 9-slot tape autoloader with 1 half-height drive and 1 I/O slot. IBM's current page lists LTO-7, LTO-8, and LTO-9 models with no withdrawal date for S9H or S8H, while S7H and S6H are withdrawn per a third-party lifecycle list.",
+   "sections": [
+    {
+     "eyebrow": "Sizing",
+     "heading": "Who it fits",
+     "paragraphs": [
+      "The TS2900 fits small offices, branch locations, and single-rack deployments that need unattended rotation across 9 LTO cartridges in 1U of rack space (with a desktop kit available). Its single half-height drive and 1 removable magazine keep footprint and cabling minimal, with 1 dedicated I/O slot for single-tape swaps.",
+      "It is not expandable beyond 9 slots or 1 drive. If you need 16 slots with 1 drive in a 2U SAS enclosure, consider Quantum SuperLoader 3 (LTO-7 to LTO-9); if you want Fibre Channel alongside SAS in 1U with 8 slots, HPE's MSL 1/8 G3 (R1R75B) is an alternative. For multi-drive throughput or expansion past 9 slots, move up to IBM's 3U modular TS4300 (5544-L8A), and note that competing Dell PowerVault TL1000 went end of sale on 30 April 2025 per a third-party copy of Dell KB 000185734."
+     ]
+    },
+    {
+     "eyebrow": "Hardware Details",
+     "heading": "Specs that matter when buying",
+     "paragraphs": [
+      "Model numbers under machine type 3572 directly tell you the installed drive generation: 3572-S9H is LTO-9, 3572-S8H is LTO-8, 3572-S7H is LTO-7, and the older 3572-S6H is LTO-6. All listed models use a single half-height SAS drive; LTO-9 uses 12Gb SAS, while LTO-8 and LTO-7 use 6Gb SAS. No Fibre Channel option is listed in the checked facts.",
+      "IBM's current product page still lists S9H, S8H, and S7H, though its /specifications URL now redirects to a generic catalogue. Check host SAS controller compatibility (12Gb vs 6Gb) before upgrading from an older model to S9H. The chassis holds 1 removable 9-slot magazine plus 1 I/O slot, so keep spare magazines matched if rotating offsite weekly."
+     ]
+    },
+    {
+     "eyebrow": "Lifecycle & Used Units",
+     "heading": "Buying used or end of sale",
+     "paragraphs": [
+      "No withdrawal date was found for 3572-S9H (LTO-9) or 3572-S8H (LTO-8) on IBM's product page or in a third-party summary of IBM's lifecycle list. Older models carry firm withdrawal and end-of-support milestones per that third-party lifecycle summary: 3572-S7H (LTO-7) withdrew from marketing on 27 June 2023, and 3572-S6H (LTO-6) withdrew on 25 May 2021 with end of support on 31 December 2026. Even older 3572-S5H reached end of support on 31 December 2023, and 3572-S4H withdrew on 10 May 2016 with end of support on 31 December 2020.",
+      "When shopping used TS2900 units, match the exact 3572 suffix to your media: avoid buying S6H expecting IBM support past 31 December 2026, and remember S7H/S8H use 6Gb SAS while S9H uses 12Gb SAS. Verify that the single removable magazine and rack or desktop kit match your installation, check firmware revision, and confirm drive health before putting legacy tapes into rotation."
+     ]
+    }
+   ],
+   "faqs": [
+    [
+     "What is the IBM TS2900 part number?",
+     "IBM TS2900 uses machine type 3572 with generation-specific models: 3572-S9H (LTO-9), 3572-S8H (LTO-8), 3572-S7H (LTO-7), and older 3572-S6H (LTO-6)."
+    ],
+    [
+     "Is the IBM TS2900 end of sale?",
+     "IBM's product page lists S9H (LTO-9) and S8H (LTO-8) with no withdrawal date found. Per a third-party summary of IBM's lifecycle list, S7H withdrew from marketing on 27 June 2023, S6H withdrew on 25 May 2021 (end of support 31 December 2026), S5H ended support 31 December 2023, and S4H ended support 31 December 2020."
+    ],
+    [
+     "How many slots and drives does the IBM TS2900 have?",
+     "The TS2900 is a 1U rack autoloader (desktop kit available) with 9 slots in 1 removable magazine, 1 I/O slot, and 1 half-height drive. It is not expandable."
+    ],
+    [
+     "What interface does the IBM TS2900 use?",
+     "The TS2900 uses SAS only: 12Gb SAS for LTO-9 (3572-S9H) and 6Gb SAS for LTO-8 (3572-S8H) and LTO-7 (3572-S7H)."
+    ],
+    [
+     "Can the TS2900 use LTO-9 cartridges in an S8H?",
+     "No. Drive generation governs media support, so match 3572-S9H to LTO-9, S8H to LTO-8, S7H to LTO-7, and S6H to LTO-6."
+    ]
+   ]
+  },
+  "/lto-tape-library/ibm-ts4300": {
+   "title": "IBM TS4300 Tape Library: 3555 vs 5544, LTO-10 & Specs",
+   "description": "IBM TS4300 (3555 and 5544) 3U modular tape library guide: 40 to 640 slots, LTO-8 to LTO-10 support, 3555 withdrawal dates, and Lenovo 7DMN drive FRUs.",
+   "h1": "IBM TS4300 Tape Library",
+   "answer": "The IBM TS4300 is a 3U modular tape library with 40 slots per module, scaling to 640 slots and 48 drives across 16 modules. Current machine type 5544 supports LTO-8, LTO-9, and LTO-10, while 3555-L3A (LTO-6 to LTO-9) withdraws from marketing on 31 December 2026.",
+   "sections": [
+    {
+     "eyebrow": "Sizing",
+     "heading": "Who it fits",
+     "paragraphs": [
+      "The TS4300 fits organizations that want a modular 3U tape library starting at 40 slots and scaling up to 16 modules (640 slots, 48U, and 48 drives). Each 3U module houses 2 20-slot magazines and 5 I/O slots, and accepts 3 half-height drives, 1 full-height drive, or 1 full-height plus 1 half-height drive. That flexibility lets enterprise sites mix half-height LTO-9 drives with a full-height LTO-10 drive in the current 5544 family.",
+      "For a small branch office needing 9 slots and 1 drive, the 1U IBM TS2900 (3572-S9H) is simpler and lower profile. If your environment standardizes on HPE rather than IBM or Lenovo, the HPE MSL3040 (Q6Q62C) matches the 3U, 40-to-640-slot modular footprint, though neither MSL3040 nor MSL6480 has an orderable HPE LTO-10 drive SKU in September 2026 QuickSpecs. Note that Lenovo also resells the TS4300 as 7DMN (base 7DMNL1U, expansion 7DMNL3U)."
+     ]
+    },
+    {
+     "eyebrow": "Hardware Details",
+     "heading": "Specs that matter when buying",
+     "paragraphs": [
+      "Each 3U module provides 40 cartridge slots in 2 20-slot magazines plus 5 I/O slots. Older libraries were limited to 21U, while current configurations reach 48U (16 modules, 640 slots, 48 drives). Drive interfaces cover FC for LTO-10 (full-height drive 02JH841), 12Gb SAS and 8Gb FC for LTO-9, and 6Gb SAS and 8Gb FC for LTO-8 and LTO-7.",
+      "In Lenovo's TS4300 product guide (updated 9 December 2026), orderable LTO-9 drive part numbers are 02JH837 (full-height 8Gb FC, 1 per module), 02JH835 (half-height 8Gb FC, up to 3 per module), and 02JH836 (half-height 12Gb SAS, up to 3 per module). The sole orderable LTO-10 drive is 02JH841 (full-height FC, 1 per module). Note a discrepancy inside the Lenovo guide: 1 table lists 02JH841 as 32Gb FC while another table lists 16Gb FC."
+     ]
+    },
+    {
+     "eyebrow": "Generation Split",
+     "heading": "Machine type 3555 vs 5544 and LTO-10",
+     "paragraphs": [
+      "IBM offers the TS4300 under 2 distinct machine types that are not interchangeable for upgrades. Machine type 3555 (base 3555-L3A, expansion 3555-E3A) supports LTO-6 through LTO-9, with no LTO-10 support except on 2024 or 2025 purchases via special request per an IBM community post. Crucially, a 3555-E3A expansion module cannot be converted to a 5544 library.",
+      "Machine type 5544 (base 5544-L8A, expansion 5544-E8A) is the current successor supporting LTO-8, LTO-9, and LTO-10. So far, LTO-10 drives for TS4300 are full-height only (02JH841, 1 per module); half-height LTO-10 is listed as future support in Lenovo's December 2026 guide. If you buy 5544 specifically for LTO-10, confirm your FC switch optics and check whether 1 full-height LTO-10 drive per 3U module meets your throughput goals, and verify IBM's conflicting 30 TB and 40 TB LTO-10 cartridge codes before placing large media orders."
+     ]
+    },
+    {
+     "eyebrow": "Lifecycle & Used Units",
+     "heading": "Buying used or end of sale",
+     "paragraphs": [
+      "Per an IBM product manager post on IBM Community (27 August 2026), 3555-L3A withdraws from marketing on 31 December 2026, while 3555-E3A withdraws in 4Q2027. Machine type 5544 (5544-L8A and 5544-E8A) is current and is the direct replacement path. Because 3555-E3A cannot be converted to 5544, buying cheap 3555 expansion modules today locks that stack out of standard 5544 upgrades.",
+      "When buying a used TS4300, confirm the machine type label (3555 vs 5544, or Lenovo 7DMN) first. Check installed drive form factor and interface (full-height vs half-height, 6Gb SAS, 12Gb SAS, or 8Gb FC, versus FC for LTO-10), verify both 20-slot magazines per module are intact, and inspect library and drive firmware revisions. Match older LTO-6 or LTO-7 drives to media carefully and verify remaining IBM or third-party support status."
+     ]
+    }
+   ],
+   "faqs": [
+    [
+     "Is the IBM TS4300 end of sale?",
+     "Machine type 5544 (5544-L8A base, 5544-E8A expansion) is current. Per an IBM product manager on IBM Community (27 August 2026), older base 3555-L3A withdraws from marketing on 31 December 2026, and expansion 3555-E3A withdraws in 4Q2027."
+    ],
+    [
+     "What are the IBM TS4300 part numbers?",
+     "IBM uses 3555-L3A (base) and 3555-E3A (expansion) for LTO-6 to LTO-9, and 5544-L8A (base) and 5544-E8A (expansion) for LTO-8 to LTO-10. Lenovo resells the library as 7DMN (7DMNL1U base, 7DMNL3U expansion)."
+    ],
+    [
+     "Can a 3555-E3A expansion module connect to or convert to a 5544?",
+     "No. A 3555-E3A expansion module cannot be converted to a 5544 library. Choose 5544-L8A and 5544-E8A if you want current support and LTO-10 capability."
+    ],
+    [
+     "Does the IBM TS4300 support LTO-10?",
+     "Yes, on machine type 5544 (5544-L8A/E8A). The only orderable LTO-10 drive in Lenovo's December 2026 guide is full-height FC drive 02JH841 (1 per module; guide lists 32Gb in 1 table and 16Gb in another), with half-height LTO-10 listed as future support. MT 3555 does not support LTO-10 except 2024/2025 purchases via special request per an IBM community post."
+    ],
+    [
+     "What LTO-9 drive part numbers fit the TS4300?",
+     "Per Lenovo's TS4300 guide (9 December 2026), IBM LTO-9 drives are 02JH837 (full-height 8Gb FC, 1 per module), 02JH835 (half-height 8Gb FC, up to 3 per module), and 02JH836 (half-height 12Gb SAS, up to 3 per module)."
+    ],
+    [
+     "How many slots and drives fit in a TS4300?",
+     "Each 3U module holds 40 slots (2 20-slot magazines), 5 I/O slots, and either 3 half-height drives, 1 full-height drive, or 1 full-height plus 1 half-height drive. Up to 16 modules (48U) reach 640 slots and 48 drives; older libraries max out at 21U."
+    ]
+   ]
+  }
+ }
+}

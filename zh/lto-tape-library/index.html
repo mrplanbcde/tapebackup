@@ -59,7 +59,8 @@
 </ul>
 <p>这些都属于 LTO 磁带库：磁带盒留在槽位中，处于离线断电状态，直到机械手将其装入。磁带库如何融入完整的磁带存储系统，见<a href="/zh/lto-storage">LTO 存储详解</a>。</p></section><section class="section-card"><p class="eyebrow">型号</p><h2>常见自动加载机与小型磁带库</h2>
 <div class="table-wrap"><table aria-label="LTO自动加载机与磁带库" class="price-table"><thead><tr><th>型号</th><th>类型</th><th>槽位数（基础单元）</th><th>备注</th></tr></thead><tbody><tr><td>HPE StoreEver 1/8 G2</td><td>自动加载机</td><td>8</td><td>1U，一台驱动器</td></tr><tr><td>Dell PowerVault TL1000 / IBM TS2900</td><td>自动加载机</td><td>9</td><td>1U，两台驱动器</td></tr><tr><td>Quantum SuperLoader 3</td><td>自动加载机</td><td>16</td><td>2U，两个 8 槽位盒仓</td></tr><tr><td>Quantum Scalar i3</td><td>磁带库</td><td>25</td><td>3U 模块，可横向扩展</td></tr><tr><td>IBM TS4300 / Dell PowerVault ML3</td><td>磁带库</td><td>40</td><td>3U 模块，可横向扩展</td></tr><tr><td>HPE StoreEver MSL3040</td><td>磁带库</td><td>40</td><td>3U 模块，可横向扩展</td></tr><tr><td>Qualstar Q-Series, Spectra Stack</td><td>磁带库</td><td>视配置而定</td><td>模块化，LTO-9 与 LTO-10 驱动器</td></tr></tbody></table></div>
-<p>槽位数针对基础单元的标准配置；每个型号支持的驱动器世代请参阅数据手册。磁带库驱动器通常作为该磁带库的专用模块销售。</p></section><section class="section-card"><p class="eyebrow">选择硬件</p><h2>如何选择LTO磁带库</h2>
+<p>槽位数针对基础单元的标准配置；每个型号支持的驱动器世代请参阅数据手册。磁带库驱动器通常作为该磁带库的专用模块销售。</p>
+<p>含规格、部件编号和停售状态的型号指南：<a href="/zh/lto-tape-library/hpe-msl2024">HPE MSL2024</a>、<a href="/zh/lto-tape-library/hpe-msl3040">HPE MSL3040</a>、<a href="/zh/lto-tape-library/hpe-msl4048">HPE MSL4048</a>、<a href="/zh/lto-tape-library/hpe-msl6480">HPE MSL6480</a>、<a href="/zh/lto-tape-library/ibm-ts2900">IBM TS2900</a>和<a href="/zh/lto-tape-library/ibm-ts4300">IBM TS4300</a>。所有磁带、驱动器和磁带库的部件编号都收录在<a href="/zh/lto-part-numbers">LTO部件编号查询</a>中。</p></section><section class="section-card"><p class="eyebrow">选择硬件</p><h2>如何选择LTO磁带库</h2>
 <ul>
 <li><strong>槽位数量与扩展。</strong>将保留数据量除以磁带盒原生容量，再为轮换和清洁介质预留空间。请检查报价配置中启用的槽位数和扩展方式。MSL3040通过添加模块扩展，不要假定所有磁带库采用相同的授权方式。</li>
 <li><strong>磁带机数量。</strong>槽位数决定机械手能访问多少盒磁带，磁带机数量决定能同时运行多少项磁带作业。增加磁带机前，请规划备份和恢复窗口。</li>

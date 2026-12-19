@@ -99,6 +99,14 @@ CARDS = {
     "/why-tape/lto-vs-hdd": ("lto-vs-hdd", "LTO tape vs hard drive", "Cost, lifespan and restore speed for backup", art_vs_hdd),
     "/best-tape-backup-software": ("tape-backup-software", "Tape backup software", "Products compared on LTO drive and library support", art_software),
     "/resources/lto-tape-migration": ("lto-tape-migration", "LTO tape migration", "Tools and steps to move an old tape archive", art_migration),
+    # part numbers and library models (scripts/build_parts.py)
+    "/lto-part-numbers": ("lto-part-numbers", "LTO part number lookup", "Cartridges, drives and libraries by brand", art_cartridges),
+    "/lto-tape-library/hpe-msl2024": ("hpe-msl2024", "HPE MSL2024", "24-slot 2U tape library", art_library),
+    "/lto-tape-library/hpe-msl3040": ("hpe-msl3040", "HPE MSL3040", "Scalable 3U modules, 40 to 640 slots", art_library),
+    "/lto-tape-library/hpe-msl4048": ("hpe-msl4048", "HPE MSL4048", "48-slot 4U library, end of sale", art_library),
+    "/lto-tape-library/hpe-msl6480": ("hpe-msl6480", "HPE MSL6480", "Scalable 6U modules, 80 to 560 slots", art_library),
+    "/lto-tape-library/ibm-ts2900": ("ibm-ts2900", "IBM TS2900", "9-slot 1U tape autoloader", art_library),
+    "/lto-tape-library/ibm-ts4300": ("ibm-ts4300", "IBM TS4300", "3U modules, LTO-10 on machine type 5544", art_library),
     # December 2026 series for small AI teams (scripts/blog_posts_2026_12_ai.py)
     "/blog/ai-agents-offline-tape-copy": ("blog-ai-agents-offline-tape-copy", "One copy AI cannot touch", "An offline LTO copy for small AI teams", art_cartridges),
     "/blog/lto-archive-without-commercial-backup-software": ("blog-lto-archive-without-software", "Tape without paid software", "When a simple tar archive is enough", art_software),

@@ -1,0 +1,1925 @@
+{
+ "checked": "2026-12-19",
+ "cartridges": [
+  {
+   "pn": "Q2080A",
+   "brand": "HPE",
+   "generation": "LTO-10",
+   "type": "data",
+   "native_tb": 30,
+   "notes": "HPE Storage LTO-10 Ultrium 75TB RW Data Cartridge. Suffix A: single cartridge.",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.c04154430.html",
+    "https://support.hpe.com/hpesc/public/api/document/c04154430"
+   ]
+  },
+  {
+   "pn": "Q2080AB",
+   "brand": "HPE",
+   "generation": "LTO-10",
+   "type": "data",
+   "native_tb": 30,
+   "notes": "HPE Storage LTO-10 Ultrium 75TB RW 960 Data Cartridge Pallet without Cases. Suffix AB: 960-cartridge pallet without cases.",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.c04154430.html",
+    "https://support.hpe.com/hpesc/public/api/document/c04154430"
+   ]
+  },
+  {
+   "pn": "Q2080AC",
+   "brand": "HPE",
+   "generation": "LTO-10",
+   "type": "labeled pack",
+   "native_tb": 30,
+   "notes": "HPE Storage LTO-10 Ultrium 75TB RW Custom Labeled Library Pack 20 Data Cartridges without. Suffix AC: custom-labeled 20-cartridge library pack without cases.",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.c04154430.html",
+    "https://support.hpe.com/hpesc/public/api/document/c04154430"
+   ]
+  },
+  {
+   "pn": "Q2080AD",
+   "brand": "HPE",
+   "generation": "LTO-10",
+   "type": "data",
+   "native_tb": 30,
+   "notes": "HPE Storage LTO-10 Ultrium 75TB RW 960 Data Cartridge Pallet with Cases. Suffix AD: 960-cartridge pallet with cases.",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.c04154430.html",
+    "https://support.hpe.com/hpesc/public/api/document/c04154430"
+   ]
+  },
+  {
+   "pn": "Q2080AH",
+   "brand": "HPE",
+   "generation": "LTO-10",
+   "type": "data",
+   "native_tb": 30,
+   "notes": "HPE Storage LTO-10 Ultrium 75TB RW 20 Data Cartridges Library Pack without Cases. Suffix AH: 20-cartridge library pack without cases (LTO-7: Eco Case 20 pack).",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.c04154430.html",
+    "https://support.hpe.com/hpesc/public/api/document/c04154430"
+   ]
+  },
+  {
+   "pn": "Q2080AL",
+   "brand": "HPE",
+   "generation": "LTO-10",
+   "type": "labeled pack",
+   "native_tb": 30,
+   "notes": "HPE Storage LTO-10 Ultrium 75TB RW Custom Labeled 20 Data Cartridges with Cases. Suffix AL: custom-labeled 20 pack with cases.",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.c04154430.html",
+    "https://support.hpe.com/hpesc/public/api/document/c04154430"
+   ]
+  },
+  {
+   "pn": "Q2080AN",
+   "brand": "HPE",
+   "generation": "LTO-10",
+   "type": "labeled pack",
+   "native_tb": 30,
+   "notes": "HPE Storage LTO-10 Ultrium 75TB RW Non Custom Labeled 20 Data Cartridges with Cases. Suffix AN: non-custom-labeled (HPE-assigned barcodes) 20 pack with cases.",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.c04154430.html",
+    "https://support.hpe.com/hpesc/public/api/document/c04154430"
+   ]
+  },
+  {
+   "pn": "Q2080W",
+   "brand": "HPE",
+   "generation": "LTO-10",
+   "type": "WORM",
+   "native_tb": 30,
+   "notes": "HPE Storage LTO-10 Ultrium 75TB WORM Data Cartridge. Suffix W: WORM single cartridge.",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.c04154430.html",
+    "https://support.hpe.com/hpesc/public/api/document/c04154430"
+   ]
+  },
+  {
+   "pn": "Q2080WL",
+   "brand": "HPE",
+   "generation": "LTO-10",
+   "type": "WORM",
+   "native_tb": 30,
+   "notes": "HPE Storage LTO-10 Ultrium 75TB WORM Custom Labeled 20 Data Cartridges with Cases. Suffix WL: WORM custom-labeled 20 pack with cases.",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.c04154430.html",
+    "https://support.hpe.com/hpesc/public/api/document/c04154430"
+   ]
+  },
+  {
+   "pn": "Q2079A",
+   "brand": "HPE",
+   "generation": "LTO-9",
+   "type": "data",
+   "native_tb": 18,
+   "notes": "HPE LTO-9 Ultrium 45TB RW Data Cartridge. Suffix A: single cartridge.",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.c04154430.html",
+    "https://support.hpe.com/hpesc/public/api/document/c04154430"
+   ]
+  },
+  {
+   "pn": "Q2079AB",
+   "brand": "HPE",
+   "generation": "LTO-9",
+   "type": "data",
+   "native_tb": 18,
+   "notes": "HPE LTO-9 Ultrium 45TB RW 960 Data Cartridge Pallet without Cases. Suffix AB: 960-cartridge pallet without cases.",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.c04154430.html",
+    "https://support.hpe.com/hpesc/public/api/document/c04154430"
+   ]
+  },
+  {
+   "pn": "Q2079AC",
+   "brand": "HPE",
+   "generation": "LTO-9",
+   "type": "labeled pack",
+   "native_tb": 18,
+   "notes": "HPE LTO-9 Ultrium 45TB RW Custom Labeled Library Pack 20 Data Cartridges without Cases. Suffix AC: custom-labeled 20-cartridge library pack without cases.",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.c04154430.html",
+    "https://support.hpe.com/hpesc/public/api/document/c04154430"
+   ]
+  },
+  {
+   "pn": "Q2079AD",
+   "brand": "HPE",
+   "generation": "LTO-9",
+   "type": "data",
+   "native_tb": 18,
+   "notes": "HPE LTO-9 Ultrium 45TB RW 960 Data Cartridge Pallet with Cases. Suffix AD: 960-cartridge pallet with cases.",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.c04154430.html",
+    "https://support.hpe.com/hpesc/public/api/document/c04154430"
+   ]
+  },
+  {
+   "pn": "Q2079AH",
+   "brand": "HPE",
+   "generation": "LTO-9",
+   "type": "data",
+   "native_tb": 18,
+   "notes": "HPE LTO-9 Ultrium 45TB RW 20 Data Cartridges Library Pack without Cases. Suffix AH: 20-cartridge library pack without cases (LTO-7: Eco Case 20 pack).",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.c04154430.html",
+    "https://support.hpe.com/hpesc/public/api/document/c04154430"
+   ]
+  },
+  {
+   "pn": "Q2079AL",
+   "brand": "HPE",
+   "generation": "LTO-9",
+   "type": "labeled pack",
+   "native_tb": 18,
+   "notes": "HPE LTO-9 Ultrium 45TB RW Custom Labeled 20 Data Cartridges with Cases. Suffix AL: custom-labeled 20 pack with cases.",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.c04154430.html",
+    "https://support.hpe.com/hpesc/public/api/document/c04154430"
+   ]
+  },
+  {
+   "pn": "Q2079AN",
+   "brand": "HPE",
+   "generation": "LTO-9",
+   "type": "labeled pack",
+   "native_tb": 18,
+   "notes": "HPE LTO-9 Ultrium 45TB RW Non Custom Labeled 20 Data Cartridges with Cases. Suffix AN: non-custom-labeled (HPE-assigned barcodes) 20 pack with cases.",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.c04154430.html",
+    "https://support.hpe.com/hpesc/public/api/document/c04154430"
+   ]
+  },
+  {
+   "pn": "Q2079W",
+   "brand": "HPE",
+   "generation": "LTO-9",
+   "type": "WORM",
+   "native_tb": 18,
+   "notes": "HPE LTO-9 Ultrium 45TB WORM Data Cartridge. Suffix W: WORM single cartridge.",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.c04154430.html",
+    "https://support.hpe.com/hpesc/public/api/document/c04154430"
+   ]
+  },
+  {
+   "pn": "Q2079WL",
+   "brand": "HPE",
+   "generation": "LTO-9",
+   "type": "WORM",
+   "native_tb": 18,
+   "notes": "HPE LTO-9 Ultrium 45TB WORM Custom Labeled 20 Data Cartridges with Cases. Suffix WL: WORM custom-labeled 20 pack with cases.",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.c04154430.html",
+    "https://support.hpe.com/hpesc/public/api/document/c04154430"
+   ]
+  },
+  {
+   "pn": "Q2078A",
+   "brand": "HPE",
+   "generation": "LTO-8",
+   "type": "data",
+   "native_tb": 12,
+   "notes": "HPE LTO-8 Ultrium 30TB RW Data Cartridge. Suffix A: single cartridge.",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.c04154430.html",
+    "https://support.hpe.com/hpesc/public/api/document/c04154430"
+   ]
+  },
+  {
+   "pn": "Q2078AB",
+   "brand": "HPE",
+   "generation": "LTO-8",
+   "type": "data",
+   "native_tb": 12,
+   "notes": "HPE LTO-8 Ultrium 30TB RW 960 Data Cartridge Pallet without Cases. Suffix AB: 960-cartridge pallet without cases.",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.c04154430.html",
+    "https://support.hpe.com/hpesc/public/api/document/c04154430"
+   ]
+  },
+  {
+   "pn": "Q2078AC",
+   "brand": "HPE",
+   "generation": "LTO-8",
+   "type": "labeled pack",
+   "native_tb": 12,
+   "notes": "HPE LTO-8 Ultrium 30TB RW Custom Labeled Library Pack 20 Data Cartridges without Cases. Suffix AC: custom-labeled 20-cartridge library pack without cases.",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.c04154430.html",
+    "https://support.hpe.com/hpesc/public/api/document/c04154430"
+   ]
+  },
+  {
+   "pn": "Q2078AD",
+   "brand": "HPE",
+   "generation": "LTO-8",
+   "type": "data",
+   "native_tb": 12,
+   "notes": "HPE LTO-8 Ultrium 30TB RW 960 Data Cartridge Pallet with Cases. Suffix AD: 960-cartridge pallet with cases.",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.c04154430.html",
+    "https://support.hpe.com/hpesc/public/api/document/c04154430"
+   ]
+  },
+  {
+   "pn": "Q2078AH",
+   "brand": "HPE",
+   "generation": "LTO-8",
+   "type": "data",
+   "native_tb": 12,
+   "notes": "HPE LTO-8 Ultrium 30TB RW 20 Data Cartridges Library Pack without Cases. Suffix AH: 20-cartridge library pack without cases (LTO-7: Eco Case 20 pack).",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.c04154430.html",
+    "https://support.hpe.com/hpesc/public/api/document/c04154430"
+   ]
+  },
+  {
+   "pn": "Q2078AL",
+   "brand": "HPE",
+   "generation": "LTO-8",
+   "type": "labeled pack",
+   "native_tb": 12,
+   "notes": "HPE LTO-8 Ultrium 30TB RW Custom Labeled Library Pack 20 Data Cartridges with Cases. Suffix AL: custom-labeled 20 pack with cases.",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.c04154430.html",
+    "https://support.hpe.com/hpesc/public/api/document/c04154430"
+   ]
+  },
+  {
+   "pn": "Q2078AN",
+   "brand": "HPE",
+   "generation": "LTO-8",
+   "type": "labeled pack",
+   "native_tb": 12,
+   "notes": "HPE LTO-8 Ultrium 30TB RW Non Custom Labeled Library Pack 20 Data Cartridges with Cases. Suffix AN: non-custom-labeled (HPE-assigned barcodes) 20 pack with cases.",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.c04154430.html",
+    "https://support.hpe.com/hpesc/public/api/document/c04154430"
+   ]
+  },
+  {
+   "pn": "Q2078W",
+   "brand": "HPE",
+   "generation": "LTO-8",
+   "type": "WORM",
+   "native_tb": 12,
+   "notes": "HPE LTO-8 Ultrium 30TB WORM Data Cartridge. Suffix W: WORM single cartridge.",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.c04154430.html",
+    "https://support.hpe.com/hpesc/public/api/document/c04154430"
+   ]
+  },
+  {
+   "pn": "Q2078WL",
+   "brand": "HPE",
+   "generation": "LTO-8",
+   "type": "WORM",
+   "native_tb": 12,
+   "notes": "HPE LTO-8 Ultrium 30TB WORM Custom Labeled 20 Data Cartridges with Cases. Suffix WL: WORM custom-labeled 20 pack with cases.",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.c04154430.html",
+    "https://support.hpe.com/hpesc/public/api/document/c04154430"
+   ]
+  },
+  {
+   "pn": "C7977A",
+   "brand": "HPE",
+   "generation": "LTO-7",
+   "type": "data",
+   "native_tb": 6,
+   "notes": "HPE LTO-7 Ultrium 15TB RW Data Cartridge. Suffix A: single cartridge. LTO-7 cartridges can be formatted as Type M (9 TB native) in LTO-8 drives.",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.c04154430.html",
+    "https://support.hpe.com/hpesc/public/api/document/c04154430"
+   ]
+  },
+  {
+   "pn": "C7977AB",
+   "brand": "HPE",
+   "generation": "LTO-7",
+   "type": "data",
+   "native_tb": 6,
+   "notes": "HPE LTO-7 Ultrium No Case 960 Tape Pallet. Suffix AB: 960-cartridge pallet without cases. LTO-7 cartridges can be formatted as Type M (9 TB native) in LTO-8 drives.",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.c04154430.html",
+    "https://support.hpe.com/hpesc/public/api/document/c04154430"
+   ]
+  },
+  {
+   "pn": "C7977AC",
+   "brand": "HPE",
+   "generation": "LTO-7",
+   "type": "labeled pack",
+   "native_tb": 6,
+   "notes": "HPE LTO-7 Ultrium RW No Case Custom Labeled Data Cartridge 20 Pack. Suffix AC: custom-labeled 20-cartridge library pack without cases. LTO-7 cartridges can be formatted as Type M (9 TB native) in LTO-8 drives.",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.c04154430.html",
+    "https://support.hpe.com/hpesc/public/api/document/c04154430"
+   ]
+  },
+  {
+   "pn": "C7977AD",
+   "brand": "HPE",
+   "generation": "LTO-7",
+   "type": "data",
+   "native_tb": 6,
+   "notes": "HPE LTO-7 Ultrium RW 960 Tape Pallet. Suffix AD: 960-cartridge pallet with cases. LTO-7 cartridges can be formatted as Type M (9 TB native) in LTO-8 drives.",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.c04154430.html",
+    "https://support.hpe.com/hpesc/public/api/document/c04154430"
+   ]
+  },
+  {
+   "pn": "C7977AH",
+   "brand": "HPE",
+   "generation": "LTO-7",
+   "type": "data",
+   "native_tb": 6,
+   "notes": "HPE LTO-7 Ultrium 15TB Eco Case Data Cartridge 20 Pack. Suffix AH: 20-cartridge library pack without cases (LTO-7: Eco Case 20 pack). LTO-7 cartridges can be formatted as Type M (9 TB native) in LTO-8 drives.",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.c04154430.html",
+    "https://support.hpe.com/hpesc/public/api/document/c04154430"
+   ]
+  },
+  {
+   "pn": "C7977AL",
+   "brand": "HPE",
+   "generation": "LTO-7",
+   "type": "labeled pack",
+   "native_tb": 6,
+   "notes": "HPE LTO-7 Ultrium RW Custom Labeled Data Cartridge 20 Pack. Suffix AL: custom-labeled 20 pack with cases. LTO-7 cartridges can be formatted as Type M (9 TB native) in LTO-8 drives.",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.c04154430.html",
+    "https://support.hpe.com/hpesc/public/api/document/c04154430"
+   ]
+  },
+  {
+   "pn": "C7977AN",
+   "brand": "HPE",
+   "generation": "LTO-7",
+   "type": "labeled pack",
+   "native_tb": 6,
+   "notes": "HPE LTO-7 Ultrium Non Custom Labeled Data Cartridge 20 Pack. Suffix AN: non-custom-labeled (HPE-assigned barcodes) 20 pack with cases. LTO-7 cartridges can be formatted as Type M (9 TB native) in LTO-8 drives.",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.c04154430.html",
+    "https://support.hpe.com/hpesc/public/api/document/c04154430"
+   ]
+  },
+  {
+   "pn": "C7977W",
+   "brand": "HPE",
+   "generation": "LTO-7",
+   "type": "WORM",
+   "native_tb": 6,
+   "notes": "HPE LTO-7 Ultrium WORM Data Cartridge. Suffix W: WORM single cartridge. LTO-7 cartridges can be formatted as Type M (9 TB native) in LTO-8 drives.",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.c04154430.html",
+    "https://support.hpe.com/hpesc/public/api/document/c04154430"
+   ]
+  },
+  {
+   "pn": "C7977WL",
+   "brand": "HPE",
+   "generation": "LTO-7",
+   "type": "WORM",
+   "native_tb": 6,
+   "notes": "HPE LTO-7 Ultrium WORM Custom Labeled Data Cartridge 20 Pack. Suffix WL: WORM custom-labeled 20 pack with cases. LTO-7 cartridges can be formatted as Type M (9 TB native) in LTO-8 drives.",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.c04154430.html",
+    "https://support.hpe.com/hpesc/public/api/document/c04154430"
+   ]
+  },
+  {
+   "pn": "Q2014A",
+   "brand": "HPE",
+   "generation": "LTO-7",
+   "type": "barcode label pack",
+   "native_tb": null,
+   "notes": "HPE LTO-7 Ultrium RW Bar Code Label Pack. Labels only, no cartridges.",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.c04154430.html",
+    "https://support.hpe.com/hpesc/public/api/document/c04154430"
+   ]
+  },
+  {
+   "pn": "C7976A",
+   "brand": "HPE",
+   "generation": "LTO-6",
+   "type": "data",
+   "native_tb": 2.5,
+   "notes": "HPE LTO-6 Ultrium 6.25TB RW Data Cartridge. Suffix A: single cartridge.",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.c04154430.html",
+    "https://support.hpe.com/hpesc/public/api/document/c04154430"
+   ]
+  },
+  {
+   "pn": "C7976AL",
+   "brand": "HPE",
+   "generation": "LTO-6",
+   "type": "labeled pack",
+   "native_tb": 2.5,
+   "notes": "HPE LTO-6 Ultrium 6.25TB RW Custom Labeled 20 Data Cartridges with Cases. Suffix AL: custom-labeled 20 pack with cases.",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.c04154430.html",
+    "https://support.hpe.com/hpesc/public/api/document/c04154430"
+   ]
+  },
+  {
+   "pn": "C7976AN",
+   "brand": "HPE",
+   "generation": "LTO-6",
+   "type": "labeled pack",
+   "native_tb": 2.5,
+   "notes": "HPE LTO-6 Ultrium 6.25TB RW Non Custom Labeled 20 Data Cartridges with Cases. Suffix AN: non-custom-labeled (HPE-assigned barcodes) 20 pack with cases.",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.c04154430.html",
+    "https://support.hpe.com/hpesc/public/api/document/c04154430"
+   ]
+  },
+  {
+   "pn": "C7976AD",
+   "brand": "HPE",
+   "generation": "LTO-6",
+   "type": "data",
+   "native_tb": 2.5,
+   "notes": "HPE LTO-6 Ultrium 6.25TB RW 960 Data Cartridge Pallet with Cases. Suffix AD: 960-cartridge pallet with cases.",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.c04154430.html",
+    "https://support.hpe.com/hpesc/public/api/document/c04154430"
+   ]
+  },
+  {
+   "pn": "C7976AC",
+   "brand": "HPE",
+   "generation": "LTO-6",
+   "type": "labeled pack",
+   "native_tb": 2.5,
+   "notes": "HPE LTO-6 Ultrium 6.25TB RW Custom Labeled 20 Data Cartridges Library Pack without Cases. Suffix AC: custom-labeled 20-cartridge library pack without cases.",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.c04154430.html",
+    "https://support.hpe.com/hpesc/public/api/document/c04154430"
+   ]
+  },
+  {
+   "pn": "C7976AH",
+   "brand": "HPE",
+   "generation": "LTO-6",
+   "type": "data",
+   "native_tb": 2.5,
+   "notes": "HPE LTO-6 Ultrium 6.25TB RW 20 Data Cartridges Library Pack without Cases. Suffix AH: 20-cartridge library pack without cases (LTO-7: Eco Case 20 pack).",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.c04154430.html",
+    "https://support.hpe.com/hpesc/public/api/document/c04154430"
+   ]
+  },
+  {
+   "pn": "C7976W",
+   "brand": "HPE",
+   "generation": "LTO-6",
+   "type": "WORM",
+   "native_tb": 2.5,
+   "notes": "HPE LTO-6 Ultrium 6.25TB WORM Data Cartridge. Suffix W: WORM single cartridge.",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.c04154430.html",
+    "https://support.hpe.com/hpesc/public/api/document/c04154430"
+   ]
+  },
+  {
+   "pn": "C7976WL",
+   "brand": "HPE",
+   "generation": "LTO-6",
+   "type": "WORM",
+   "native_tb": 2.5,
+   "notes": "HPE LTO-6 Ultrium 6.25TB WORM Custom Labeled 20 Data Cartridges with Cases. Suffix WL: WORM custom-labeled 20 pack with cases.",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.c04154430.html",
+    "https://support.hpe.com/hpesc/public/api/document/c04154430"
+   ]
+  },
+  {
+   "pn": "Q2013A",
+   "brand": "HPE",
+   "generation": "LTO-6",
+   "type": "barcode label pack",
+   "native_tb": null,
+   "notes": "HPE LTO-6 Ultrium RW Bar Code Label Pack. Labels only, no cartridges.",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.c04154430.html",
+    "https://support.hpe.com/hpesc/public/api/document/c04154430"
+   ]
+  },
+  {
+   "pn": "C7975A",
+   "brand": "HPE",
+   "generation": "LTO-5",
+   "type": "data",
+   "native_tb": 1.5,
+   "notes": "HPE LTO-5 Ultrium 3TB RW Data Cartridge. Suffix A: single cartridge.",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.c04154430.html",
+    "https://support.hpe.com/hpesc/public/api/document/c04154430"
+   ]
+  },
+  {
+   "pn": "C7978A",
+   "brand": "HPE",
+   "generation": "LTO-1 to LTO-10 (universal)",
+   "type": "universal cleaning",
+   "native_tb": null,
+   "notes": "HPE Ultrium Universal Cleaning Cartridge. Listed in current HPE media QuickSpecs (V32, 21-Sep-2026).",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.c04154430.html",
+    "https://support.hpe.com/hpesc/public/api/document/c04154430",
+    "https://partsurfer.hpe.com/Search.aspx?searchText=C7978A"
+   ]
+  },
+  {
+   "pn": "Q2011A",
+   "brand": "HPE",
+   "generation": "LTO-5",
+   "type": "barcode label pack",
+   "native_tb": null,
+   "notes": "HPE LTO-5 Ultrium RW Bar Code Label Pack. Labels only, no cartridges.",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.c04154430.html",
+    "https://support.hpe.com/hpesc/public/api/document/c04154430"
+   ]
+  },
+  {
+   "pn": "Q2015A",
+   "brand": "HPE",
+   "generation": "LTO-8",
+   "type": "barcode label pack",
+   "native_tb": null,
+   "notes": "HPE LTO-8 Ultrium RW Bar Code Label Pack. Labels only, no cartridges.",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.c04154430.html",
+    "https://support.hpe.com/hpesc/public/api/document/c04154430"
+   ]
+  },
+  {
+   "pn": "Q2017A",
+   "brand": "HPE",
+   "generation": "LTO-9",
+   "type": "barcode label pack",
+   "native_tb": null,
+   "notes": "HPE LTO-9 Ultrium RW Bar Code Label Pack. Labels only, no cartridges.",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.c04154430.html",
+    "https://support.hpe.com/hpesc/public/api/document/c04154430"
+   ]
+  },
+  {
+   "pn": "Q2018A",
+   "brand": "HPE",
+   "generation": "LTO-10",
+   "type": "barcode label pack",
+   "native_tb": null,
+   "notes": "HPE Storage LTO-10 Ultrium RW Bar Code Label Pack. Labels only, no cartridges.",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.c04154430.html",
+    "https://support.hpe.com/hpesc/public/api/document/c04154430"
+   ]
+  },
+  {
+   "pn": "C7974A",
+   "brand": "HPE",
+   "generation": "LTO-4",
+   "type": "data",
+   "native_tb": 0.8,
+   "notes": "PartSurfer: 'HPE LTO4 ULTRIUM 1.6TB READ/WRITE DATA CARTRIDGE'. LTO-4 removed from HPE media QuickSpecs in V26 (Sep 2021) following EOL.",
+   "sources": [
+    "https://partsurfer.hpe.com/Search.aspx?searchText=C7974A",
+    "https://support.hpe.com/hpesc/public/api/document/c04154430"
+   ]
+  },
+  {
+   "pn": "C7975W",
+   "brand": "HPE",
+   "generation": "LTO-5",
+   "type": "WORM",
+   "native_tb": 1.5,
+   "notes": "PartSurfer: 'HPE LTO-5 ULTRIUM 3TB WORM DATA CARTRIDGE'. Not in current media QuickSpecs (V32).",
+   "sources": [
+    "https://partsurfer.hpe.com/Search.aspx?searchText=C7975W"
+   ]
+  },
+  {
+   "pn": "C7975AN",
+   "brand": "HPE",
+   "generation": "LTO-5",
+   "type": "labeled pack",
+   "native_tb": 1.5,
+   "notes": "LTO-5 non-custom-labeled 20 pack (AN suffix pattern). HPE media QuickSpecs V32 (21-Sep-2026) records it as 'Obsolete or not supported SKU removed'.",
+   "sources": [
+    "https://support.hpe.com/hpesc/public/api/document/c04154430"
+   ]
+  },
+  {
+   "pn": "Q2044A",
+   "brand": "HPE",
+   "generation": "none (RDX)",
+   "type": "RDX removable disk cartridge (not LTO)",
+   "native_tb": 1.0,
+   "notes": "HPE RDX 1TB Removable Disk Cartridge. Not tape. RDX QuickSpecs (c04111633, V35, 04-Dec-2023) is marked RETIRED/obsolete.",
+   "sources": [
+    "https://partsurfer.hpe.com/Search.aspx?searchText=Q2044A",
+    "https://support.hpe.com/hpesc/public/api/document/c04111633"
+   ]
+  },
+  {
+   "pn": "Q2046A",
+   "brand": "HPE",
+   "generation": "none (RDX)",
+   "type": "RDX removable disk cartridge (not LTO)",
+   "native_tb": 2.0,
+   "notes": "HPE RDX 2TB Removable Disk Cartridge. Not tape. RDX QuickSpecs marked RETIRED/obsolete.",
+   "sources": [
+    "https://partsurfer.hpe.com/Search.aspx?searchText=Q2046A",
+    "https://support.hpe.com/hpesc/public/api/document/c04111633"
+   ]
+  },
+  {
+   "pn": "00V7590",
+   "brand": "IBM",
+   "generation": "LTO-6",
+   "type": "data",
+   "native_tb": 2.5,
+   "notes": "LTO Ultrium 6 2.5 TB data cartridge; MTM 3589-650. 00V7590L = with label.",
+   "sources": [
+    "https://www.ibm.com/downloads/documents/mx-es/115dcc7d82b63586",
+    "https://www.ibm.com/support/pages/node/637069"
+   ]
+  },
+  {
+   "pn": "00V7590L",
+   "brand": "IBM",
+   "generation": "LTO-6",
+   "type": "data",
+   "native_tb": 2.5,
+   "notes": "LTO-6 data cartridge with label (MTM 3589-550).",
+   "sources": [
+    "https://www.ibm.com/downloads/documents/mx-es/115dcc7d82b63586"
+   ]
+  },
+  {
+   "pn": "00V7591",
+   "brand": "IBM",
+   "generation": "LTO-6",
+   "type": "WORM",
+   "native_tb": 2.5,
+   "notes": "LTO-6 WORM cartridge (aftermarket channel only). 00V7591L = labeled.",
+   "sources": [
+    "https://www.ibm.com/downloads/documents/mx-es/115dcc7d82b63586",
+    "https://www.ibm.com/support/pages/node/637069"
+   ]
+  },
+  {
+   "pn": "00V7594",
+   "brand": "IBM",
+   "generation": "LTO-6",
+   "type": "library pack",
+   "native_tb": 2.5,
+   "notes": "LTO-6 library pack (product guide header 'Lib Pack').",
+   "sources": [
+    "https://www.ibm.com/downloads/documents/mx-es/115dcc7d82b63586"
+   ]
+  },
+  {
+   "pn": "35P1902",
+   "brand": "IBM",
+   "generation": "LTO-6",
+   "type": "data",
+   "native_tb": 2.5,
+   "notes": "5-pack LTO-6 data cartridges, labels unattached (TS4300 docs).",
+   "sources": [
+    "https://www.ibm.com/docs/en/STAKKZ/con_LTOdrive_cartridges_ordering.html"
+   ]
+  },
+  {
+   "pn": "38L7302",
+   "brand": "IBM",
+   "generation": "LTO-7",
+   "type": "data",
+   "native_tb": 6,
+   "notes": "LTO Ultrium 7 6 TB data cartridge; MTM 3589-651. 38L7302L = with label (3589-551).",
+   "sources": [
+    "https://www.ibm.com/downloads/documents/mx-es/115dcc7d82b63586",
+    "https://www.ibm.com/support/pages/node/637069"
+   ]
+  },
+  {
+   "pn": "38L7303",
+   "brand": "IBM",
+   "generation": "LTO-7",
+   "type": "WORM",
+   "native_tb": 6,
+   "notes": "LTO-7 WORM cartridge; 38L7303L = labeled.",
+   "sources": [
+    "https://www.ibm.com/downloads/documents/mx-es/115dcc7d82b63586",
+    "https://www.ibm.com/support/pages/node/637069"
+   ]
+  },
+  {
+   "pn": "38L7315",
+   "brand": "IBM",
+   "generation": "LTO-7",
+   "type": "library pack",
+   "native_tb": 6,
+   "notes": "LTO-7 library pack (product guide header).",
+   "sources": [
+    "https://www.ibm.com/downloads/documents/mx-es/115dcc7d82b63586"
+   ]
+  },
+  {
+   "pn": "38L7189",
+   "brand": "IBM",
+   "generation": "LTO-7",
+   "type": "data",
+   "native_tb": 6,
+   "notes": "5-pack LTO-7 data cartridges, labels unattached (TS4300 docs).",
+   "sources": [
+    "https://www.ibm.com/docs/en/STAKKZ/con_LTOdrive_cartridges_ordering.html"
+   ]
+  },
+  {
+   "pn": "01PL041",
+   "brand": "IBM",
+   "generation": "LTO-8",
+   "type": "data",
+   "native_tb": 12,
+   "notes": "LTO Ultrium 8 12 TB data cartridge; MTM 3589-652. 01PL041L = with label (3589-552).",
+   "sources": [
+    "https://www.ibm.com/downloads/documents/mx-es/115dcc7d82b63586",
+    "https://www.ibm.com/support/pages/node/637069"
+   ]
+  },
+  {
+   "pn": "01PL042",
+   "brand": "IBM",
+   "generation": "LTO-8",
+   "type": "WORM",
+   "native_tb": 12,
+   "notes": "LTO-8 WORM cartridge; 01PL042L = labeled.",
+   "sources": [
+    "https://www.ibm.com/downloads/documents/mx-es/115dcc7d82b63586",
+    "https://www.ibm.com/support/pages/node/637069"
+   ]
+  },
+  {
+   "pn": "01PL054",
+   "brand": "IBM",
+   "generation": "LTO-8",
+   "type": "library pack",
+   "native_tb": 12,
+   "notes": "LTO-8 library pack (product guide header).",
+   "sources": [
+    "https://www.ibm.com/downloads/documents/mx-es/115dcc7d82b63586"
+   ]
+  },
+  {
+   "pn": "01PL340",
+   "brand": "IBM",
+   "generation": "LTO-8",
+   "type": "data",
+   "native_tb": 12,
+   "notes": "5-pack LTO-8 data cartridges, labels unattached (TS4300 docs).",
+   "sources": [
+    "https://www.ibm.com/docs/en/STAKKZ/con_LTOdrive_cartridges_ordering.html"
+   ]
+  },
+  {
+   "pn": "02XW568",
+   "brand": "IBM",
+   "generation": "LTO-9",
+   "type": "data",
+   "native_tb": 18,
+   "notes": "LTO Ultrium 9 18 TB data cartridge; MTM 3589-653. 02XW568L = with label (3589-553).",
+   "sources": [
+    "https://www.ibm.com/downloads/documents/mx-es/115dcc7d82b63586"
+   ]
+  },
+  {
+   "pn": "02XW569",
+   "brand": "IBM",
+   "generation": "LTO-9",
+   "type": "WORM",
+   "native_tb": 18,
+   "notes": "LTO-9 WORM cartridge; 02XW569L = labeled.",
+   "sources": [
+    "https://www.ibm.com/downloads/documents/mx-es/115dcc7d82b63586"
+   ]
+  },
+  {
+   "pn": "02XW572",
+   "brand": "IBM",
+   "generation": "LTO-9",
+   "type": "library pack",
+   "native_tb": 18,
+   "notes": "LTO-9 library pack (product guide header).",
+   "sources": [
+    "https://www.ibm.com/downloads/documents/mx-es/115dcc7d82b63586"
+   ]
+  },
+  {
+   "pn": "03PL170",
+   "brand": "IBM",
+   "generation": "LTO-10",
+   "type": "data",
+   "native_tb": 30,
+   "notes": "LTO-10 'LA' 30 TB cartridge per product guide header (03PL170L labeled). Conflict: the guide's MTM table lists 03PL172 as the 30 TB cartridge (3589-654).",
+   "sources": [
+    "https://www.ibm.com/downloads/documents/mx-es/115dcc7d82b63586"
+   ]
+  },
+  {
+   "pn": "03PL172",
+   "brand": "IBM",
+   "generation": "LTO-10",
+   "type": "data",
+   "native_tb": 30,
+   "notes": "Listed as 'LTO Ultrium 10 - 30 TB Cartridge' (MTM 3589-654; 03PL172L labeled, 3589-554) in the MTM table, but as the 30 TB 'Lib Pack' in the guide header. Conflicting in the same IBM document.",
+   "sources": [
+    "https://www.ibm.com/downloads/documents/mx-es/115dcc7d82b63586"
+   ]
+  },
+  {
+   "pn": "03PL171",
+   "brand": "IBM",
+   "generation": "LTO-10",
+   "type": "WORM",
+   "native_tb": 30,
+   "notes": "LTO-10 30 TB WORM cartridge; 03PL171L = labeled. WORM is offered only for the 30 TB LTO-10 cartridge.",
+   "sources": [
+    "https://www.ibm.com/downloads/documents/mx-es/115dcc7d82b63586"
+   ]
+  },
+  {
+   "pn": "03PL413",
+   "brand": "IBM",
+   "generation": "LTO-10",
+   "type": "data",
+   "native_tb": 40,
+   "notes": "LTO-10 'PA' 40 TB cartridge per product guide header (03PL413L labeled). Conflict: MTM table lists 03PL143 as the 40 TB cartridge.",
+   "sources": [
+    "https://www.ibm.com/downloads/documents/mx-es/115dcc7d82b63586"
+   ]
+  },
+  {
+   "pn": "03PL143",
+   "brand": "IBM",
+   "generation": "LTO-10",
+   "type": "data",
+   "native_tb": 40,
+   "notes": "Listed as 'LTO Ultrium 10 - 40 TB Cartridge' (MTM 3589-664; 03PL143L labeled, 3589-564) in the MTM table. Conflicts with 03PL413 in the guide header.",
+   "sources": [
+    "https://www.ibm.com/downloads/documents/mx-es/115dcc7d82b63586"
+   ]
+  },
+  {
+   "pn": "03PL415",
+   "brand": "IBM",
+   "generation": "LTO-10",
+   "type": "library pack",
+   "native_tb": 40,
+   "notes": "LTO-10 40 TB library pack (product guide header).",
+   "sources": [
+    "https://www.ibm.com/downloads/documents/mx-es/115dcc7d82b63586"
+   ]
+  },
+  {
+   "pn": "46X1290",
+   "brand": "IBM",
+   "generation": "LTO-5",
+   "type": "data",
+   "native_tb": 1.5,
+   "notes": "LTO Ultrium 5 1.5 TB data cartridge, labels pre-applied; MTM 3589-014.",
+   "sources": [
+    "https://www.ibm.com/support/pages/node/637069"
+   ]
+  },
+  {
+   "pn": "46X1293",
+   "brand": "IBM",
+   "generation": "LTO-5",
+   "type": "WORM",
+   "native_tb": 1.5,
+   "notes": "LTO-5 WORM cartridge, labels pre-applied; MTM 3589-034.",
+   "sources": [
+    "https://www.ibm.com/support/pages/node/637069"
+   ]
+  },
+  {
+   "pn": "35L2086",
+   "brand": "IBM",
+   "generation": "LTO-1 to LTO-10 (universal)",
+   "type": "universal cleaning",
+   "native_tb": null,
+   "notes": "IBM LTO Ultrium Universal Cleaning Cartridge (MTM 3589-004); 35L2087 = labeled. Product guide says compatible with LTO generations 1-10; the older support page says Ultrium 1-7.",
+   "sources": [
+    "https://www.ibm.com/downloads/documents/mx-es/115dcc7d82b63586",
+    "https://www.ibm.com/support/pages/node/637069",
+    "https://www.ibm.com/docs/en/STAKKZ/con_LTOdrive_cartridges_ordering.html"
+   ]
+  },
+  {
+   "pn": "35L2087",
+   "brand": "IBM",
+   "generation": "LTO-1 to LTO-10 (universal)",
+   "type": "universal cleaning",
+   "native_tb": null,
+   "notes": "Labeled version of 35L2086 (MTM 3589-005).",
+   "sources": [
+    "https://www.ibm.com/downloads/documents/mx-es/115dcc7d82b63586"
+   ]
+  },
+  {
+   "pn": "MR-L6MQN-03",
+   "brand": "Quantum",
+   "generation": "LTO-6",
+   "type": "data",
+   "native_tb": 2.5,
+   "notes": "Ultrium 6 data cartridge, metal particle (MP) media per resellers. Quantum part number confirmed only on reseller listings; Quantum's own media page and datasheet DS00383A-v11 list no SKUs.",
+   "sources": [
+    "https://www.ebuyer.com/786419-quantum-mr-l6mqn-03-ultrium-lto-6-2-5-6-25tb-tape-cartridge-mr-l6mqn-03",
+    "https://www.office365.co.uk/product/quantum-ultrium-lto6-mp-data-cartridge-625tb-mr-l6mqn-03/ov4688"
+   ]
+  },
+  {
+   "pn": "MR-L7MQN-01",
+   "brand": "Quantum",
+   "generation": "LTO-7",
+   "type": "data",
+   "native_tb": 6,
+   "notes": "Ultrium 7 standard data cartridge. Quantum part number confirmed only on reseller listings; Quantum's own media page and datasheet DS00383A-v11 list no SKUs.",
+   "sources": [
+    "https://www.bhphotovideo.com/c/product/1212334-REG/quantum_mr_l7mqn_01_lto_ultrium_7_tape.html",
+    "https://www.scan.co.uk/products/quantum-mr-l7mqn-01-ultrium-lto-7-tape-cartridge-6tb-native-15tb-compressed"
+   ]
+  },
+  {
+   "pn": "MR-L8MQN-01",
+   "brand": "Quantum",
+   "generation": "LTO-8",
+   "type": "data",
+   "native_tb": 12,
+   "notes": "Ultrium 8 standard data cartridge. Quantum part number confirmed only on reseller listings; Quantum's own media page and datasheet DS00383A-v11 list no SKUs.",
+   "sources": [
+    "https://www.bhphotovideo.com/c/product/1390176-REG/quantumdata_mr_l8mqn_01_quantum_lto_8_tape.html",
+    "https://www.connection.com/product/quantum-lto-8-ultrium-data-cartridge/mr-l8mqn-01/34875201"
+   ]
+  },
+  {
+   "pn": "MR-L9MQN-01",
+   "brand": "Quantum",
+   "generation": "LTO-9",
+   "type": "data",
+   "native_tb": 18,
+   "notes": "Ultrium 9 data cartridge. Quantum part number confirmed only on reseller listings; Quantum's own media page and datasheet DS00383A-v11 list no SKUs.",
+   "sources": [
+    "https://www.bhphotovideo.com/c/product/1674788-REG/quantum_lto_mrl9mqn_01_ultrium.html",
+    "https://www.cdw.com/product/quantum-lto-9-tape-drive-cartridge/6826941"
+   ]
+  },
+  {
+   "pn": "MR-L10MQN-01",
+   "brand": "Quantum",
+   "generation": "LTO-10",
+   "type": "data",
+   "native_tb": 30,
+   "notes": "LTO-10 30 TB ('LA' type per Quantum) data cartridge. Quantum part number confirmed only on reseller listings; Quantum's own media page and datasheet DS00383A-v11 list no SKUs.",
+   "sources": [
+    "https://www.cdw.com/product/quantum-lto-ultrium-10-x-1-30-tb-storage-media/9188952",
+    "https://www.backupworks.com/Quantum-LTO-10-Tape-Media.aspx"
+   ]
+  },
+  {
+   "pn": "MR-L10MQN-BC",
+   "brand": "Quantum",
+   "generation": "LTO-10",
+   "type": "labeled pack",
+   "native_tb": 30,
+   "notes": "LTO-10 30 TB, barcode labeled. Quantum part number confirmed only on reseller listings; Quantum's own media page and datasheet DS00383A-v11 list no SKUs.",
+   "sources": [
+    "https://www.backupworks.com/Quantum-LTO-10-Tape-Media.aspx"
+   ]
+  },
+  {
+   "pn": "MR-L10MQN-20",
+   "brand": "Quantum",
+   "generation": "LTO-10",
+   "type": "data",
+   "native_tb": 30,
+   "notes": "LTO-10 30 TB library pack of 20. Quantum part number confirmed only on reseller listings; Quantum's own media page and datasheet DS00383A-v11 list no SKUs.",
+   "sources": [
+    "https://www.backupworks.com/Quantum-LTO-10-Tape-Media.aspx",
+    "https://www.shi.com/product/50448969/Quantum-20-x-LTO-Ultrium-10"
+   ]
+  },
+  {
+   "pn": "MR-L10LQN-BC",
+   "brand": "Quantum",
+   "generation": "LTO-10",
+   "type": "labeled pack",
+   "native_tb": 30,
+   "notes": "LTO-10 30 TB labeled library pack (20). Quantum part number confirmed only on reseller listings; Quantum's own media page and datasheet DS00383A-v11 list no SKUs.",
+   "sources": [
+    "https://www.backupworks.com/Quantum-LTO-10-Tape-Media.aspx"
+   ]
+  },
+  {
+   "pn": "MR-L10MQN-02",
+   "brand": "Quantum",
+   "generation": "LTO-10",
+   "type": "WORM",
+   "native_tb": 30,
+   "notes": "LTO-10 30 TB WORM. Quantum part number confirmed only on reseller listings; Quantum's own media page and datasheet DS00383A-v11 list no SKUs.",
+   "sources": [
+    "https://www.backupworks.com/Quantum-LTO-10-Tape-Media.aspx"
+   ]
+  },
+  {
+   "pn": "MR-L10WQN-BC",
+   "brand": "Quantum",
+   "generation": "LTO-10",
+   "type": "WORM",
+   "native_tb": 30,
+   "notes": "LTO-10 30 TB WORM, labeled. Quantum part number confirmed only on reseller listings; Quantum's own media page and datasheet DS00383A-v11 list no SKUs.",
+   "sources": [
+    "https://www.backupworks.com/Quantum-LTO-10-Tape-Media.aspx"
+   ]
+  },
+  {
+   "pn": "MR-A10MQN-01",
+   "brand": "Quantum",
+   "generation": "LTO-10",
+   "type": "data",
+   "native_tb": 40,
+   "notes": "LTO-10 40 TB ('PA' type per Quantum) data cartridge; note different MR-A10 prefix. Quantum part number confirmed only on reseller listings; Quantum's own media page and datasheet DS00383A-v11 list no SKUs.",
+   "sources": [
+    "https://tapeandmedia.com/quantum-lto-10-ultrium-tape-rw-data-cartridge-40tb-mr-a10mqn-01",
+    "https://www.quantum.com/en/products/tape-storage/lto-media/"
+   ]
+  },
+  {
+   "pn": "MR-LUCQN-01",
+   "brand": "Quantum",
+   "generation": "LTO-1 to LTO-10 (universal)",
+   "type": "universal cleaning",
+   "native_tb": null,
+   "notes": "Ultrium Universal Cleaning cartridge; MR-LUCQN-BC = labeled. Quantum datasheet DS00383A-v11 lists a universal cleaning cartridge (max 50 cleanings) without SKU. Quantum part number confirmed only on reseller listings; Quantum's own media page and datasheet DS00383A-v11 list no SKUs.",
+   "sources": [
+    "https://www.businessdirect.bt.com/products/quantum-lto-universal-cleaning-cartridge-mr-lucqn-01-6928.html",
+    "https://www.cdw.ca/product/quantum-lto-ultrium-x-1-cleaning-cartridge/5046309"
+   ]
+  },
+  {
+   "pn": "16310732",
+   "brand": "Fujifilm",
+   "generation": "LTO-6",
+   "type": "data",
+   "native_tb": 2.5,
+   "notes": "Fujifilm LTO Ultrium 6 BaFe data cartridge. Reseller sources only; no Fujifilm material-number sheet found.",
+   "sources": [
+    "https://www.newegg.com/fujifilm-16310732-lto-6/p/1G4-002M-00F73",
+    "https://www.cdw.com/product/fujifilm-lto-ultrium-g6-lto-ultrium-6-x-1-2.5-tb-storage-media/2988879"
+   ]
+  },
+  {
+   "pn": "16456574",
+   "brand": "Fujifilm",
+   "generation": "LTO-7",
+   "type": "data",
+   "native_tb": 6,
+   "notes": "Fujifilm LTO Ultrium 7 data cartridge. Reseller source only (Fujifilm LTO-7 brochure has no material-number table).",
+   "sources": [
+    "https://www.bhphotovideo.com/c/product/1212335-REG/fujifilm_16456574_lto_ultrium_7_6tb.html"
+   ]
+  },
+  {
+   "pn": "16551221",
+   "brand": "Fujifilm",
+   "generation": "LTO-8",
+   "type": "data",
+   "native_tb": 12,
+   "notes": "FB LTO-8 data cartridge. Same sheet: 81110001585 (barcode), 16567799 (library pack), 81110001586 (library pack barcode), 16551233 (WORM).",
+   "sources": [
+    "https://asset.fujifilm.com/www/us/files/2024-01/ac45a225ec6eebfc25c653928912a854/LTO-8-Brochure.pdf"
+   ]
+  },
+  {
+   "pn": "16551233",
+   "brand": "Fujifilm",
+   "generation": "LTO-8",
+   "type": "WORM",
+   "native_tb": 12,
+   "notes": "FB LTO-8 WORM.",
+   "sources": [
+    "https://asset.fujifilm.com/www/us/files/2024-01/ac45a225ec6eebfc25c653928912a854/LTO-8-Brochure.pdf"
+   ]
+  },
+  {
+   "pn": "16567799",
+   "brand": "Fujifilm",
+   "generation": "LTO-8",
+   "type": "library pack",
+   "native_tb": 12,
+   "notes": "FB LTO-8 library pack.",
+   "sources": [
+    "https://asset.fujifilm.com/www/us/files/2024-01/ac45a225ec6eebfc25c653928912a854/LTO-8-Brochure.pdf"
+   ]
+  },
+  {
+   "pn": "81110001585",
+   "brand": "Fujifilm",
+   "generation": "LTO-8",
+   "type": "labeled pack",
+   "native_tb": 12,
+   "notes": "FB LTO-8 BC (barcode labeled).",
+   "sources": [
+    "https://asset.fujifilm.com/www/us/files/2024-01/ac45a225ec6eebfc25c653928912a854/LTO-8-Brochure.pdf"
+   ]
+  },
+  {
+   "pn": "16659047",
+   "brand": "Fujifilm",
+   "generation": "LTO-9",
+   "type": "data",
+   "native_tb": 18,
+   "notes": "FB LTO-9 data cartridge. Fujifilm regional LTO-9 pages carry a replacement-action notice for some LTO-9 cartridges; affected lots not checked.",
+   "sources": [
+    "https://asset.fujifilm.com/www/us/files/2024-01/ce72cf783970aa0d05d4463e4febcb62/FB_LTO9_SellSheet_V1.pdf",
+    "https://fujifilm.com/ca/en/business/data-storage/data-storage-media/lto-ultrium-9"
+   ]
+  },
+  {
+   "pn": "81110001744",
+   "brand": "Fujifilm",
+   "generation": "LTO-9",
+   "type": "labeled pack",
+   "native_tb": 18,
+   "notes": "FB LTO-9 BC (barcode labeled).",
+   "sources": [
+    "https://asset.fujifilm.com/www/us/files/2024-01/ce72cf783970aa0d05d4463e4febcb62/FB_LTO9_SellSheet_V1.pdf"
+   ]
+  },
+  {
+   "pn": "16671693",
+   "brand": "Fujifilm",
+   "generation": "LTO-9",
+   "type": "library pack",
+   "native_tb": 18,
+   "notes": "FB LTO-9 LIB.",
+   "sources": [
+    "https://asset.fujifilm.com/www/us/files/2024-01/ce72cf783970aa0d05d4463e4febcb62/FB_LTO9_SellSheet_V1.pdf"
+   ]
+  },
+  {
+   "pn": "81110001745",
+   "brand": "Fujifilm",
+   "generation": "LTO-9",
+   "type": "labeled pack",
+   "native_tb": 18,
+   "notes": "FB LTO-9 LIB BC.",
+   "sources": [
+    "https://asset.fujifilm.com/www/us/files/2024-01/ce72cf783970aa0d05d4463e4febcb62/FB_LTO9_SellSheet_V1.pdf"
+   ]
+  },
+  {
+   "pn": "81110001746",
+   "brand": "Fujifilm",
+   "generation": "LTO-9",
+   "type": "labeled pack",
+   "native_tb": 18,
+   "notes": "FB LTO-9 50PK BC.",
+   "sources": [
+    "https://asset.fujifilm.com/www/us/files/2024-01/ce72cf783970aa0d05d4463e4febcb62/FB_LTO9_SellSheet_V1.pdf"
+   ]
+  },
+  {
+   "pn": "16659059",
+   "brand": "Fujifilm",
+   "generation": "LTO-9",
+   "type": "WORM",
+   "native_tb": 18,
+   "notes": "FB LTO-9 WORM; 81110001747 = WORM BC.",
+   "sources": [
+    "https://asset.fujifilm.com/www/us/files/2024-01/ce72cf783970aa0d05d4463e4febcb62/FB_LTO9_SellSheet_V1.pdf"
+   ]
+  },
+  {
+   "pn": "16944686",
+   "brand": "Fujifilm",
+   "generation": "LTO-10",
+   "type": "data",
+   "native_tb": 30,
+   "notes": "FB LTO-10 Pcase (30 TB). 81110001980 = Pcase barcode.",
+   "sources": [
+    "https://asset.fujifilm.com/www/us/files/2026-04/35569d1926043c775283ce45fd05ff90/FB_LTO-10_Tape_Spec_Sheet-v01-r07.pdf"
+   ]
+  },
+  {
+   "pn": "16944703",
+   "brand": "Fujifilm",
+   "generation": "LTO-10",
+   "type": "library pack",
+   "native_tb": 30,
+   "notes": "FB LTO-10 LIB Pk (30 TB). 81110001981 = LIB Pk barcode.",
+   "sources": [
+    "https://asset.fujifilm.com/www/us/files/2026-04/35569d1926043c775283ce45fd05ff90/FB_LTO-10_Tape_Spec_Sheet-v01-r07.pdf"
+   ]
+  },
+  {
+   "pn": "16944698",
+   "brand": "Fujifilm",
+   "generation": "LTO-10",
+   "type": "WORM",
+   "native_tb": 30,
+   "notes": "FB LTO-10 WORM Pcase (30 TB). 81110001982 = WORM barcode.",
+   "sources": [
+    "https://asset.fujifilm.com/www/us/files/2026-04/35569d1926043c775283ce45fd05ff90/FB_LTO-10_Tape_Spec_Sheet-v01-r07.pdf"
+   ]
+  },
+  {
+   "pn": "16978170",
+   "brand": "Fujifilm",
+   "generation": "LTO-10",
+   "type": "data",
+   "native_tb": 40,
+   "notes": "FB LTO-10 (40 TB) Pcase; 1,337 m tape, 4.0 um. 81110002060 = Pcase barcode. Sheet notes WORM is available on LTO-10 30 TB only.",
+   "sources": [
+    "https://asset.fujifilm.com/www/us/files/2026-04/f504b921d82ca915758da2ea1b660c81/FNAC-DSS_LTO-10_40_TB_Tape_Spec_Sheet-02.2026.pdf"
+   ]
+  },
+  {
+   "pn": "16978182",
+   "brand": "Fujifilm",
+   "generation": "LTO-10",
+   "type": "library pack",
+   "native_tb": 40,
+   "notes": "FB LTO-10 (40 TB) Library Pack; 81110002039 = Library Pack barcode.",
+   "sources": [
+    "https://asset.fujifilm.com/www/us/files/2026-04/f504b921d82ca915758da2ea1b660c81/FNAC-DSS_LTO-10_40_TB_Tape_Spec_Sheet-02.2026.pdf"
+   ]
+  },
+  {
+   "pn": "LTX2500G",
+   "brand": "Sony",
+   "generation": "LTO-6",
+   "type": "data",
+   "native_tb": 2.5,
+   "notes": "Sony LTO Ultrium 6 data cartridge. Reseller sources only; Sony Japan product URL now redirects to a not-found page.",
+   "sources": [
+    "https://www.cdwg.com/product/sony-ltx-2500g-lto-ultrium-6-x-1-2.5-tb-storage-media/2920782",
+    "https://www.newegg.com/sony-ltx2500g-lto-ultrium-6/p/N82E16840999459"
+   ]
+  },
+  {
+   "pn": "LTX6000G",
+   "brand": "Sony",
+   "generation": "LTO-7",
+   "type": "data",
+   "native_tb": 6,
+   "notes": "Sony LTO Ultrium 7 data cartridge, 6 TB native. Sony Japan page states production ended 23 May 2018.",
+   "sources": [
+    "https://www.sony.jp/rec-media/products/LTX6000G/"
+   ]
+  },
+  {
+   "pn": "341-4640",
+   "brand": "Dell",
+   "generation": "LTO-4",
+   "type": "data",
+   "native_tb": 0.8,
+   "notes": "Dell Ultrium-4 media part number (Dell LTO Media Handbook, Nov 2015). Dell has no LTO-8+ media numbers in this handbook.",
+   "sources": [
+    "https://downloads.dell.com/manuals/common/TL1000_TL2000_TL4000_MediaHandBook.pdf"
+   ]
+  },
+  {
+   "pn": "341-4647",
+   "brand": "Dell",
+   "generation": "LTO-4",
+   "type": "WORM",
+   "native_tb": 0.8,
+   "notes": "Dell LTO-4 WORM media. Dell has no LTO-8+ media numbers in this handbook.",
+   "sources": [
+    "https://downloads.dell.com/manuals/common/TL1000_TL2000_TL4000_MediaHandBook.pdf"
+   ]
+  },
+  {
+   "pn": "342-1103",
+   "brand": "Dell",
+   "generation": "LTO-5",
+   "type": "data",
+   "native_tb": 1.5,
+   "notes": "Dell Ultrium-5 media. Dell has no LTO-8+ media numbers in this handbook.",
+   "sources": [
+    "https://downloads.dell.com/manuals/common/TL1000_TL2000_TL4000_MediaHandBook.pdf"
+   ]
+  },
+  {
+   "pn": "342-1105",
+   "brand": "Dell",
+   "generation": "LTO-5",
+   "type": "WORM",
+   "native_tb": 1.5,
+   "notes": "Dell LTO-5 WORM media. Dell has no LTO-8+ media numbers in this handbook.",
+   "sources": [
+    "https://downloads.dell.com/manuals/common/TL1000_TL2000_TL4000_MediaHandBook.pdf"
+   ]
+  },
+  {
+   "pn": "342-5450",
+   "brand": "Dell",
+   "generation": "LTO-6",
+   "type": "data",
+   "native_tb": 2.5,
+   "notes": "Dell Ultrium-6 media. Dell has no LTO-8+ media numbers in this handbook.",
+   "sources": [
+    "https://downloads.dell.com/manuals/common/TL1000_TL2000_TL4000_MediaHandBook.pdf"
+   ]
+  },
+  {
+   "pn": "342-5452",
+   "brand": "Dell",
+   "generation": "LTO-6",
+   "type": "WORM",
+   "native_tb": 2.5,
+   "notes": "Dell LTO-6 WORM media. Dell has no LTO-8+ media numbers in this handbook.",
+   "sources": [
+    "https://downloads.dell.com/manuals/common/TL1000_TL2000_TL4000_MediaHandBook.pdf"
+   ]
+  },
+  {
+   "pn": "440-BBHU",
+   "brand": "Dell",
+   "generation": "LTO-7",
+   "type": "data",
+   "native_tb": 6,
+   "notes": "Dell Ultrium-7 media (printed across a line break as '440- BBHU' in the handbook table). Dell has no LTO-8+ media numbers in this handbook.",
+   "sources": [
+    "https://downloads.dell.com/manuals/common/TL1000_TL2000_TL4000_MediaHandBook.pdf"
+   ]
+  },
+  {
+   "pn": "440-BBHS",
+   "brand": "Dell",
+   "generation": "LTO-7",
+   "type": "WORM",
+   "native_tb": 6,
+   "notes": "Dell LTO-7 WORM media. Dell has no LTO-8+ media numbers in this handbook.",
+   "sources": [
+    "https://downloads.dell.com/manuals/common/TL1000_TL2000_TL4000_MediaHandBook.pdf"
+   ]
+  },
+  {
+   "pn": "310-5084",
+   "brand": "Dell",
+   "generation": "LTO-1 to LTO-7 (universal)",
+   "type": "universal cleaning",
+   "native_tb": null,
+   "notes": "Dell universal cleaning cartridge (UCC); labeled for Ultrium 1-7 drives in the 2015 handbook. Dell has no LTO-8+ media numbers in this handbook.",
+   "sources": [
+    "https://downloads.dell.com/manuals/common/TL1000_TL2000_TL4000_MediaHandBook.pdf"
+   ]
+  }
+ ],
+ "drives": [
+  {
+   "pn": "BC040A",
+   "brand": "HPE",
+   "model_name": "HPE StoreEver LTO-9 Ultrium 45000 Internal Tape Drive",
+   "generation": "LTO-9",
+   "form": "internal half-height",
+   "interface": "12Gb/s dual-port SAS (mini-SAS SFF8482 internal)",
+   "notes": "18 TB native, 300 MB/s native. Listed in HPE tape drives QuickSpecs V53 (17-Aug-2026).",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.c04123270.html",
+    "https://support.hpe.com/hpesc/public/api/document/c04123270",
+    "https://partsurfer.hpe.com/Search.aspx?searchText=BC040A"
+   ]
+  },
+  {
+   "pn": "BC041A",
+   "brand": "HPE",
+   "model_name": "HPE StoreEver LTO-9 Ultrium 45000 Internal TAA-compliant Tape Drive",
+   "generation": "LTO-9",
+   "form": "internal half-height",
+   "interface": "12Gb/s dual-port SAS",
+   "notes": "TAA-compliant variant of BC040A. Not an external drive.",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.c04123270.html",
+    "https://support.hpe.com/hpesc/public/api/document/c04123270",
+    "https://partsurfer.hpe.com/Search.aspx?searchText=BC041A"
+   ]
+  },
+  {
+   "pn": "BC042A",
+   "brand": "HPE",
+   "model_name": "HPE StoreEver LTO-9 Ultrium 45000 External Tape Drive",
+   "generation": "LTO-9",
+   "form": "external",
+   "interface": "12Gb/s SAS (mini-SAS HD SFF8644 external)",
+   "notes": "The LTO-9 external drive. BC042A#ABA = US-English localization.",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.c04123270.html",
+    "https://support.hpe.com/hpesc/public/api/document/c04123270"
+   ]
+  },
+  {
+   "pn": "BC022A",
+   "brand": "HPE",
+   "model_name": "HPE StoreEver LTO-8 Ultrium 30750 Internal Tape Drive",
+   "generation": "LTO-8",
+   "form": "internal half-height",
+   "interface": "6Gb/s dual-port SAS (mini-SAS SFF8482)",
+   "notes": "12 TB native, 300 MB/s native; reads/writes LTO-7, LTO-7 Type M and LTO-8.",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.c04123270.html",
+    "https://support.hpe.com/hpesc/public/api/document/c04123270",
+    "https://partsurfer.hpe.com/Search.aspx?searchText=BC022A"
+   ]
+  },
+  {
+   "pn": "BC023A",
+   "brand": "HPE",
+   "model_name": "HPE StoreEver LTO-8 Ultrium 30750 External Tape Drive",
+   "generation": "LTO-8",
+   "form": "external",
+   "interface": "6Gb/s SAS (mini-SAS SFF8088 external)",
+   "notes": "BC023A#ABA = US-English localization.",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.c04123270.html",
+    "https://support.hpe.com/hpesc/public/api/document/c04123270",
+    "https://partsurfer.hpe.com/Search.aspx?searchText=BC023A"
+   ]
+  },
+  {
+   "pn": "BC024A",
+   "brand": "HPE",
+   "model_name": "HPE StoreEver LTO-8 Ultrium 30750 TAA-compliant SAS Internal Tape Drive",
+   "generation": "LTO-8",
+   "form": "internal half-height",
+   "interface": "6Gb/s SAS",
+   "notes": "TAA-compliant variant of BC022A.",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.c04123270.html",
+    "https://support.hpe.com/hpesc/public/api/document/c04123270"
+   ]
+  },
+  {
+   "pn": "BB873A",
+   "brand": "HPE",
+   "model_name": "HPE StoreEver LTO-7 Ultrium 15000 Internal Tape Drive",
+   "generation": "LTO-7",
+   "form": "internal half-height",
+   "interface": "SAS (speed not stated in checked source)",
+   "notes": "HPE removed LTO-7 15000 drive information from the drives QuickSpecs in V53 (17-Aug-2026).",
+   "sources": [
+    "https://partsurfer.hpe.com/Search.aspx?searchText=BB873A",
+    "https://support.hpe.com/hpesc/public/api/document/c04123270"
+   ]
+  },
+  {
+   "pn": "BB874A",
+   "brand": "HPE",
+   "model_name": "HPE StoreEver LTO-7 Ultrium 15000 External Tape Drive",
+   "generation": "LTO-7",
+   "form": "external",
+   "interface": "SAS (speed not stated in checked source)",
+   "notes": "Removed from drives QuickSpecs V53 (17-Aug-2026).",
+   "sources": [
+    "https://partsurfer.hpe.com/Search.aspx?searchText=BB874A",
+    "https://support.hpe.com/hpesc/public/api/document/c04123270"
+   ]
+  },
+  {
+   "pn": "EH969A",
+   "brand": "HPE",
+   "model_name": "HPE StoreEver LTO-6 Ultrium 6250 Internal Tape Drive",
+   "generation": "LTO-6",
+   "form": "internal half-height",
+   "interface": "SAS (speed not stated in checked source)",
+   "notes": "Description from HPE PartSurfer. No longer in drives QuickSpecs; Ultrium 6250 reads/writes LTO-5 and LTO-6.",
+   "sources": [
+    "https://partsurfer.hpe.com/Search.aspx?searchText=EH969A",
+    "https://support.hpe.com/hpesc/public/api/document/c04123270"
+   ]
+  },
+  {
+   "pn": "EH970A",
+   "brand": "HPE",
+   "model_name": "HPE StoreEver LTO-6 Ultrium 6250 External Tape Drive",
+   "generation": "LTO-6",
+   "form": "external",
+   "interface": "SAS (speed not stated in checked source)",
+   "notes": "Description from HPE PartSurfer. No longer in drives QuickSpecs.",
+   "sources": [
+    "https://partsurfer.hpe.com/Search.aspx?searchText=EH970A",
+    "https://support.hpe.com/hpesc/public/api/document/c04123270"
+   ]
+  },
+  {
+   "pn": "R6Q74A",
+   "brand": "HPE",
+   "model_name": "HPE StoreEver MSL LTO-9 Ultrium 45000 Fibre Channel Drive Upgrade Kit",
+   "generation": "LTO-9",
+   "form": "library drive kit (half-height)",
+   "interface": "8Gb/s Fibre Channel",
+   "notes": "For MSL 1/8 Autoloader, MSL2024, MSL3040, MSL6480.",
+   "sources": [
+    "https://support.hpe.com/hpesc/public/api/document/a00026511enw",
+    "https://support.hpe.com/hpesc/public/api/document/a50009239enw"
+   ]
+  },
+  {
+   "pn": "R6Q75A",
+   "brand": "HPE",
+   "model_name": "HPE StoreEver MSL LTO-9 Ultrium 45000 SAS Drive Upgrade Kit",
+   "generation": "LTO-9",
+   "form": "library drive kit (half-height)",
+   "interface": "12Gb/s SAS (2x mini-SAS HD SFF8644)",
+   "notes": "For MSL 1/8 Autoloader, MSL2024, MSL3040, MSL6480.",
+   "sources": [
+    "https://support.hpe.com/hpesc/public/api/document/a00026511enw",
+    "https://support.hpe.com/hpesc/public/api/document/a50009239enw"
+   ]
+  },
+  {
+   "pn": "Q6Q67A",
+   "brand": "HPE",
+   "model_name": "HPE StoreEver MSL LTO-8 Ultrium 30750 FC Drive Upgrade Kit",
+   "generation": "LTO-8",
+   "form": "library drive kit (half-height)",
+   "interface": "8Gb/s Fibre Channel",
+   "notes": "For MSL 1/8 Autoloader, MSL2024, MSL3040, MSL6480.",
+   "sources": [
+    "https://support.hpe.com/hpesc/public/api/document/a00026511enw"
+   ]
+  },
+  {
+   "pn": "Q6Q68A",
+   "brand": "HPE",
+   "model_name": "HPE StoreEver MSL LTO-8 Ultrium 30750 SAS Drive Upgrade Kit",
+   "generation": "LTO-8",
+   "form": "library drive kit (half-height)",
+   "interface": "6Gb/s SAS",
+   "notes": "For MSL 1/8 Autoloader, MSL2024, MSL3040, MSL6480.",
+   "sources": [
+    "https://support.hpe.com/hpesc/public/api/document/a00026511enw"
+   ]
+  },
+  {
+   "pn": "02JH841",
+   "brand": "IBM (sold by Lenovo for TS4300)",
+   "model_name": "LTO-10 full-height Fibre Channel drive for TS4300",
+   "generation": "LTO-10",
+   "form": "library drive (full-height)",
+   "interface": "Fibre Channel (guide lists 32Gb in one table, 16Gb in another)",
+   "notes": "Only orderable LTO-10 drive in the Lenovo TS4300 product guide (updated 9 Dec 2026); half-height LTO-10 listed as future support. 1 per module.",
+   "sources": [
+    "https://lenovopress.lenovo.com/lp2318-ibm-ts4300-tape-library-lto10"
+   ]
+  },
+  {
+   "pn": "02JH837",
+   "brand": "IBM (sold by Lenovo for TS4300)",
+   "model_name": "LTO-9 full-height Fibre Channel drive for TS4300",
+   "generation": "LTO-9",
+   "form": "library drive (full-height)",
+   "interface": "8Gb Fibre Channel",
+   "notes": "1 per module.",
+   "sources": [
+    "https://lenovopress.lenovo.com/lp2318-ibm-ts4300-tape-library-lto10"
+   ]
+  },
+  {
+   "pn": "02JH835",
+   "brand": "IBM (sold by Lenovo for TS4300)",
+   "model_name": "LTO-9 half-height Fibre Channel drive for TS4300",
+   "generation": "LTO-9",
+   "form": "library drive (half-height)",
+   "interface": "8Gb Fibre Channel",
+   "notes": "Up to 3 per module.",
+   "sources": [
+    "https://lenovopress.lenovo.com/lp2318-ibm-ts4300-tape-library-lto10"
+   ]
+  },
+  {
+   "pn": "02JH836",
+   "brand": "IBM (sold by Lenovo for TS4300)",
+   "model_name": "LTO-9 half-height SAS drive for TS4300",
+   "generation": "LTO-9",
+   "form": "library drive (half-height)",
+   "interface": "12Gb SAS",
+   "notes": "Up to 3 per module.",
+   "sources": [
+    "https://lenovopress.lenovo.com/lp2318-ibm-ts4300-tape-library-lto10"
+   ]
+  }
+ ],
+ "libraries": [
+  {
+   "model": "HPE Storage MSL2024 G4 Tape Library",
+   "vendor": "HPE",
+   "base_part_numbers": [
+    "AK379B (0-drive 24-slot, TAA compliant)"
+   ],
+   "form_factor": "2U rack (3.4 in / 8.7 cm high)",
+   "slots": "24 (two removable magazines; 0 or 3 user-configurable mail slots)",
+   "max_drives": "2 half-height",
+   "max_slots_expanded": "24 (not expandable)",
+   "supported_lto_generations": "LTO-9, LTO-8 (QuickSpecs V7 removed LTO-7/LTO-6 references)",
+   "interfaces": "8Gb FC; 12Gb SAS (LTO-9); 6Gb SAS (LTO-8)",
+   "status": "current (QuickSpecs V7, 03-Aug-2026)",
+   "successor": "",
+   "notes": "G4 base AK379B added Mar 2026; magazine kits AG119B/AG120B. Up to 2 partitions. 1.08 PB compressed with LTO-9.",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.a50009239enw.html",
+    "https://support.hpe.com/hpesc/public/api/document/a50009239enw"
+   ]
+  },
+  {
+   "model": "HPE StoreEver MSL4048 Tape Library",
+   "vendor": "HPE",
+   "base_part_numbers": [
+    "AK381A (0-drive, per reseller)"
+   ],
+   "form_factor": "4U rack (reseller)",
+   "slots": "48 (reseller)",
+   "max_drives": "4 (reseller)",
+   "max_slots_expanded": "48",
+   "supported_lto_generations": "up to LTO-6 in HPE-branded configurations seen (e.g. MSL4048 LTO-6 Ultrium 6250 FC)",
+   "interfaces": "FC, SAS (model dependent)",
+   "status": "end of sale (no longer in HPE MSL QuickSpecs; date not found); end of service life 28-Feb-2024 for LTO-5 FC/SAS models per Park Place (third party)",
+   "successor": "HPE MSL3040 (inferred from HPE positioning; not stated in a source)",
+   "notes": "No current HPE document found. Specs and EOSL date are from reseller and third-party maintainer pages only.",
+   "sources": [
+    "https://www.shi.com/product/17465356/HPE-StoreEver-MSL4048",
+    "https://www.parkplacetechnologies.com/eosl/hpe/storeever-msl4048-lto-5-ultrium-3000-fibre-channel-tape-library/",
+    "https://www.parkplacetechnologies.com/eosl/hpe/storeever-msl4048-lto-6-ultrium-6250-fibre-channel-tape-library/",
+    "https://www.businessdirect.bt.com/products/hpe-hp-msl4048-0-drive-tape-library-ak381a-9612.html"
+   ]
+  },
+  {
+   "model": "HPE Storage MSL3040 Tape Library",
+   "vendor": "HPE",
+   "base_part_numbers": [
+    "Q6Q62C (Scalable Base Module)",
+    "Q6Q63A (Expansion Module)",
+    "Q6Q64A (power supply kit)"
+   ],
+   "form_factor": "3U base module",
+   "slots": "40 per module; 5 mail slots per module",
+   "max_drives": "3 half-height per module; 48 per library",
+   "max_slots_expanded": "640 (base + 15 expansion modules, 48U)",
+   "supported_lto_generations": "LTO-9, LTO-8 (LTO-10 rows removed in QuickSpecs V37)",
+   "interfaces": "8Gb FC; 12Gb SAS (LTO-9); 6Gb SAS (LTO-8 and earlier)",
+   "status": "current (QuickSpecs V37, 08-Sep-2026)",
+   "successor": "",
+   "notes": "28.8 PB compressed with LTO-9 at 640 slots. Older bases Q6Q62A/Q6Q62B max 272/280 slots, or 632/640 with S0D78A. Up to 6 expansion modules factory-integrated (21U).",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.a00026511enw.html",
+    "https://support.hpe.com/hpesc/public/api/document/a00026511enw"
+   ]
+  },
+  {
+   "model": "HPE Storage MSL6480 Tape Library",
+   "vendor": "HPE",
+   "base_part_numbers": [
+    "QU625A (Scalable Base Module)",
+    "QU626A (Scalable Expansion Module)"
+   ],
+   "form_factor": "6U base module",
+   "slots": "80 per module; 10 mail slots per module",
+   "max_drives": "6 half-height per module; 42 per library",
+   "max_slots_expanded": "560 (base + 6 expansion modules)",
+   "supported_lto_generations": "LTO-9, LTO-8 (QuickSpecs V52 removed the 'unsupported LTO-10 row')",
+   "interfaces": "8Gb FC; 12Gb SAS (LTO-9); 6Gb SAS (LTO-8 and earlier)",
+   "status": "current (QuickSpecs V52, 08-Sep-2026)",
+   "successor": "",
+   "notes": "25.2 PB compressed with LTO-9. Up to 20 logical partitions. QuickSpecs scalability paragraph also repeats MSL3040 figures (40-640 slots), a copy error in HPE's document.",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.c04111416.html",
+    "https://support.hpe.com/hpesc/public/api/document/c04111416"
+   ]
+  },
+  {
+   "model": "IBM TS2900 Tape Autoloader",
+   "vendor": "IBM",
+   "base_part_numbers": [
+    "3572-S9H (LTO-9)",
+    "3572-S8H (LTO-8)",
+    "3572-S7H (LTO-7)",
+    "3572-S6H (LTO-6)"
+   ],
+   "form_factor": "1U rack (desktop kit available)",
+   "slots": "9 (one removable magazine) + 1 I/O slot",
+   "max_drives": "1 half-height",
+   "max_slots_expanded": "9",
+   "supported_lto_generations": "LTO-9, LTO-8, LTO-7 on current IBM page (S6H LTO-6 older)",
+   "interfaces": "12Gb SAS (LTO-9); 6Gb SAS (LTO-8, LTO-7)",
+   "status": "S9H/S8H: no withdrawal date found. S7H withdrawn from marketing 27-Jun-2023; S6H WFM 25-May-2021, end of support 31-Dec-2026; S5H EOS 31-Dec-2023; S4H WFM 10-May-2016, EOS 31-Dec-2020 (third-party summary of IBM lifecycle list)",
+   "successor": "",
+   "notes": "IBM product page lists S9H/S8H/S7H; its /specifications URL now redirects to a generic catalogue.",
+   "sources": [
+    "https://ibm.com/products/ts2900",
+    "https://www.redbooks.ibm.com/abstracts/tips1343.html",
+    "https://www.servnetuk.com/storage-end-of-life/ibm-ts2900-tape-autoloader"
+   ]
+  },
+  {
+   "model": "IBM TS4300 Tape Library",
+   "vendor": "IBM",
+   "base_part_numbers": [
+    "3555-L3A (base, LTO-6 to LTO-9)",
+    "3555-E3A (expansion)",
+    "5544-L8A (base, LTO-8 to LTO-10)",
+    "5544-E8A (expansion)"
+   ],
+   "form_factor": "3U per module",
+   "slots": "40 per module (two 20-slot magazines); 5 I/O slots per module",
+   "max_drives": "per module 3 HH, or 1 FH, or 1 FH + 1 HH; 48 per library",
+   "max_slots_expanded": "640 (16 modules, 48U); older libraries max 21U",
+   "supported_lto_generations": "MT 5544: LTO-8, LTO-9, LTO-10. MT 3555: LTO-6 to LTO-9 (no LTO-10, except 2024/2025 purchases via special request per IBM community post)",
+   "interfaces": "LTO-10: FC (FH drive 02JH841); LTO-9: 12Gb SAS, 8Gb FC; LTO-8/7: 6Gb SAS, 8Gb FC",
+   "status": "3555-L3A withdrawal from marketing 31-Dec-2026; 3555-E3A 4Q2027 (IBM product manager on IBM Community, 27-Aug-2026). 5544 current.",
+   "successor": "TS4300 MT 5544",
+   "notes": "3555-E3A cannot be converted to a 5544 library. Lenovo resells as 7DMN (part numbers 7DMNL1U base, 7DMNL3U expansion). LTO-10 drives are full-height only so far.",
+   "sources": [
+    "https://www.ibm.com/docs/en/STAKKZ/con_3U_supported_config.html",
+    "https://lenovopress.lenovo.com/lp2318-ibm-ts4300-tape-library-lto10",
+    "https://community.ibm.com/community/user/discussion/lto-10-drives-available-for-ts4300-libraries-purchased-in-2024-and-2025"
+   ]
+  },
+  {
+   "model": "Dell PowerVault TL1000 Tape Autoloader",
+   "vendor": "Dell",
+   "base_part_numbers": [],
+   "form_factor": "1U rack",
+   "slots": "9 (removable magazine)",
+   "max_drives": "1 half-height",
+   "max_slots_expanded": "9",
+   "supported_lto_generations": "LTO-4 to LTO-7 on the 2016 spec sheet; Dell later sold SAS cables for TL1000 with LTO-7/8/9 drives",
+   "interfaces": "SAS",
+   "status": "end of life / end of sale 30-Apr-2025; end of service 30-Apr-2032 (third-party copy of Dell KB 000185734 list)",
+   "successor": "",
+   "notes": "Dell store URL for TL1000 now redirects to the Dell home page.",
+   "sources": [
+    "https://cdn.blueally.com/sanstorageworks/datasheets/powervault/powervault-tl1000-tape-autoloader-spec-sheet.pdf",
+    "https://www.servnetuk.com/storage-end-of-life/dell-powervault-tl1000",
+    "https://www.dell.com/support/kbdoc/en-us/000185734/all-dell-emc-end-of-life-documents?lang=en"
+   ]
+  },
+  {
+   "model": "Quantum Scalar i3",
+   "vendor": "Quantum",
+   "base_part_numbers": [],
+   "form_factor": "3U control module + 3U expansion modules",
+   "slots": "25 to 50 per module (25-slot capacity-on-demand licences)",
+   "max_drives": "24 half-height",
+   "max_slots_expanded": "800 (16 modules, 48U, per Dec 2025 Quantum release); older max 200 slots / 12 drives in 12U (2016 datasheet)",
+   "supported_lto_generations": "LTO-9 listed in current datasheet throughput table (LTO-6/7 at launch); LTO-10 not mentioned on product page",
+   "interfaces": "Fibre Channel, SAS; optional iSCSI bridge",
+   "status": "current",
+   "successor": "",
+   "notes": "",
+   "sources": [
+    "https://quantum.com/en/products/tape-storage/scalar-i3",
+    "https://secure.businesswire.com/news/home/20251203595555/en/Scalar-i3-Doubles-Storage-Capacity-and-Unlocks-Ethernet-Tape-Connectivity-with-New-Scalar-iSCSI-Bridge",
+    "https://cdn.blueally.com/backupdataworks/datasheets/scalar-i3-tape-library-ds.pdf"
+   ]
+  },
+  {
+   "model": "Quantum SuperLoader 3",
+   "vendor": "Quantum",
+   "base_part_numbers": [],
+   "form_factor": "2U rack",
+   "slots": "8 or 16 (one or two 8-cartridge magazines)",
+   "max_drives": "1 half-height",
+   "max_slots_expanded": "16",
+   "supported_lto_generations": "LTO-9, LTO-8, LTO-7",
+   "interfaces": "12Gb SAS (LTO-9); 6Gb SAS (LTO-8, LTO-7)",
+   "status": "current (no end-of-sale note on Quantum page)",
+   "successor": "",
+   "notes": "Up to 288 TB native with LTO-9. No LTO-10 model found.",
+   "sources": [
+    "https://quantum.com/en/products/tape-storage/superloader-3"
+   ]
+  },
+  {
+   "model": "HPE Storage MSL 1/8 G3 Tape Autoloader",
+   "vendor": "HPE",
+   "base_part_numbers": [
+    "R1R75B (0-drive)"
+   ],
+   "form_factor": "1U",
+   "slots": "8",
+   "max_drives": "1 half-height",
+   "max_slots_expanded": "8",
+   "supported_lto_generations": "LTO-9, LTO-8",
+   "interfaces": "8Gb FC; 12Gb SAS (LTO-9); 6Gb SAS (LTO-8)",
+   "status": "current (MSL Entry-level QuickSpecs V92, 03-Aug-2026)",
+   "successor": "",
+   "notes": "Added for context; same drive kits as MSL2024.",
+   "sources": [
+    "https://www.hpe.com/us/en/collaterals/collateral.c04154359.html",
+    "https://support.hpe.com/hpesc/public/api/document/c04154359"
+   ]
+  }
+ ],
+ "unresolved": [
+  {
+   "query": "HPE LTO-10 40 TB data cartridge part number",
+   "what_was_tried": "HPE media QuickSpecs c04154430 V32 (21-Sep-2026) lists only 30 TB LTO-10 SKUs (Q2080A family); web search found none."
+  },
+  {
+   "query": "HPE LTO-10 tape drive part numbers (standalone or MSL drive kit)",
+   "what_was_tried": "HPE drives QuickSpecs c04123270 V53 (17-Aug-2026) lists LTO-8/LTO-9 only; MSL3040 V37 and MSL6480 V52 (08-Sep-2026) removed LTO-10 rows; searches found no HPE LTO-10 drive SKU."
+  },
+  {
+   "query": "HPE 'AW' suffix (e.g. C7975AW)",
+   "what_was_tried": "No AW suffix in HPE media QuickSpecs; HPE uses W (WORM single) and WL (WORM custom-labeled 20 pack). C7975W confirmed as LTO-5 WORM via PartSurfer."
+  },
+  {
+   "query": "IBM LTO-10 cartridge numbers: 03PL170 vs 03PL172 (30 TB) and 03PL413 vs 03PL143 (40 TB)",
+   "what_was_tried": "Same IBM LTO Ultrium Product Guide gives different numbers in its header and MTM table; both recorded with notes. Needs IBM confirmation."
+  },
+  {
+   "query": "Sony LTX12TG (LTO-8), LTX18TG (LTO-9), any Sony LTO-10",
+   "what_was_tried": "sony.jp product URLs redirect to not-found; web searches found no Sony or reseller listing confirming these models."
+  },
+  {
+   "query": "Quantum part numbers on a Quantum-owned page",
+   "what_was_tried": "Quantum LTO media page and datasheet DS00383A-v11 list types/capacities but no SKUs; all Quantum SKUs here are from resellers. MR-L9MQN-20 and MR-A10MQN-BC/-20 seen only on reseller pages, not included."
+  },
+  {
+   "query": "Fujifilm LTO-6/LTO-7 and universal cleaning cartridge material numbers on a Fujifilm document",
+   "what_was_tried": "LTO-7 brochure has no material table; LTO-6 found only on reseller pages; cleaning cartridge numbers differ across sellers (600004292, 81110000009, 549621, older 26200014)."
+  },
+  {
+   "query": "HPE MSL4048 official end-of-sale and end-of-support dates",
+   "what_was_tried": "MSL4048 only in change history of HPE MSL Entry-level QuickSpecs; HPE community EOL threads blocked (403); only third-party EOSL date found."
+  },
+  {
+   "query": "IBM TS2900 3572-S9H / S8H lifecycle dates",
+   "what_was_tried": "IBM product page lists them with no withdrawal info; third-party lifecycle summary has no dates for them."
+  }
+ ],
+ "findings_20NKS_40KNKS": {
+  "20NKS-00-000000": "HID Global Signo Reader 20 (mullion/narrow access-control card reader): 20 = model, N = pigtail wiring, K = black body, S = silver trim, 00 = Standard credential profile. Not an LTO product.",
+  "40KNKS-00-000000": "HID Global Signo Keypad Reader 40K (wall-switch mount with 3x4 keypad), pigtail, black, silver trim, Standard profile. Not an LTO product.",
+  "evidence": [
+   "https://csd.com.au/ts1628214790/attachments/ProductAttachmentGroup/1/HID%20Signo%20Part%20Number%20Guide.pdf",
+   "https://tapeandmedia.com/search.php?search_query=20NKS-00-000000",
+   "https://www.barcodesinc.com/hid/part-20nks-00-000000.htm"
+  ],
+  "notes": "HID 'How to Order' guide PLT-02630 Rev C.7 (Jan 2021), hosted by distributor CSD, defines the code structure. tapeandmedia.com lists both as HID Signo readers. Honeywell regional pages list Signo 20/20K as discontinued (not verified further)."
+ }
+}

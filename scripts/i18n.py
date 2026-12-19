@@ -62,6 +62,13 @@ SCOPE_CORE = [
     # LTO storage pages (docs/seo/lto-storage-keyword-plan-2026-10.md)
     "/lto-storage", "/resources/how-to-store-lto-tapes", "/resources/owc-lto-tape-drives", "/comparisons/lto-vs-object-storage",
     "/resources/how-to-back-up-to-tape",
+    "/lto-part-numbers",
+    "/lto-tape-library/hpe-msl2024",
+    "/lto-tape-library/hpe-msl3040",
+    "/lto-tape-library/hpe-msl4048",
+    "/lto-tape-library/hpe-msl6480",
+    "/lto-tape-library/ibm-ts2900",
+    "/lto-tape-library/ibm-ts4300",
 ]
 
 

@@ -59,7 +59,7 @@ def build_pillar(current):
 <p>LTO (Linear Tape-Open) is an open standard for magnetic data tape, set by the LTO Program, whose members are HPE, IBM and Quantum. A cartridge holds a single reel of half-inch tape; the drive pulls it past a head that writes many parallel tracks, end to end and back again. The format is called Ultrium, which is why cartridges are labelled "LTO Ultrium". How it works as a storage system, and what it costs per terabyte, is in <a href="/lto-storage">LTO storage explained</a>.</p>
 <p>Only two companies make LTO tape: Fujifilm and Sony. Cartridges sold under HPE, IBM, Quantum or Dell labels contain tape from one of them, and every certified cartridge of a generation works in every brand of drive of that generation. See <a href="/lto-tape-brand">LTO tape brands</a>.</p>"""),
         sec("The equipment", "Cartridge, drive, library and software", table(["Part", "What it does", "Guide"], [
-            ["LTO tape cartridge", "Holds the magnetic tape and the stored data. It needs a compatible drive to read it.", '<a href="/lto-tape-capacity">LTO tape capacity</a>'],
+            ["LTO tape cartridge", "Holds the magnetic tape and the stored data. It needs a compatible drive to read it.", '<a href="/lto-tape-capacity">LTO tape capacity</a> and <a href="/lto-part-numbers">part numbers</a>'],
             ["LTO tape drive", "Reads and writes supported cartridge generations. A newer drive does not read every older tape.", '<a href="/why-tape/lto-tape-drive">LTO tape drive</a>'],
             ["Library or autoloader", "Holds cartridges and uses a robot to load them into its drives.", '<a href="/lto-tape-library">LTO tape library</a>'],
             ["Software", "Backup software manages backup jobs and a catalogue. LTFS presents files on a mounted tape.", '<a href="/best-tape-backup-software">Tape backup software</a> or <a href="/resources/ltfs">LTFS</a>'],
@@ -303,7 +303,8 @@ def build_library(current):
             ["HPE StoreEver MSL3040", "Library", "40", "3U modules, scales up"],
             ["Qualstar Q-Series, Spectra Stack", "Library", "Varies", "Modular, LTO-9 and LTO-10 drives"],
         ], "LTO autoloaders and libraries")}
-<p>Slot counts are for the base unit with its standard configuration; check the data sheet for the drive generations each model supports. Library drives are sold as modules for that library.</p>"""),
+<p>Slot counts are for the base unit with its standard configuration; check the data sheet for the drive generations each model supports. Library drives are sold as modules for that library.</p>
+<p>Model guides with specs, part numbers and end-of-sale status: <a href="/lto-tape-library/hpe-msl2024">HPE MSL2024</a>, <a href="/lto-tape-library/hpe-msl3040">HPE MSL3040</a>, <a href="/lto-tape-library/hpe-msl4048">HPE MSL4048</a>, <a href="/lto-tape-library/hpe-msl6480">HPE MSL6480</a>, <a href="/lto-tape-library/ibm-ts2900">IBM TS2900</a> and <a href="/lto-tape-library/ibm-ts4300">IBM TS4300</a>. Every cartridge, drive and library part number is in the <a href="/lto-part-numbers">LTO part number lookup</a>.</p>"""),
         sec("Choose hardware", "How to choose an LTO tape library", """
 <ul>
 <li><strong>Slot count and growth.</strong> Divide retained data by native cartridge capacity, then allow room for rotation and cleaning media. Check the slots enabled in the quoted configuration and how expansion works. The MSL3040 grows by adding modules; do not assume every library uses the same licensing scheme.</li>
