@@ -3,7 +3,7 @@
    Markup and data come from scripts/jsvideo.py: .jsv[data-clip] + #jsv-data (numbers) + #jsv-text (words, translated). */
 (function () {
   "use strict";
-  var C = { acc: "#5b27d6", accd: "#4a1fb0", acc100: "#e6dcfb", acc50: "#f2ecfd", ink: "#161320", ink2: "#39354a", muted: "#6e6a7c", line: "#dedce6", surf: "#f7f6fa", green: "#1f9d6b", amber: "#d98a1c", red: "#d4483b", teal: "#2a8fb8" };
+  var C = { acc: "#1d5f78", accd: "#154a5e", acc100: "#d6e8ee", acc50: "#ebf4f7", ink: "#13222a", ink2: "#33454e", muted: "#5f727a", line: "#d7e1e5", surf: "#f5f8f9", green: "#1f9d6b", amber: "#d98a1c", red: "#d4483b", teal: "#2a8fb8" };
   var W = 1280, H = 560;
   var DISPLAY = "'Space Grotesk','Hanken Grotesk',system-ui,sans-serif", BODY = "'Hanken Grotesk',system-ui,sans-serif", MONO = "'Space Mono',ui-monospace,monospace";
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -22,10 +22,10 @@
 
   function cart(label, col, w) {
     var bars = ""; for (var i = 0; i < 4; i++) bars += '<rect x="' + (22 + i * 15) + '" y="62" width="8" height="20" rx="2" fill="#fff" opacity=".35"/>';
-    return '<svg viewBox="0 0 100 92" width="' + w + '" height="' + (w * .92) + '"><rect width="100" height="92" rx="9" fill="' + col + '"/><path d="M80 0h11a9 9 0 0 1 9 9v11z" fill="#000" opacity=".18"/><rect x="10" y="12" width="80" height="34" rx="4" fill="#fff"/><rect x="10" y="12" width="80" height="8" rx="3" fill="' + col + '" opacity=".25"/><text x="50" y="40" text-anchor="middle" font-family="Space Mono,monospace" font-size="15" font-weight="700" fill="#161320">' + label + "</text>" + bars + "</svg>";
+    return '<svg viewBox="0 0 100 92" width="' + w + '" height="' + (w * .92) + '"><rect width="100" height="92" rx="9" fill="' + col + '"/><path d="M80 0h11a9 9 0 0 1 9 9v11z" fill="#000" opacity=".18"/><rect x="10" y="12" width="80" height="34" rx="4" fill="#fff"/><rect x="10" y="12" width="80" height="8" rx="3" fill="' + col + '" opacity=".25"/><text x="50" y="40" text-anchor="middle" font-family="Space Mono,monospace" font-size="15" font-weight="700" fill="#13222a">' + label + "</text>" + bars + "</svg>";
   }
   function drive(w, col) {
-    return '<svg viewBox="0 0 260 70" width="' + w + '" height="' + (w * 70 / 260) + '"><rect width="260" height="70" rx="12" fill="' + (col || C.ink2) + '"/><rect x="16" y="24" width="170" height="20" rx="5" fill="#161320"/><rect x="16" y="52" width="72" height="5" rx="2.5" fill="#fff" opacity=".35"/><circle cx="232" cy="35" r="7" fill="' + C.green + '"/></svg>';
+    return '<svg viewBox="0 0 260 70" width="' + w + '" height="' + (w * 70 / 260) + '"><rect width="260" height="70" rx="12" fill="' + (col || C.ink2) + '"/><rect x="16" y="24" width="170" height="20" rx="5" fill="#13222a"/><rect x="16" y="52" width="72" height="5" rx="2.5" fill="#fff" opacity=".35"/><circle cx="232" cy="35" r="7" fill="' + C.green + '"/></svg>';
   }
   function check(w, col) {
     return '<svg viewBox="0 0 40 40" width="' + w + '" height="' + w + '"><circle cx="20" cy="20" r="20" fill="' + (col || C.green) + '"/><path d="M11 21l6 6 12-14" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';

@@ -15,7 +15,7 @@ from build_prices import GENS, date_text
 from markets import PRICE_MONTH
 from site_shell import ROOT, SITE, esc, page, write
 
-ACC, ACC_D, INK, MUTED, SURF = "#5b27d6", "#4a1fb0", "#161320", "#6e6a7c", "#f7f6fa"
+ACC, ACC_D, INK, MUTED, SURF = "#1d5f78", "#154a5e", "#13222a", "#5f727a", "#f5f8f9"
 FONT = "'Space Grotesk','Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif"
 MONO = "'Space Mono',ui-monospace,Menlo,monospace"
 BADGES = {
@@ -25,7 +25,7 @@ BADGES = {
 
 
 def badge_svg(top, main, dark):
-    bg, fg, sub, edge = (INK, "#fff", "#c9c2e8", "#2e2940") if dark else ("#fff", INK, MUTED, "#dedce6")
+    bg, fg, sub, edge = (INK, "#fff", "#c9c2e8", "#2e2940") if dark else ("#fff", INK, MUTED, "#d7e1e5")
     mark = (f'<rect x="14" y="16" width="44" height="40" rx="8" fill="{ACC}"/><rect x="20" y="22" width="32" height="13" rx="3" fill="#fff"/>'
             f'<rect x="20" y="40" width="5" height="10" rx="1.5" fill="#fff" opacity=".45"/><rect x="29" y="40" width="5" height="10" rx="1.5" fill="#fff" opacity=".45"/>'
             f'<rect x="38" y="40" width="5" height="10" rx="1.5" fill="#fff" opacity=".45"/>')
@@ -56,7 +56,7 @@ def cost_chart(current):
     for i, (name, lo, hi) in enumerate(rows):
         y = 110 + i * 64
         X = lambda v: x0 + v / top * (x1 - x0)
-        col = ACC if name == "LTO-9" else ACC_D if "40" in name else "#9a96a8"
+        col = ACC if name == "LTO-9" else ACC_D if "40" in name else "#8fa0a7"
         b += f'<text x="{x0-16}" y="{y+28}" font-family="{FONT}" font-size="20" font-weight="700" fill="{INK}" text-anchor="end">{esc(name)}</text>'
         b += f'<rect x="{x0}" y="{y+8}" width="{x1-x0}" height="30" rx="8" fill="#fff"/>'
         b += f'<rect x="{x0}" y="{y+8}" width="{X(lo)-x0}" height="30" rx="8" fill="{col}" opacity=".35"/><rect x="{X(lo)}" y="{y+8}" width="{max(4, X(hi)-X(lo))}" height="30" rx="4" fill="{col}"/>'
@@ -80,8 +80,8 @@ def build_all(current):
             src = f"{SITE}/assets/badges/{key}-{variant}.svg"
             code = f'<a href="{SITE}{href}"><img src="{src}" alt="{top.title()} {main} on TapeBackup.org" width="260" height="72"></a>'
             cards += (f'<section class="section-card"><p class="eyebrow">{esc(who)}, {variant}</p><h2>{esc(main)} badge</h2>'
-                      f'<p><img src="/assets/badges/{key}-{variant}.svg" alt="{esc(top.title())} {esc(main)}" width="260" height="72" style="{"background:#161320;padding:12px;border-radius:12px" if variant == "dark" else ""}"></p>'
-                      f'<p>Copy this code into your page:</p><pre style="white-space:pre-wrap;word-break:break-all;background:#f0eef5;padding:14px;border-radius:12px;font-size:13px">{esc(code)}</pre></section>')
+                      f'<p><img src="/assets/badges/{key}-{variant}.svg" alt="{esc(top.title())} {esc(main)}" width="260" height="72" style="{"background:#13222a;padding:12px;border-radius:12px" if variant == "dark" else ""}"></p>'
+                      f'<p>Copy this code into your page:</p><pre style="white-space:pre-wrap;word-break:break-all;background:#ecf2f4;padding:14px;border-radius:12px;font-size:13px">{esc(code)}</pre></section>')
     body = f"""<section class="hero"><div class="container"><div class="hero-copy" style="max-width:860px">
 <p class="eyebrow">Badges</p><h1 style="max-width:none">TapeBackup.org badges</h1>
 <p>Sellers listed in our LTO price tracker and archive products ranked in our tape archive advisor are welcome to show one of these badges. Each links to the page you appear on. Use them as they are; please do not change the wording.</p></div></div></section>

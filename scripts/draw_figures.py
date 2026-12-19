@@ -12,9 +12,9 @@ import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "assets", "figures")
 
-INK, INK2, MUTED, FAINT = "#161320", "#39354a", "#6e6a7c", "#9a96a8"
-LINE, SURF, SURF2 = "#dedce6", "#f7f6fa", "#f0eef5"
-ACC, ACC_D, ACC_100, ACC_50 = "#5b27d6", "#4a1fb0", "#e6dcfb", "#f2ecfd"
+INK, INK2, MUTED, FAINT = "#13222a", "#33454e", "#5f727a", "#8fa0a7"
+LINE, SURF, SURF2 = "#d7e1e5", "#f5f8f9", "#ecf2f4"
+ACC, ACC_D, ACC_100, ACC_50 = "#1d5f78", "#154a5e", "#d6e8ee", "#ebf4f7"
 GREEN, AMBER, RED, TEAL = "#1f9d6b", "#d98a1c", "#d4483b", "#2a8fb8"
 FONT = "'Space Grotesk','Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif"
 MONO = "'Space Mono',ui-monospace,Menlo,monospace"
@@ -278,7 +278,7 @@ def fig_disks_vs_tape():
     import random
     random.seed(4)
     for k in range(9):
-        b += f'<g transform="rotate({random.randint(-25, 25)} {110 + (k % 3) * 110} {130 + (k // 3) * 80})">' + hdd(70 + (k % 3) * 110, 80 + (k // 3) * 80, .62, (INK2, "#55506a", "#6e6a7c")[k % 3]) + "</g>"
+        b += f'<g transform="rotate({random.randint(-25, 25)} {110 + (k % 3) * 110} {130 + (k // 3) * 80})">' + hdd(70 + (k % 3) * 110, 80 + (k // 3) * 80, .62, (INK2, "#55506a", "#5f727a")[k % 3]) + "</g>"
     b += f'<rect x="545" y="120" width="330" height="190" rx="18" fill="{INK2}"/><rect x="560" y="135" width="300" height="160" rx="12" fill="{INK}"/>'
     for k in range(5):
         b += cartridge(573 + k * 57, 168, .5, "", ACC if k % 2 else ACC_D, 0)

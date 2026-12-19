@@ -188,7 +188,7 @@ def page(path, title, description, body, jsonld=(), hubspot=False, og_type="webs
 <meta name="twitter:title" content="{esc(title)}" />
 <meta name="twitter:description" content="{esc(description)}" />
 <meta name="twitter:image" content="{og_image(path)}" />
-<meta name="theme-color" content="#5b27d6" />
+<meta name="theme-color" content="#1d5f78" />
 <link rel="icon" href="/favicon.png" type="image/png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
