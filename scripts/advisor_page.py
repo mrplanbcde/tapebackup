@@ -32,6 +32,8 @@ def _body(pg, cfg):
     cands = cfg.get("candidates") or []
     cand_rows = "".join(f"<tr><td><strong>{esc(c['name'])}</strong></td><td>{esc(c.get('kind') or '')}</td></tr>" for c in sorted(cands, key=lambda c: c["name"].lower()))
     faq = "".join(f'<div class="faq"><h3>{esc(f["q"])}</h3><p>{esc(f["a"])}</p></div>' for f in pg.get("faq") or [])
+    # Optional English-only guide sections from page.json ("sections": [{"h2", "html"}]), shown before the questions.
+    extra = "".join(f'<section class="adv-card how"><h2>{esc(x["h2"])}</h2>{x["html"]}</section>' for x in pg.get("sections") or [])
     cta_html = (f'<a class="ctabox static" href="{esc(cta["href"])}"><b>{esc(cta["title"]["en"])}</b><span>{esc(cta["line"]["en"])}</span>'
                 f'<i>{esc((cta.get("button") or {}).get("en") or "Contact us")}</i></a>') if cta else ""
     return f"""<main class="page"><div class="container"><div class="adv">
@@ -76,6 +78,7 @@ def _body(pg, cfg):
 <p class="note">Products the Ledger could not rank fairly (no recent release, an unclear product line, or tools that reach tape only through other products) are left out. For backup software that writes to tape, use the <a href="/backup-software-finder">tape backup software finder</a> or the <a href="/best-tape-backup-software">best tape backup software</a> comparison.</p>
 <div class="table-wrap"><table class="price-table"><thead><tr><th>Product</th><th>Type</th></tr></thead><tbody>{cand_rows}</tbody></table></div>
 </section>
+{extra}
 <section class="adv-card how" id="questions"><h2>{esc(pg.get("faqTitle") or "Questions")}</h2>{faq}</section>
 </div></div></main>
 <script>window.ADVISOR = {cfg_js};</script>

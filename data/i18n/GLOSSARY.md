@@ -125,3 +125,8 @@ Translate country names ("Germany", "the United States", "US") and month names n
 - Use full-width punctuation (，。：“” or 「」) and half-width digits.
 - Do not use Traditional characters.
 - Brand and product names remain in Latin script (TapeBackup, Veeam, Commvault, IBM, HPE, etc.).
+
+## Search terms to keep (Search Console, December 2026)
+
+- de: the homepage title, H1 and lead use "LTO-Bänder" (people search "lto bänder"). Keep it when the monthly refresh brings a new lead or meta segment.
+- pl: write "biblioteka taśmowa" / "biblioteki taśmowe" for tape library and "napęd taśmowy" / "napędy taśmowe" for tape drive, especially on /pl/lto-tape-library and /pl/why-tape.

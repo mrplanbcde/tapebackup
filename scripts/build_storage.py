@@ -50,6 +50,14 @@ def build_pillar(current):
         sec("Definition", "What LTO storage is", """
 <p>LTO storage means keeping data on LTO (Linear Tape-Open) magnetic tape cartridges instead of on disks or in a cloud service. A drive writes the data to a cartridge, and the cartridge then sits in a library slot or on a shelf, powered off, until the data is needed again. It is the usual choice for archives, long-term backup copies and offline copies that ransomware cannot reach.</p>
 <p>LTO is an open standard set by HPE, IBM and Quantum, so cartridges and drives of the same generation work together whatever the brand. The format itself is explained on <a href="/lto-tape">what is LTO tape</a>; this page is about using it as storage.</p>"""),
+        sec("Uses", "What tape storage is used for today", """
+<ul>
+<li><strong>Backup copies.</strong> Backup software writes a scheduled copy to tape, so recovery does not depend only on the primary disks or a cloud account.</li>
+<li><strong>Long-term archives.</strong> Research data, video masters, medical images and records that must be kept for years.</li>
+<li><strong>Offline copies against ransomware.</strong> An ejected cartridge is not on the network, and WORM cartridges cannot be overwritten.</li>
+<li><strong>Disaster recovery.</strong> A second set of cartridges at another site survives fire, flood or theft at the first.</li>
+</ul>
+<p>The trade-off is sequential access: restoring one file takes tens of seconds to a couple of minutes, so data that people open every day belongs on disk. How tape compares with disk and cloud is in <a href="/comparisons">tape, disk and cloud compared</a>.</p>"""),
         sec("How it works", "How LTO tape storage works", f"""
 {figure("lto-storage-how-it-works.svg", "An LTO cartridge with its single reel, the tape running past the drive head, and bands of tracks written back and forth along the tape between servo bands", "Each cartridge holds one reel of half-inch tape. The drive pulls the tape past its head and writes a band of parallel tracks along the whole length, then reverses and writes the next set on the way back. Servo bands written at the factory keep the head on track.", 960, 430)}
 <ul>
@@ -82,6 +90,14 @@ def build_pillar(current):
 <p><strong>Poor fit:</strong> small data sets below roughly 15 TB, where disks or cloud storage cost less than a drive; data that users open every day; and teams with nobody to handle cartridges, rotation and restore tests. For those, disk or object storage usually works better. See <a href="/comparisons/lto-vs-object-storage">LTO vs object storage</a> and <a href="/comparisons">tape, disk and cloud compared</a>.</p>"""),
         sec("Keeping cartridges", "How LTO cartridges should be stored", """
 <p>For long-term storage, keep cartridges cool, dry and stable, in their cases, standing on edge, away from dust, sunlight and strong magnetic fields, and give them time to adjust to the room before loading them in a drive. Keep a second copy at another site. The full checklist, with temperature and humidity figures, cases, cabinets, racks and offsite rotation, is in <a href="/resources/how-to-store-lto-tapes">how to store LTO tapes</a>.</p>"""),
+        sec("Operations", "Tape storage operations checklist", """
+<ol>
+<li>Put a barcode label on every cartridge and keep a cleaning cartridge for each drive. See <a href="/resources/lto-cleaning-tapes-and-labels">cleaning tapes and labels</a>.</li>
+<li>Keep the catalogue current: the backup or archive software, or the LTFS index, records what is on each tape. Keep a copy of the catalogue and the encryption keys away from the tapes.</li>
+<li>Store one copy offsite, in the conditions in <a href="/resources/how-to-store-lto-tapes">how to store LTO tapes</a>.</li>
+<li>Read a sample of cartridges back on a schedule to prove the tapes, the drive and the catalogue still work together.</li>
+<li>Migrate every two or three generations, before the last drive that reads your tapes is retired. See <a href="/resources/lto-tape-migration">LTO tape migration</a>.</li>
+</ol>"""),
         sec("Choosing software", "Which software writes to LTO storage", """
 <p>Backup software such as Veeam or Commvault treats tape as a target for backup copies. Archive software moves files to tape and keeps a catalogue, and LTFS lets a single cartridge be mounted like a disk. To compare backup products, use the <a href="/backup-software-finder">tape backup software finder</a>; for archive products, try the <a href="/tape-archive-advisor">tape archive advisor</a>.</p>"""),
         more_guides(path),
@@ -92,13 +108,15 @@ def build_pillar(current):
         ("How much data can LTO storage hold?", f"An LTO-9 cartridge holds 18 TB native and an LTO-10 cartridge 30 TB, or 40 TB on the newer cartridge. LTO-8 holds 12 TB and LTO-6 2.5 TB. A library multiplies that by its number of slots."),
         ("How much does LTO tape storage cost per TB in 2026?", f"LTO-9 media costs about {per_tb(l9['cartridge'])} per TB{where} as of {date_text()}, the lowest of any generation, and LTO-10 about {per_tb(l10['cartridge'])}. A drive adds a fixed cost of {drive_rng(l9.get('driveInternal'))} for a new internal LTO-9 drive."),
         ("What is an LTO storage system?", "Cartridges, a drive or tape library, a server connected by SAS, Fibre Channel or Thunderbolt, backup or archive software or LTFS, and a place to keep the second copy offsite."),
+        ("What is tape storage?", "Tape storage keeps data on magnetic tape cartridges that a drive writes and that then sit powered off in a library or on a shelf. Today it almost always means LTO tape. It is used for backup copies, long-term archives and offline copies that ransomware cannot reach."),
+        ("How does tape storage protect against ransomware?", "A cartridge ejected from the drive is not connected to anything, so malware on the network cannot encrypt or delete it. WORM cartridges cannot be overwritten at all, and LTO drives from LTO-4 onward can encrypt the data with AES-256."),
         ("Is LTO storage still used?", "Yes. LTO shipped 160.3 exabytes of capacity in 2025 and shipments rose 57% in the first quarter of 2026, mainly for archives, AI training data and offline backup copies."),
     ]
-    return article(path, "LTO Storage: How LTO Tape Stores Data, Capacity and Cost",
-                   f"LTO tape storage explained: how it works, the parts of an LTO storage system, capacity by generation and the cost, from {per_tb(l9['cartridge']).split(' to ')[0]} per TB in {BP.CURRENT_LABEL}.",
-                   "LTO Storage Explained",
-                   f"LTO storage keeps data on LTO tape cartridges that sit powered off in a library or on a shelf: an LTO-9 cartridge stores 18 TB native for about {per_tb(l9['cartridge'])} per TB{where}, cartridges are rated for 30 years, and a copy on the shelf is out of reach of ransomware.",
-                   "LTO storage guide", sections, faqs, PUBLISHED, [("Home", "/"), ("LTO storage", path)])
+    return article(path, "Tape Storage and LTO Storage: How It Works, Cost per TB",
+                   f"Tape storage explained: how LTO tape storage works, what it is used for, the parts of a system, capacity and the cost, from {per_tb(l9['cartridge']).split(' to ')[0]} per TB in {BP.CURRENT_LABEL}.",
+                   "Tape Storage Explained: How LTO Storage Works",
+                   f"Tape storage keeps data on magnetic tape cartridges that sit powered off in a library or on a shelf, and today that almost always means LTO: an LTO-9 cartridge stores 18 TB native for about {per_tb(l9['cartridge'])} per TB{where}, cartridges are rated for 30 years, and a copy on the shelf is out of reach of ransomware.",
+                   "LTO storage guide", sections, faqs, PUBLISHED, [("Home", "/"), ("LTO storage", path)], modified="2026-12-19")
 
 
 # ---------------------------------------------------------------- N4 LTO vs object storage

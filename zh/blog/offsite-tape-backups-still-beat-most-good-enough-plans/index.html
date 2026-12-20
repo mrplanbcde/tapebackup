@@ -5,24 +5,24 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>为何异地磁带存储优于差强人意的备份方案</title>
-<meta content="用于备份的异地磁带存储：为何运出建筑物的磁带副本依然能抵御复制、快照和云同步无法防范的风险。讨论设备灾害和业务中断时本地副本面临的风险，以及运往另一个保管地点的磁带可以怎样加入备份与恢复计划。文章也涉及搬运、轮换和取回介质的日常工作。可作为规划异地副本时的参考。" name="description"/>
+<meta content="异地备份磁带存储实务：为何仍需保留楼外副本，并介绍轮换策略、运输与存储范围以及恢复测试。讨论设备灾害和业务中断时本地副本面临的风险，以及运往另一个保管地点的磁带可以怎样加入备份与恢复计划。文章也涉及搬运、轮换和取回介质的日常工作。可作为规划异地副本时的参考。" name="description"/>
 <meta content="index, follow" name="robots"/>
 <link href="https://tapebackup.org/zh/blog/offsite-tape-backups-still-beat-most-good-enough-plans" rel="canonical"/>
 <meta content="article" property="og:type"/>
 <meta content="为何异地磁带存储优于差强人意的备份方案" property="og:title"/>
-<meta content="用于备份的异地磁带存储：为何运出建筑物的磁带副本依然能抵御复制、快照和云同步无法防范的风险。讨论设备灾害和业务中断时本地副本面临的风险，以及运往另一个保管地点的磁带可以怎样加入备份与恢复计划。文章也涉及搬运、轮换和取回介质的日常工作。可作为规划异地副本时的参考。" property="og:description"/>
+<meta content="异地备份磁带存储实务：为何仍需保留楼外副本，并介绍轮换策略、运输与存储范围以及恢复测试。讨论设备灾害和业务中断时本地副本面临的风险，以及运往另一个保管地点的磁带可以怎样加入备份与恢复计划。文章也涉及搬运、轮换和取回介质的日常工作。可作为规划异地副本时的参考。" property="og:description"/>
 <meta content="https://tapebackup.org/zh/blog/offsite-tape-backups-still-beat-most-good-enough-plans" property="og:url"/>
 <meta content="https://tapebackup.org/og-image.png" property="og:image"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="为何异地磁带存储优于差强人意的备份方案" name="twitter:title"/>
-<meta content="用于备份的异地磁带存储：为何运出建筑物的磁带副本依然能抵御复制、快照和云同步无法防范的风险。讨论设备灾害和业务中断时本地副本面临的风险，以及运往另一个保管地点的磁带可以怎样加入备份与恢复计划。文章也涉及搬运、轮换和取回介质的日常工作。可作为规划异地副本时的参考。" name="twitter:description"/>
+<meta content="异地备份磁带存储实务：为何仍需保留楼外副本，并介绍轮换策略、运输与存储范围以及恢复测试。讨论设备灾害和业务中断时本地副本面临的风险，以及运往另一个保管地点的磁带可以怎样加入备份与恢复计划。文章也涉及搬运、轮换和取回介质的日常工作。可作为规划异地副本时的参考。" name="twitter:description"/>
 <meta content="https://tapebackup.org/og-image.png" name="twitter:image"/>
 <meta content="#183976" name="theme-color"/>
 <link href="/favicon.png" rel="icon" type="image/png"/>
 <link href="/blog-header.css" rel="stylesheet"/>
 <link href="/blog-static.css" rel="stylesheet"/>
 <script defer="" src="/assets/outbound-links.js"></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "异地磁带备份依然胜过大多数“够用就好”的方案", "description": "人们总是试图用便利来替代严谨的异地管理纪律。磁带之所以经久不衰，正是因为将物理副本转移到受灾影响半径之外，依然能够化解某种仅靠“我们在某处做了数据复制”根本无法防范的备份风险。", "datePublished": "2026-03-20", "dateModified": "2026-03-20", "mainEntityOfPage": "https://tapebackup.org/zh/blog/offsite-tape-backups-still-beat-most-good-enough-plans", "url": "https://tapebackup.org/zh/blog/offsite-tape-backups-still-beat-most-good-enough-plans", "author": {"@type": "Organization", "name": "TapeBackup.org"}, "publisher": {"@type": "Organization", "name": "TapeBackup.org", "logo": {"@type": "ImageObject", "url": "https://tapebackup.org/favicon.png"}}, "articleSection": "Analysis"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "异地磁带备份依然胜过大多数“够用就好”的方案", "description": "人们总是试图用便利来替代严谨的异地管理纪律。磁带之所以经久不衰，正是因为将物理副本转移到受灾影响半径之外，依然能够化解某种仅靠“我们在某处做了数据复制”根本无法防范的备份风险。", "datePublished": "2026-03-20", "dateModified": "2026-12-19", "mainEntityOfPage": "https://tapebackup.org/zh/blog/offsite-tape-backups-still-beat-most-good-enough-plans", "url": "https://tapebackup.org/zh/blog/offsite-tape-backups-still-beat-most-good-enough-plans", "author": {"@type": "Organization", "name": "TapeBackup.org"}, "publisher": {"@type": "Organization", "name": "TapeBackup.org", "logo": {"@type": "ImageObject", "url": "https://tapebackup.org/favicon.png"}}, "articleSection": "Analysis"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "为何您的备份磁带必须运出设施（异地磁带轮换）", "description": "为什么一套磁带必须始终放在建筑物外部，以及每周一次的异地轮换如何确保其实现。", "thumbnailUrl": ["https://i.ytimg.com/vi/z4awYQws8Lw/maxresdefault.jpg", "https://i.ytimg.com/vi/z4awYQws8Lw/hqdefault.jpg"], "uploadDate": "2026-10-04", "duration": "PT39S", "embedUrl": "https://www.youtube-nocookie.com/embed/z4awYQws8Lw", "contentUrl": "https://youtu.be/z4awYQws8Lw", "publisher": {"@type": "Organization", "name": "TapeBackup.org", "url": "https://tapebackup.org"}}</script>
 <meta content="zh_CN" property="og:locale"/><link href="https://tapebackup.org/blog/offsite-tape-backups-still-beat-most-good-enough-plans" hreflang="en" rel="alternate"/><link href="https://tapebackup.org/de/blog/offsite-tape-backups-still-beat-most-good-enough-plans" hreflang="de" rel="alternate"/><link href="https://tapebackup.org/fr/blog/offsite-tape-backups-still-beat-most-good-enough-plans" hreflang="fr" rel="alternate"/><link href="https://tapebackup.org/it/blog/offsite-tape-backups-still-beat-most-good-enough-plans" hreflang="it" rel="alternate"/><link href="https://tapebackup.org/es/blog/offsite-tape-backups-still-beat-most-good-enough-plans" hreflang="es" rel="alternate"/><link href="https://tapebackup.org/nl/blog/offsite-tape-backups-still-beat-most-good-enough-plans" hreflang="nl" rel="alternate"/><link href="https://tapebackup.org/pl/blog/offsite-tape-backups-still-beat-most-good-enough-plans" hreflang="pl" rel="alternate"/><link href="https://tapebackup.org/ja/blog/offsite-tape-backups-still-beat-most-good-enough-plans" hreflang="ja" rel="alternate"/><link href="https://tapebackup.org/zh/blog/offsite-tape-backups-still-beat-most-good-enough-plans" hreflang="zh-Hans" rel="alternate"/><link href="https://tapebackup.org/blog/offsite-tape-backups-still-beat-most-good-enough-plans" hreflang="x-default" rel="alternate"/></head>
 <body>
@@ -48,7 +48,7 @@
 </div>
 <aside class="hero-panel">
 <p class="panel-label">简而言之</p>
-<p class="panel-copy">用于备份的异地磁带存储：为何运出建筑物的磁带副本依然能抵御复制、快照和云同步无法防范的风险。</p>
+<p class="panel-copy">异地备份磁带存储实务：为何仍需保留楼外副本，并介绍轮换策略、运输与存储范围以及恢复测试。</p>
 </aside>
 </div>
 </section>
@@ -61,7 +61,34 @@
 <h2 class="detail-title">异地磁带备份依然胜过大多数“够用就好”的方案</h2>
 <p class="lead">人们总是试图用便利来替代严谨的异地管理纪律。磁带之所以经久不衰，正是因为将物理副本转移到受灾影响半径之外，依然能够化解某种仅靠“我们在某处做了数据复制”根本无法防范的备份风险。</p>
 </header>
-<section class="article-body"><p>大多数备份方案在口头交流时听起来都很完美，但在遭遇灾难周时却往往原形毕露。</p><figure class="page-figure"><img alt="磁带离开建筑物，运往保险库并定期轮换送回，处于爆炸半径之外" decoding="async" height="440" loading="lazy" src="/assets/figures/offsite-tape-rotation.svg" width="960"/><figcaption>异地轮转：磁带盒离开现场，存放在火灾、水灾或攻击破坏范围之外的保险库中，并按计划轮转。</figcaption></figure><section class="section-card video-card" id="video"><p class="eyebrow">观看视频</p><h2>为何您的备份磁带必须运出设施（异地磁带轮换）</h2><div class="video-embed"><button aria-label="播放视频：为何您的备份磁带必须运出设施（异地磁带轮换）" class="yt-facade" data-title="Why Your Backup Tapes Need to Leave the Building (Offsite Tape Rotation)" data-yt="z4awYQws8Lw" type="button"><img alt="" decoding="async" height="360" loading="lazy" src="https://i.ytimg.com/vi/z4awYQws8Lw/hqdefault.jpg" width="480"/><span aria-hidden="true" class="yt-play"></span></button></div><p class="video-link"><a href="https://youtu.be/z4awYQws8Lw" rel="noopener">在YouTube上观看</a></p></section><p>对于异地策略尤为如此。许多团队能用令人心安的话术描述复制、快照、云同步或另一份“第二副本”。但当您褪去所有营销辞藻，抛出一个直白的问题：如果主生产环境遭受毁灭性破坏，究竟有什么能幸存下来？回答往往迅速变得含糊其辞。</p><p>这正是异地磁带在技术探讨中始终屹立不倒的原因。</p><h2>物理隔离的重要性依然超出人们愿意承认的程度</h2><p>磁带在此处的优势并不时髦；相反，它以一种最极致的方式展现了原始的纯粹。</p><p>出库离场的磁带盒极难被远程加密、极难被意外删除、极难因API失误而被篡改，也不会被卷入波及整个平台灾难的杀伤半径之内。这并非因为磁带具有什么魔力，而是因为它是物理隔离的。</p><p>近期关于归档与备份的多场讨论间接印证了这一点。最严肃思考本地加异地数据保留的运维人员，所寻找的并非最花哨夺目的介质，而是物理距离、坚固耐久与清晰明确。他们希望至少持有一份副本，不依赖于整个技术栈其余部分所共有的常开在线假设。</p><p>这正是磁带在多年前就理应落败的争论中屡屡获胜的真正原因。</p><h2>便利性不断侵蚀着备份策略的真实性</h2><p>这正是现代环境下的陷阱。</p><p>许多自以为“够用就好”的备份设计，实质上不过是用便利性伪装起来的弹性。所有东西都保持在线，因为在线最省事；每个副本都保持连接，因为连接最高效；每条恢复路径都依赖于某些服务，而这些服务本身就处于相同的基础设施风险之中。</p><p>随后糟糕的状况发生了，那些重叠问题变得再也无法忽视。</p><p>离线磁带让人觉得麻烦，恰恰是因为它倒逼你建立清晰的逻辑思维。你必须安排介质轮换周期，必须维护资产清单，必须有人清楚什么时间将什么介质移出了机房。既然取回数据需要时间，你就必须提前深思熟虑保留周期和恢复目标，而不是事后含糊应付。</p><p>这种摩擦并非缺陷；相反，它往往是整个规划中最坦诚的基石。</p><h2>磁带不能替代完整的备份策略</h2><p>它是其中一层防御，而且通常是极其坚固的一层。</p><p>围绕磁带最明智的探讨，从来不吹嘘单靠磁带盒就能解决所有问题。人们依然需要更快的本地恢复路径，依然重视暂存、校验以及基于磁盘备份的速度优势，也依然需要日常运维的便利性。磁带真正切入的场景，是冷数据保留与异地绝对安全性变得比即时可访问性更为重要的时刻。</p><p>这是正确的定位。不是磁带与其他所有技术的对立，而是将磁带放在其最强的地方。</p><p>一旦界限划分清晰，该策略就不再显得老旧过时，反而显现出成熟的架构智慧。磁盘负责访问速度，快照处理短期回滚，复制满足特定的业务连续性需求，而磁带则专门应对介质物理断网正是其核心意义所在的那类难题。</p><h2>为何异地磁带依然具有不可动摇的现实意义</h2><p>因为有太多的备份方案暗中假设故障来临时会循规蹈矩、留有余地。</p><p>真正的灾难极少温文尔雅。勒索软件迅速蔓延，权限配置悄然失常，自动化脚本毫不留情地执行删除，有人误将损坏的数据完整同步。存储账户可能依然显示“可用”，但您对究竟还有多少数据完好无损的信心早已降至冰点。</p><p>到了那个阶段，导出的磁带集看起来就不再像历史包袱，而更像是一套成熟严谨的管控体系。</p><p>异地磁带备份并不优雅。它们既非瞬间完成，也非毫不费力。但在一个至关重要的领域，它们持续胜过绝大多数差强人意的方案：它们创建了一份副本，其安全性不依赖于你正试图防范的同一环境的善意。</p><p>这仍然是一项极难替代的特性。这就是为什么这种介质在一次又一次面对其走向消亡的预测中依然屹立不倒。</p></section>
+<section class="article-body"><p>大多数备份方案在口头交流时听起来都很完美，但在遭遇灾难周时却往往原形毕露。</p><figure class="page-figure"><img alt="磁带离开建筑物，运往保险库并定期轮换送回，处于爆炸半径之外" decoding="async" height="440" loading="lazy" src="/assets/figures/offsite-tape-rotation.svg" width="960"/><figcaption>异地轮转：磁带盒离开现场，存放在火灾、水灾或攻击破坏范围之外的保险库中，并按计划轮转。</figcaption></figure><section class="section-card video-card" id="video"><p class="eyebrow">观看视频</p><h2>为何您的备份磁带必须运出设施（异地磁带轮换）</h2><div class="video-embed"><button aria-label="播放视频：为何您的备份磁带必须运出设施（异地磁带轮换）" class="yt-facade" data-title="Why Your Backup Tapes Need to Leave the Building (Offsite Tape Rotation)" data-yt="z4awYQws8Lw" type="button"><img alt="" decoding="async" height="360" loading="lazy" src="https://i.ytimg.com/vi/z4awYQws8Lw/hqdefault.jpg" width="480"/><span aria-hidden="true" class="yt-play"></span></button></div><p class="video-link"><a href="https://youtu.be/z4awYQws8Lw" rel="noopener">在YouTube上观看</a></p></section><p>对于异地策略尤为如此。许多团队能用令人心安的话术描述复制、快照、云同步或另一份“第二副本”。但当您褪去所有营销辞藻，抛出一个直白的问题：如果主生产环境遭受毁灭性破坏，究竟有什么能幸存下来？回答往往迅速变得含糊其辞。</p><p>这正是异地磁带在技术探讨中始终屹立不倒的原因。</p><h2>物理隔离的重要性依然超出人们愿意承认的程度</h2><p>磁带在此处的优势并不时髦；相反，它以一种最极致的方式展现了原始的纯粹。</p><p>出库离场的磁带盒极难被远程加密、极难被意外删除、极难因API失误而被篡改，也不会被卷入波及整个平台灾难的杀伤半径之内。这并非因为磁带具有什么魔力，而是因为它是物理隔离的。</p><p>近期关于归档与备份的多场讨论间接印证了这一点。最严肃思考本地加异地数据保留的运维人员，所寻找的并非最花哨夺目的介质，而是物理距离、坚固耐久与清晰明确。他们希望至少持有一份副本，不依赖于整个技术栈其余部分所共有的常开在线假设。</p><p>这正是磁带在多年前就理应落败的争论中屡屡获胜的真正原因。</p><h2>便利性不断侵蚀着备份策略的真实性</h2><p>这正是现代环境下的陷阱。</p><p>许多自以为“够用就好”的备份设计，实质上不过是用便利性伪装起来的弹性。所有东西都保持在线，因为在线最省事；每个副本都保持连接，因为连接最高效；每条恢复路径都依赖于某些服务，而这些服务本身就处于相同的基础设施风险之中。</p><p>随后糟糕的状况发生了，那些重叠问题变得再也无法忽视。</p><p>离线磁带让人觉得麻烦，恰恰是因为它倒逼你建立清晰的逻辑思维。你必须安排介质轮换周期，必须维护资产清单，必须有人清楚什么时间将什么介质移出了机房。既然取回数据需要时间，你就必须提前深思熟虑保留周期和恢复目标，而不是事后含糊应付。</p><p>这种摩擦并非缺陷；相反，它往往是整个规划中最坦诚的基石。</p><h2>磁带不能替代完整的备份策略</h2><p>它是其中一层防御，而且通常是极其坚固的一层。</p><p>围绕磁带最明智的探讨，从来不吹嘘单靠磁带盒就能解决所有问题。人们依然需要更快的本地恢复路径，依然重视暂存、校验以及基于磁盘备份的速度优势，也依然需要日常运维的便利性。磁带真正切入的场景，是冷数据保留与异地绝对安全性变得比即时可访问性更为重要的时刻。</p><p>这是正确的定位。不是磁带与其他所有技术的对立，而是将磁带放在其最强的地方。</p><p>一旦界限划分清晰，该策略就不再显得老旧过时，反而显现出成熟的架构智慧。磁盘负责访问速度，快照处理短期回滚，复制满足特定的业务连续性需求，而磁带则专门应对介质物理断网正是其核心意义所在的那类难题。</p><h2>为何异地磁带依然具有不可动摇的现实意义</h2><p>因为有太多的备份方案暗中假设故障来临时会循规蹈矩、留有余地。</p><p>真正的灾难极少温文尔雅。勒索软件迅速蔓延，权限配置悄然失常，自动化脚本毫不留情地执行删除，有人误将损坏的数据完整同步。存储账户可能依然显示“可用”，但您对究竟还有多少数据完好无损的信心早已降至冰点。</p><p>到了那个阶段，导出的磁带集看起来就不再像历史包袱，而更像是一套成熟严谨的管控体系。</p><p>异地磁带备份并不优雅。它们既非瞬间完成，也非毫不费力。但在一个至关重要的领域，它们持续胜过绝大多数差强人意的方案：它们创建了一份副本，其安全性不依赖于你正试图防范的同一环境的善意。</p><p>这仍然是一项极难替代的特性。这就是为什么这种介质在一次又一次面对其走向消亡的预测中依然屹立不倒。</p>
+<h2>异地磁带存储的工作方式</h2>
+<p>异地备份磁带存储是一套例行流程：按计划执行相同步骤，确保总有一套经验证、已贴标的磁带存放在受保护建筑以外的地方。各平台的完整命令请参阅<a href="/zh/resources/how-to-back-up-to-tape">如何备份到磁带</a>。</p>
+<ol>
+<li>将备份写入专用介质池。在 <a href="https://pbs.proxmox.com/docs/tape-backup.html">Proxmox Backup Server 磁带文档</a>中，介质集是指一同写入的一组磁带，恢复时需要用到该集合中的每一盘磁带。</li>
+<li>确认备份任务正常结束。</li>
+<li>弹出磁带盒，或将其移至 <a href="/zh/lto-tape-library">LTO 磁带库</a>的导入/导出槽位（邮箱槽），备份软件会将其中的磁带视为离线且不会向其写入。</li>
+<li>为每个磁带盒贴上条形码标签；大多数 LTO 机械臂读取 8 位 Code 39 标签。</li>
+<li>记录哪些磁带离开、离开时间以及经手人。</li>
+<li>将磁带送往第二站点或保管金库服务商，并将最旧的一套带回复用或用于恢复测试。</li>
+</ol>
+<p>一种常见的轮换策略称为祖父-父-子（GFS）轮换：每日磁带保留一到两周，每周磁带保留一到两个月，每月磁带保留一年或更久，并将最新的周备份或月备份存放至异地。对于一次性写入的归档，请制作两份副本并立即送走一份。轮换频率应根据您能承受的数据丢失量来决定，保留套数则取决于保留期限要求。较小的介质集（例如每周新建一套）比不断增长的单一介质集更易于搬运，恢复也更快。</p>
+<h2>异地运输与存放磁带</h2>
+<p>运输中的磁带会面临架上磁带不会遇到的高温、冷凝和遗失风险。IBM 为其 LTO 数据磁带盒给出了以下环境范围：</p>
+<div class="table-wrap"><table class="post-table"><thead><tr><th>条件</th><th>温度</th><th>相对湿度</th></tr></thead><tbody><tr><td>长期存储</td><td>16 至 25 °C（61 至 77 °F）</td><td>20 至 50%</td></tr><tr><td>短期存储</td><td>16 至 32 °C（61 至 90 °F）</td><td>20 至 80%</td></tr><tr><td>运输</td><td>-23 至 49 °C（-9 至 120 °F）</td><td>5 至 80%</td></tr></tbody></table></div>
+<p>Fujifilm 还补充说明磁带本身温度绝不能超过 52 °C，因此不要将磁带盒留在停放的汽车内。</p>
+<ul>
+<li>将磁带盒装在保护壳中竖直放置，切勿平放堆叠。Overland-Tandberg 建议运输时也保持竖立。</li>
+<li>使用带泡沫卡槽、带锁且可贴封条或标签的防震运输箱（龟壳箱）搬运磁带。</li>
+<li>按照 IBM、Dell 和 Overland-Tandberg 的建议，在加载前让每个磁带盒在磁带机房内静置 24 小时。</li>
+<li>存放磁带的保险柜必须符合磁介质防火等级（美国为 UL 72 Class 150）；普通纸质文件保险柜内部温度会过高。</li>
+<li>在磁带盒离开大楼前加密备份。LTO-4 及之后的磁带机支持 AES-256 加密。</li>
+</ul>
+<p>将加密密钥和备份目录副本存放在主站点损毁时仍能访问的地方。没有密钥的加密磁带任何人都无法读取。关于保护壳、机柜和存储条件的更多细节，请参阅<a href="/zh/resources/how-to-store-lto-tapes">如何存放 LTO 磁带</a>。</p>
+<h2>从异地磁带恢复</h2>
+<p>磁带不支持随机访问：数据必须先恢复到磁盘才能使用，异地磁带也必须先送回现场。申请调取、运输和静置适应环境 24 小时的时间都计入恢复时间。如果备份软件要求介质集中的全部磁带才能恢复，那么即使只恢复一个文件，也必须调回整套磁带。</p>
+<p>定期测试。按计划从金库调取一套真实磁带并执行恢复：这可以一次检验库存记录、搬运流程、密钥和目录是否正常。每隔一两年抽样回读磁带盒，可确认归档仍可读取。如需权衡磁带与云存储的恢复时间和成本，请参阅<a href="/zh/comparisons/tape-vs-cloud-5-year-cost">磁带与云 5 年成本对比</a>。</p>
+<h2>常见问题解答</h2><h3>什么是异地备份磁带存储？</h3><p>将备份副本写入 LTO 磁带盒，弹出并贴标，记录每盘磁带的去向，并将一套存放在第二站点或保管金库服务商处。由于这些磁带盒处于离线且异地状态，网络攻击或主站点火灾都无法波及它们。</p><h3>异地备份磁带应存放在什么温度下？</h3><p>IBM 建议长期存储温度为 16 至 25 °C（61 至 77 °F）、相对湿度 20% 至 50%；短期存储为 16 至 32 °C、最高湿度 80%；运输条件为 -23 至 49 °C、湿度 5% 至 80%。加载前请让磁带盒在磁带机房静置 24 小时。</p><h3>异地磁带如何影响恢复时间？</h3><p>计算恢复时间时，请加上申请调回磁带、运输以及让磁带适应机房环境的时间。磁带按顺序读取并先恢复到磁盘，某些软件还需要同一介质集的全部磁带才能恢复，因此请围绕整套磁带来规划恢复时间。</p><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "什么是异地备份磁带存储？", "acceptedAnswer": {"@type": "Answer", "text": "将备份副本写入 LTO 磁带盒，弹出并贴标，记录每盘磁带的去向，并将一套存放在第二站点或保管金库服务商处。由于这些磁带盒处于离线且异地状态，网络攻击或主站点火灾都无法波及它们。"}}, {"@type": "Question", "name": "异地备份磁带应存放在什么温度下？", "acceptedAnswer": {"@type": "Answer", "text": "IBM 建议长期存储温度为 16 至 25 °C（61 至 77 °F）、相对湿度 20% 至 50%；短期存储为 16 至 32 °C、最高湿度 80%；运输条件为 -23 至 49 °C、湿度 5% 至 80%。加载前请让磁带盒在磁带机房静置 24 小时。"}}, {"@type": "Question", "name": "异地磁带如何影响恢复时间？", "acceptedAnswer": {"@type": "Answer", "text": "计算恢复时间时，请加上申请调回磁带、运输以及让磁带适应机房环境的时间。磁带按顺序读取并先恢复到磁盘，某些软件还需要同一介质集的全部磁带才能恢复，因此请围绕整套磁带来规划恢复时间。"}}], "inLanguage": "zh"}</script></section>
 <a class="back-link" href="/zh/blog">返回博客</a>
 </article>
 <aside class="sidebar">

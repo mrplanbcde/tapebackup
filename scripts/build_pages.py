@@ -29,7 +29,7 @@ LEGACY = {
     "/resources/cheap-lto-tapes": ("resources__cheap-lto-tapes", "Cheap LTO Tapes: How to Buy Used Tape Safely", "How to buy cheap or used LTO tapes without losing data: what to check, which sellers and generations to avoid, and when new media is worth paying for."),
     "/resources/tape-backup-software/catalogicdpx": ("resources__tape-backup-software__catalogicdpx", "Catalogic DPX Review: Tape Backup and LTO Support", "Catalogic DPX reviewed as tape backup software: LTO drive and library support, NDMP, disk to tape workflows, encryption and where it fits."),
     "/about": ("about", "About TapeBackup.org: Independent LTO Tape Resource", "About TapeBackup.org, an independent LTO tape resource, plus a plain guide to what LTO means, how linear tape works and why it is still used."),
-    "/comparisons": ("comparisons", "Tape vs Disk vs Cloud Backup Compared | TapeBackup", "LTO tape, disk and cloud backup compared on cost per TB, recovery speed, ransomware protection, lifespan and energy use, with guidance on each."),
+    "/comparisons": ("comparisons", "Tape vs Disk vs Cloud Backup Compared | TapeBackup", "Tape, disk and cloud backup compared on cost per TB, restore speed, ransomware protection and lifespan, plus cloud tape backup with virtual tape libraries."),
     "/lto-tape-brand": ("lto-tape-brand", "LTO Tape Brands: Who Really Makes Your Cartridges", "Only Fujifilm and Sony make LTO tape. See how HPE, IBM, Quantum and Dell cartridges compare, and whether the brand on the label matters."),
     "/best-tape-backup-software": ("best-tape-backup-software", "Tape Backup Software 2026: Best LTO Options Compared", "Tape backup software for LTO drives and libraries compared: Catalogic DPX, Veeam, Commvault, and Bacula, Bareos or Proxmox Backup Server for small setups."),
 }
@@ -353,6 +353,18 @@ GUIDE_FAQS = {
         [
             "Can I use tape and cloud together?",
             "Yes, and most teams do. Recent backups sit on disk for fast restores, an offline tape copy covers ransomware and long retention, and a cloud copy covers site loss."
+        ],
+        [
+            "What is cloud tape backup?",
+            "A virtual tape library that stores its tapes in cloud storage. Backup software writes to it as if it were a tape library, and ejected tapes move to an archive tier. AWS Tape Gateway is the best documented example."
+        ],
+        [
+            "Is cloud tape backup air-gapped?",
+            "Not physically. An archived virtual tape stays reachable through the cloud account and its APIs. WORM tapes and retention locks protect it from deletion, but only an ejected cartridge on a shelf is truly offline."
+        ],
+        [
+            "How long does it take to restore from cloud tape?",
+            "With AWS Tape Gateway, a tape still in the virtual library is available at once. An archived tape typically takes 3 to 5 hours to come back from S3 Glacier or 12 hours from S3 Glacier Deep Archive, before the download starts."
         ]
     ],
     "/resources/cheap-lto-tapes": [
@@ -594,6 +606,41 @@ def tape_backup_sections():
 <p>To size the media and cost for your data, use the <a href="/backup-calculator">backup calculator</a>.</p>""")
 
 
+def cloud_tape_sections():
+    """/comparisons: what "cloud tape backup" means (AWS Tape Gateway as the documented example) and how it differs from LTO.
+    Gateway facts: AWS Tape Gateway docs and Storage Gateway FAQ, checked 19 December 2026. Deep Archive storage rate:
+    data/cloud-prices-<month>.json (US East), which AWS says applies to tapes in the Deep Archive pool."""
+    from datetime import date
+    from markets import PRICE_MONTH
+    cp = BP.load(f"cloud-prices-{PRICE_MONTH}.json")
+    gda = cp["providers"]["aws_glacier_deep_archive"]
+    d = date.fromisoformat(cp["asOf"])
+    asof_text = f"{d.day} {d.strftime('%B %Y')}"
+    per_tb_month = f"${gda['storagePerGBMonth'] * 1000:.2f}"
+    gw = "https://docs.aws.amazon.com/storagegateway/latest/tgw/WhatIsStorageGateway.html"
+    faq = "https://aws.amazon.com/storagegateway/faqs/"
+    rows = [
+        ["Where the copy lives", "In AWS: S3 while the tape is in the virtual library, then S3 Glacier Flexible Retrieval or S3 Glacier Deep Archive after it is ejected", "On cartridges in your library, on a shelf or in an offsite vault"],
+        ["Offline?", "No. It sits behind account access and APIs; WORM tapes and Tape Retention Lock guard against deletion", "Yes, once the cartridge is ejected and stored"],
+        ["Restore time", "Instant while in the virtual library; typically 3 to 5 hours from S3 Glacier, 12 hours from Deep Archive, then the download", "Minutes in a library; longer if the cartridge has to come back from another site"],
+        ["Storage cost", f"Deep Archive storage rate: {per_tb_month} per TB a month in AWS US East ({asof_text})", f'One-off cartridge cost: see the <a href="/lto-tape-price-trend">LTO price tracker</a>'],
+        ["Minimum period", "Early deletion fee if a tape is deleted within 3 months in S3 Glacier or 6 months in Deep Archive", "None"],
+        ["Transfer charges", "$0.01 per GB written to AWS, at most $125 a month per gateway; data downloaded to the gateway is billed as internet transfer", "None for reading your own cartridges"],
+        ["Encryption", "SSL in transit; server-side encryption at rest with S3-managed or AWS KMS keys", "AES-256 in LTO-4 and later drives, with keys you manage"],
+        ["Who handles media", "AWS", "You: drives, cartridges, rotation, restore tests and migration"],
+    ]
+    return sec("Cloud tape backup", "Cloud tape backup: virtual tapes in cloud storage", f"""
+<p>Cloud tape backup usually means a virtual tape library (VTL) in front of cloud storage: your backup software keeps writing to what it sees as a tape library, and the tapes are stored in the cloud. <a href="{gw}">AWS Tape Gateway</a> is the documented example. It runs on premises as a virtual machine (VMware ESXi, KVM, Hyper-V or Nutanix AHV) or a hardware appliance, or in AWS on EC2, and presents an iSCSI tape library to the backup application.</p>
+<ul>
+<li>Virtual tapes are 100 GiB to 15 TiB, and you pay for the data on them, not their size.</li>
+<li>One gateway holds up to 1,500 virtual tapes and 1 PB in its library. Ejected tapes are archived to S3 Glacier Flexible Retrieval or S3 Glacier Deep Archive, with no limit on archived tapes.</li>
+<li>An archived tape comes back to the library typically in 3 to 5 hours from S3 Glacier or 12 hours from Deep Archive.</li>
+<li>Writing to AWS costs $0.01 per GB, capped at $125 a month per gateway, according to the <a href="{faq}">Storage Gateway FAQ</a>.</li>
+<li>AWS lists tested setups for backup software including Veeam Backup &amp; Replication, Commvault, Veritas Backup Exec, Bacula, Arcserve Backup, Dell EMC NetWorker, IBM Spectrum Protect and Quest NetVault Backup.</li>
+</ul>""") + sec("Cloud tape vs LTO", "Cloud tape vs physical LTO tape", table(["", "Cloud tape (AWS Tape Gateway)", "Physical LTO tape"], rows, "Cloud tape backup vs physical LTO tape") + """
+<p>An archived virtual tape is still online in the sense that matters for ransomware: anyone with the right account access can reach it. A shelved cartridge is not. Which costs less over time depends on how much you keep and how often you restore; the <a href="/comparisons/tape-vs-cloud-5-year-cost">tape vs cloud 5-year cost</a> works it out from 50 TB to 1 PB.</p>""")
+
+
 def tape_software_sections():
     nd = "Not documented"
     rows = [
@@ -660,6 +707,8 @@ def build_legacy(path, key, title, desc):
         body_sections = body_sections.replace("\u2014", ", ").replace("\u2013", " to ")
     if path == "/why-tape":
         body_sections = tape_backup_sections() + body_sections
+    if path == "/comparisons":
+        body_sections = body_sections + cloud_tape_sections()
     if path == "/best-tape-backup-software":
         # Sourced support matrix first, then the existing vendor report.
         body_sections = tape_software_sections() + body_sections.replace("\u2014", ", ").replace("\u2013", " to ")
@@ -690,6 +739,8 @@ def build_legacy(path, key, title, desc):
 <a href="/tape-q-and-a">Tape Q&amp;A<span>Short answers to tape questions</span></a></div></section>"""
     if path == "/comparisons":
         related += '<section class="section-card"><p class="eyebrow">More comparisons</p><h2>Tape against other storage</h2><div class="link-grid"><a href="/comparisons/tape-vs-cloud-5-year-cost">Tape vs cloud, 5-year cost<span>What an archive really costs</span></a><a href="/comparisons/lto-vs-object-storage">LTO vs object storage<span>S3, Wasabi, Glacier and tape</span></a><a href="/why-tape/lto-vs-hdd">LTO vs HDD<span>Tape against hard drives</span></a></div></section>'
+    if path == "/about":
+        related += '<section class="section-card"><p class="eyebrow">Start here</p><h2>Tape storage guides</h2><div class="link-grid"><a href="/lto-storage">Tape storage explained<span>How LTO tape storage works and costs</span></a><a href="/lto-tape">What is LTO tape<span>The format in one page</span></a><a href="/why-tape">Why tape backup<span>Where tape beats disk and cloud</span></a></div></section>'
     if path == "/best-tape-backup-software":
         related += '<section class="section-card"><p class="eyebrow">Tools</p><h2>Get a shortlist for your own setup</h2><div class="link-grid"><a href="/backup-software-finder">Tape backup software finder<span>Four questions, one match</span></a><a href="/tape-archive-advisor">Tape archive advisor<span>Ranked shortlist of 14 archive products</span></a></div></section>'
     if re.search(r"[$€]|zł", body_sections) and path in ("/why-tape/lto-tape-drive", "/about", "/resources/cheap-lto-tapes", "/comparisons", "/why-tape"):

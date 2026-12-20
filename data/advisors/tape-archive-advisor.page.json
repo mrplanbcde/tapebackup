@@ -2,7 +2,7 @@
   "slug": "tape-archive-advisor",
   "canonical": "https://tapebackup.org/tape-archive-advisor",
   "title": "Which Tape Archive Software Is Best? Free Advisor",
-  "description": "Describe your LTO archive and get a ranked shortlist of 14 tape archive products, a suggested setup and step by step plan in a short video, from Ledger scores.",
+  "description": "Describe your LTO archive and get a ranked shortlist of 14 tape archive products, from Ledger scores. Plus what tape management software does.",
   "eyebrow": "Tape Archive Advisor",
   "engineVersion": "202610131035",
   "i18n": {
@@ -34,6 +34,14 @@
     {
       "q": "Where do the scores come from, and is the advisor vendor neutral?",
       "a": "From the Tape Archive Software Ledger 2026, which scores tape archive products on ten capability areas, vendor credibility, buyer risk and lock-in from public records only. TapeBackup.org is not paid by any vendor on the list. The ranking is the weighted average of those scores, with weights set by fixed rules from your answers; no AI model writes the answer."
+    },
+    {
+      "q": "What is tape management software?",
+      "a": "Software that tracks and controls tape cartridges: barcode inventory, media pools, retention so tapes are not overwritten early, which tapes are offline or offsite, a catalogue of what is on each tape, and control of the library robot. On open systems it is built into backup and tape archive software."
+    },
+    {
+      "q": "Is backup software the same as tape management software?",
+      "a": "They overlap. Backup software with tape support includes media pools, rotation and a catalogue. Tape archive products add long-term features such as fixity checks, vault tracking and open formats like LTFS. This advisor ranks 14 archive products, not general backup suites."
     }
   ],
   "faqTitle": "Questions",
@@ -80,7 +88,7 @@
       "@type": "WebApplication",
       "name": "Tape Archive Advisor",
       "url": "https://tapebackup.org/tape-archive-advisor",
-      "description": "Describe your LTO archive and get a ranked shortlist of 14 tape archive products, a suggested setup and step by step plan in a short video, from Ledger scores.",
+      "description": "Describe your LTO archive and get a ranked shortlist of 14 tape archive products, from Ledger scores. Plus what tape management software does.",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Any (web browser)",
       "offers": {
@@ -120,6 +128,22 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "From the Tape Archive Software Ledger 2026, which scores tape archive products on ten capability areas, vendor credibility, buyer risk and lock-in from public records only. TapeBackup.org is not paid by any vendor on the list. The ranking is the weighted average of those scores, with weights set by fixed rules from your answers; no AI model writes the answer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is tape management software?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Software that tracks and controls tape cartridges: barcode inventory, media pools, retention so tapes are not overwritten early, which tapes are offline or offsite, a catalogue of what is on each tape, and control of the library robot. On open systems it is built into backup and tape archive software."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is backup software the same as tape management software?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They overlap. Backup software with tape support includes media pools, rotation and a catalogue. Tape archive products add long-term features such as fixity checks, vault tracking and open formats like LTFS. This advisor ranks 14 archive products, not general backup suites."
           }
         }
       ]
@@ -821,5 +845,15 @@
       }
     },
     "local": "/tape-archive-advisor/local.js?v=5a1b55993b"
-  }
+  },
+  "sections": [
+    {
+      "h2": "What tape management software does",
+      "html": "<p class=\"note\">Tape management software keeps track of cartridges so data stays findable and recoverable years after it was written. Its jobs:</p>\n<ul>\n<li><strong>Inventory by barcode.</strong> Most LTO robots read an 8-character Code 39 label, according to the <a href=\"https://pbs.proxmox.com/docs/tape-backup.html\">Proxmox Backup Server tape documentation</a>.</li>\n<li><strong>Media pools and free tapes.</strong> Each job writes only to its own pool of cartridges.</li>\n<li><strong>Retention.</strong> A tape cannot be overwritten until its keep period has ended.</li>\n<li><strong>Offline and offsite tracking.</strong> Which tapes were exported through the library's mail slots, and which set is in the vault.</li>\n<li><strong>Catalogue.</strong> What is on each cartridge, so a restore asks for the right tapes.</li>\n<li><strong>Library control.</strong> Moving cartridges between slots and drives through the library's medium changer.</li>\n<li><strong>Media health and migration.</strong> Verification, fixity checks and copying old tapes to a newer LTO generation.</li>\n</ul>\n<p class=\"note\">There is rarely a separate product for this on open systems. It is part of backup software with tape support (compared in <a href=\"/best-tape-backup-software\">best tape backup software</a>), part of the 14 tape archive products this advisor ranks, and partly in the library's own web interface. In the Ledger, the \"Media and vaulting\" and \"Integrity and fixity\" points score exactly these jobs: mention offsite, vaulting or WORM in your description and the advisor weights them. For scheduled server and VM backups, start with the <a href=\"/backup-software-finder\">tape backup software finder</a> instead.</p>"
+    },
+    {
+      "h2": "Questions to ask a vendor about tape management",
+      "html": "<ul>\n<li>Is the exact operating system of the server connected to the drive or library supported, and will you confirm our hardware in writing?</li>\n<li>Can you show a restore from an exported cartridge, including rebuilding the catalogue?</li>\n<li>Are library control and multi-drive support in the base licence or an add-on?</li>\n<li>Does it write LTFS or another open format, so the tapes stay readable without the product? See <a href=\"/resources/ltfs\">LTFS explained</a>.</li>\n<li>How does it copy old cartridges to a new LTO generation? See <a href=\"/resources/lto-tape-migration\">LTO tape migration</a>.</li>\n</ul>"
+    }
+  ]
 }

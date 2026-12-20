@@ -29,7 +29,7 @@
  },
  "/blog/offsite-tape-backups-still-beat-most-good-enough-plans": {
   "title": "Offsite Tape Storage Beats Good-Enough Backup Plans",
-  "description": "Offsite tape storage for backups: why a tape copy moved out of the building still covers risks that replication, snapshots and cloud sync leave open."
+  "description": "Offsite backup tape storage in practice: why a tape copy out of the building still matters, plus rotation, transport and storage ranges, and restore tests."
  },
  "/blog/one-bad-archive-and-it-s-gone-forever-the-brutal-trade-off-nobody-warns-you-about-in-tape-storag": {
   "title": "One Bad Tape Archive and It's Gone Forever | TapeBackup",
