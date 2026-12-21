@@ -38,7 +38,7 @@ def add_widget():
         if os.sep + ".build" + os.sep in f or os.sep + "node_modules" + os.sep in f:
             continue
         s = open(f, encoding="utf-8").read()
-        if "</body>" not in s or "data-standalone" in s[:200]:  # full-screen pages carry no widget
+        if "</body>" not in s:
             continue
         # Other steps re-serialise pages (bs4 writes defer="" src=...), so match any form of the tag and keep exactly one.
         s2 = WIDGET_RE.sub("", s).replace("</body>", TAG + "\n</body>", 1)

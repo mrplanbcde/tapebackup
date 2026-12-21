@@ -17,17 +17,17 @@
   T = T || ["Ask about LTO", "Ask the TapeBackup assistant", "Short answers on LTO tape, backup software and our videos. 3 questions per day.", "e.g. How much does an LTO-9 tape cost?", "Ask", "Thinking…", "questions left today"];
 
   var css = ".tbc-btn{position:fixed;right:20px;bottom:20px;z-index:9998;display:flex;align-items:center;gap:8px;padding:12px 18px;border:0;border-radius:999px;background:#1d5f78;color:#fff;font:600 15px/1 'Hanken Grotesk',system-ui,sans-serif;box-shadow:0 8px 24px rgba(29,95,120,.35);cursor:pointer}" +
-    ".tbc-btn:hover{background:#4a1fb4}.tbc-btn svg{width:18px;height:18px}" +
-    ".tbc-panel{position:fixed;right:20px;bottom:80px;z-index:9999;width:min(380px,calc(100vw - 32px));max-height:min(560px,calc(100vh - 120px));display:none;flex-direction:column;background:#fff;color:#13222a;border:1px solid #e4e1ec;border-radius:18px;box-shadow:0 18px 50px rgba(15,30,38,.18);font:15px/1.5 'Hanken Grotesk',system-ui,sans-serif;overflow:hidden}" +
-    ".tbc-panel.open{display:flex}.tbc-head{padding:16px 18px 12px;background:#f5f8f9;border-bottom:1px solid #e4e1ec;position:relative}" +
+    ".tbc-btn:hover{background:#154a5e}.tbc-btn svg{width:18px;height:18px}" +
+    ".tbc-panel{position:fixed;right:20px;bottom:80px;z-index:9999;width:min(380px,calc(100vw - 32px));max-height:min(560px,calc(100vh - 120px));display:none;flex-direction:column;background:#fff;color:#13222a;border:1px solid #d7e1e5;border-radius:18px;box-shadow:0 18px 50px rgba(15,30,38,.18);font:15px/1.5 'Hanken Grotesk',system-ui,sans-serif;overflow:hidden}" +
+    ".tbc-panel.open{display:flex}.tbc-head{padding:16px 18px 12px;background:#f5f8f9;border-bottom:1px solid #d7e1e5;position:relative}" +
     ".tbc-head b{display:block;font:700 16px/1.3 'Space Grotesk',system-ui,sans-serif}.tbc-head small{display:block;color:#5f727a;margin-top:4px;font-size:13px}" +
     ".tbc-x{position:absolute;right:12px;top:12px;border:0;background:none;font-size:20px;line-height:1;color:#5f727a;cursor:pointer}" +
     ".tbc-log{flex:1;overflow-y:auto;padding:14px 18px;display:flex;flex-direction:column;gap:10px}" +
     ".tbc-q{align-self:flex-end;max-width:85%;background:#1d5f78;color:#fff;padding:8px 12px;border-radius:14px 14px 4px 14px}" +
     ".tbc-a{align-self:flex-start;max-width:92%;background:#f5f8f9;padding:10px 12px;border-radius:14px 14px 14px 4px;white-space:pre-line}" +
     ".tbc-a a{color:#1d5f78;word-break:break-all}.tbc-a.err{background:#fdf0ee;color:#8a2a20}" +
-    ".tbc-form{display:flex;gap:8px;padding:12px;border-top:1px solid #e4e1ec}" +
-    ".tbc-form input{flex:1;min-width:0;padding:10px 12px;border:1px solid #d6d2e2;border-radius:10px;font:inherit}" +
+    ".tbc-form{display:flex;gap:8px;padding:12px;border-top:1px solid #d7e1e5}" +
+    ".tbc-form input{flex:1;min-width:0;padding:10px 12px;border:1px solid #c6d3d8;border-radius:10px;font:inherit}" +
     ".tbc-form input:focus{outline:2px solid #1d5f78;outline-offset:-1px}" +
     ".tbc-form button{padding:10px 14px;border:0;border-radius:10px;background:#1d5f78;color:#fff;font:600 14px/1 inherit;cursor:pointer}" +
     ".tbc-form button:disabled{opacity:.5;cursor:default}.tbc-left{padding:0 18px 10px;color:#5f727a;font-size:12px}" +

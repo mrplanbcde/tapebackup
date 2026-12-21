@@ -10,9 +10,10 @@
    drive counts follow HPE's documents; the robot and the inside layout are an illustration. */
 (function () {
   "use strict";
-  var $ = function (id) { return document.getElementById(id); };
+  var $ = function (id) { return document.getElementById("l3-" + id); };
+  var root = document.getElementById("lib3d"); if (!root) return;
   var canvas = $("scene"), gl = canvas.getContext("webgl2", { antialias: false, alpha: false, powerPreference: "high-performance" });
-  if (!gl || !gl.getExtension("EXT_color_buffer_float") && false) { document.body.classList.add("no-gl"); return; }
+  if (!gl) { root.hidden = true; return; } // no WebGL2: the normal homepage starts at the top
 
   /* ---------- small helpers ---------- */
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
@@ -117,16 +118,16 @@
 
   /* ---------- the story ---------- */
   var STEPS = [
-    ["intro", 5, "A 2U tape library: 24 slots, one robot, one LTO-9 drive"], ["lid", 3.5, "Lid off"],
-    ["inventory", 6, "The robot scans the barcode on every cartridge"], ["unlock", 2, "The operator unlocks the mail slot"],
-    ["insert", 4, "A new 18 TB LTO-9 cartridge goes into slot 1"], ["close", 2, "The mail slot closes and locks"],
-    ["goto", 1.8, "The robot moves to slot 1"], ["scan", 1.8, "Barcode @ read: LTO-9 data"], ["pick", 2.4, "The gripper pulls the cartridge onto the robot"],
-    ["carry", 3, "The robot carries it to the drive"], ["load", 3, "The drive takes the cartridge and reads its memory chip"],
-    ["thread", 4.5, "The leader pin pulls the tape past the head to the second reel"], ["write", 24, "Writing: 32 channels, 280 passes, 300 MB/s"],
-    ["rewind", 3.5, "Job done. The drive rewinds the tape"], ["unthread", 2.4, "The leader pin parks back in the cartridge"],
-    ["eject", 2.4, "The robot takes the cartridge back"], ["return", 2.6, "It moves to storage slot #"], ["store", 2.2, "Stored in slot #"],
-    ["done", 5, "The tape is offline: no power, no network path to it"]
-  ], IDX = {}; STEPS.forEach(function (s, i) { IDX[s[0]] = i; });
+    ["intro", 5], ["lid", 3.5],
+    ["inventory", 6], ["unlock", 2],
+    ["insert", 4], ["close", 2],
+    ["goto", 1.8], ["scan", 1.8], ["pick", 2.4],
+    ["carry", 3], ["load", 3],
+    ["thread", 4.5], ["write", 24],
+    ["rewind", 3.5], ["unthread", 2.4],
+    ["eject", 2.4], ["return", 2.6], ["store", 2.2],
+    ["done", 5]
+  ], IDX = {}, SAY = [].map.call(root.querySelectorAll("#l3-steps li"), function (e) { return e.textContent; }), NAMES = [].map.call(root.querySelectorAll("#l3-names li"), function (e) { return e.textContent; }); STEPS.forEach(function (s, i) { IDX[s[0]] = i; });
   var S = { cycle: 0, step: 0, t: 0, p: 0, clock: 0 }, HOMES = [8, 17, 14], LOOP = IDX.inventory;
   function is(n) { return STEPS[S.step][0] === n; }
   function within(a, b) { return S.step >= IDX[a] && S.step <= IDX[b]; }
@@ -292,7 +293,7 @@
   var SHN = 1536; tex.shadow = texture(SHN, SHN, gl.DEPTH_COMPONENT24, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT); fbo.shadow = target(tex.shadow, gl.DEPTH_ATTACHMENT); gl.drawBuffers([gl.NONE]);
   var FONT = 'ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace';
   function resize() {
-    var dpr = Math.min(window.devicePixelRatio || 1, 2), W = innerWidth, H = innerHeight, css = DETAIL[detail] * (W < 700 ? 0.72 : 1);
+    var dpr = Math.min(window.devicePixelRatio || 1, 2), W = root.clientWidth, H = root.clientHeight, css = DETAIL[detail] * (W < 700 ? 0.72 : 1);
     var cw = Math.max(4, Math.round(css * dpr)), ch = Math.round(cw * 1.9), cols = Math.ceil(W * dpr / cw), rows = Math.ceil(H * dpr / ch);
     size = { cols: cols, rows: rows, cw: cw, ch: ch };
     canvas.width = cols * cw; canvas.height = rows * ch; canvas.style.width = cols * cw / dpr + "px"; canvas.style.height = rows * ch / dpr + "px";
@@ -340,8 +341,8 @@
     ["MAIL SLOT", function () { return [-MX, 9.5, BZ[0] + 8 + mailOut() * 14]; }, "unlock insert close"], ["ROBOT", function () { return [0, 9.6, robotZ()]; }, "inventory goto carry return"],
     ["24 SLOTS", function () { return [MX, 9.4, 12]; }, "inventory done"], ["DRIVE 1", function () { return [6, 9, -16]; }, "carry load eject"], ["CARTRIDGE REEL", function () { return [3.5, DY + 1.5, SEATZ + 1]; }, "thread write rewind unthread"],
     ["DRIVE REEL", function () { return [3.5, DY + 1.5, TAKEZ]; }, "thread write rewind unthread"], ["HEAD", function () { return [-6.4, DY + 1.6, -26.8]; }, "thread write rewind"], ["BARCODE", function () { return [-10.6, TY[0] + 1.6, BZ[0]]; }, "scan"],
-    ["CLEANING TAPE", function () { return [MX, 2.6, BZ[3]]; }, ""], ["OFFLINE", function () { var h = bayOf(home()); return [h.side * MX, 9.6, BZ[h.bay]]; }, "store done"]
-  ].map(function (t) { var e = document.createElement("span"); e.className = "tag"; e.textContent = t[0]; $("tags").appendChild(e); return { e: e, at: t[1], on: (" " + t[2] + " ") }; });
+    ["OFFLINE", function () { var h = bayOf(home()); return [h.side * MX, 9.6, BZ[h.bay]]; }, "store done"]
+  ].map(function (t, i) { var e = document.createElement("span"); e.className = "tag"; e.textContent = NAMES[i]; $("tags").appendChild(e); return { e: e, at: t[1], on: (" " + t[2] + " ") }; });
   var shown = {};
   function set(id, v) { if (shown[id] !== v) { shown[id] = v; $(id).textContent = v; } }
   function hud() {
@@ -352,30 +353,30 @@
         on = w > 0 && Math.abs(x) < 0.94 && y < 0.8 && y > -0.62; if (on) t.e.style.transform = "translate(" + Math.round((x * 0.5 + 0.5) * canvas.clientWidth) + "px," + Math.round((0.5 - y * 0.5) * canvas.clientHeight) + "px)";
       } t.e.classList.toggle("on", on);
     });
-    set("line", STEPS[S.step][2].replace("@", barcode()).replace("#", String(home())));
+    set("line", SAY[S.step].replace("@", barcode()).replace("#", String(home())));
     var wp = is("write") ? S.p : S.step > IDX.write ? 1 : 0, f = is("write") ? wp : S.p, b = ""; for (var i = 0; i < n; i++) b += i < Math.round(f * n) ? "#" : ".";
     set("bar", "[" + b + "]" + (is("write") ? " " + (wp * 18).toFixed(2) + " / 18 TB" : "")); void p;
   }
 
   /* ---------- clock and controls ---------- */
-  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, paused = false, last = 0, raf = 0, drag = null, slow = 0;
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, paused = false, last = 0, raf = 0, drag = null, slow = 0, seen = true;
   function frame(dt) { moveCamera(dt); render(); hud(); }
   function tick(now) {
-    raf = 0; if (document.hidden) return; var dt = Math.min((now - last) / 1000, 0.1); last = now;
+    raf = 0; if (document.hidden || !seen) return; var dt = Math.min((now - last) / 1000, 0.1); last = now;
     if (!paused) { S.clock += dt; S.t += dt; if (S.t >= STEPS[S.step][1]) { S.t = 0; if (++S.step >= STEPS.length) { S.step = LOOP; S.cycle++; } } S.p = S.t / STEPS[S.step][1]; }
     var t0 = performance.now(); frame(dt); void t0;
     if (dt > 0.055 && !paused) { if (++slow > 40 && detail > 0) { detail--; slow = 0; resize(); label(); } } else slow = Math.max(0, slow - 1); // slow machine: fewer, larger characters
     if (!paused || drag) raf = requestAnimationFrame(tick);
   }
   function wake() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } }
-  function label() { $("detail").textContent = "Detail " + (detail + 1) + "/3"; }
-  function setPaused(v) { paused = v; $("pause").textContent = v ? "Play" : "Pause"; wake(); }
+  function label() { $("level").textContent = detail + 1 + "/3"; }
+  function setPaused(v) { paused = v; root.classList.toggle("is-paused", v); wake(); }
   $("pause").onclick = function () { setPaused(!paused); };
   $("detail").onclick = function () { detail = (detail + 1) % 3; slow = -200; resize(); label(); wake(); };
   $("next").onclick = function () { S.t = 0; S.p = 0; if (++S.step >= STEPS.length) { S.step = LOOP; S.cycle++; } if (paused) { S.p = 0.5; S.t = STEPS[S.step][1] / 2; moveCamera(0, true); } wake(); };
-  var fsb = $("full"), el = document.documentElement; if (!el.requestFullscreen) fsb.hidden = true;
+  var fsb = $("full"), el = root; if (!el.requestFullscreen) fsb.hidden = true;
   fsb.onclick = function () { if (document.fullscreenElement) document.exitFullscreen(); else el.requestFullscreen().catch(function () {}); };
-  document.addEventListener("fullscreenchange", function () { fsb.textContent = document.fullscreenElement ? "Exit full screen" : "Full screen"; });
+  document.addEventListener("fullscreenchange", function () { root.classList.toggle("is-full", !!document.fullscreenElement); });
   var ptr = {};
   canvas.addEventListener("pointerdown", function (e) { canvas.setPointerCapture(e.pointerId); ptr[e.pointerId] = [e.clientX, e.clientY]; drag = true; wake(); });
   canvas.addEventListener("pointermove", function (e) {
@@ -385,14 +386,18 @@
     user.last = S.clock;
   });
   ["pointerup", "pointercancel"].forEach(function (n) { canvas.addEventListener(n, function (e) { delete ptr[e.pointerId]; drag = Object.keys(ptr).length ? true : null; user.last = S.clock; }); });
-  canvas.addEventListener("wheel", function (e) { e.preventDefault(); user.zoom = clamp(user.zoom * Math.exp(e.deltaY * 0.001), 0.4, 2.4); user.last = S.clock; wake(); }, { passive: false });
-  addEventListener("keydown", function (e) { if (e.target.closest && e.target.closest("button,a")) return; if (e.key === " ") { e.preventDefault(); setPaused(!paused); } else if (e.key === "f") fsb.click(); else if (e.key === "ArrowRight") $("next").click(); else if (e.key === "Enter") location.href = $("go").href; });
+  canvas.addEventListener("wheel", function (e) { if (!document.fullscreenElement && !e.ctrlKey) return; e.preventDefault(); user.zoom = clamp(user.zoom * Math.exp(e.deltaY * 0.001), 0.4, 2.4); user.last = S.clock; wake(); }, { passive: false });
+  addEventListener("keydown", function (e) { if (!document.fullscreenElement || e.target.closest && e.target.closest("button,a")) return; if (e.key === " ") { e.preventDefault(); setPaused(!paused); } else if (e.key === "ArrowRight") $("next").click(); });
   document.addEventListener("visibilitychange", wake); var rt; addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { resize(); wake(); }, 60); });
-  canvas.addEventListener("webglcontextlost", function (e) { e.preventDefault(); document.body.classList.add("no-gl"); });
+  canvas.addEventListener("webglcontextlost", function (e) { e.preventDefault(); root.hidden = true; });
 
-  // back to the language the visitor came from
-  try { var from = new URL(document.referrer); var lang = /^\/(de|fr|it|es|nl|pl|ja|zh)(\/|$)/.exec(from.pathname); if (from.origin === location.origin && lang) $("go").href = "/" + lang[1]; } catch (e) { /* opened directly */ }
+  // the button: leave full screen if needed, then go down to the page
+  $("go").addEventListener("click", function (e) {
+    e.preventDefault(); var go = function () { document.getElementById("page").scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); };
+    if (document.fullscreenElement) document.exitFullscreen().then(function () { setTimeout(go, 80); }); else go();
+  });
+  new IntersectionObserver(function (e) { seen = e[0].isIntersecting; document.documentElement.classList.toggle("on-3d", e[0].intersectionRatio > 0.25); if (seen) wake(); }, { rootMargin: "-4px 0px", threshold: [0, 0.25, 0.3] }).observe(root);
   resize(); label(); if (reduce) { S.step = IDX.write; S.p = 0.45; S.t = S.p * STEPS[S.step][1]; }
   moveCamera(0, true); if (reduce) setPaused(true); wake();
-  window.__lib3d = { go: function (n, p) { S.step = IDX[n]; S.p = p; S.t = p * STEPS[S.step][1]; S.clock = 10 + S.step + p; paused = true; $("pause").textContent = "Play"; user.yaw = user.pitch = 0; user.zoom = 1; moveCamera(0, true); render(); hud(); }, info: function () { return { cols: size.cols, rows: size.rows, boxes: BOX.c, rods: CYL.c, step: STEPS[S.step][0], detail: detail, err: gl.getError() }; } };
+  window.__lib3d = { go: function (n, p) { S.step = IDX[n]; S.p = p; S.t = p * STEPS[S.step][1]; S.clock = 10 + S.step + p; paused = true; root.classList.add("is-paused"); user.yaw = user.pitch = 0; user.zoom = 1; moveCamera(0, true); render(); hud(); }, info: function () { return { cols: size.cols, rows: size.rows, boxes: BOX.c, rods: CYL.c, step: STEPS[S.step][0], detail: detail, err: gl.getError() }; } };
 })();

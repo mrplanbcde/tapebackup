@@ -1,5 +1,6 @@
 # Ported from vercel.json (Vercel used 308; 301 here, same SEO effect). LTO gens 1-14 enumerated in place of the regex.
 /home / 301
+/tape-library-3d / 301
 /index / 301
 /news /tape-q-and-a 301
 /qa /tape-q-and-a 301
