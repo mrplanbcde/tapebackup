@@ -561,6 +561,7 @@
  "Fujifilm's announcement says nothing about prices. Our {0} October {1} US price check found {2} cartridges at {3} to {4} and {5} TB {6} cartridges at {7} to {8}, mostly flat against September. More supply may ease pressure later, but no source we checked forecasts a price cut.": "Fujifilm 的公告没有提到价格。我们在{1}年十月{0}日对美国价格的检查发现，{2} 磁带盒售价 {3} 至 {4}，{5} TB {6} 磁带盒售价 {7} 至 {8}，与九月相比基本持平。更多供应以后可能缓解压力，但我们查看的信息来源都没有预测会降价。",
  "Full-height, in Scalar libraries only": "全高，仅用于 Scalar 磁带库",
  "Full-height, inside IBM libraries only": "全高，仅用于 IBM 磁带库",
+ "Full-screen {0}D": "全屏{0}D",
  "General security guidance makes the same point across all industries. The CISA #StopRansomware Guide advises organizations to maintain offline, encrypted backups of critical data and to test backup and restore procedures regularly. That guidance is about general resilience rather than AI tooling, yet the operational principle carries straight over: keep more than one historical milestone, store an independent record of which cartridge holds each version and verify that restores actually work.": "通用的安全指南在各个行业里都强调同一点。CISA的#StopRansomware指南建议各组织保存关键数据的离线加密备份，并定期测试备份和恢复流程。该指南讲的是通用的韧性，而不是AI工具，但这一运营原则完全适用：保留不止一个历史里程碑，独立记录每个版本存放在哪盒磁带上，并验证恢复确实可行。",
  "General syntax for standard tape tools is already covered in our <a1>guide to backing up to tape</a1>. The harder part is rarely the initial write.": "标准磁带工具的一般语法，已在我们的<a1>磁带备份指南</a1>中介绍过。更难的部分很少出在最初的写入。",
  "Generation Split": "世代差异",

@@ -255,7 +255,7 @@ def blog_related_links():
     return len(posts)
 
 
-NETWORK_SKIP_DIRS = {"data", "node_modules", ".build", ".git", ".vercel"} | set(i18n.LANGS)
+NETWORK_SKIP_DIRS = {"tape-library-3d", "data", "node_modules", ".build", ".git", ".vercel"} | set(i18n.LANGS)
 NETWORK_ROW_RE = re.compile(r'<div class="footer-net">.*?</div></div>', re.S)
 
 

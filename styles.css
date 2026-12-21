@@ -414,3 +414,5 @@ section.block{padding:96px 0}
 @media (max-width:1095px){.al-screen{aspect-ratio:106/103.4}}
 @media (max-width:980px){.ha-copy{grid-template-columns:1fr;gap:18px;padding:32px 0 26px}}
 @media (max-width:735px){.al-inner{padding:14px 10px 12px}.al-screen{aspect-ratio:62/87.8}.al-bar{flex-wrap:wrap;gap:10px}.al-stages{order:3;flex-basis:100%}.al-bar button{min-height:44px}.guides-top{grid-template-columns:1fr;gap:18px}.guides-photo{max-width:260px}}
+.al-bar .al-3d{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:6px;background:#ff9d45;color:#0b171d;text-decoration:none;font-weight:700}.al-bar .al-3d:hover{background:#ffb56f;color:#0b171d}
+@media (max-width:735px){.al-bar .al-3d{min-height:44px}}

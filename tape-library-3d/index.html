@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" data-standalone>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L2S102SRML"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-L2S102SRML');</script>
+<title>Tape Library in 3D ASCII | TapeBackup.org</title>
+<meta name="description" content="A full-screen 3D animation drawn with text characters: an LTO-9 cartridge goes into an HPE MSL2024 tape library, is written, and is stored offline." />
+<meta name="robots" content="noindex, follow" />
+<link rel="canonical" href="https://tapebackup.org/tape-library-3d" />
+<link rel="icon" href="/favicon.png" />
+<meta name="theme-color" content="#09121a" />
+<meta property="og:title" content="Tape Library in 3D ASCII" />
+<meta property="og:description" content="An LTO-9 cartridge goes into an HPE MSL2024, in 3D, drawn with text characters." />
+<meta property="og:image" content="https://tapebackup.org/assets/og/hpe-msl2024.png" />
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#09121a;color:#cfe3ea;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;font-size:14px;line-height:1.45}
+#scene{position:fixed;inset:0;display:block;cursor:grab;touch-action:none}
+#scene:active{cursor:grabbing}
+#tags{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.tag{position:absolute;left:0;top:0;opacity:0;transition:opacity .35s;white-space:nowrap;color:#fff;font-size:13px}
+.tag.on{opacity:1}
+.tag::before{content:"o--";color:#ff9d45}
+.tag{background:#09121a;padding:1px 7px 1px 0;margin-top:-10px}
+.panel{position:fixed;background:rgba(9,18,26,.92)}
+header.panel{left:0;top:0;padding:max(18px,env(safe-area-inset-top)) 22px 12px}
+h1{margin:0;font-size:15px;font-weight:600;color:#fff}
+header p{margin:2px 0 0;color:#8fb0bd}
+footer.panel{left:0;right:0;bottom:0;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:14px 22px max(18px,env(safe-area-inset-bottom))}
+#line{margin:0;color:#fff;font-size:17px;min-height:1.45em}
+#bar{color:#6fe0a0;white-space:pre}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button{font:inherit;color:#cfe3ea;background:none;border:1px solid #38566a;border-radius:4px;min-height:38px;padding:0 14px;cursor:pointer}
+button:hover{color:#fff;border-color:#7da3b5}
+#go{flex:none;display:inline-flex;align-items:center;min-height:60px;padding:0 28px;background:#ff9d45;color:#09121a;font-size:19px;font-weight:700;text-decoration:none;border-radius:4px;animation:glow 2.4s ease-in-out infinite}
+#go:hover{background:#ffb56f}
+#go b{display:inline-block;margin-right:.5ch;transition:transform .2s}
+#go:hover b{transform:translateX(5px)}
+button:focus-visible,#go:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(255,157,69,.55)}50%{box-shadow:0 0 0 10px rgba(255,157,69,0)}}
+.fallback{display:none}
+.no-gl .fallback{display:block;position:fixed;inset:0;padding:30vh 24px 0;text-align:center}
+.no-gl .ctl,.no-gl #bar,.no-gl #tags,.no-gl #scene{display:none}
+@media (max-width:760px){footer.panel{flex-direction:column;align-items:stretch;gap:12px;padding:12px 14px max(14px,env(safe-area-inset-bottom))}header.panel{padding:14px}#line{font-size:15px;min-height:2.9em}#go{justify-content:center;min-height:54px}button{min-height:44px;padding:0 12px}header p{display:none}}
+@media (prefers-reduced-motion:reduce){#go{animation:none}.tag,#go b{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="scene" role="img" aria-label="3D animation drawn with text characters: a robot inside an HPE MSL2024 tape library loads an LTO-9 cartridge into a drive, the drive writes the tape, and the robot stores it offline."></canvas>
+<div id="tags" aria-hidden="true"></div>
+<header class="panel"><h1>HPE MSL2024 + LTO-9, in 3D ASCII</h1><p>Drag to look around, scroll to zoom</p></header>
+<p class="fallback">This view needs WebGL 2, which this browser does not offer.</p>
+<footer class="panel">
+<div><p id="line"></p><div id="bar" aria-hidden="true"></div>
+<div class="ctl"><button type="button" id="pause">Pause</button><button type="button" id="next">Next step</button><button type="button" id="detail">Detail</button><button type="button" id="full">Full screen</button></div></div>
+<a id="go" href="/"><b aria-hidden="true">--&gt;</b>go to the page</a>
+</footer>
+<script src="/assets/ascii-library-3d.js" defer></script>
+</body>
+</html>
