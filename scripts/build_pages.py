@@ -1004,7 +1004,7 @@ def build_home(current):
     )
     where = "" if BP.MKT.is_us else f" in {BP.MKT.country}"
     out = (tpl.replace("{{PER_TB_9}}", per_tb_9).replace("{{LTO9_RANGE}}", f"{sym}{l9['low']:.0f} to {sym}{l9['high']:.0f}")
-           .replace("for an 18 TB LTO-9 cartridge in September 2026)", f"for an 18 TB LTO-9 cartridge{where} in {BP.CURRENT_LABEL})").replace("{{BLOG_CARDS}}", cards).replace("September 2026", BP.CURRENT_LABEL))
+           .replace("for an 18 TB LTO-9 cartridge in September 2026)", f"for an 18 TB LTO-9 cartridge{where} in {BP.CURRENT_LABEL})").replace("{{BLOG_CARDS}}", cards).replace("September 2026", BP.CURRENT_LABEL).replace("Sep 2026", BP.CURRENT_SHORT))
     write("/", out)
     return "/"
 
