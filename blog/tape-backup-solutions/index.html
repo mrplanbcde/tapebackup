@@ -22,7 +22,7 @@
 <link href="/blog-header.css" rel="stylesheet"/>
 <link href="/blog-static.css" rel="stylesheet"/>
 <script defer="" src="/assets/outbound-links.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Tape Backup Solutions: The Four Pieces and 2026 Costs","description":"Compare tape backup solutions across drives, libraries, LTO media, software, and vaulting, using 23 October 2026 US prices and five-year cloud costs.","datePublished":"2026-11-28","dateModified":"2026-11-28","mainEntityOfPage":"https://tapebackup.org/blog/tape-backup-solutions","url":"https://tapebackup.org/blog/tape-backup-solutions","author":{"@type":"Organization","name":"TapeBackup.org"},"publisher":{"@type":"Organization","name":"TapeBackup.org","logo":{"@type":"ImageObject","url":"https://tapebackup.org/favicon.png"}},"articleSection":"Buying Guide"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Tape Backup Solutions: The Four Pieces and 2026 Costs","description":"Compare tape backup solutions across drives, libraries, LTO media, software, and vaulting, using 23 October 2026 US prices and five-year cloud costs.","datePublished":"2026-11-28","dateModified":"2026-12-23","mainEntityOfPage":"https://tapebackup.org/blog/tape-backup-solutions","url":"https://tapebackup.org/blog/tape-backup-solutions","author":{"@type":"Organization","name":"TapeBackup.org"},"publisher":{"@type":"Organization","name":"TapeBackup.org","logo":{"@type":"ImageObject","url":"https://tapebackup.org/favicon.png"}},"articleSection":"Buying Guide"}</script>
 <body>
 <div class="site-shell">
 <div class="topbar"><div class="wrap"><a href="/tape-q-and-a">Tape Q&amp;A</a><span class="sep"></span><a href="/lto-tape-price-trend">LTO Prices</a><span class="sep"></span><a href="/contact">Contact Us</a><span aria-label="Language" class="lang-switch" data-i18n-skip=""><a aria-current="page" class="on" href="/blog/tape-backup-solutions" hreflang="en" lang="en">EN</a><a href="/de/blog/tape-backup-solutions" hreflang="de" lang="de">DE</a><a href="/fr/blog/tape-backup-solutions" hreflang="fr" lang="fr">FR</a><a href="/it/blog/tape-backup-solutions" hreflang="it" lang="it">IT</a><a href="/es/blog/tape-backup-solutions" hreflang="es" lang="es">ES</a><a href="/nl/blog/tape-backup-solutions" hreflang="nl" lang="nl">NL</a><a href="/pl/blog/tape-backup-solutions" hreflang="pl" lang="pl">PL</a><a href="/ja/blog/tape-backup-solutions" hreflang="ja" lang="ja">JA</a><a href="/zh/blog/tape-backup-solutions" hreflang="zh-Hans" lang="zh-Hans">ZH</a></span></div></div>
@@ -131,12 +131,24 @@
 <h2>Automated vaulting, offline export, and air-gap protection</h2>
 <p>Tape provides a physical air gap against ransomware because ejected cartridges have no network path back to production servers. As explained in our software guide, online immutable disk repositories and S3 Object Lock still rely on network-reachable management planes that attackers can target if credentials are stolen, whereas offline tape sits disconnected from the network.</p>
 <p>In a typical Grandfather-Father-Son or disk-to-tape rotation, software writes a secondary or archival copy to tape and schedules media export for offsite storage. A key feature to check in both library and software documentation is how the pair handles automated export: whether jobs move finished cartridges to I/O mail slots or a designated vault partition for offline tracking, how the catalogue logs onsite versus offsite vault locations, and how imported tapes return to online status when needed for a restore.</p>
+<h2>Tape backup services: what you can hand to a provider</h2>
+<p>A tape backup service takes over part of the work, not all of it. Most providers cover one or two of these jobs, so check which ones you are buying. A cloud service that shows your software a virtual tape library is something else; see <a href="/comparisons">cloud tape backup</a>.</p>
+<table><thead><tr><th>Service</th><th>What the provider does</th><th>Published example</th></tr></thead><tbody>
+<tr><td>Offsite vaulting and rotation</td><td>Collects each set of tapes on a schedule, stores it in a climate-controlled vault and brings back the set that is due</td><td><a href="https://corodata.com/media-vaulting">Corodata</a> (US)</td></tr>
+<tr><td>Restore, catalogue and migration</td><td>Reads old or unlabelled tapes, lists what is on them, and copies the data to newer media</td><td><a href="https://www.ontrack.com/en-us/data-recovery/tape">Ontrack</a></td></tr>
+<tr><td>Data recovery</td><td>Recovers data from damaged or overwritten tapes</td><td><a href="https://www.ontrack.com/en-us/data-recovery/tape">Ontrack</a></td></tr>
+<tr><td>Drive rental</td><td>Lends an external LTO drive for a one-off archive or restore</td><td><a href="https://www.backupworks.com/LTO-7-LTO-8-Tape-Drive-Rental.aspx">BackupWorks</a> (LTO-7 and LTO-8)</td></tr>
+<tr><td>Media destruction</td><td>Destroys tapes when their retention period ends</td><td><a href="https://corodata.com/media-vaulting">Corodata</a> (US)</td></tr>
+</tbody></table>
+<p>These are examples with public service pages, checked on 23 December 2026, not recommendations. Before you sign, ask four things: how fast an urgent tape comes back and at what price, who holds the encryption keys, how each handover is recorded, and what happens to the tapes and the catalogue if you leave. If the tapes leave the building, encrypt them. Our guide to <a href="/blog/offsite-tape-backups-still-beat-most-good-enough-plans">offsite tape storage</a> covers rotation and transport.</p>
 <h2>Tape backup vs cloud archive over five years</h2>
 <p>In our <a href="/blog/tape-backup-5-year-total-cost-of-ownership">five-year total cost of ownership analysis</a>, tape has front-loaded hardware and media spending while cloud archive storage bills monthly and charges retrieval and egress fees on restore. That model counts two tape copies, one drive below 500 TB and two drives from 500 TB at September 2026 US seller midpoint prices, against US East list pricing for AWS S3 Glacier Deep Archive.</p>
 <p>At 100 TB, five years of Glacier Deep Archive storage costs $5,532 before restores (with one full restore adding $8,615), compared with $7,824 for two LTO-8 copies or $11,824 for two LTO-9 copies in our model. From roughly 500 TB, tape becomes less expensive over five years: two LTO-8 copies total $19,247 and two LTO-9 copies total $26,911, compared with $27,660 for Glacier Deep Archive storage alone and $43,074 for a single full restore. At 1,000 TB, the same model puts two LTO-8 copies at $25,545 and LTO-9 at $32,623, against $55,321 for Glacier Deep Archive storage and $86,147 for one full restore. Add software licences, library chassis, power, offsite vault fees, staff time, and end-of-life media migration to your own budget.</p>
 <h2>Frequently asked questions</h2>
 <h3>What are tape backup solutions and when should organisations use them?</h3>
 <p>Tape backup solutions pair LTO drives or libraries, magnetic cartridges, backup software, and offsite rotation to keep long-term or air-gapped copies of data. Per our five-year TCO analysis, tape fits best when archives reach roughly 500 TB or more, when data stays cold for years, or when compliance and ransomware plans require offline media.</p>
+<h3>What does a tape backup service do?</h3>
+<p>It takes over part of running tape: collecting and vaulting cartridges offsite, rotating sets on a schedule, restoring or migrating old tapes, renting out drives, or destroying media at the end of retention. Few providers do all of it, so confirm the restore time, the price of urgent requests and who holds the encryption keys.</p>
 <h3>How much does an LTO tape backup solution cost in 2026?</h3>
 <p>Per our 23 October 2026 US price tracker, standalone external drives range from $4,937 for LTO-6 and $4,999 to $5,598 for LTO-7, up to $7,299.95 to $10,433 for LTO-8, $9,199 to $15,225 for LTO-9, and $23,422 to $24,950 for LTO-10. Standard cartridges run from $38 on LTO-6 to $259 to $299.99 on 30 TB LTO-10.</p>
 <h3>What is the difference between an autoloader and an LTO tape library?</h3>
@@ -156,6 +168,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Tape backup solutions pair LTO drives or libraries, magnetic cartridges, backup software, and offsite rotation to keep long-term or air-gapped copies of data. Per our five-year TCO analysis, tape fits best when archives reach roughly 500 TB or more, when data stays cold for years, or when compliance and ransomware plans require offline media."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does a tape backup service do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It takes over part of running tape: collecting and vaulting cartridges offsite, rotating sets on a schedule, restoring or migrating old tapes, renting out drives, or destroying media at the end of retention. Few providers do all of it, so confirm the restore time, the price of urgent requests and who holds the encryption keys."
       }
     },
     {

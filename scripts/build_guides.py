@@ -72,7 +72,7 @@ def build_pillar(current):
         sec("Generations", "LTO generations at a glance", f"""
 <p>A new generation arrives every two to four years and roughly doubles capacity. The current generation is LTO-10, and LTO-9 is the one most people buy.</p>
 {table(["Generation", "Released", "Native capacity", "Compressed", "Native speed"], spec_rows(list(SPECS)[4:]), "LTO generations")}
-<p>Compressed figures assume data that compresses 2.5 to 1. Video, images and encrypted files do not, so plan on native capacity. Older generations and the roadmap to LTO-14 are in the <a href="/lto-tape-capacity">LTO capacity chart</a>.</p>"""),
+<p>Compressed figures assume data that compresses 2.5 to 1. Video, images and encrypted files do not, so plan on native capacity. For older tapes, see <a href="/lto-tape-capacity#lto-5-lto-6">LTO-5 and LTO-6 tape capacity</a>. Every generation and the roadmap to LTO-14 are in the <a href="/lto-tape-capacity">LTO capacity chart</a>.</p>"""),
         sec("Compatibility", "Which drive reads which tape", """
 <p>Drives up to LTO-7 read two generations back and write one back. LTO-8 and LTO-9 drives read and write one generation back only. LTO-10 drives use LTO-10 media only.</p>
 <ul>""" + "".join(f"<li>{esc(READ_BY[x])}</li>" for x in GENS) + """</ul>
@@ -116,6 +116,26 @@ def build_pillar(current):
 
 # ---------------------------------------------------------------- capacity chart
 
+def old_capacity():
+    """LTO-5 and LTO-6 side by side: capacity, full-tape time at native speed, drives and part numbers (all from SPECS and the parts file)."""
+    def full_time(tb, mbs):
+        m = round(tb * 1e6 / mbs / 60)
+        return f"{m // 60} h {m % 60:02d} min"
+    nat = {"LTO-5": 1.5, "LTO-6": 2.5}
+    s5, s6 = SPECS["LTO-5"], SPECS["LTO-6"]
+    rows = [
+        ["Native capacity", s5["native"], s6["native"]],
+        ["Compressed capacity", f"{s5['compressed']} (2:1)", f"{s6['compressed']} (2.5:1)"],
+        ["Time to fill one tape at native speed", f"{full_time(1.5, s5['speed'])} at {s5['speed']} MB/s", f"{full_time(2.5, s6['speed'])} at {s6['speed']} MB/s"],
+        ["Tapes for 10 TB, one copy", str(-(-100 // 15)), str(-(-100 // 25))],
+        ["Full tapes that fit on one LTO-9 (18 TB)", str(int(18 / nat["LTO-5"])), str(int(18 / nat["LTO-6"]))],
+        ["Drives that read it", "LTO-5, LTO-6 and LTO-7", "LTO-6 and LTO-7"],
+        ["Common part numbers", "HPE C7975A, IBM 46X1290", "HPE C7976A, IBM 00V7590"],
+    ]
+    return table(["", "LTO-5", "LTO-6"], rows, "LTO-5 and LTO-6 capacity") + """
+<p>An LTO-5 tape holds 1.5 TB and an LTO-6 tape holds 2.5 TB before compression. The 3 TB and 6.25 TB printed on many labels are the compressed figures. LTO-8 and newer drives cannot read either one, so keep an LTO-7 or older drive until the data has been copied. <a href="/resources/lto-tape-migration">LTO tape migration</a> has the steps, and other brands' numbers are in the <a href="/lto-part-numbers">part number lookup</a>.</p>"""
+
+
 def build_capacity(current):
     path = "/lto-tape-capacity"
     rm = [[x[0], "Roadmap", x[1], f"{x[2]} (2.5:1)", "Not announced"] for x in ROADMAP]
@@ -126,6 +146,7 @@ def build_capacity(current):
         sec("Native or compressed", "Which number to plan with", """
 <p>Plan with native capacity. Video, photos, audio, already-compressed backups and encrypted data barely compress, so they fill a cartridge at about its native size. Databases, logs and text can beat the 2.5 to 1 ratio. Turn on drive compression anyway: it costs nothing and helps when the data allows it.</p>
 <p>Formatting also takes a little space: LTFS reserves room for its index partition, so a formatted LTO-9 cartridge offers slightly less than 18 TB to files.</p>"""),
+        sec("Older tapes", "LTO-5 and LTO-6 tape capacity", old_capacity(), anchor="lto-5-lto-6"),
         sec("How many tapes", "How many cartridges you need", f"""
 {table(["Data", "LTO-8 (12 TB)", "LTO-9 (18 TB)", "LTO-10 (30 TB)"], [[f"{tb} TB"] + [str(-(-tb // n)) for n in (12, 18, 30)] for tb in (10, 50, 100, 500, 1000)], "Cartridges per data size")}
 <p>One copy, native capacity, full cartridges. Multiply by the number of copies you keep, and allow extra when many small jobs leave cartridges part full. The <a href="/backup-calculator">backup calculator</a> does this with prices.</p>"""),
@@ -140,6 +161,7 @@ def build_capacity(current):
         ("What is the capacity of LTO-8?", "12 TB native, or 30 TB with 2.5 to 1 compression."),
         ("What is the capacity of LTO-10?", "30 TB native (75 TB compressed) on the standard cartridge, and 40 TB native (100 TB compressed) on the cartridge that shipped in 2026."),
         ("What is the capacity of LTO-7?", "LTO-7 holds 6 TB native, or 15 TB with 2.5 to 1 compression."),
+        ("What is the capacity of an LTO-5 tape?", "1.5 TB native, or 3 TB with 2 to 1 compression. LTO-5 tapes can be read in LTO-5, LTO-6 and LTO-7 drives, but not in LTO-8 or newer."),
         ("What is the native storage capacity of an LTO-6 tape?", "2.5 TB native, or 6.25 TB with 2.5 to 1 compression. LTO-6 drives read LTO-4 to LTO-6 cartridges and write LTO-5 and LTO-6."),
         ("What is the difference between raw and actual LTO storage capacity?", "Raw, or native, capacity is what the cartridge holds before compression. The space available to files is slightly less once LTFS reserves its index partition, and the compressed figure is only reached when data compresses 2.5 to 1, which video, images and encrypted files do not."),
         ("How much can an LTO storage library hold?", "Multiply the cartridge capacity by the number of slots: a 16-slot autoloader with LTO-9 holds 288 TB native, and large libraries hold thousands of cartridges. See the tape library guide for common sizes."),

@@ -245,6 +245,7 @@ H1_FIX = {
 LEAD_FIX = {
     "/why-tape": "Tape storage keeps a copy of your data offline, on media that costs little per terabyte and lasts decades on a shelf. Here is where it beats disk and cloud, and where it does not.",
     "/comparisons": "Each option below is compared on cost per terabyte, restore speed, ransomware protection, lifespan and energy use, so you can pick the right mix for recent backups and long-term copies.",
+    "/best-tape-backup-software": "Start with the tables: what each product documents for tape, and what suits a small setup. Longer notes on the main vendors follow.",
     "/resources": "Guides, charts and references for buying and running LTO tape: prices, capacity, drives, software, migration and data recovery.",
 }
 # (insert after section card n, figure file, alt text, caption)
@@ -285,6 +286,10 @@ GUIDE_FAQS = {
         [
             "What is tape backup?",
             "Tape backup is copying data to magnetic tape cartridges, today almost always LTO, that can be removed from the drive and stored offline or offsite. It is used for long-term retention and as the offline copy in a 3-2-1 backup plan, while disk or cloud keeps recent copies for fast restores."
+        ],
+        [
+            "What is a backup tape?",
+            "A backup tape is a removable cartridge of magnetic tape that holds a copy of your data. The common type today is LTO: a current LTO-9 cartridge stores 18 TB before compression. It needs a tape drive to be written or read, and once it is ejected it is offline."
         ],
         [
             "How does tape backup work?",
@@ -600,9 +605,22 @@ def tape_backup_sections():
         ["Backup software or LTFS", "Software that supports your drive model, or LTFS to mount a tape like a disk.", '<a href="/best-tape-backup-software">Tape backup software</a>'],
         ["Library or autoloader (optional)", "Changes cartridges automatically when one tape is not enough for a backup.", '<a href="/lto-tape-library">Tape libraries</a>'],
     ]
+    g9 = CURRENT["generations"]["LTO-9"]
+    tape, drive_in, drive_ex = g9["cartridge"], g9.get("driveInternal") or {}, g9.get("driveExternal") or {}
+
+    def media(n):
+        return f"{BP.money0(n * tape['low'])} to {BP.money0(n * tape['high'])}"
+    sizes = []
+    for tb, kit in ((15, "One external drive on one server" + (f" ({BP.rng(drive_ex)})" if drive_ex.get("low") else "")),
+                    (100, "One drive and someone to change tapes" + (f" (internal drive {BP.rng(drive_in)})" if drive_in.get("low") else "") + ", or an autoloader"),
+                    (500, "A tape library with two or more drives")):
+        n = -(-tb // 18)
+        sizes.append([f"{tb} TB", kit, f"{n} per copy, {2 * n} for two copies", media(2 * n)])
     return sec("Tape backup", "What tape backup is", """
 <p>Tape backup means copying data to magnetic tape cartridges that can be removed and stored offline. Today that almost always means LTO (Linear Tape-Open) cartridges written by an LTO tape drive. A tape backup system is the drive, the cartridges and the software that runs the jobs. Disk or cloud usually holds the recent copies for fast restores, and tape holds the copy you keep offline and for years.</p>""") + sec("How it works", "How tape backup works, step by step", _table(["Step", "What happens"], steps) + """
-<p>A full walk-through with commands for Linux, Windows, TrueNAS and Proxmox Backup Server is in <a href="/resources/how-to-back-up-to-tape">how to back up a server to LTO tape</a>.</p>""") + sec("Equipment", "What a tape backup system needs", _table(["Part", "What it does", "Guide"], parts) + """
+<p>A full walk-through with commands for Linux, Windows, TrueNAS and Proxmox Backup Server is in <a href="/resources/how-to-back-up-to-tape">how to back up a server to LTO tape</a>.</p>""") + sec("Equipment", "What a tape backup system needs", _table(["Part", "What it does", "Guide"], parts) + f"""
+<h3>Tape backup systems by size</h3>
+<p>What the hardware looks like at three data sizes, with LTO-9 at 18 TB native per tape and {BP.CURRENT_LABEL} prices. Backup software, a SAS adapter, spare tapes and library prices are extra.</p>""" + _table(["Data in one full backup", "Hardware", "LTO-9 tapes", "Tape cost, two copies"], sizes) + """
 <p>To size the media and cost for your data, use the <a href="/backup-calculator">backup calculator</a>.</p>""")
 
 
@@ -669,7 +687,7 @@ def tape_software_sections():
         ['<a href="https://hedge.co/store">Hedge Canister</a>', "macOS", "LTFS archiving, with a library tier", "399 USD per activation"],
         ['<a href="https://www.yoyotta.com/">YoYotta</a>', "macOS", "LTFS on LTO-5 to LTO-10, drives and libraries", "12-month licences"],
     ], "Tape backup software for small setups") + """
-<p>Linux users can also write archives with tar or mount tapes with LTFS at no cost. Step-by-step commands are in <a href="/resources/how-to-back-up-to-tape">how to back up a server to LTO tape</a>.</p>""") + sec("Choose a workflow", "Backup to tape software or LTFS?", """
+<p>Linux users can also write archives with tar or mount tapes with LTFS at no cost. Step-by-step commands are in <a href="/resources/how-to-back-up-to-tape">how to back up a server to LTO tape</a>.</p>""") + sec("Choose a workflow", "Backup tape software or LTFS?", """
 <p>For scheduled backups, start with the products above that document your drive or library. Ask for a demonstration of a restore from an exported cartridge, including recovery of the catalog.</p>
 <p>Catalogic DPX documents copying between tape generations. Commvault documents a Tape to Tape Copy operation. For a refresh of an old archive, see the <a href="/resources/lto-tape-migration">tape migration tools and workflow</a>.</p>
 <p>For a file archive, consider <a href="/resources/ltfs">LTFS software</a>. HPE StoreOpen is a free download that provides file access on LTFS tapes. Check the supported drive and operating system before choosing that route.</p>""") + sec("Before purchase", "Check server support and the tape licence", """
@@ -711,6 +729,9 @@ def build_legacy(path, key, title, desc):
         body_sections = body_sections + cloud_tape_sections()
     if path == "/best-tape-backup-software":
         # Sourced support matrix first, then the existing vendor report.
+        # Generic report chapters with unsourced claims are left out (Dec 2026); vendor notes stay, without report numbering.
+        body_sections = re.sub(r'<section[^>]*><h2>(?:Executive Summary|1\. The Strategic|2\. Methodology)(?:(?!</section>).)*</section>', '', body_sections, flags=re.S)
+        body_sections = re.sub(r"<(h[23])>\d+(?:\.\d+)*\.? ", r"<\1>", body_sections)
         body_sections = tape_software_sections() + body_sections.replace("\u2014", ", ").replace("\u2013", " to ")
     related = ""
     if path == "/resources":
@@ -1012,7 +1033,12 @@ def build_home(current):
 ARROW = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>'
 
 
+CURRENT = None  # price data of the market being built
+
+
 def build_all(current):
+    global CURRENT
+    CURRENT = current
     paths = []
     for path, (key, title, desc) in LEGACY.items():
         paths.append(build_legacy(path, key, title, desc))

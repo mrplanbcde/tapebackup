@@ -1,8 +1,8 @@
 {
   "slug": "tape-archive-advisor",
   "canonical": "https://tapebackup.org/tape-archive-advisor",
-  "title": "Which Tape Archive Software Is Best? Free Advisor",
-  "description": "Describe your LTO archive and get a ranked shortlist of 14 tape archive products, from Ledger scores. Plus what tape management software does.",
+  "title": "Tape Archive Solutions: Which Software Is Best? Advisor",
+  "description": "Describe your LTO archive and get a ranked shortlist of 14 products, from Ledger scores. Plus what a tape archive solution needs: drive, tapes, software.",
   "eyebrow": "Tape Archive Advisor",
   "engineVersion": "202610131035",
   "i18n": {
@@ -23,6 +23,10 @@
     }
   },
   "faq": [
+    {
+      "q": "What is a tape archive?",
+      "a": "A tape archive is a store of finished data kept on tape cartridges for long-term retention, with a catalogue that records which tape holds each file. Unlike a backup, it is often the main copy, so keep at least two sets of tapes in two places."
+    },
     {
       "q": "Which tape archive software is best for a small business?",
       "a": "It depends on how much data you keep, your LTO drives, your operating system and who runs it. Type your setup into the advisor: it weights price, ease of leaving later and the features you need, then ranks 14 tape archive products with the Tape Archive Software Ledger scores."
@@ -88,7 +92,7 @@
       "@type": "WebApplication",
       "name": "Tape Archive Advisor",
       "url": "https://tapebackup.org/tape-archive-advisor",
-      "description": "Describe your LTO archive and get a ranked shortlist of 14 tape archive products, from Ledger scores. Plus what tape management software does.",
+      "description": "Describe your LTO archive and get a ranked shortlist of 14 products, from Ledger scores. Plus what a tape archive solution needs: drive, tapes, software.",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Any (web browser)",
       "offers": {
@@ -106,6 +110,14 @@
       "@context": "https://schema.org",
       "@type": "FAQPage",
       "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is a tape archive?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A tape archive is a store of finished data kept on tape cartridges for long-term retention, with a catalogue that records which tape holds each file. Unlike a backup, it is often the main copy, so keep at least two sets of tapes in two places."
+          }
+        },
         {
           "@type": "Question",
           "name": "Which tape archive software is best for a small business?",
@@ -847,6 +859,10 @@
     "local": "/tape-archive-advisor/local.js?v=5a1b55993b"
   },
   "sections": [
+    {
+      "h2": "What a tape archive solution includes",
+      "html": "<p class=\"note\">A tape archive keeps finished data on tape for years and lets you find it again. A backup is different: it is a second copy of data you still use. A tape archive solution has five parts:</p>\n<div class=\"table-wrap\"><table class=\"price-table\"><thead><tr><th>Part</th><th>What to decide</th></tr></thead><tbody>\n<tr><td><strong>Archive software</strong></td><td>How files reach tape, how people search for them, and whether the tape format is open (LTFS or tar) or belongs to one vendor.</td></tr>\n<tr><td><strong>LTO drive</strong></td><td>One drive can run a small archive. A second one lets you read and write at once, and covers a failure. See the <a href=\"/why-tape/lto-tape-drive\">drive guide</a>.</td></tr>\n<tr><td><strong>Tapes</strong></td><td>At least two copies of everything, on native capacity. Current prices are in the <a href=\"/lto-tape-price-trend\">LTO price tracker</a>.</td></tr>\n<tr><td><strong>Library or shelf</strong></td><td>A robot if people ask for files often; a shelf and an operator if requests are rare. See <a href=\"/lto-tape-library\">tape libraries</a>.</td></tr>\n<tr><td><strong>Second location</strong></td><td>One copy in another building, with a date set for test restores and for moving to newer tapes.</td></tr>\n</tbody></table></div>\n<p class=\"note\">The advisor above ranks the software and suggests a setup for your numbers. For what tape costs against cloud, see <a href=\"/comparisons/tape-vs-cloud-5-year-cost\">tape vs cloud over five years</a>.</p>"
+    },
     {
       "h2": "What tape management software does",
       "html": "<p class=\"note\">Tape management software keeps track of cartridges so data stays findable and recoverable years after it was written. Its jobs:</p>\n<ul>\n<li><strong>Inventory by barcode.</strong> Most LTO robots read an 8-character Code 39 label, according to the <a href=\"https://pbs.proxmox.com/docs/tape-backup.html\">Proxmox Backup Server tape documentation</a>.</li>\n<li><strong>Media pools and free tapes.</strong> Each job writes only to its own pool of cartridges.</li>\n<li><strong>Retention.</strong> A tape cannot be overwritten until its keep period has ended.</li>\n<li><strong>Offline and offsite tracking.</strong> Which tapes were exported through the library's mail slots, and which set is in the vault.</li>\n<li><strong>Catalogue.</strong> What is on each cartridge, so a restore asks for the right tapes.</li>\n<li><strong>Library control.</strong> Moving cartridges between slots and drives through the library's medium changer.</li>\n<li><strong>Media health and migration.</strong> Verification, fixity checks and copying old tapes to a newer LTO generation.</li>\n</ul>\n<p class=\"note\">There is rarely a separate product for this on open systems. It is part of backup software with tape support (compared in <a href=\"/best-tape-backup-software\">best tape backup software</a>), part of the 14 tape archive products this advisor ranks, and partly in the library's own web interface. In the Ledger, the \"Media and vaulting\" and \"Integrity and fixity\" points score exactly these jobs: mention offsite, vaulting or WORM in your description and the advisor weights them. For scheduled server and VM backups, start with the <a href=\"/backup-software-finder\">tape backup software finder</a> instead.</p>"
