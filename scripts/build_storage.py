@@ -14,7 +14,7 @@ import json
 import os
 
 import build_prices as BP
-from build_articles import article, cloud_data, sec, table
+from build_articles import article, cloud_data, sec, table, restore_usd
 from build_guides import drive_rng, link_grid, more_guides, spec_rows
 from build_prices import GENS, SPECS, date_text, per_tb, rng
 from site_shell import ROOT, esc, figure
@@ -159,7 +159,7 @@ def build_lto_vs_object(current):
     rows.append(['<a href="https://aws.amazon.com/s3/pricing/" rel="nofollow noopener" target="_blank">AWS S3 Glacier Flexible Retrieval</a>', five(fl["storagePerGBMonth"]), "Minutes to hours", "Retrieval and egress fees; 90-day minimum"])
     rows.append(['<a href="https://aws.amazon.com/s3/pricing/" rel="nofollow noopener" target="_blank">AWS S3 Glacier Deep Archive</a>', five(da["storagePerGBMonth"]), "Hours", "Retrieval and egress fees; 180-day minimum"])
     where = _where()
-    restore = money0(conv(tb * GIB_PER_TB * (da["retrievalPerGB"]["bulk"] + da["egressPerGB"])))
+    restore = money0(conv(restore_usd(da, tb)))
     sections = [
         sec("The short answer", "LTO tape or object storage?", f"""
 <p>Object storage (Amazon S3 and services that speak the same API, in the cloud or on your own servers) keeps every object online behind an API, so any application can read it in milliseconds. LTO tape keeps data on cartridges that are mostly offline, so a read takes minutes in a library, but each terabyte costs a fraction of standard object storage to keep for years, and a cartridge on a shelf is out of reach of attacks on the network.</p>

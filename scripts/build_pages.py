@@ -13,7 +13,7 @@ import re
 from bs4 import BeautifulSoup, NavigableString, Tag
 
 import build_prices as BP
-from build_articles import sec, table
+from build_articles import GIB_PER_TB, cloud_data, restore_usd, sec, table, tape_cost
 from markets import brand_of
 from site_shell import GENS, ROOT, SITE, breadcrumb_ld, disclosure, esc, faq_html, faq_ld, hubspot_cta, page, slug_for, write, figure
 
@@ -23,13 +23,13 @@ DROP = {"svg", "script", "style", "input", "select", "textarea", "form", "canvas
 ALLOWED_ATTRS = {"a": {"href"}, "td": {"colspan", "rowspan"}, "th": {"colspan", "rowspan"}}
 
 LEGACY = {
-    "/why-tape": ("why-tape", "Tape Backup: How It Works and Why LTO Still Wins", "What tape backup is, how it works, what a tape backup system needs, and why LTO still wins for archives: low cost per TB, offline copies and long shelf life."),
+    "/why-tape": ("why-tape", "Tape Backup: How It Works and Why LTO Still Wins", "What tape backup is, how it works, what a tape backup system needs, and why LTO still wins for archives: low cost per TB, offline copies and long life."),
     "/why-tape/lto-vs-hdd": ("why-tape__lto-vs-hdd", "LTO Tape vs Hard Drive: Backup Costs and Restores", "Compare LTO tape vs hard drive for a 100 TB backup: media cost, drive costs, shelf life, power and restores. Use disk for recent backups and tape offline."),
     "/resources": ("resources", "Tape Backup Resources and LTO Guides | TapeBackup", "LTO tape backup resources: price guides, buying advice for used tapes, backup software reviews, vendor links and official LTO references in one place."),
     "/resources/cheap-lto-tapes": ("resources__cheap-lto-tapes", "Cheap LTO Tapes: How to Buy Used Tape Safely", "How to buy cheap or used LTO tapes without losing data: what to check, which sellers and generations to avoid, and when new media is worth paying for."),
     "/resources/tape-backup-software/catalogicdpx": ("resources__tape-backup-software__catalogicdpx", "Catalogic DPX Review: Tape Backup and LTO Support", "Catalogic DPX reviewed as tape backup software: LTO drive and library support, NDMP, disk to tape workflows, encryption and where it fits."),
     "/about": ("about", "About TapeBackup.org: How We Check LTO Prices", "Who TapeBackup.org is for, how we collect LTO tape and drive prices and how often, how to report an error, and our disclosure of paid work."),
-    "/comparisons": ("comparisons", "Tape vs Disk vs Cloud Backup Compared | TapeBackup", "Tape, disk and cloud backup compared on cost per TB, restore speed, ransomware protection and lifespan, plus cloud tape backup with virtual tape libraries."),
+    "/comparisons": ("comparisons", "Tape Backup vs Cloud Backup vs Disk: Cost and Restores", "Tape backup vs cloud backup vs disk: restore time, offline protection, lifespan and cost from 100 TB to 1 PB, with a source for each price."),
     "/lto-tape-brand": ("lto-tape-brand", "LTO Tape Brands: Who Really Makes Your Cartridges", "Only Fujifilm and Sony make LTO tape. See how HPE, IBM, Quantum and Dell cartridges compare, and whether the brand on the label matters."),
     "/best-tape-backup-software": ("best-tape-backup-software", "Tape Backup Software 2026: Best LTO Options Compared", "Tape backup software for LTO drives and libraries compared: Catalogic DPX, Veeam, Commvault, and Bacula, Bareos or Proxmox Backup Server for small setups."),
 }
@@ -37,9 +37,27 @@ LEGACY = {
 # Date of the last real content change; other pages keep the date they were restored.
 MODIFIED = {
     "/about": "2027-01-01",
+    "/comparisons": "2027-01-19",
+    "/why-tape": "2027-01-19",
     "/why-tape/lto-vs-hdd": "2026-12-01",
     "/best-tape-backup-software": "2026-12-01",
 }
+
+
+# New Seagate and WD enterprise drives of 20 to 24 TB, lowest and highest listing per TB, seen 24 December 2026:
+# Exos X20 20 TB at $829.99 to Ultrastar DC HC590 24 TB at $1,360. Update the date and links with the numbers.
+HDD_USD_PER_TB = (42, 57)
+HDD_USD_TOP = 73  # WD Ultrastar 20 TB, the highest listing on the same page
+HDD_SEEN = "24 December 2026"
+HDD_SOURCES = (("20 TB", "https://datacenterdisk.com/hdd/20tb"), ("24 TB", "https://datacenterdisk.com/hdd/24tb"))
+
+
+def hdd_note():
+    """Where the disk price comes from, for pages that quote it."""
+    links = " and ".join(f'<a href="{u}" rel="nofollow noopener" target="_blank">{t}</a>' for t, u in HDD_SOURCES)
+    conv = "" if BP.MKT.is_us else " (converted from US dollars)"
+    return (f"The disk price of {price_facts()['hdd_pertb']} per TB{conv} covers most new Seagate and WD enterprise drives on Amazon US "
+            f"on {HDD_SEEN}, from DatacenterDisk's {links} listings. A few 20 TB models were listed higher, up to about {fxm(HDD_USD_TOP, 1)} per TB.")
 
 
 def fx_round(usd, step):
@@ -54,6 +72,21 @@ def fxm(usd, step):
     return f"{BP.MKT.sym}{fx_round(usd, step):,}"
 
 
+def five_year_facts(g):
+    """Five-year cost of one LTO-9 copy against S3 Glacier Deep Archive, from the model on /comparisons/tape-vs-cloud-5-year-cost."""
+    deep = cloud_data()[0]["providers"]["aws_glacier_deep_archive"]
+    out = {}
+    for tb in (1, 100, 500, 1000):
+        t = tape_cost(tb, g, 1)
+        gib = tb * GIB_PER_TB
+        cloud = BP.MKT.from_usd(gib * deep["storagePerGBMonth"] * 60)
+        restore = BP.MKT.from_usd(restore_usd(deep, tb))
+        out.update({f"tape{tb}": f"{BP.money0(t['lo'])} to {BP.money0(t['hi'])}", f"tape{tb}_lo": t["lo"], f"tape{tb}_hi": t["hi"],
+                    f"tape{tb}_kit": f"{t['cartridges']} cartridges, {t['drives']} drive{'s' if t['drives'] > 1 else ''}",
+                    f"cloud{tb}": BP.money0(cloud), f"cloud{tb}_v": cloud, f"restore{tb}": BP.money0(restore), f"restore{tb}_v": restore})
+    return out
+
+
 def price_facts():
     """Figures the guides quote, computed from the current market's listings."""
     g = BP.MKT.generations
@@ -64,7 +97,7 @@ def price_facts():
     lo89 = min(x for x in (l8.get("perTBLow"), l9.get("perTBLow")) if x is not None)
     hi89 = max(x for x in (l8.get("perTBHigh"), l9.get("perTBHigh")) if x is not None)
     cur_plural = {"USD": "dollars", "EUR": "euros", "PLN": "złoty"}[BP.MKT.currency]
-    hdd = [fx_round(v, 5) for v in (15, 30)]
+    hdd = [fx_round(v, 1) for v in HDD_USD_PER_TB]
     return {
         "lto9_pertb0": BP.per_tb0(l9), "lto9_pertb": BP.per_tb(l9), "lto8_pertb": BP.per_tb(l8),
         "lto10_pertb": BP.per_tb(c("LTO-10")), "lto10_pertb0": BP.per_tb0(c("LTO-10")),
@@ -75,6 +108,7 @@ def price_facts():
         "drive_hi9": BP.money0(drive("LTO-9").get("high")) if drive("LTO-9").get("high") else "n/a",
         "drive8_rng0": BP.rng0(drive("LTO-8")), "drive9_rng0": BP.rng0(drive("LTO-9")),
         "hdd_pertb": " to ".join(f"{sym}{v:,}" for v in hdd), "hdd_pertb_low": hdd[0], "hdd_pertb_high": hdd[1],
+        **five_year_facts(g),
         "cloud_pertb_year": f"{fxm(20, 5)} to {fxm(50, 5)}+",
         "ext_premium": f"{fxm(1000, 500)} to {fxm(2000, 500)}", "lib_from": fxm(5000, 500),
         "tco_tape": fxm(75000, 5000), "tco_disk": fxm(300000, 10000), "tco_cloud": fxm(2000000, 100000),
@@ -214,7 +248,7 @@ def lists_to_tables(path, flow):
         # cost, energy and tier cards
         m = re.search(r"<h3>LTO Tape</h3><p>(.*?)</p><p>(.*?)</p><p>(.*?)</p><h3>Disk Storage</h3><p>(.*?)</p><p>(.*?)</p><p>(.*?)</p><h3>Cloud Storage</h3><p>(.*?)</p><p>(.*?)</p><p>(.*?)</p>", flow)
         g = m.groups()
-        flow = flow[:m.start()] + _table(["Storage", "Cost", "Unit", "What drives the cost"], [["LTO Tape", g[0], g[1], g[2]], ["Disk Storage", g[3], g[4], g[5]], ["Cloud Storage", g[6], g[7], g[8]]]) + flow[m.end():]
+        flow = flow[:m.start()] + _table(["Storage", "Cost", "Unit", "What drives the cost"], [["LTO Tape", g[0], g[1], g[2]], ["Disk Storage", g[3], g[4], g[5]], ["Cloud Storage", "About " + price_facts()["cloud1"], "per TB for five years in AWS S3 Glacier Deep Archive", "Monthly storage fees, plus retrieval and transfer charges when you read data back"]]) + f"<p>{hdd_note()}</p>" + flow[m.end():]
         flow = _replace_ul(flow, "<h3>Comparison</h3>", lambda it: _table(["Storage", "Typical lifespan"], [_split(x) for x in it]))
         flow = _replace_ul(flow, "The 3-2-1-1-0 Backup Rule", lambda it: _table(["Number", "Rule"], [[re.match(r"<strong>(.*?)</strong>", x).group(1), re.sub(r"^<strong>.*?</strong>\s*", "", x)] for x in it]))
         p = _ul_after(flow, "<h3>Protection Against</h3>")
@@ -230,9 +264,8 @@ def lists_to_tables(path, flow):
         m = re.search(r"<p>1</p><h3>(.*?)</h3><p>(.*?)</p><p>2</p><h3>(.*?)</h3><p>(.*?)</p><p>3</p><h3>(.*?)</h3><p>(.*?)</p>", flow)
         g = m.groups()
         flow = flow[:m.start()] + _table(["Tier", "Storage", "Role"], [["1", g[0], g[1]], ["2", g[2], g[3]], ["3", g[4], g[5]]]) + flow[m.end():]
-    if path in ("/comparisons", "/why-tape/lto-vs-hdd"):
-        heads = (["When to Choose LTO Tape", "When to Choose Disk Storage", "When to Choose Cloud Storage"] if path == "/comparisons"
-                 else ["When LTO Is the Better Choice", "When HDD Is the Better Choice"])
+    if path == "/why-tape/lto-vs-hdd":
+        heads = ["When LTO Is the Better Choice", "When HDD Is the Better Choice"]
         cols = []
         for h in heads:
             m = re.search(r"<h3>" + re.escape(h) + r"</h3>\s*(<ul>.*?</ul>)", flow, re.S)
@@ -248,25 +281,21 @@ H1_FIX = {
     "/why-tape/lto-vs-hdd": "LTO Tape vs Hard Drive for Backup",
     "/best-tape-backup-software": "Best Tape Backup Software for LTO",
     "/why-tape": "What Is Tape Backup, and Why Use It?",
-    "/comparisons": "Tape vs Disk vs Cloud Backup Compared",
 }
 LEAD_FIX = {
     "/why-tape": "Tape storage keeps a copy of your data offline, on media that costs little per terabyte and lasts decades on a shelf. Here is where it beats disk and cloud, and where it does not.",
-    "/comparisons": "Each option below is compared on cost per terabyte, restore speed, ransomware protection, lifespan and energy use, so you can pick the right mix for recent backups and long-term copies.",
     "/best-tape-backup-software": "Start with the tables: what each product documents for tape, and what suits a small setup. Longer notes on the main vendors follow.",
     "/resources": "Guides, charts and references for buying and running LTO tape: prices, capacity, drives, software, migration and data recovery.",
 }
 # (insert after section card n, figure file, alt text, caption)
 LEGACY_FIGURES = {
     "/why-tape": [
-        (0, ("tape-disk-cloud-cost.svg", "Relative 10-year cost per terabyte: tape 1x, disk about 3x, cloud 40x or more",
-             "Over ten years, keeping a terabyte on disk costs about three times as much as on tape, and in a standard cloud tier forty times or more, using the ranges in our <a href=\"/comparisons\">tape, disk and cloud comparison</a>.")),
         (2, ("tape-air-gap.svg", "Ransomware reaches networked disks; a cartridge on a shelf is out of reach",
              "Ransomware can encrypt anything it can reach over the network. A cartridge ejected to a shelf, especially a WORM cartridge, is out of its reach.")),
     ],
     "/comparisons": [
         (0, ("tape-disk-cloud-scorecard.svg", "Tape, disk and cloud rated on cost, restore speed, offline safety, lifespan and energy",
-             "More dots is better. Tape leads on cost per terabyte, offline safety, lifespan and energy; disk leads on restore speed; cloud sits in between and charges to read data back.")),
+             "More dots are better. Tape leads on cost per terabyte, offline safety, lifespan and energy; disk leads on restore speed; cloud sits in between and charges to read data back.")),
     ],
     "/resources": [
         (0, ("lto-guide-map.svg", "Prices, capacity, drives and software: the path through the LTO guides",
@@ -279,7 +308,7 @@ ANSWERS = {
     "/why-tape": "Tape is used for archives because it has the lowest cost per terabyte for data you rarely read (about {lto9_pertb0} per TB on LTO-9 in {month}), a cartridge on a shelf is offline and out of reach of ransomware, and it draws no power when idle.",
     "/why-tape/lto-tape-drive": "An LTO tape drive reads and writes Linear Tape-Open cartridges. Each generation roughly doubles capacity (LTO-9 holds 18 TB native, LTO-10 holds 30 TB or 40 TB), and drives up to LTO-9 read and write the previous generation, while LTO-10 drives only use LTO-10 media.",
     "/why-tape/lto-vs-hdd": "For long-term archives LTO tape usually beats hard drives: cartridges are rated for decades on a shelf, cost less per terabyte and sit offline. Hard drives win when you need fast random access or only store a few terabytes. For backup, most teams keep recent copies on disk and an offline copy on tape.",
-    "/comparisons": "Tape is cheapest for large, rarely read archives and gives an offline copy; disk is best for fast restores of recent data; cloud is easiest for offsite copies but costs more over time and charges to get data back. Most teams combine disk for recent backups with tape or cloud for long-term copies.",
+    "/comparisons": "Cloud backup costs less to start and puts a copy offsite with no hardware. Tape backup costs less at large sizes or once you restore a full archive, and an ejected cartridge is offline. Disk is the fastest to restore from, so it suits recent backups.",
     "/best-tape-backup-software": "The best tape backup software depends on how central tape is: Catalogic DPX is strongest when tape is the main archive target, Veeam and Commvault suit virtualized or large mixed estates that use tape as a secondary copy, and Nakivo is a lower-cost option for small environments.",
     "/resources": "Start with the LTO price tracker for current tape and drive prices, the buying guide for used tapes, the backup software comparison, and the official LTO Program site for specifications.",
     "/resources/cheap-lto-tapes": "Used LTO tapes are safe to buy if you verify them before trusting data to them: buy from sellers who state load counts and offer returns, avoid unknown-history bulk lots, and run a full write and read-back test on every cartridge.",
@@ -317,7 +346,7 @@ GUIDE_FAQS = {
         ],
         [
             "How long does LTO tape last?",
-            "LTO cartridges are rated for about 30 years of archival life in controlled storage. The practical limit is usually drive availability rather than the media, because a drive generation only reads one or two generations back."
+            "LTO cartridges are rated for about 30 years of archival life in controlled storage. The practical limit is usually drive availability rather than the media, because each drive generation reads only a few older ones: LTO-9 reads LTO-8, and LTO-10 reads LTO-10 only."
         ]
     ],
     "/why-tape/lto-tape-drive": [
@@ -356,8 +385,8 @@ GUIDE_FAQS = {
     ],
     "/comparisons": [
         [
-            "Is tape or cloud cheaper for a long-term archive?",
-            "Cloud archive tiers are cheaper to start because there is no hardware to buy; tape wins over several years at scale because the media is a one-off cost and reading it back is free. The break-even depends on how much you store, how long you keep it and how often you restore."
+            "Is tape backup cheaper than cloud backup?",
+            "It depends on size and restores. Over five years, 100 TB costs about {cloud100} in AWS S3 Glacier Deep Archive against {tape100} for one LTO-9 copy with a drive, and one full restore from the cloud adds about {restore100}. At 1 PB the tape copy costs {tape1000} against {cloud1000}."
         ],
         [
             "What is the 3-2-1 backup rule?",
@@ -365,11 +394,11 @@ GUIDE_FAQS = {
         ],
         [
             "Can I use tape and cloud together?",
-            "Yes, and most teams do. Recent backups sit on disk for fast restores, an offline tape copy covers ransomware and long retention, and a cloud copy covers site loss."
+            "Yes. Recent backups sit on disk for fast restores, an offline tape copy covers ransomware and long retention, and a cloud copy covers site loss."
         ],
         [
             "What is cloud tape backup?",
-            "A virtual tape library that stores its tapes in cloud storage. Backup software writes to it as if it were a tape library, and ejected tapes move to an archive tier. AWS Tape Gateway is the best documented example."
+            "A virtual tape library that stores its tapes in cloud storage. Backup software writes to it as if it were a tape library, and ejected tapes move to an archive tier. AWS Tape Gateway is one example."
         ],
         [
             "Is cloud tape backup air-gapped?",
@@ -592,7 +621,7 @@ def backup_comparison_sections():
     return sec("Same backup size", "LTO tape vs HDD: a 100 TB copy", f"""
 <p>This is a capacity plan for the same uncompressed data, with no RAID or extra backup copies. The disk example uses the site's existing {disk_tb} TB drive assumption and adds a drive for filesystem overhead. Check actual usable space and software metadata before buying.</p>
 {table(["Backup requirement", "LTO-9 tape", "Hard drives"], rows, "LTO tape vs hard drive for a 100 TB backup")}
-<p>The tape price is media only, checked {BP.date_text()}. The disk range is the existing site planning assumption multiplied by raw capacity purchased, not a tracked HDD offer. Add the tape drive and any required controller or software to the tape budget. Neither column includes a second copy.</p>""") + sec("Backup choice", "Which to use for backup", """
+<p>The tape price is media only, checked {BP.date_text()}. {hdd_note()} Add the tape drive and any required controller or software to the tape budget. Neither column includes a second copy.</p>""") + sec("Backup choice", "Which to use for backup", """
 <p><strong>Keep recent backups on disk for quick restores. Keep the offline, long-retention copy on tape.</strong> If you only need a small backup, compare a removable disk with the full cost of a tape system before buying a drive.</p>
 <p>For tape, budget for an <a href="/why-tape/lto-tape-drive">LTO tape drive</a> and <a href="/best-tape-backup-software">tape backup software</a>. A <a href="/lto-tape-library">LTO tape library</a> is worth considering when manual cartridge changes become the constraint. Test a restore from the offline copy before relying on it.</p>
 <p>For what counts as an offline copy, read <a href="https://backupcentral.com/what-air-gap-backup-really-means-and-why-most-arent/" rel="noopener" target="_blank">what air gap backup really means</a> by W. Curtis Preston at Backup Central. He separates a tape taken out of the drive from copies that are only protected by access rules.</p>""")
@@ -652,6 +681,52 @@ def about_sections():
 <p>If a price, a specification or a statement on this site is wrong, tell us through the <a href="/contact">contact form</a>. Send the address of the page and, if you have one, a link to a source. If the report is right, we correct the page. We reply by email.</p>
 <p>A price that changed after the check date is updated in the next edition. Archived editions are not updated, so the history shows what we published at the time.</p>""") + sec("Contact", "How to contact us", """
 <p>Use the <a href="/contact">contact form</a> for corrections, questions about LTO drives and media, or a request for the LTO pricebook. For a volume quote, include the LTO generation and the number of cartridges.</p>""")
+
+
+HPE_LTO9 = "https://buy.hpe.com/us/en/storage/storage-media/tape-media/hpe-lto-9-ultrium-45tb-rw-data-cartridge/p/q2079a"
+WD_GOLD = "https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/internal-drives/wd-gold/product-brief-wd-gold-hdd.pdf"
+AWS_RETRIEVAL = "https://docs.aws.amazon.com/AmazonS3/latest/userguide/restoring-objects-retrieval-options.html"
+
+
+def comparison_sections():
+    """/comparisons: tape, cloud and disk side by side, then priced for the same archive. HPE, WD and AWS pages opened 24 December 2026."""
+    F = price_facts()
+    l9, us = BP.MKT.generations["LTO-9"], BP.MKT.is_us
+    region = "US East" if us else "Frankfurt"
+    hours = round(100e12 / (BP.SPECS["LTO-9"]["speed"] * 1e6) / 3600, -1)
+    rows = [
+        ["Storage cost", f"{BP.per_tb(l9['cartridge'])} per TB, once", f"About {F['cloud1']} per TB for five years", f"About {F['hdd_pertb']} per TB, once"],
+        ["Hardware to buy first", f"An LTO-9 drive: {BP.rng(l9['driveInternal'], False)}", "None", "A NAS or server to hold the drives"],
+        ["Reading 100 TB back", f"No fee. About {hours:.0f} hours on one LTO-9 drive at full native speed", f"About {F['restore100']}. Bulk retrieval takes up to 48 hours before the download starts", "No fee, and the copy can start at once"],
+        ["Restoring one file", "Minutes: load the cartridge and wind to the file", "Within 12 hours at the standard rate", "Immediate"],
+        ["Offline copy", "Yes, once the cartridge is ejected", "No. It stays reachable through the account", "Only when the drives are unplugged"],
+        ["Lifespan", "Up to 30 years on a shelf in recommended conditions", "As long as you pay", "5-year warranty on current enterprise drives"],
+        ["Minimum term", "None", "180 days", "None"],
+        ["Power when idle", "None on a shelf", "Included in the price", "About 5.6 W for each spinning 24 TB drive"],
+    ]
+    cost = []
+    for tb, label in ((100, "100 TB"), (500, "500 TB"), (1000, "1 PB")):
+        raw = (tb // 20 + 1) * 20  # whole 20 TB drives, with room for formatting
+        disk = [BP.money0(raw * F[f"hdd_pertb_{k}"]) for k in ("low", "high")]
+        cost.append([f"<strong>{label}</strong>", f"{F[f'tape{tb}']}<br><span class='updated-note'>{F[f'tape{tb}_kit']}</span>", F[f"cloud{tb}"],
+                     BP.money0(F[f"cloud{tb}_v"] + F[f"restore{tb}_v"]), f"{disk[0]} to {disk[1]}"])
+    with_restore = F["cloud100_v"] + F["restore100_v"]
+    small = "which is more than the tape copy and its drive" if with_restore > F["tape100_hi"] else "which is inside the price range of the tape copy and its drive"
+    mid = "At 500 TB tape costs less over five years even without a restore." if F["cloud500_v"] > F["tape500_hi"] else "At 500 TB the two cost about the same over five years without a restore."
+    vat = "" if us else " Tape prices include VAT. Cloud and disk prices do not."
+    link = lambda url, text: f'<a href="{url}" rel="noopener" target="_blank">{text}</a>'
+    return sec("Comparison", "Cost, restore time and protection side by side", table(["", "LTO tape", "Cloud archive", "Disk"], rows, "Tape backup vs cloud backup vs disk") + f"""
+<p>Tape prices come from the <a href="/lto-tape-price-trend">LTO price tracker</a>, checked on {BP.date_text()}. Cloud is {link("https://aws.amazon.com/s3/pricing/", "AWS S3 Glacier Deep Archive")} at list price in {region}, and restores add internet transfer. {hdd_note()}</p>
+<p>Tape shelf life is from {link(HPE_LTO9, "HPE")}. Disk warranty and idle power are from the {link(WD_GOLD, "WD Gold data sheet")}. Retrieval times are from {link(AWS_RETRIEVAL, "AWS")}.</p>""") + sec("Cost", "What 100 TB to 1 PB costs on tape, cloud and disk", table(
+        ["Archive", "LTO-9 tape, one copy with drives", "Cloud storage", "Cloud storage plus one full restore", "Disk drives only"], cost, "Five-year cost of tape, cloud and disk backup") + f"""
+<p>At 100 TB, cloud archive costs less if you never need all of it back. One full restore takes it to {BP.money0(with_restore)}, {small}. {mid} At 1 PB tape costs {F['tape1000']} against {F['cloud1000']}.</p>
+<p>The disk column is bare 20 TB drives with room for formatting, and no NAS, server, RAID or spares. After the first drive purchase, each extra terabyte adds {BP.per_tb(l9['cartridge'])} on tape and {F['hdd_pertb']} on disk.</p>
+<p>Staff, software, request charges and electricity are left out.{vat} The <a href="/comparisons/tape-vs-cloud-5-year-cost">tape vs cloud 5-year cost</a> page has two-copy figures, break-even years and other cloud providers.</p>""") + sec("Which to use", "When to use tape, cloud or disk", table(["Backup", "Good fit", "Poor fit"], [
+        ["LTO tape", "Large copies kept for years, an offline copy against ransomware, archives you may have to read back in full", "Small data sets, and files people open every day"],
+        ["Cloud", "An offsite copy with no hardware, and sites with nobody to handle cartridges", "Large archives you expect to restore in full, and sites with a slow internet link"],
+        ["Disk", "Backups from the last 30 to 90 days, and quick restores of single files", "The only copy, because a connected disk is exposed to the same attack as the server"],
+    ], "When to use tape, cloud or disk for backup") + """
+<p>They work together. Keep recent backups on disk, send one copy offsite to the cloud or on tape, and keep at least one copy offline.</p>""")
 
 
 def cloud_tape_sections():
@@ -743,7 +818,7 @@ def build_legacy(path, key, title, desc):
     if m:
         lead = LEAD_FIX.get(path, m.group(1))
         flow = flow[m.end():]
-    body_sections = split_sections(flow)
+    body_sections = (comparison_sections() if path == "/comparisons" else "") + split_sections(flow)
     for after, (name, alt, cap) in sorted(LEGACY_FIGURES.get(path, []), reverse=True):
         cards = list(re.finditer(r"</section>", body_sections))
         at = cards[min(after, len(cards) - 1)].end()
@@ -797,7 +872,7 @@ def build_legacy(path, key, title, desc):
     if path == "/best-tape-backup-software":
         related += '<section class="section-card"><p class="eyebrow">Tools</p><h2>Get a shortlist for your own setup</h2><div class="link-grid"><a href="/backup-software-finder">Tape backup software finder<span>Four questions, one match</span></a><a href="/tape-archive-advisor">Tape archive advisor<span>Ranked shortlist of 14 archive products</span></a></div></section>'
     if re.search(r"[$€]|zł", body_sections) and path in ("/why-tape/lto-tape-drive", "/about", "/resources/cheap-lto-tapes", "/comparisons", "/why-tape"):
-        related += '<section class="section-card"><p class="eyebrow">Current prices</p><h2>Check current LTO prices</h2><p>Prices on this page are rounded guidance. For seller listings checked in September 2026, see the <a href="/lto-tape-price-trend">LTO price tracker</a> and the <a href="/lto-tape-price-trend/history">price history</a>.</p></section>'
+        related += '<section class="section-card"><p class="eyebrow">Current prices</p><h2>Check current LTO prices</h2><p>For every seller listing, checked on ' + BP.date_text() + ', see the <a href="/lto-tape-price-trend">LTO price tracker</a> and the <a href="/lto-tape-price-trend/history">price history</a>.</p></section>'
     crumbs = [("Home", "/")]
     segs = path.strip("/").split("/")
     if len(segs) > 1:

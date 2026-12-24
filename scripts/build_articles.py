@@ -204,6 +204,25 @@ def tape_cost(tb, g, copies):
             "drives": drives}
 
 
+def egress_usd(provider, gib):
+    """Internet transfer for one download of `gib` billed GB in a single month: free allowance first, then the volume tiers."""
+    tiers = provider.get("egressTiersPerGB") or {}
+    if "first10TB" not in tiers:
+        return gib * provider["egressPerGB"]
+    left, total = max(0, gib - (provider.get("freeEgressGBPerMonth") or 0)), 0
+    for size, key in ((10240, "first10TB"), (40960, "next40TB"), (102400, "next100TB"), (float("inf"), "greaterThan150TB")):
+        part = min(left, size)
+        total += part * tiers[key]
+        left -= part
+    return total
+
+
+def restore_usd(provider, tb):
+    """One full restore of `tb` decimal terabytes from an archive tier: bulk retrieval plus internet transfer."""
+    gib = tb * GIB_PER_TB
+    return gib * provider["retrievalPerGB"]["bulk"] + egress_usd(provider, gib)
+
+
 def cloud_data():
     """Cloud list prices for this market's region (US or Frankfurt), in USD as published."""
     if not BP.MKT.is_us and os.path.exists(os.path.join(ROOT, "data", "eu", f"cloud-prices-eu-{PRICE_MONTH}.json")):
@@ -220,7 +239,7 @@ def build_tco(current):
     M = BP.MKT
     conv = M.from_usd                                      # USD list price -> this market's currency
     per_gb = deep["storagePerGBMonth"]
-    restore_per_gb = deep["retrievalPerGB"]["bulk"] + deep["egressPerGB"]
+    egress_low = (deep.get("egressTiersPerGB") or {}).get("greaterThan150TB", deep["egressPerGB"])
     year = lambda tb, rate: conv(tb * GIB_PER_TB * rate * 12)   # one year of storage, in market currency
 
     def usd(v, d=5):
@@ -239,7 +258,7 @@ def build_tco(current):
                      f"{money0(one['lo'])} to {money0(one['hi'])}<br><span class='updated-note'>{one['cartridges']} cartridges, {one['drives']} drive{'s' if one['drives'] > 1 else ''}</span>",
                      f"{money0(two['lo'])} to {money0(two['hi'])}",
                      money0(five),
-                     money0(conv(tb * GIB_PER_TB * restore_per_gb)),
+                     money0(conv(restore_usd(deep, tb))),
                      f"{lo:.1f} to {hi:.1f} years"])
 
     prov = []
@@ -335,7 +354,7 @@ def build_tco(current):
 {region_note}
 <p>The reason is simple. A tape drive is a fixed cost that does not care how much data you have; cartridges then cost about {per_tb(g['LTO-9']['cartridge'])} per TB once. Cloud archive has no entry cost and bills every month forever.</p>"""),
         sec("Restores", "The number that changes the answer", f"""
-<p>Reading an archive back from tape costs drive time. Reading it back from cloud archive costs money: pulling 100 TB out of Glacier Deep Archive is about {money0(conv(100 * GIB_PER_TB * restore_per_gb))} at bulk retrieval ({usd(deep['retrievalPerGB']['bulk'], 4)} per GB) plus internet egress ({usd(deep['egressPerGB'], 2)} per GB), and standard retrieval is {usd(deep['retrievalPerGB']['standard'], 4)} per GB instead of {usd(deep['retrievalPerGB']['bulk'], 4)}.</p>
+<p>Reading an archive back from tape costs drive time. Reading it back from cloud archive costs money: pulling 100 TB out of Glacier Deep Archive is about {money0(conv(restore_usd(deep, 100)))} at bulk retrieval ({usd(deep['retrievalPerGB']['bulk'], 4)} per GB) plus internet egress ({usd(deep['egressPerGB'], 2)} per GB for the first 10 TB, falling in steps to {usd(egress_low, 2)} above 150 TB), and standard retrieval is {usd(deep['retrievalPerGB']['standard'], 4)} per GB instead of {usd(deep['retrievalPerGB']['bulk'], 4)}.</p>
 <p>Two details decide whether that number ever lands on your invoice:</p>
 <ul>
 <li><strong>Retrieval tier.</strong> Bulk retrieval from Deep Archive takes up to 48 hours. If you need it faster you pay the standard rate, which is {deep['retrievalPerGB']['standard'] / deep['retrievalPerGB']['bulk']:.0f} times more per GB.</li>
@@ -358,7 +377,7 @@ def build_tco(current):
     ]
     faqs = [
         ("Is tape cheaper than cloud storage?", faq_tape_cloud),
-        ("What does it cost to restore 100 TB from Glacier Deep Archive?", f"About {money0(conv(100 * GIB_PER_TB * restore_per_gb))} at {CURRENT_LABEL} list prices: {usd(deep['retrievalPerGB']['bulk'], 4)} per GB for bulk retrieval plus {usd(deep['egressPerGB'], 2)} per GB of internet egress. Standard retrieval costs {usd(deep['retrievalPerGB']['standard'], 4)} per GB instead."),
+        ("What does it cost to restore 100 TB from Glacier Deep Archive?", f"About {money0(conv(restore_usd(deep, 100)))} at {CURRENT_LABEL} list prices: {usd(deep['retrievalPerGB']['bulk'], 4)} per GB for bulk retrieval plus internet egress, which starts at {usd(deep['egressPerGB'], 2)} per GB and falls with volume. Standard retrieval costs {usd(deep['retrievalPerGB']['standard'], 4)} per GB instead."),
         ("Is subscription cloud storage cheaper than tape over time?", f"Only for small archives. Cloud bills every month for as long as you keep the data, while most of the tape cost is the drive and cartridges up front. Against Glacier Deep Archive, a tape setup pays for itself in {be100[0]:.1f} to {be100[1]:.1f} years at 100 TB and {be500[0]:.1f} to {be500[1]:.1f} years at 500 TB, before counting the cost of a full restore from the cloud."),
         ("How long before a tape drive pays for itself?", f"At 100 TB, {be100[0]:.1f} to {be100[1]:.1f} years against Glacier Deep Archive. At 500 TB, {be500[0]:.1f} to {be500[1]:.1f} years. The drive is a fixed cost, so the more you store the faster it is repaid."),
         ("How many LTO-9 tapes is 1 PB?", f"{-(-1000 // LTO9_TB)} cartridges for one copy at 18 TB native each, about {money0(t1000['media_lo'])} to {money0(t1000['media_hi'])} of media. Compression does not help for already-compressed archive data."),

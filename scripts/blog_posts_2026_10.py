@@ -121,12 +121,12 @@ POSTS.append(dict(
 <p>Our model counts what you buy once: cartridges for two copies and the drives (one below 500 TB, two from 500 TB). Prices are midpoints of new US seller listings from the <a href="/lto-tape-price-trend">price tracker</a>. The cloud figure is AWS S3 Glacier Deep Archive list pricing for US East, from our <a href="/comparisons/tape-vs-cloud-5-year-cost">tape vs cloud 5-year cost</a> page.</p>
 <h2>Five-year cost compared</h2>
 {tbl(["Archive", "LTO-8, two copies", "LTO-9, two copies", "LTO-10, two copies", "Glacier Deep Archive, 5 years", "One full Glacier restore"], [
-    ["100 TB", "$7,824", "$11,824", "$25,781", "<strong>$5,532</strong>", "$8,615"],
-    ["500 TB", "<strong>$19,247</strong>", "$26,911", "$56,567", "$27,660", "$43,074"],
-    ["1,000 TB", "<strong>$25,545</strong>", "$32,623", "$66,019", "$55,321", "$86,147"],
+    ["100 TB", "$7,824", "$11,824", "$25,781", "<strong>$5,532</strong>", "$7,564"],
+    ["500 TB", "<strong>$19,247</strong>", "$26,911", "$56,567", "$27,660", "$28,333"],
+    ["1,000 TB", "<strong>$25,545</strong>", "$32,623", "$66,019", "$55,321", "$52,781"],
 ])}
 {fig("blog-tco-5yr.svg", "Five-year cost of LTO-8, LTO-9 and LTO-10 with two copies against Glacier Deep Archive at 100 TB, 500 TB and 1 PB", "Tape costs most of its money in year one and little after; cloud archive costs the same every month, and a full restore can cost more than the storage itself.")}
-<p>Tape's cost is front-loaded and then nearly flat, so the longer you keep the data, the better tape looks. A cloud archive costs the same each month and charges again to read data back: one full restore of 500 TB from Glacier Deep Archive with bulk retrieval and internet egress costs about $43,074 on top of storage.</p>
+<p>Tape's cost is front-loaded and then nearly flat, so the longer you keep the data, the better tape looks. A cloud archive costs the same each month and charges again to read data back: one full restore of 500 TB from Glacier Deep Archive with bulk retrieval and internet egress costs about $28,333 on top of storage.</p>
 <h2>Which tape system has the lowest TCO</h2>
 {tbl(["System", "Best fit", "Five-year cost notes"], [
     ["Standalone LTO-8 drive", "Up to a few hundred TB, manual tape changes", "Lowest total cost today; drive about $6,474"],
