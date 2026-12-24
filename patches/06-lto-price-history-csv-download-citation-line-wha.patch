@@ -1,6 +1,6 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Dali <lida0407@gmail.com>
-Date: Thu, 24 Dec 2026 15:17:03 +0100
+Date: Thu, 24 Dec 2026 16:01:54 +0100
 Subject: [PATCH] LTO price history: CSV download, citation line, what moved
 
 Page: /lto-tape-price-trend/history (URL and title unchanged)
@@ -13,7 +13,7 @@ Page: /lto-tape-price-trend/history (URL and title unchanged)
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 ---
- assets/data/lto-tape-price-history.csv |  81 ++++++++++++++++++++
+ assets/data/lto-tape-price-history.csv |  81 +++++++++++++++++++
  cloudflare/_headers                    |   5 ++
  data/i18n/tm/de.q06.json               |   3 +
  data/i18n/tm/es.q06.json               |   3 +
@@ -23,8 +23,8 @@ Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
  data/i18n/tm/nl.q06.json               |   3 +
  data/i18n/tm/pl.q06.json               |   3 +
  data/i18n/tm/zh.q06.json               |  21 +++++
- scripts/build_prices.py                | 102 ++++++++++++++++++++++++-
- 11 files changed, 244 insertions(+), 4 deletions(-)
+ scripts/build_prices.py                | 104 +++++++++++++++++++++++--
+ 11 files changed, 245 insertions(+), 5 deletions(-)
  create mode 100644 assets/data/lto-tape-price-history.csv
  create mode 100644 data/i18n/tm/de.q06.json
  create mode 100644 data/i18n/tm/es.q06.json
@@ -207,12 +207,12 @@ index 00000000..f89096a9
 \ No newline at end of file
 diff --git a/data/i18n/tm/nl.q06.json b/data/i18n/tm/nl.q06.json
 new file mode 100644
-index 00000000..7d3b06e2
+index 00000000..6a9ea314
 --- /dev/null
 +++ b/data/i18n/tm/nl.q06.json
 @@ -0,0 +1,3 @@
 +{
-+ "The August {0} column holds rounded guide ranges published that month, not seller listings, so leave it out of any trend. That is why its {1} range is lower than in every other edition.": "De kolom augustus {0} bevat afgeronde richtprijzen die in die maand zijn gepubliceerd, geen aanbiedingen van verkopers. Laat die kolom dus buiten elke trend. Dat verklaart ook waarom het {1}-bereik er lager is dan in alle andere edities."
++ "The August {0} column holds rounded guide ranges published that month, not seller listings, so leave it out of any trend. That is why its {1} range is lower than in every other edition.": "De kolom augustus {0} bevat afgeronde richtprijzen die in die maand zijn gepubliceerd, geen aanbiedingen van verkopers. Neem die kolom dus niet mee in een trend. Dat verklaart ook waarom het {1}-bereik er lager is dan in alle andere edities."
 +}
 \ No newline at end of file
 diff --git a/data/i18n/tm/pl.q06.json b/data/i18n/tm/pl.q06.json
@@ -227,7 +227,7 @@ index 00000000..4c13d170
 \ No newline at end of file
 diff --git a/data/i18n/tm/zh.q06.json b/data/i18n/tm/zh.q06.json
 new file mode 100644
-index 00000000..5be99dbf
+index 00000000..3edf0b0c
 --- /dev/null
 +++ b/data/i18n/tm/zh.q06.json
 @@ -0,0 +1,21 @@
@@ -235,10 +235,10 @@ index 00000000..5be99dbf
 + "<a1>Download the LTO price history as CSV</a1>: {0} rows with the lowest and highest price per edition, generation and item, plus cartridge cost per native terabyte.": "<a1>下载 LTO 价格历史 CSV</a1>：共 {0} 行，按期次、世代和项目列出最低价和最高价，并附磁带盒的每原生 TB 成本。",
 + "Download and cite this data": "下载并引用这些数据",
 + "Free to quote and chart with a link to this page.": "可自由引用和制作图表，请附上本页链接。",
-+ "From the September to October {0} edition to December {1}, both the lowest and the highest price rose for {2}, {3} and {4} tapes. {5} was {6} to {7} and is now {8} to {9}. For {10} and {11} {12} TB tapes the range got wider in both directions, so the data shows no clear rise or fall. The {13} editions quoted about one price per brand. Editions since September {14} list every new cartridge we found, which widens a range by itself, so compare the low ends first.": "从{0}年九月至十月那一期到{1}年十二月，{2}、{3} 和 {4} 磁带的最低价和最高价都上涨了。{5} 当时为 {6} 至 {7}，现在为 {8} 至 {9}。{10} 和 {11} {12} TB 磁带的价格区间则向两端扩大，因此数据没有显示明确的涨跌。{13}年的各期大致每个品牌只引用一个价格。自{14}年九月起，各期列出我们找到的每一款全新磁带盒，这本身就会扩大区间，所以请先比较最低价。",
-+ "From the September to October {0} edition to February {1}, both the lowest and the highest price rose for {2}, {3} and {4} tapes. {5} was {6} to {7} and is now {8} to {9}. For {10} and {11} {12} TB tapes the range got wider in both directions, so the data shows no clear rise or fall. The {13} editions quoted about one price per brand. Editions since September {14} list every new cartridge we found, which widens a range by itself, so compare the low ends first.": "从{0}年九月至十月那一期到{1}年二月，{2}、{3} 和 {4} 磁带的最低价和最高价都上涨了。{5} 当时为 {6} 至 {7}，现在为 {8} 至 {9}。{10} 和 {11} {12} TB 磁带的价格区间则向两端扩大，因此数据没有显示明确的涨跌。{13}年的各期大致每个品牌只引用一个价格。自{14}年九月起，各期列出我们找到的每一款全新磁带盒，这本身就会扩大区间，所以请先比较最低价。",
-+ "From the September to October {0} edition to January {1}, both the lowest and the highest price rose for {2}, {3} and {4} tapes. {5} was {6} to {7} and is now {8} to {9}. For {10} and {11} {12} TB tapes the range got wider in both directions, so the data shows no clear rise or fall. The {13} editions quoted about one price per brand. Editions since September {14} list every new cartridge we found, which widens a range by itself, so compare the low ends first.": "从{0}年九月至十月那一期到{1}年一月，{2}、{3} 和 {4} 磁带的最低价和最高价都上涨了。{5} 当时为 {6} 至 {7}，现在为 {8} 至 {9}。{10} 和 {11} {12} TB 磁带的价格区间则向两端扩大，因此数据没有显示明确的涨跌。{13}年的各期大致每个品牌只引用一个价格。自{14}年九月起，各期列出我们找到的每一款全新磁带盒，这本身就会扩大区间，所以请先比较最低价。",
-+ "From the September to October {0} edition to March {1}, both the lowest and the highest price rose for {2}, {3} and {4} tapes. {5} was {6} to {7} and is now {8} to {9}. For {10} and {11} {12} TB tapes the range got wider in both directions, so the data shows no clear rise or fall. The {13} editions quoted about one price per brand. Editions since September {14} list every new cartridge we found, which widens a range by itself, so compare the low ends first.": "从{0}年九月至十月那一期到{1}年三月，{2}、{3} 和 {4} 磁带的最低价和最高价都上涨了。{5} 当时为 {6} 至 {7}，现在为 {8} 至 {9}。{10} 和 {11} {12} TB 磁带的价格区间则向两端扩大，因此数据没有显示明确的涨跌。{13}年的各期大致每个品牌只引用一个价格。自{14}年九月起，各期列出我们找到的每一款全新磁带盒，这本身就会扩大区间，所以请先比较最低价。",
++ "From the September to October {0} edition to December {1}, both the lowest and the highest price rose for {2}, {3} and {4} tapes. {5} was {6} to {7} and is now {8} to {9}. For {10} and {11} {12} TB tapes the range got wider in both directions, so the data shows no clear rise or fall. The {13} editions quoted about one price per brand. Editions since September {14} list every new cartridge we found, which widens a range by itself, so compare the low ends first.": "从{0}年九月至十月那一期到{1}年十二月，{2}、{3} 和 {4} 磁带的最低价和最高价都上涨了。{5} 当时为 {6} 至 {7}，现在为 {8} 至 {9}。{10} 和 {11} {12} TB 磁带的价格区间则向两端扩大，因此数据没有显示明确的涨跌。{13}年的各期大致每个品牌只列一个价格。自{14}年九月起，各期列出我们找到的每一款全新磁带盒，这本身就会扩大区间，所以请先比较最低价。",
++ "From the September to October {0} edition to February {1}, both the lowest and the highest price rose for {2}, {3} and {4} tapes. {5} was {6} to {7} and is now {8} to {9}. For {10} and {11} {12} TB tapes the range got wider in both directions, so the data shows no clear rise or fall. The {13} editions quoted about one price per brand. Editions since September {14} list every new cartridge we found, which widens a range by itself, so compare the low ends first.": "从{0}年九月至十月那一期到{1}年二月，{2}、{3} 和 {4} 磁带的最低价和最高价都上涨了。{5} 当时为 {6} 至 {7}，现在为 {8} 至 {9}。{10} 和 {11} {12} TB 磁带的价格区间则向两端扩大，因此数据没有显示明确的涨跌。{13}年的各期大致每个品牌只列一个价格。自{14}年九月起，各期列出我们找到的每一款全新磁带盒，这本身就会扩大区间，所以请先比较最低价。",
++ "From the September to October {0} edition to January {1}, both the lowest and the highest price rose for {2}, {3} and {4} tapes. {5} was {6} to {7} and is now {8} to {9}. For {10} and {11} {12} TB tapes the range got wider in both directions, so the data shows no clear rise or fall. The {13} editions quoted about one price per brand. Editions since September {14} list every new cartridge we found, which widens a range by itself, so compare the low ends first.": "从{0}年九月至十月那一期到{1}年一月，{2}、{3} 和 {4} 磁带的最低价和最高价都上涨了。{5} 当时为 {6} 至 {7}，现在为 {8} 至 {9}。{10} 和 {11} {12} TB 磁带的价格区间则向两端扩大，因此数据没有显示明确的涨跌。{13}年的各期大致每个品牌只列一个价格。自{14}年九月起，各期列出我们找到的每一款全新磁带盒，这本身就会扩大区间，所以请先比较最低价。",
++ "From the September to October {0} edition to March {1}, both the lowest and the highest price rose for {2}, {3} and {4} tapes. {5} was {6} to {7} and is now {8} to {9}. For {10} and {11} {12} TB tapes the range got wider in both directions, so the data shows no clear rise or fall. The {13} editions quoted about one price per brand. Editions since September {14} list every new cartridge we found, which widens a range by itself, so compare the low ends first.": "从{0}年九月至十月那一期到{1}年三月，{2}、{3} 和 {4} 磁带的最低价和最高价都上涨了。{5} 当时为 {6} 至 {7}，现在为 {8} 至 {9}。{10} 和 {11} {12} TB 磁带的价格区间则向两端扩大，因此数据没有显示明确的涨跌。{13}年的各期大致每个品牌只列一个价格。自{14}年九月起，各期列出我们找到的每一款全新磁带盒，这本身就会扩大区间，所以请先比较最低价。",
 + "LTO tape and drive price history": "LTO 磁带和磁带机价格历史",
 + "LTO tape price history since September {0}: {1} to {2} cartridge and drive prices from every snapshot, with a CSV to download and cite.": "自{0}年九月以来的 LTO 磁带价格历史：历次快照中 {1} 至 {2} 磁带盒和磁带机的价格，附可下载和引用的 CSV。",
 + "Lowest and highest US prices of new LTO cartridges and tape drives, by generation, in every TapeBackup.org edition from September {0} to December {1}, with cartridge cost per native terabyte.": "从{0}年九月到{1}年十二月，TapeBackup.org 每一期中全新 LTO 磁带盒和磁带机的美国最低价与最高价，按世代列出，附磁带盒的每原生 TB 成本。",
@@ -254,7 +254,7 @@ index 00000000..5be99dbf
 +}
 \ No newline at end of file
 diff --git a/scripts/build_prices.py b/scripts/build_prices.py
-index 60551167..d4e8c52a 100644
+index a8be580e..664a8722 100644
 --- a/scripts/build_prices.py
 +++ b/scripts/build_prices.py
 @@ -14,6 +14,7 @@ summary into price-history.json as a new snapshot, bump PRICE_MONTH in
@@ -346,7 +346,12 @@ index 60551167..d4e8c52a 100644
  def build_history(current, history):
      path = "/lto-tape-price-trend/history"
      snaps = history["snapshots"]
-@@ -844,19 +919,38 @@ def build_history(current, history):
+@@ -840,23 +915,42 @@ def build_history(current, history):
+         drive_intro = f"Drive prices were first tracked in March 2026 as estimated street ranges. The {CURRENT_LABEL} figures are seller listings for new standalone SAS drives."
+         panel = f"{len(snaps) + 1} editions from September 2025 to {CURRENT_LABEL}. Older editions mixed individual listings and rounded guide ranges, so read the trend, not the cents."
+     else:
+-        intro = f"Every LTO price snapshot TapeBackup.org has published since September 2025, side by side. Prices in {MKT.country} start with the {EU_START_LABEL} edition; the older columns are US snapshots in US dollars before sales tax. For current LTO tape prices, see the <a href=\"/lto-tape-price-trend\">LTO tape price tracker</a>."
++        intro = f"Every LTO price snapshot TapeBackup.org has published since September 2025, side by side. Columns marked {MKT.country_short} are prices from sellers there; the others are US snapshots in US dollars before sales tax. For current LTO tape prices, see the <a href=\"/lto-tape-price-trend\">LTO tape price tracker</a>."
          drive_head = ["Generation", f"Internal, {MKT.country_short}", f"External, {MKT.country_short}", f"Internal, US {CURRENT_LABEL}", f"External, US {CURRENT_LABEL}", "Internal, US March 2026", "External, US March 2026"]
          drive_intro = f"US drive prices were first tracked in March 2026 as estimated street ranges. The {CURRENT_LABEL} figures are seller listings for new standalone SAS drives, in {MKT.country} including VAT and in the US before sales tax."
          panel = f"{len(snaps) + 1} US editions from September 2025 to {CURRENT_LABEL}, plus the {MKT.country_short} editions since {EU_START_LABEL}. Older editions mixed individual listings and rounded guide ranges, so read the trend, not the cents."

@@ -1,6 +1,6 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Dali <lida0407@gmail.com>
-Date: Thu, 24 Dec 2026 15:17:16 +0100
+Date: Thu, 24 Dec 2026 16:02:15 +0100
 Subject: [PATCH] LTO tape migration: tools table and LTO-10 migration answer
 
 Page: /resources/lto-tape-migration
@@ -12,16 +12,16 @@ Page: /resources/lto-tape-migration
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 ---
- data/i18n/tm/de.q12.json  | 69 +++++++++++++++++++++++++++++++++++++
- data/i18n/tm/es.q12.json  | 69 +++++++++++++++++++++++++++++++++++++
- data/i18n/tm/fr.q12.json  | 69 +++++++++++++++++++++++++++++++++++++
- data/i18n/tm/it.q12.json  | 69 +++++++++++++++++++++++++++++++++++++
- data/i18n/tm/ja.q12.json  | 69 +++++++++++++++++++++++++++++++++++++
- data/i18n/tm/nl.q12.json  | 69 +++++++++++++++++++++++++++++++++++++
- data/i18n/tm/pl.q12.json  | 69 +++++++++++++++++++++++++++++++++++++
- data/i18n/tm/zh.q12.json  | 69 +++++++++++++++++++++++++++++++++++++
- scripts/build_articles.py | 72 ++++++++++++++++++++++++++-------------
- 9 files changed, 601 insertions(+), 23 deletions(-)
+ data/i18n/tm/de.q12.json  | 69 ++++++++++++++++++++++++++++++++++++
+ data/i18n/tm/es.q12.json  | 69 ++++++++++++++++++++++++++++++++++++
+ data/i18n/tm/fr.q12.json  | 69 ++++++++++++++++++++++++++++++++++++
+ data/i18n/tm/it.q12.json  | 69 ++++++++++++++++++++++++++++++++++++
+ data/i18n/tm/ja.q12.json  | 69 ++++++++++++++++++++++++++++++++++++
+ data/i18n/tm/nl.q12.json  | 69 ++++++++++++++++++++++++++++++++++++
+ data/i18n/tm/pl.q12.json  | 69 ++++++++++++++++++++++++++++++++++++
+ data/i18n/tm/zh.q12.json  | 69 ++++++++++++++++++++++++++++++++++++
+ scripts/build_articles.py | 74 ++++++++++++++++++++++++++-------------
+ 9 files changed, 602 insertions(+), 24 deletions(-)
  create mode 100644 data/i18n/tm/de.q12.json
  create mode 100644 data/i18n/tm/es.q12.json
  create mode 100644 data/i18n/tm/fr.q12.json
@@ -33,7 +33,7 @@ Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 
 diff --git a/data/i18n/tm/de.q12.json b/data/i18n/tm/de.q12.json
 new file mode 100644
-index 00000000..c6c3dfb5
+index 00000000..ea063b2d
 --- /dev/null
 +++ b/data/i18n/tm/de.q12.json
 @@ -0,0 +1,69 @@
@@ -94,7 +94,7 @@ index 00000000..c6c3dfb5
 + "Start with the software that wrote the tapes. A backup or archive tool copies the tapes in its own catalogue, while LTFS tapes can be copied as files. The table is in alphabetical order.": "Beginnen Sie mit der Software, die die Bänder geschrieben hat. Ein Backup- oder Archivwerkzeug kopiert die Bänder aus seinem eigenen Katalog, LTFS-Bänder lassen sich dagegen als Dateien kopieren. Die Tabelle ist alphabetisch sortiert.",
 + "Start with the software that wrote the tapes. Bacula, Bareos, Catalogic DPX, Commvault, IBM Storage Protect, NetBackup and Veeam can copy their own backups to newer tapes. Archiware P{0} and QStar do the same for their archives. LTFS tapes can be copied as files. Bacula, Bareos and the LTFS reference implementation are open source.": "Beginnen Sie mit der Software, die die Bänder geschrieben hat. Bacula, Bareos, Catalogic DPX, Commvault, IBM Storage Protect, NetBackup und Veeam können ihre eigenen Backups auf neuere Bänder kopieren. Archiware P{0} und QStar leisten dasselbe für ihre Archive. LTFS-Bänder lassen sich als Dateien kopieren. Bacula, Bareos und die LTFS-Referenzimplementierung sind Open Source.",
 + "Tape data migration tools compared": "Werkzeuge zur Band-Datenmigration im Vergleich",
-+ "Tape data migration tools compared: what each one copies, licence and official docs. Plus {0} migration, cost and time for a {1} TB archive.": "Werkzeuge zur Band-Datenmigration im Vergleich: was sie kopieren, Lizenz und offizielle Doku. Dazu {0}-Migration, Kosten und Dauer für {1} TB.",
++ "Tape data migration tools compared: what each one copies, licence and official docs. Plus {0} migration, cost and time for a {1} TB archive.": "Werkzeuge zur Band-Datenmigration im Vergleich: was sie kopieren, Lizenz und offizielle Dokumentation. Dazu {0}-Migration, Kosten und Dauer für {1} TB.",
 + "Tape volumes to another storage pool, with the MOVE DATA command": "Band-Volumes in einen anderen Speicherpool, mit dem Befehl MOVE DATA",
 + "Veeam tapes from an older generation to a newer one, with the Copy Tapes wizard": "Veeam-Bänder einer älteren Generation auf eine neuere, mit dem Assistenten „Copy Tapes“",
 + "What it copies": "Was es kopiert",
@@ -109,7 +109,7 @@ index 00000000..c6c3dfb5
 \ No newline at end of file
 diff --git a/data/i18n/tm/es.q12.json b/data/i18n/tm/es.q12.json
 new file mode 100644
-index 00000000..3d5913ae
+index 00000000..268fc268
 --- /dev/null
 +++ b/data/i18n/tm/es.q12.json
 @@ -0,0 +1,69 @@
@@ -144,7 +144,7 @@ index 00000000..3d5913ae
 + "For a {0} TB archive": "Para un archivo de {0} TB",
 + "IBM Storage Protect": "IBM Storage Protect",
 + "LTFS tapes on a Mac, from {0} to {1}, with checksum verification": "Cintas LTFS en un Mac, de {0} a {1}, con verificación de sumas de comprobación",
-+ "LTO Tape Data Migration: Tools, {0} and Costs": "Software de migración de datos en cinta LTO: {0} y costes",
++ "LTO Tape Data Migration: Tools, {0} and Costs": "Migración de datos en cinta: herramientas, {0} y costes",
 + "LTO Tape Migration: Tools, Steps and {0}": "Migración de cintas LTO: herramientas, pasos y {0}",
 + "LTO Tape Migration: Tools, Steps and {0} FAQ": "Preguntas frecuentes sobre la migración de cintas LTO: herramientas, pasos y {0}",
 + "LTO tape data migration tools": "Herramientas de migración de datos en cinta LTO",
@@ -185,7 +185,7 @@ index 00000000..3d5913ae
 \ No newline at end of file
 diff --git a/data/i18n/tm/fr.q12.json b/data/i18n/tm/fr.q12.json
 new file mode 100644
-index 00000000..0262f4aa
+index 00000000..b46bfdd7
 --- /dev/null
 +++ b/data/i18n/tm/fr.q12.json
 @@ -0,0 +1,69 @@
@@ -230,7 +230,7 @@ index 00000000..0262f4aa
 + "Media prices are for February {0}. {1} saves cartridges and library slots, and {2} costs less per terabyte. Compare the drives in the <a1>LTO drive guide</a1>.": "Les prix des supports sont ceux de février {0}. Le {1} économise des cartouches et des emplacements de bibliothèque, et le {2} coûte moins cher par téraoctet. Comparez les lecteurs dans le <a1>guide des lecteurs LTO</a1>.",
 + "Media prices are for January {0}. {1} saves cartridges and library slots, and {2} costs less per terabyte. Compare the drives in the <a1>LTO drive guide</a1>.": "Les prix des supports sont ceux de janvier {0}. Le {1} économise des cartouches et des emplacements de bibliothèque, et le {2} coûte moins cher par téraoctet. Comparez les lecteurs dans le <a1>guide des lecteurs LTO</a1>.",
 + "Media prices are for March {0}. {1} saves cartridges and library slots, and {2} costs less per terabyte. Compare the drives in the <a1>LTO drive guide</a1>.": "Les prix des supports sont ceux de mars {0}. Le {1} économise des cartouches et des emplacements de bibliothèque, et le {2} coûte moins cher par téraoctet. Comparez les lecteurs dans le <a1>guide des lecteurs LTO</a1>.",
-+ "Move to {0}": "Passer au {0}",
++ "Move to {0}": "Passage au {0}",
 + "Moving old tapes to {0} takes two kinds of drive": "Passer d'anciennes bandes au {0} demande deux types de lecteurs",
 + "NetBackup": "NetBackup",
 + "NetBackup images to another storage unit, with the bpduplicate command": "Images NetBackup vers une autre unité de stockage, avec la commande bpduplicate",
@@ -238,7 +238,7 @@ index 00000000..0262f4aa
 + "No optimization needed (<a1>LTO Program</a1>)": "Aucune optimisation nécessaire (<a1>LTO Program</a1>)",
 + "No. {0} drives read and write {1} cartridges only. To migrate to {2}, read the old tapes in an older drive and write the new ones in an {3} drive.": "Non. Les lecteurs {0} ne lisent et n'écrivent que les cartouches {1}. Pour migrer vers le {2}, lisez les anciennes bandes dans un lecteur plus ancien et écrivez les nouvelles dans un lecteur {3}.",
 + "Official page": "Page officielle",
-+ "Older tapes the drive reads": "Anciennes bandes lues par le lecteur",
++ "Older tapes the drive reads": "Anciens supports lus par le lecteur",
 + "Open source (BSD)": "Open source (BSD)",
 + "P{0} archives between LTO tape, disk and cloud": "Archives P{0} entre bande LTO, disque et cloud",
 + "QStar Archive Manager tapes to newer media, with several jobs in parallel": "Bandes QStar Archive Manager vers des supports plus récents, avec plusieurs tâches en parallèle",
@@ -413,7 +413,7 @@ index 00000000..5928b305
 \ No newline at end of file
 diff --git a/data/i18n/tm/nl.q12.json b/data/i18n/tm/nl.q12.json
 new file mode 100644
-index 00000000..5c7f07f6
+index 00000000..14d03f9d
 --- /dev/null
 +++ b/data/i18n/tm/nl.q12.json
 @@ -0,0 +1,69 @@
@@ -429,7 +429,7 @@ index 00000000..5c7f07f6
 + "<a1>bpduplicate</a1>": "<a1>bpduplicate</a1>",
 + "<b1>Bacula and Bareos</b1> keep the original with a Copy job. A Migration job removes the original from the catalogue. Use one media type per pool.": "<b1>Bacula en Bareos</b1> behouden het origineel bij een Copy-job. Een Migration-job verwijdert het origineel uit de catalogus. Gebruik één mediatype per pool.",
 + "<b1>Commvault</b1> marks the source tape as scratch after a Tape to Tape Copy. Verify the new tape before the old one can be overwritten.": "<b1>Commvault</b1> markeert de brontape na een Tape to Tape Copy als scratch. Verifieer de nieuwe tape voordat de oude kan worden overschreven.",
-+ "<b1>Decide the target generation.</b1> {0} is the cheapest per terabyte and its drives still read {1}. {2} needs fewer cartridges but reads nothing older. See the <a2>{3} and {4} comparison</a2>.": "<b1>Bepaal de doelgeneratie.</b1> {0} is het goedkoopst per terabyte en de bijbehorende drives lezen {1} nog. {2} vraagt minder cartridges, maar leest niets ouders. Zie de <a2>vergelijking van {3} en {4}</a2>.",
++ "<b1>Decide the target generation.</b1> {0} is the cheapest per terabyte and its drives still read {1}. {2} needs fewer cartridges but reads nothing older. See the <a2>{3} and {4} comparison</a2>.": "<b1>Bepaal de doelgeneratie.</b1> {0} is het goedkoopst per terabyte en de bijbehorende drives lezen {1} nog. {2} vraagt minder cartridges, maar leest geen oudere generaties. Zie de <a2>vergelijking van {3} en {4}</a2>.",
 + "<b1>To migrate LTO tapes, use the software that wrote them: Bacula, Bareos, Catalogic DPX, Commvault, NetBackup and Veeam can copy their own tapes to a newer generation, and LTFS tapes can be copied as files. {0} drives still read {1}. {2} drives read only {3}, so a move to {4} also needs an older drive.</b1>": "<b1>Gebruik voor de migratie van LTO-tapes de software die ze heeft geschreven: Bacula, Bareos, Catalogic DPX, Commvault, NetBackup en Veeam kunnen hun eigen tapes naar een nieuwere generatie kopiëren, en LTFS-tapes kunt u als bestanden kopiëren. {0}-drives lezen {1} nog. {2}-drives lezen alleen {3}, dus voor een overstap naar {4} hebt u ook een oudere drive nodig.</b1>",
 + "<b1>Veeam</b1> needs the tapes in its catalogue and cannot copy encrypted tapes. Both tapes are loaded at once, so it needs two free drives in one library or one in each of two libraries.": "<b1>Veeam</b1> moet de tapes in zijn catalogus hebben en kan geen versleutelde tapes kopiëren. Beide tapes zijn tegelijk geladen, dus er zijn twee vrije drives in één bibliotheek nodig, of één in elk van twee bibliotheken.",
 + "Archiware P{0} Archive DLM": "Archiware P{0} Archive DLM",
@@ -489,7 +489,7 @@ index 00000000..5c7f07f6
 \ No newline at end of file
 diff --git a/data/i18n/tm/pl.q12.json b/data/i18n/tm/pl.q12.json
 new file mode 100644
-index 00000000..dcbbc2f2
+index 00000000..923e9d6f
 --- /dev/null
 +++ b/data/i18n/tm/pl.q12.json
 @@ -0,0 +1,69 @@
@@ -507,7 +507,7 @@ index 00000000..dcbbc2f2
 + "<b1>Commvault</b1> marks the source tape as scratch after a Tape to Tape Copy. Verify the new tape before the old one can be overwritten.": "<b1>Commvault</b1> po operacji Tape to Tape Copy oznacza taśmę źródłową jako scratch. Nową taśmę należy zweryfikować, zanim stara będzie mogła zostać nadpisana.",
 + "<b1>Decide the target generation.</b1> {0} is the cheapest per terabyte and its drives still read {1}. {2} needs fewer cartridges but reads nothing older. See the <a2>{3} and {4} comparison</a2>.": "<b1>Wybór generacji docelowej.</b1> {0} ma najniższy koszt za terabajt, a jego napędy nadal odczytują {1}. {2} wymaga mniejszej liczby kaset, ale nie odczytuje starszych generacji. Zobacz <a2>porównanie {3} i {4}</a2>.",
 + "<b1>To migrate LTO tapes, use the software that wrote them: Bacula, Bareos, Catalogic DPX, Commvault, NetBackup and Veeam can copy their own tapes to a newer generation, and LTFS tapes can be copied as files. {0} drives still read {1}. {2} drives read only {3}, so a move to {4} also needs an older drive.</b1>": "<b1>Do migracji taśm LTO należy użyć oprogramowania, które je zapisało: Bacula, Bareos, Catalogic DPX, Commvault, NetBackup i Veeam potrafią kopiować własne taśmy na nowszą generację, a taśmy LTFS można kopiować jako pliki. Napędy {0} nadal odczytują {1}. Napędy {2} odczytują tylko {3}, więc przejście na {4} wymaga także starszego napędu.</b1>",
-+ "<b1>Veeam</b1> needs the tapes in its catalogue and cannot copy encrypted tapes. Both tapes are loaded at once, so it needs two free drives in one library or one in each of two libraries.": "<b1>Veeam</b1> wymaga, aby taśmy były w jego katalogu, i nie potrafi kopiować taśm zaszyfrowanych. Obie taśmy są załadowane jednocześnie, więc potrzebne są dwa wolne napędy w jednej bibliotece lub po jednym w dwóch bibliotekach.",
++ "<b1>Veeam</b1> needs the tapes in its catalogue and cannot copy encrypted tapes. Both tapes are loaded at once, so it needs two free drives in one library or one in each of two libraries.": "<b1>Veeam</b1> wymaga, aby taśmy były w jego katalogu, i nie potrafi kopiować taśm zaszyfrowanych. Obie taśmy są załadowane jednocześnie, więc potrzebne są dwa wolne napędy w jednej bibliotece lub po jednym w każdej z dwóch bibliotek.",
 + "Archiware P{0} Archive DLM": "Archiware P{0} Archive DLM",
 + "Bacula Community": "Bacula Community",
 + "Bacula jobs from one tape pool to another": "Zadania Bacula z jednej puli taśm do drugiej",
@@ -548,9 +548,9 @@ index 00000000..dcbbc2f2
 + "QStar Archive Manager tapes to newer media, with several jobs in parallel": "Taśmy QStar Archive Manager na nowsze nośniki, kilka zadań równolegle",
 + "QStar Technology Migration Tool": "QStar Technology Migration Tool",
 + "Start with the software that wrote the tapes. A backup or archive tool copies the tapes in its own catalogue, while LTFS tapes can be copied as files. The table is in alphabetical order.": "Najlepiej zacząć od oprogramowania, które zapisało taśmy. Narzędzie do kopii zapasowych lub archiwizacji kopiuje taśmy ze swojego katalogu, a taśmy LTFS można kopiować jako pliki. Tabela jest ułożona alfabetycznie.",
-+ "Start with the software that wrote the tapes. Bacula, Bareos, Catalogic DPX, Commvault, IBM Storage Protect, NetBackup and Veeam can copy their own backups to newer tapes. Archiware P{0} and QStar do the same for their archives. LTFS tapes can be copied as files. Bacula, Bareos and the LTFS reference implementation are open source.": "Najlepiej zacząć od oprogramowania, które zapisało taśmy. Bacula, Bareos, Catalogic DPX, Commvault, IBM Storage Protect, NetBackup i Veeam potrafią kopiować własne kopie zapasowe na nowsze taśmy. Archiware P{0} i QStar robią to samo ze swoimi archiwami. Taśmy LTFS można kopiować jako pliki. Bacula, Bareos i referencyjna implementacja LTFS mają otwarty kod źródłowy.",
++ "Start with the software that wrote the tapes. Bacula, Bareos, Catalogic DPX, Commvault, IBM Storage Protect, NetBackup and Veeam can copy their own backups to newer tapes. Archiware P{0} and QStar do the same for their archives. LTFS tapes can be copied as files. Bacula, Bareos and the LTFS reference implementation are open source.": "Najlepiej zacząć od oprogramowania, które zapisało taśmy. Bacula, Bareos, Catalogic DPX, Commvault, IBM Storage Protect, NetBackup i Veeam potrafią kopiować własne kopie zapasowe na nowsze taśmy. Archiware P{0} i QStar robią to samo ze swoimi archiwami. Taśmy LTFS można kopiować jako pliki. Bacula, Bareos i implementacja referencyjna LTFS mają otwarty kod źródłowy.",
 + "Tape data migration tools compared": "Porównanie narzędzi do migracji danych z taśm",
-+ "Tape data migration tools compared: what each one copies, licence and official docs. Plus {0} migration, cost and time for a {1} TB archive.": "Porównanie narzędzi do migracji danych z taśm: co kopiują, licencja i oficjalne strony. Także migracja do {0} oraz koszt i czas dla archiwum {1} TB.",
++ "Tape data migration tools compared: what each one copies, licence and official docs. Plus {0} migration, cost and time for a {1} TB archive.": "Porównanie narzędzi do migracji danych z taśm: co kopiują, licencja i oficjalna dokumentacja. Także migracja do {0}, koszt i czas dla archiwum {1} TB.",
 + "Tape volumes to another storage pool, with the MOVE DATA command": "Woluminy taśmowe do innej puli pamięci, poleceniem MOVE DATA",
 + "Veeam tapes from an older generation to a newer one, with the Copy Tapes wizard": "Taśmy Veeam ze starszej generacji na nowszą, za pomocą kreatora Copy Tapes",
 + "What it copies": "Co kopiuje",
@@ -640,10 +640,10 @@ index 00000000..ad338f2a
 +}
 \ No newline at end of file
 diff --git a/scripts/build_articles.py b/scripts/build_articles.py
-index 1609ed64..c82329ed 100644
+index 1609ed64..e0737ca2 100644
 --- a/scripts/build_articles.py
 +++ b/scripts/build_articles.py
-@@ -63,7 +63,48 @@ def build_migration(current):
+@@ -63,10 +63,51 @@ def build_migration(current):
          hours = tb * 1e6 / (read_mbs * 3600) + tb * 1e6 / (400 * 3600)  # read at source speed, write at LTO-9 speed
          ex.append([src, f"{tapes_src} cartridges", f"{n9} LTO-9 cartridges", cost, f"{hours / 24:.0f} days on one drive pair"])
  
@@ -691,7 +691,11 @@ index 1609ed64..c82329ed 100644
 +<p>Media prices are for {CURRENT_LABEL}. LTO-10 saves cartridges and library slots, and LTO-9 costs less per terabyte. Compare the drives in the <a href="/why-tape/lto-tape-drive">LTO drive guide</a>.</p>""", anchor="lto-10"),
          sec("When to migrate", "Signs it is time to move an archive to newer media", """
  <ul>
- <li><strong>Your drive generation is going out of the market.</strong> New LTO-6 drives are effectively gone and several LTO-7 models now show call for availability. When a drive dies and cannot be replaced, the tapes it wrote become a recovery project.</li>
+-<li><strong>Your drive generation is going out of the market.</strong> New LTO-6 drives are effectively gone and several LTO-7 models now show call for availability. When a drive dies and cannot be replaced, the tapes it wrote become a recovery project.</li>
++<li><strong>Your drive generation is going out of the market.</strong> Few sellers still list new LTO-6 drives, and several LTO-7 models now show call for availability. When a drive dies and cannot be replaced, the tapes it wrote become a recovery project.</li>
+ <li><strong>The compatibility window has closed.</strong> LTO-8 and LTO-9 drives read only one generation back (LTO-9 reads LTO-8), drives up to LTO-7 read two back, and LTO-10 drives read only LTO-10. An LTO-5 tape needs an LTO-5, LTO-6 or LTO-7 drive; nothing newer will mount it.</li>
+ <li><strong>Cartridge count is the real cost.</strong> 500 TB on LTO-5 is 334 cartridges to store, label, handle and eventually read back. The same archive is 28 LTO-9 cartridges.</li>
+ <li><strong>You cannot prove the archive is readable.</strong> If nothing has been restored from those tapes in years, a migration is also the verification pass you have been postponing.</li>
 @@ -76,26 +117,10 @@ def build_migration(current):
  {table(["Source archive", "Cartridges today", "On LTO-9", "New media cost", "Read plus write time"], ex, "LTO migration cost examples")}
  <p>The time column adds reading at the source generation's rated speed (LTO-5 up to 140 MB/s, LTO-6 160 MB/s, LTO-7 300 MB/s) to writing at LTO-9's 400 MB/s, running flat out with no stoppages. The old drive is usually the bottleneck, which is why the LTO-5 row takes about two thirds longer than the LTO-7 row for the same 500 TB. Run the read and the write on separate drives in parallel and you approach the slower of the two figures rather than their sum.</p>

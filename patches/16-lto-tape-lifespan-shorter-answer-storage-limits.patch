@@ -1,6 +1,6 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Dali <lida0407@gmail.com>
-Date: Thu, 24 Dec 2026 15:17:31 +0100
+Date: Thu, 24 Dec 2026 16:02:36 +0100
 Subject: [PATCH] LTO tape lifespan: shorter answer, storage limits by
  generation
 
@@ -36,14 +36,14 @@ Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 
 diff --git a/data/i18n/tm/de.q16.json b/data/i18n/tm/de.q16.json
 new file mode 100644
-index 00000000..3557069c
+index 00000000..b95c2d7e
 --- /dev/null
 +++ b/data/i18n/tm/de.q16.json
 @@ -0,0 +1,22 @@
 +{
 + "<b1>Acclimatise before use:</b1> IBM asks for <a2>{0} hours</a2> in the room with the drive if cartridges come from a colder or warmer place.": "<b1>Vor dem Einsatz akklimatisieren:</b1> IBM verlangt <a2>{0} Stunden</a2> im Raum mit dem Laufwerk, wenn Kassetten aus einer kälteren oder wärmeren Umgebung kommen.",
 + "<b1>Keep them out of the heat.</b1> IBM warns that a tape exposed to more than {0} °C <a2>may be permanently damaged</a2>.": "<b1>Vor Hitze schützen.</b1> IBM warnt, dass ein Band, das mehr als {0} °C ausgesetzt war, <a2>dauerhaft beschädigt sein kann</a2>.",
-+ "<b1>LTO tapes last up to {0} years in storage at {1} to {2} °C and {3} to {4}% humidity. In use, a cartridge is rated for {5} loads and roughly {6} to {7} full passes. The drives usually run out first, so plan to copy an archive to newer tape every two or three generations.</b1>": "<b1>LTO-Bänder halten bei einer Lagerung mit {1} bis {2} °C und {3} bis {4} % Luftfeuchtigkeit bis zu {0} Jahre. Im Einsatz ist eine Kassette für {5} Ladevorgänge und ungefähr {6} bis {7} vollständige Durchläufe spezifiziert. Meist gibt es zuerst keine passenden Laufwerke mehr; planen Sie daher ein, ein Archiv alle zwei bis drei Generationen auf neuere Bänder zu kopieren.</b1>",
++ "<b1>LTO tapes last up to {0} years in storage at {1} to {2} °C and {3} to {4}% humidity. In use, a cartridge is rated for {5} loads and roughly {6} to {7} full passes. The drives usually run out first, so plan to copy an archive to newer tape every two or three generations.</b1>": "<b1>LTO-Bänder halten bei einer Lagerung mit {1} bis {2} °C und {3} bis {4} % Luftfeuchtigkeit bis zu {0} Jahre. Im Einsatz ist eine Kassette für {5} Ladevorgänge und ungefähr {6} bis {7} vollständige Durchläufe spezifiziert. Meist werden zuerst die Laufwerke knapp; planen Sie daher ein, ein Archiv alle zwei bis drei Generationen auf neuere Bänder zu kopieren.</b1>",
 + "An archive tape that is written once and read occasionally will never get near these limits. A tape rewritten in full every week reaches {0} passes in under six years, so replace tapes in heavy rotation on a schedule.": "Ein Archivband, das einmal geschrieben und gelegentlich gelesen wird, kommt diesen Grenzen nie nahe. Ein Band, das jede Woche vollständig neu beschrieben wird, erreicht {0} Durchläufe in weniger als sechs Jahren; tauschen Sie häufig genutzte Bänder daher nach festem Zeitplan aus.",
 + "It is a rating, so it does not promise that a tape will still work in year {0} or that a drive will exist to read it. A cartridge kept in a hot car or a damp basement will not last that long.": "Es handelt sich um eine Spezifikation, nicht um ein Versprechen, dass ein Band nach {0} Jahren noch funktioniert oder dass es dann noch ein Laufwerk gibt, das es liest. Eine Kassette im heißen Auto oder im feuchten Keller hält nicht so lange.",
 + "LTO Tape Lifespan: How Long Do LTO Tapes Last?": "Lebensdauer von LTO-Bändern: Wie lange halten sie?",
@@ -65,7 +65,7 @@ index 00000000..3557069c
 \ No newline at end of file
 diff --git a/data/i18n/tm/es.q16.json b/data/i18n/tm/es.q16.json
 new file mode 100644
-index 00000000..e4325b60
+index 00000000..2b59c31b
 --- /dev/null
 +++ b/data/i18n/tm/es.q16.json
 @@ -0,0 +1,22 @@
@@ -77,7 +77,7 @@ index 00000000..e4325b60
 + "It is a rating, so it does not promise that a tape will still work in year {0} or that a drive will exist to read it. A cartridge kept in a hot car or a damp basement will not last that long.": "Es una especificación, así que no garantiza que una cinta siga funcionando en el año {0} ni que exista una unidad para leerla. Un cartucho guardado en un coche a pleno calor o en un sótano húmedo no durará tanto.",
 + "LTO Tape Lifespan: How Long Do LTO Tapes Last?": "Vida útil de la cinta LTO: ¿cuánto duran las cintas LTO?",
 + "LTO tape lifespan is up to {0} years in cool, dry storage. See storage limits by generation, load and pass ratings, and why drives run out first.": "La cinta LTO dura hasta {0} años en un lugar fresco y seco. Límites por generación, cargas y pasadas, y por qué las unidades desaparecen antes.",
-+ "No. The {0}-year figure is for storage. Use wears a cartridge separately: IBM's media specification lists {1} load and unload cycles and {2} full-file passes, and Quantum gives {3} to {4} passes.": "No. La cifra de {0} años se refiere al almacenamiento. El uso desgasta el cartucho por separado: la especificación de soportes de IBM indica {1} ciclos de carga y descarga y {2} pasadas completas, y Quantum indica de {3} a {4} pasadas.",
++ "No. The {0}-year figure is for storage. Use wears a cartridge separately: IBM's media specification lists {1} load and unload cycles and {2} full-file passes, and Quantum gives {3} to {4} passes.": "No. La cifra de {0} años se refiere al almacenamiento. El desgaste por uso es un límite aparte: la especificación de soportes de IBM indica {1} ciclos de carga y descarga y {2} pasadas completas, y Quantum indica de {3} a {4} pasadas.",
 + "Recommended storage conditions for LTO cartridges": "Condiciones de almacenamiento recomendadas para cartuchos LTO",
 + "Recommended storage temperature": "Temperatura de almacenamiento recomendada",
 + "The tape usually outlives the drives that can read it. {0} and {1} drives read only one generation back, {2} drives read only {3}, and new drives for older generations disappear within a few years. A perfectly preserved {4} tape is useless without a working {5}, {6} or {7} drive.": "La cinta suele sobrevivir a las unidades que pueden leerla. Las unidades {0} y {1} solo leen una generación hacia atrás, las unidades {2} solo leen {3}, y las unidades nuevas de generaciones anteriores desaparecen en pocos años. Una cinta {4} perfectamente conservada no sirve de nada sin una unidad {5}, {6} o {7} que funcione.",
@@ -94,7 +94,7 @@ index 00000000..e4325b60
 \ No newline at end of file
 diff --git a/data/i18n/tm/fr.q16.json b/data/i18n/tm/fr.q16.json
 new file mode 100644
-index 00000000..8d32d298
+index 00000000..bc82c8bd
 --- /dev/null
 +++ b/data/i18n/tm/fr.q16.json
 @@ -0,0 +1,22 @@
@@ -106,7 +106,7 @@ index 00000000..8d32d298
 + "It is a rating, so it does not promise that a tape will still work in year {0} or that a drive will exist to read it. A cartridge kept in a hot car or a damp basement will not last that long.": "C'est une valeur annoncée : elle ne garantit pas qu'une bande fonctionnera encore au bout de {0} ans, ni qu'il existera un lecteur pour la lire. Une cartouche laissée dans une voiture chaude ou un sous-sol humide ne durera pas aussi longtemps.",
 + "LTO Tape Lifespan: How Long Do LTO Tapes Last?": "Durée de vie des bandes LTO : combien d'années ?",
 + "LTO tape lifespan is up to {0} years in cool, dry storage. See storage limits by generation, load and pass ratings, and why drives run out first.": "Durée de vie des bandes LTO : jusqu'à {0} ans au frais et au sec. Stockage par génération, chargements, passes ; pourquoi les lecteurs disparaissent avant.",
-+ "No. The {0}-year figure is for storage. Use wears a cartridge separately: IBM's media specification lists {1} load and unload cycles and {2} full-file passes, and Quantum gives {3} to {4} passes.": "Non. Le chiffre de {0} ans concerne le stockage. L'utilisation use séparément la cartouche : la spécification des supports d'IBM indique {1} cycles de chargement et de déchargement et {2} passes complètes, et Quantum donne {3} à {4} passes.",
++ "No. The {0}-year figure is for storage. Use wears a cartridge separately: IBM's media specification lists {1} load and unload cycles and {2} full-file passes, and Quantum gives {3} to {4} passes.": "Non. Le chiffre de {0} ans concerne le stockage. L'usure liée à l'utilisation se mesure à part : la spécification des supports d'IBM indique {1} cycles de chargement et de déchargement et {2} passes complètes, et Quantum donne {3} à {4} passes.",
 + "Recommended storage conditions for LTO cartridges": "Conditions de stockage recommandées pour les cartouches LTO",
 + "Recommended storage temperature": "Température de stockage recommandée",
 + "The tape usually outlives the drives that can read it. {0} and {1} drives read only one generation back, {2} drives read only {3}, and new drives for older generations disappear within a few years. A perfectly preserved {4} tape is useless without a working {5}, {6} or {7} drive.": "La bande survit généralement aux lecteurs capables de la lire. Les lecteurs {0} et {1} ne lisent qu'une génération en arrière, les lecteurs {2} ne lisent que le {3}, et les lecteurs neufs des anciennes générations disparaissent en quelques années. Une bande {4} parfaitement conservée ne sert à rien sans un lecteur {5}, {6} ou {7} en état de marche.",
@@ -118,7 +118,7 @@ index 00000000..8d32d298
 + "{0} for {1} and {2}": "{0} pour {1} et {2}",
 + "{0} to {1} °C": "{0} à {1} °C",
 + "{0} to {1}%, with the upper limit only at {2} to {3} °C": "{0} à {1} %, la limite haute seulement entre {2} et {3} °C",
-+ "{0} years in archival conditions, which Quantum gives as {1} to {2} °C and {3} to {4}% relative humidity. The cartridge is rated for {5} load and unload cycles.": "{0} ans dans des conditions d'archivage, soit selon Quantum de {1} à {2} °C et de {3} à {4} % d'humidité relative. La cartouche est prévue pour {5} cycles de chargement et de déchargement."
++ "{0} years in archival conditions, which Quantum gives as {1} to {2} °C and {3} to {4}% relative humidity. The cartridge is rated for {5} load and unload cycles.": "{0} ans dans des conditions d'archivage, soit, selon Quantum, de {1} à {2} °C et de {3} à {4} % d'humidité relative. La cartouche est prévue pour {5} cycles de chargement et de déchargement."
 +}
 \ No newline at end of file
 diff --git a/data/i18n/tm/it.q16.json b/data/i18n/tm/it.q16.json
@@ -181,19 +181,19 @@ index 00000000..65492b59
 \ No newline at end of file
 diff --git a/data/i18n/tm/nl.q16.json b/data/i18n/tm/nl.q16.json
 new file mode 100644
-index 00000000..765b637a
+index 00000000..4458424f
 --- /dev/null
 +++ b/data/i18n/tm/nl.q16.json
 @@ -0,0 +1,22 @@
 +{
 + "<b1>Acclimatise before use:</b1> IBM asks for <a2>{0} hours</a2> in the room with the drive if cartridges come from a colder or warmer place.": "<b1>Laat ze vóór gebruik acclimatiseren:</b1> IBM vraagt <a2>{0} uur</a2> in de ruimte met de drive als cartridges uit een koudere of warmere plek komen.",
 + "<b1>Keep them out of the heat.</b1> IBM warns that a tape exposed to more than {0} °C <a2>may be permanently damaged</a2>.": "<b1>Houd ze uit de hitte.</b1> IBM waarschuwt dat een tape die aan meer dan {0} °C is blootgesteld, <a2>blijvend beschadigd kan zijn</a2>.",
-+ "<b1>LTO tapes last up to {0} years in storage at {1} to {2} °C and {3} to {4}% humidity. In use, a cartridge is rated for {5} loads and roughly {6} to {7} full passes. The drives usually run out first, so plan to copy an archive to newer tape every two or three generations.</b1>": "<b1>LTO-tapes gaan tot {0} jaar mee bij opslag op {1} tot {2} °C en {3} tot {4}% luchtvochtigheid. In gebruik is een cartridge gespecificeerd voor {5} laadcycli en grofweg {6} tot {7} volledige tapepassages. Meestal verdwijnen de drives als eerste, dus plan om een archief elke twee of drie generaties naar nieuwere tape te kopiëren.</b1>",
-+ "An archive tape that is written once and read occasionally will never get near these limits. A tape rewritten in full every week reaches {0} passes in under six years, so replace tapes in heavy rotation on a schedule.": "Een archieftape die één keer wordt beschreven en af en toe wordt gelezen, komt nooit in de buurt van deze grenzen. Een tape die elke week volledig wordt herschreven, bereikt {0} passages in minder dan zes jaar, dus vervang tapes met intensieve rotatie volgens een schema.",
++ "<b1>LTO tapes last up to {0} years in storage at {1} to {2} °C and {3} to {4}% humidity. In use, a cartridge is rated for {5} loads and roughly {6} to {7} full passes. The drives usually run out first, so plan to copy an archive to newer tape every two or three generations.</b1>": "<b1>LTO-tapes gaan tot {0} jaar mee bij opslag op {1} tot {2} °C en {3} tot {4}% luchtvochtigheid. In gebruik is een cartridge gespecificeerd voor {5} laadcycli en grofweg {6} tot {7} volledige tapepassages. Meestal verdwijnen de drives als eerste, dus kopieer een archief om de twee à drie generaties naar nieuwere tape.</b1>",
++ "An archive tape that is written once and read occasionally will never get near these limits. A tape rewritten in full every week reaches {0} passes in under six years, so replace tapes in heavy rotation on a schedule.": "Een archieftape die één keer wordt beschreven en af en toe wordt gelezen, komt nooit in de buurt van deze grenzen. Een tape die elke week volledig wordt herschreven, bereikt {0} passages in minder dan zes jaar, dus vervang intensief gebruikte tapes volgens een vast schema.",
 + "It is a rating, so it does not promise that a tape will still work in year {0} or that a drive will exist to read it. A cartridge kept in a hot car or a damp basement will not last that long.": "Het is een specificatie en dus geen belofte dat een tape in jaar {0} nog werkt of dat er dan nog een drive bestaat om hem te lezen. Een cartridge in een hete auto of een vochtige kelder gaat niet zo lang mee.",
 + "LTO Tape Lifespan: How Long Do LTO Tapes Last?": "Levensduur LTO-tape: hoe lang gaan LTO-tapes mee?",
 + "LTO tape lifespan is up to {0} years in cool, dry storage. See storage limits by generation, load and pass ratings, and why drives run out first.": "LTO-tape gaat koel en droog bewaard tot {0} jaar mee. Met opslaglimieten per generatie, laadcycli, passages en waarom de drives als eerste verdwijnen.",
-+ "No. The {0}-year figure is for storage. Use wears a cartridge separately: IBM's media specification lists {1} load and unload cycles and {2} full-file passes, and Quantum gives {3} to {4} passes.": "Nee. De {0} jaar geldt voor opslag. Gebruik veroorzaakt afzonderlijke slijtage: de IBM-mediaspecificatie noemt {1} laad-/ontlaadcycli en {2} volledige tapepassages, en Quantum geeft {3} tot {4} passages op.",
++ "No. The {0}-year figure is for storage. Use wears a cartridge separately: IBM's media specification lists {1} load and unload cycles and {2} full-file passes, and Quantum gives {3} to {4} passes.": "Nee. De {0} jaar geldt voor opslag. Slijtage door gebruik staat daar los van: de mediaspecificatie van IBM noemt {1} laad-/ontlaadcycli en {2} volledige tapepassages, en Quantum geeft {3} tot {4} passages op.",
 + "Recommended storage conditions for LTO cartridges": "Aanbevolen opslagomstandigheden voor LTO-cartridges",
 + "Recommended storage temperature": "Aanbevolen opslagtemperatuur",
 + "The tape usually outlives the drives that can read it. {0} and {1} drives read only one generation back, {2} drives read only {3}, and new drives for older generations disappear within a few years. A perfectly preserved {4} tape is useless without a working {5}, {6} or {7} drive.": "De tape gaat meestal langer mee dan de drives die hem kunnen lezen. {0}- en {1}-drives lezen maar één generatie terug, {2}-drives lezen alleen {3}, en nieuwe drives voor oudere generaties verdwijnen binnen een paar jaar. Een perfect bewaarde {4}-tape is waardeloos zonder een werkende {5}-, {6}- of {7}-drive.",
@@ -210,18 +210,18 @@ index 00000000..765b637a
 \ No newline at end of file
 diff --git a/data/i18n/tm/pl.q16.json b/data/i18n/tm/pl.q16.json
 new file mode 100644
-index 00000000..12052575
+index 00000000..40342e9c
 --- /dev/null
 +++ b/data/i18n/tm/pl.q16.json
 @@ -0,0 +1,22 @@
 +{
 + "<b1>Acclimatise before use:</b1> IBM asks for <a2>{0} hours</a2> in the room with the drive if cartridges come from a colder or warmer place.": "<b1>Aklimatyzacja przed użyciem:</b1> jeśli kasety pochodzą z chłodniejszego lub cieplejszego miejsca, IBM zaleca <a2>{0} godziny</a2> w pomieszczeniu z napędem.",
 + "<b1>Keep them out of the heat.</b1> IBM warns that a tape exposed to more than {0} °C <a2>may be permanently damaged</a2>.": "<b1>Z dala od wysokiej temperatury.</b1> IBM ostrzega, że taśma wystawiona na temperaturę powyżej {0} °C <a2>może zostać trwale uszkodzona</a2>.",
-+ "<b1>LTO tapes last up to {0} years in storage at {1} to {2} °C and {3} to {4}% humidity. In use, a cartridge is rated for {5} loads and roughly {6} to {7} full passes. The drives usually run out first, so plan to copy an archive to newer tape every two or three generations.</b1>": "<b1>Taśmy LTO wytrzymują w przechowywaniu do {0} lat w temperaturze od {1} do {2} °C i wilgotności od {3} do {4}%. W użytkowaniu kaseta ma deklarowane {5} załadowań i mniej więcej od {6} do {7} pełnych przebiegów. Zwykle wcześniej zaczyna brakować napędów, dlatego kopiowanie archiwum na nowsze taśmy warto planować co dwie lub trzy generacje.</b1>",
++ "<b1>LTO tapes last up to {0} years in storage at {1} to {2} °C and {3} to {4}% humidity. In use, a cartridge is rated for {5} loads and roughly {6} to {7} full passes. The drives usually run out first, so plan to copy an archive to newer tape every two or three generations.</b1>": "<b1>Przechowywane taśmy LTO wytrzymują do {0} lat w temperaturze od {1} do {2} °C i wilgotności od {3} do {4}%. Podczas użytkowania deklarowany limit kasety to {5} załadowań i mniej więcej od {6} do {7} pełnych przebiegów. Zwykle wcześniej zaczyna brakować napędów, dlatego kopiowanie archiwum na nowsze taśmy warto planować co dwie lub trzy generacje.</b1>",
 + "An archive tape that is written once and read occasionally will never get near these limits. A tape rewritten in full every week reaches {0} passes in under six years, so replace tapes in heavy rotation on a schedule.": "Taśma archiwalna zapisana raz i odczytywana sporadycznie nigdy nie zbliży się do tych limitów. Taśma zapisywana w całości co tydzień osiąga {0} przebiegów w niecałe sześć lat, dlatego taśmy w intensywnej rotacji należy wymieniać według harmonogramu.",
-+ "It is a rating, so it does not promise that a tape will still work in year {0} or that a drive will exist to read it. A cartridge kept in a hot car or a damp basement will not last that long.": "To wartość deklarowana, więc nie gwarantuje, że taśma będzie działać w {0}. roku ani że będzie istniał napęd, który ją odczyta. Kaseta trzymana w nagrzanym samochodzie lub wilgotnej piwnicy nie wytrzyma tak długo.",
++ "It is a rating, so it does not promise that a tape will still work in year {0} or that a drive will exist to read it. A cartridge kept in a hot car or a damp basement will not last that long.": "To wartość deklarowana, więc nie gwarantuje, że taśma będzie działać w {0}. roku przechowywania ani że będzie istniał napęd, który ją odczyta. Kaseta trzymana w nagrzanym samochodzie lub wilgotnej piwnicy nie wytrzyma tak długo.",
 + "LTO Tape Lifespan: How Long Do LTO Tapes Last?": "Trwałość taśm LTO: jak długo wytrzymują taśmy LTO?",
-+ "LTO tape lifespan is up to {0} years in cool, dry storage. See storage limits by generation, load and pass ratings, and why drives run out first.": "Trwałość taśm LTO to do {0} lat w chłodnym i suchym miejscu. Warunki dla generacji, limity załadowań i przebiegów oraz dlaczego napędy znikają wcześniej.",
++ "LTO tape lifespan is up to {0} years in cool, dry storage. See storage limits by generation, load and pass ratings, and why drives run out first.": "Trwałość taśm LTO: do {0} lat w chłodnym i suchym miejscu. Warunki według generacji, limity załadowań i przebiegów oraz dlaczego napędy znikają wcześniej.",
 + "No. The {0}-year figure is for storage. Use wears a cartridge separately: IBM's media specification lists {1} load and unload cycles and {2} full-file passes, and Quantum gives {3} to {4} passes.": "Nie. Wartość {0} lat dotyczy przechowywania. Użytkowanie zużywa kasetę niezależnie: specyfikacja nośników IBM podaje {1} cykli załadowania i wyładowania oraz {2} pełnych przebiegów taśmy, a Quantum podaje od {3} do {4} przebiegów.",
 + "Recommended storage conditions for LTO cartridges": "Zalecane warunki przechowywania kaset LTO",
 + "Recommended storage temperature": "Zalecana temperatura przechowywania",
@@ -234,12 +234,12 @@ index 00000000..12052575
 + "{0} for {1} and {2}": "{0} dla {1} i {2}",
 + "{0} to {1} °C": "Od {0} do {1} °C",
 + "{0} to {1}%, with the upper limit only at {2} to {3} °C": "Od {0} do {1}%, przy czym górna granica tylko w temperaturze od {2} do {3} °C",
-+ "{0} years in archival conditions, which Quantum gives as {1} to {2} °C and {3} to {4}% relative humidity. The cartridge is rated for {5} load and unload cycles.": "{0} lat w warunkach archiwalnych, które Quantum określa jako temperaturę od {1} do {2} °C i wilgotność względną od {3} do {4}%. Kaseta ma deklarowane {5} cykli załadowania i wyładowania."
++ "{0} years in archival conditions, which Quantum gives as {1} to {2} °C and {3} to {4}% relative humidity. The cartridge is rated for {5} load and unload cycles.": "{0} lat w warunkach archiwalnych, które Quantum określa jako temperaturę od {1} do {2} °C i wilgotność względną od {3} do {4}%. Deklarowany limit kasety to {5} cykli załadowania i wyładowania."
 +}
 \ No newline at end of file
 diff --git a/data/i18n/tm/zh.q16.json b/data/i18n/tm/zh.q16.json
 new file mode 100644
-index 00000000..15ce43e5
+index 00000000..4058d1c7
 --- /dev/null
 +++ b/data/i18n/tm/zh.q16.json
 @@ -0,0 +1,22 @@
@@ -254,9 +254,9 @@ index 00000000..15ce43e5
 + "No. The {0}-year figure is for storage. Use wears a cartridge separately: IBM's media specification lists {1} load and unload cycles and {2} full-file passes, and Quantum gives {3} to {4} passes.": "不是。{0} 年指的是存放寿命。使用会另外造成磨损：IBM 的介质规范列出 {1} 次装卸和 {2} 次全带读写，Quantum 给出 {3} 至 {4} 次全带读写。",
 + "Recommended storage conditions for LTO cartridges": "LTO 磁带盒的推荐存放条件",
 + "Recommended storage temperature": "推荐存放温度",
-+ "The tape usually outlives the drives that can read it. {0} and {1} drives read only one generation back, {2} drives read only {3}, and new drives for older generations disappear within a few years. A perfectly preserved {4} tape is useless without a working {5}, {6} or {7} drive.": "磁带的寿命通常比能读取它的磁带机更长。{0} 和 {1} 磁带机只能向前读取一代，{2} 磁带机只能读取 {3}，而支持旧世代的全新磁带机几年内就会从市场上消失。一盒保存完好的 {4} 磁带，如果没有能正常工作的 {5}、{6} 或 {7} 磁带机，也毫无用处。",
++ "The tape usually outlives the drives that can read it. {0} and {1} drives read only one generation back, {2} drives read only {3}, and new drives for older generations disappear within a few years. A perfectly preserved {4} tape is useless without a working {5}, {6} or {7} drive.": "磁带的寿命通常比能读取它的磁带机更长。{0} 和 {1} 磁带机对旧磁带只能读取上一代，{2} 磁带机只能读取 {3}，而支持旧世代的全新磁带机几年内就会从市场上消失。一盒保存完好的 {4} 磁带，如果没有能正常工作的 {5}、{6} 或 {7} 磁带机，也毫无用处。",
 + "The {0} years is a storage rating for a cartridge kept cool, dry and unused on a shelf. IBM's {1} announcement defines it as <a1>at least {2} years with less than {3}% loss in demagnetization</a1>, at {4} to {5} °C and {6} to {7}% relative humidity. Quantum's <a2>media care guide</a2> says up to {8} years under similar conditions.": "{0} 年是针对保持阴凉干燥、闲置在架上的磁带盒的存放额定值。IBM 的 {1} 公告将其定义为<a1>至少 {2} 年，退磁损失低于 {3}%</a1>，条件是 {4} 至 {5} °C、相对湿度 {6} 至 {7}%。Quantum 的<a2>介质保养指南</a2>称，在类似条件下最长 {8} 年。",
-+ "These are Fujifilm's <a1>cartridge specifications</a1> and its <a2>{0} TB data sheet</a2>. The {1} to {2} figures are for long-term storage. Warmer or damper rooms are for short periods: Quantum allows {3} tapes at {4} to {5} °C and {6} to {7}% humidity for <a3>less than six months</a3>.": "以上数据来自 Fujifilm 的<a1>磁带盒规格</a1>及其 <a2>{0} TB 数据手册</a2>。{1} 至 {2} 的数值针对长期存放。温度或湿度更高的房间只适合短期存放：Quantum 允许 {3} 磁带在 {4} 至 {5} °C、湿度 {6} 至 {7}% 的环境中存放<a3>少于六个月</a3>。",
++ "These are Fujifilm's <a1>cartridge specifications</a1> and its <a2>{0} TB data sheet</a2>. The {1} to {2} figures are for long-term storage. Warmer or damper rooms are for short periods: Quantum allows {3} tapes at {4} to {5} °C and {6} to {7}% humidity for <a3>less than six months</a3>.": "以上数据来自 Fujifilm 的<a1>磁带盒规格</a1>及其 <a2>{0} TB 数据手册</a2>。{1} 至 {2} 的数值针对长期存放。温度或湿度更高的房间只适合短期存放：Quantum 允许 {3} 磁带在 {4} 至 {5} °C、湿度 {6} 至 {7}% 的环境中存放，但须<a3>少于六个月</a3>。",
 + "These are two separate wear limits, and neither is the same as the {0}-year shelf rating. IBM's figures are from its <a1>media quality specification</a1> for LTO generation {1} and later. Quantum's are from its <a2>{2} user guide</a2> and media care guide, which says the number of passes depends on the drive's condition, the room and handling.": "这是两项独立的磨损限制，都不同于 {0} 年的存放额定值。IBM 的数据来自其适用于 LTO 第 {1} 代及之后世代的<a1>介质质量规范</a1>。Quantum 的数据来自其 <a2>{2} 用户指南</a2>和介质保养指南，后者指出读写次数取决于磁带机状况、机房环境和操作方式。",
 + "Up to {0} years on a shelf, at {1} to {2} °C and {3} to {4}% relative humidity. Drives that can read the tape usually disappear sooner, so migrate every two or three generations.": "在 {1} 至 {2} °C、相对湿度 {3} 至 {4}% 的条件下，架上最长可存放 {0} 年。能读取该磁带的磁带机通常更早消失，因此请每两到三代迁移一次。",
 + "{0} and {1} ({2} TB)": "{0} 和 {1}（{2} TB）",
@@ -267,7 +267,7 @@ index 00000000..15ce43e5
 +}
 \ No newline at end of file
 diff --git a/scripts/build_guides.py b/scripts/build_guides.py
-index f008b840..de076585 100644
+index 7403c1cc..f8d5ac90 100644
 --- a/scripts/build_guides.py
 +++ b/scripts/build_guides.py
 @@ -619,22 +619,29 @@ def build_lifespan(current):

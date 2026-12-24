@@ -79,10 +79,11 @@ def local_file(url):
 
 
 def untranslated():
+    """{language: {sentence: details}} for everything the last build could not translate."""
     out = {}
     for lang in LANGS:
         with open(f"data/i18n/segments/{lang}.json", encoding="utf-8") as f:
-            out[lang] = len(json.load(f))
+            out[lang] = {r["key"]: r for r in json.load(f)}
     return out
 
 
@@ -111,8 +112,9 @@ def fix_sitemap():
     sh(sys.executable, "-c", "import sys; sys.path.insert(0, 'scripts'); import build_site as b; b.build_sitemap(b.build_prices.CURRENT_ISO)")
 
 
-def apply(item):
-    """Apply one item on the current commit, rebuild the whole site, check it, and commit it."""
+def apply(item, untranslated_ok=False):
+    """Apply one item on the current commit, rebuild the whole site, check it, and commit it.
+    With untranslated_ok, new sentences without a translation are listed instead of stopping the item."""
     before_seg, before_pages = untranslated(), pages()
     patch = os.path.join(QUEUE, item["patch"])
     p = subprocess.run(["git", "am", "--3way", "--keep-cr", patch], text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
@@ -123,9 +125,13 @@ def apply(item):
     log = sh(sys.executable, "scripts/build_site.py")
     problems = []
     after_seg = untranslated()
-    worse = {l: after_seg[l] - before_seg[l] for l in LANGS if after_seg[l] > before_seg[l]}
-    if worse:
-        problems.append(f"sentences without a translation: {worse}")
+    new = {l: [r for k, r in after_seg[l].items() if k not in before_seg[l]] for l in LANGS}
+    new = {l: rows for l, rows in new.items() if rows}
+    for l, rows in new.items():
+        for r in rows:
+            print("UNTRANSLATED", item["id"], l, json.dumps(r, ensure_ascii=False))
+    if new and not untranslated_ok:
+        problems.append(f"sentences without a translation: { {l: len(rows) for l, rows in new.items()} }")
     if pages() < before_pages:
         problems.append(f"page count fell from {before_pages} to {pages()}")
     for pr in item["proof"]:
@@ -157,7 +163,7 @@ def apply(item):
     fix_sitemap()
     sh("git", "add", "sitemap.xml")
     sh("git", "commit", "-q", "--amend", "--no-edit", "--allow-empty")
-    return [f for f in changed if f not in shell], len(shell)
+    return [f for f in changed if f not in shell], len(shell), new
 
 
 def pick(cfg, done, args):
@@ -188,7 +194,7 @@ def release(args):
     if not item:
         summary(why)
         return
-    changed, shell = apply(item)
+    changed, shell, _ = apply(item)
     summary(f"**{item['id']} {item['title']}**: {len(changed)} pages rebuilt" + (f", {shell} more with a new header or footer." if shell else "."))
     if args.dry_run:
         summary("Dry run: nothing was pushed.")
@@ -204,8 +210,10 @@ def check_all(args):
             continue
         start = time.time()
         try:
-            changed, shell = apply(item)
-            summary(f"- OK {item['id']} ({item['not_before']}) {item['title']}: {len(changed)} pages" + (f" and {shell} with a new header or footer" if shell else "") + f", {time.time() - start:.0f} s")
+            changed, shell, new = apply(item, untranslated_ok=True)
+            if new:
+                bad.append(item["id"])
+            summary(f"- {'NEEDS TRANSLATION' if new else 'OK'} {item['id']} ({item['not_before']}) {item['title']}: {len(changed)} pages" + (f" and {shell} with a new header or footer" if shell else "") + f", {time.time() - start:.0f} s" + (f"; sentences without a translation: { {l: len(r) for l, r in new.items()} }" if new else ""))
             print("  " + " ".join(changed[:60]))
         except Stop as e:
             bad.append(item["id"])

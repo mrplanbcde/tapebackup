@@ -1,6 +1,6 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Dali <lida0407@gmail.com>
-Date: Thu, 24 Dec 2026 15:17:26 +0100
+Date: Thu, 24 Dec 2026 16:02:29 +0100
 Subject: [PATCH] LTO-10 and LTO-6 pages: tape drive price answers
 
 Pages: /lto-tape-price-trend/lto10-price, /lto-tape-price-trend/lto6-price (titles unchanged)
@@ -21,8 +21,9 @@ Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
  data/i18n/tm/pl.q15.json         | 13 +++++++++++++
  data/i18n/tm/zh.q15.json         | 18 ++++++++++++++++++
  data/price-guide-prose/lto6.html |  6 ++----
- scripts/build_prices.py          | 29 +++++++++++++++++++++--------
- 10 files changed, 142 insertions(+), 12 deletions(-)
+ scripts/build_prices.py          | 31 ++++++++++++++++++++++---------
+ scripts/markets.py               |  3 +++
+ 11 files changed, 146 insertions(+), 13 deletions(-)
  create mode 100644 data/i18n/tm/de.q15.json
  create mode 100644 data/i18n/tm/es.q15.json
  create mode 100644 data/i18n/tm/fr.q15.json
@@ -55,7 +56,7 @@ index 00000000..0109b498
 \ No newline at end of file
 diff --git a/data/i18n/tm/es.q15.json b/data/i18n/tm/es.q15.json
 new file mode 100644
-index 00000000..efd55c75
+index 00000000..12c3cd0c
 --- /dev/null
 +++ b/data/i18n/tm/es.q15.json
 @@ -0,0 +1,13 @@
@@ -69,7 +70,7 @@ index 00000000..efd55c75
 + "<b1>As of {0} March {1}, a new {2} tape drive costs {3} for an external desktop model (seller in Germany). The lowest {4} tape drive price we found was {5} for MagStor {6} at EDP (edp-shop.de).</b1>": "<b1>A {0} de marzo de {1}, una unidad de cinta {2} nueva cuesta {3} en su modelo externo de sobremesa (vendedor en Alemania). El precio más bajo que encontramos para una unidad de cinta {4} fue de {5} por la MagStor {6} en EDP (edp-shop.de).</b1>",
 + "<b1>As of {0} March {1}, a new {2} tape drive costs {3} for an internal model in Spain. The lowest {4} tape drive price we found was {5} for Lenovo {6}T{7}A{8} at Senetic.es. {9} and {10} drives read and write {11} tapes; {12} and newer drives do not read them. A new {13} drive costs {14} for an internal model and {15} to {16} for an external desktop model.</b1>": "<b1>A {0} de marzo de {1}, una unidad de cinta {2} interna nueva cuesta {3} en España. El precio más bajo que encontramos para una unidad de cinta {4} fue de {5} por la Lenovo {6}T{7}A{8} en Senetic.es. Las unidades {9} y {10} leen y escriben cintas {11}; las unidades {12} y posteriores no las leen. Una unidad {13} nueva cuesta {14} si es interna y de {15} a {16} si es un modelo externo de sobremesa.</b1>",
 + "Create secondary offline backup copies": "Crear copias de seguridad secundarias sin conexión",
-+ "{0} still makes sense when your organization wants to extend the life of existing tape hardware, maintain legacy archive systems, or add a secondary offline backup tier without committing to a broader platform upgrade.": "{0} sigue teniendo sentido cuando su organización quiere alargar la vida del hardware de cinta existente, mantener sistemas de archivo heredados o añadir un nivel secundario de copias de seguridad sin conexión y evitar a la vez una actualización más amplia de la plataforma.",
++ "{0} still makes sense when your organization wants to extend the life of existing tape hardware, maintain legacy archive systems, or add a secondary offline backup tier without committing to a broader platform upgrade.": "{0} sigue teniendo sentido cuando su organización quiere alargar la vida del hardware de cinta existente, mantener sistemas de archivo heredados o añadir un nivel secundario de copias de seguridad sin conexión, sin tener que acometer una actualización más amplia de la plataforma.",
 + "{0} tape drive price": "Precio de la unidad de cinta {0}"
 +}
 \ No newline at end of file
@@ -184,7 +185,7 @@ index 00000000..b57fdb8d
 \ No newline at end of file
 diff --git a/data/i18n/tm/zh.q15.json b/data/i18n/tm/zh.q15.json
 new file mode 100644
-index 00000000..312df944
+index 00000000..38af9d28
 --- /dev/null
 +++ b/data/i18n/tm/zh.q15.json
 @@ -0,0 +1,18 @@
@@ -198,11 +199,11 @@ index 00000000..312df944
 + "<b1>{0} cartridges are still sold new, but no new {1} tape drive was listed at the sellers we checked on {2} January {3}. {4} and {5} drives read and write {6} tapes; {7} and newer drives do not read them. A new {8} drive costs {9} to {10} for an internal model and {11} to {12} for an external desktop model.</b1>": "<b1>{0} 磁带盒仍有全新品在售，但在{3}年一月{2}日，我们核查的卖家均未上架全新 {1} 磁带机。{4} 和 {5} 磁带机可读写 {6} 磁带；{7} 及更新的磁带机无法读取。全新 {8} 磁带机的内置型号售价 {9} 至 {10}，外置桌面型号售价 {11} 至 {12}。</b1>",
 + "<b1>{0} cartridges are still sold new, but no new {1} tape drive was listed at the sellers we checked on {2} March {3}. {4} and {5} drives read and write {6} tapes; {7} and newer drives do not read them. A new {8} drive costs {9} to {10} for an internal model and {11} to {12} for an external desktop model.</b1>": "<b1>{0} 磁带盒仍有全新品在售，但在{3}年三月{2}日，我们核查的卖家均未上架全新 {1} 磁带机。{4} 和 {5} 磁带机可读写 {6} 磁带；{7} 及更新的磁带机无法读取。全新 {8} 磁带机的内置型号售价 {9} 至 {10}，外置桌面型号售价 {11} 至 {12}。</b1>",
 + "Create secondary offline backup copies": "创建第二份离线备份副本",
-+ "Refurbished drives are mostly sold by quote, so check warranty terms and head hours before buying used.": "翻新磁带机大多按询价出售，因此购买二手设备前请确认保修条款和磁头运行时间。",
-+ "{0} price in December {1}: tapes {2}-{3}, drives {4}. Checked at US sellers, with WORM media, cost per TB and price history.": "{1}年十二月 {0} 价格：磁带 {2}-{3}，磁带机 {4}。查询美国卖家，含 WORM 介质、每 TB 成本和价格历史。",
-+ "{0} price in February {1}: tapes {2}-{3}, drives {4}. Checked at US sellers, with WORM media, cost per TB and price history.": "{1}年二月 {0} 价格：磁带 {2}-{3}，磁带机 {4}。查询美国卖家，含 WORM 介质、每 TB 成本和价格历史。",
-+ "{0} price in January {1}: tapes {2}-{3}, drives {4}. Checked at US sellers, with WORM media, cost per TB and price history.": "{1}年一月 {0} 价格：磁带 {2}-{3}，磁带机 {4}。查询美国卖家，含 WORM 介质、每 TB 成本和价格历史。",
-+ "{0} price in March {1}: tapes {2}-{3}, drives {4}. Checked at US sellers, with WORM media, cost per TB and price history.": "{1}年三月 {0} 价格：磁带 {2}-{3}，磁带机 {4}。查询美国卖家，含 WORM 介质、每 TB 成本和价格历史。",
++ "Refurbished drives are mostly sold by quote, so check warranty terms and head hours before buying used.": "翻新磁带机大多需要询价，因此购买二手设备前请确认保修条款和磁头运行时间。",
++ "{0} price in December {1}: tapes {2}-{3}, drives {4}. Checked at US sellers, with WORM media, cost per TB and price history.": "{1}年十二月 {0} 价格：磁带 {2}-{3}，磁带机 {4}。核查自美国卖家，含 WORM 介质、每 TB 成本和价格历史。",
++ "{0} price in February {1}: tapes {2}-{3}, drives {4}. Checked at US sellers, with WORM media, cost per TB and price history.": "{1}年二月 {0} 价格：磁带 {2}-{3}，磁带机 {4}。核查自美国卖家，含 WORM 介质、每 TB 成本和价格历史。",
++ "{0} price in January {1}: tapes {2}-{3}, drives {4}. Checked at US sellers, with WORM media, cost per TB and price history.": "{1}年一月 {0} 价格：磁带 {2}-{3}，磁带机 {4}。核查自美国卖家，含 WORM 介质、每 TB 成本和价格历史。",
++ "{0} price in March {1}: tapes {2}-{3}, drives {4}. Checked at US sellers, with WORM media, cost per TB and price history.": "{1}年三月 {0} 价格：磁带 {2}-{3}，磁带机 {4}。核查自美国卖家，含 WORM 介质、每 TB 成本和价格历史。",
 + "{0} still makes sense when your organization wants to extend the life of existing tape hardware, maintain legacy archive systems, or add a secondary offline backup tier without committing to a broader platform upgrade.": "如果您的机构希望延长现有磁带硬件的寿命、维护旧版归档系统，或在不进行更大范围平台升级的前提下增设二级离线备份层，{0} 仍然是合理的选择。",
 + "{0} tape drive price": "{0} 磁带机价格"
 +}
@@ -235,7 +236,7 @@ index a7abe25f..f8e393bf 100644
                </ul>
              </section>
 diff --git a/scripts/build_prices.py b/scripts/build_prices.py
-index d4e8c52a..f9aef8a3 100644
+index a1ae4651..fe3ce8d3 100644
 --- a/scripts/build_prices.py
 +++ b/scripts/build_prices.py
 @@ -52,8 +52,9 @@ READ_BY = {
@@ -288,10 +289,11 @@ index d4e8c52a..f9aef8a3 100644
          if (wi or {}).get("datapoints"):
              drive_note = "<p>No half-height LTO-10 drive was listed at the sellers checked. LTO-10 drives so far ship as full-height units.</p>"
          else:
-             drive_note = "<p>No half-height LTO-10 drive and no bare internal LTO-10 drive was listed at the sellers checked. LTO-10 drives so far ship as full-height units, in desktop enclosures or as library modules.</p>"
+-            drive_note = "<p>No half-height LTO-10 drive and no bare internal LTO-10 drive was listed at the sellers checked. LTO-10 drives so far ship as full-height units, in desktop enclosures or as library modules.</p>"
 -    answer = f"<p><strong>{esc(drive_answer(gen, g))}</strong></p>" if gen in DRIVE_ANSWER and drive_answer(gen, g) else ""
 -    parts.insert(1 if gen in DRIVE_ANSWER else len(parts), f"""<section class="section-card" id="drive-prices"><p class="eyebrow">Hardware</p><h2>{gen} tape drive prices</h2>{answer}
 -<p>New standalone SAS drives. You also need a SAS HBA in the host, and backup software that supports the drive.</p>{drive_note}{''.join(drive_parts) or '<p>No new standalone drive listings were found.</p>'}</section>""")
++            drive_note = "<p>No half-height LTO-10 drive and no bare internal LTO-10 drive was listed at the sellers checked. LTO-10 drives so far ship as full-height units, mostly in desktop enclosures or as library modules.</p>"
 +    answer = ""
 +    if gen in DRIVE_ANSWER:
 +        answer = lto6_drive_answer(g, current["generations"]["LTO-7"]) if gen == "LTO-6" else drive_answer(gen, g)
@@ -301,3 +303,17 @@ index d4e8c52a..f9aef8a3 100644
  
      if MKT.is_us:
          hist_rows = [[f"<strong>{CURRENT_LABEL} (current)</strong>", esc(rng(c, True)), esc(drive_cell(wi, de))]]
+diff --git a/scripts/markets.py b/scripts/markets.py
+index 687ca08b..8f5b59aa 100644
+--- a/scripts/markets.py
++++ b/scripts/markets.py
+@@ -119,6 +119,9 @@ def _summarise(dps, native_tb):
+         if not d["in_range"] and "not counted in the range" not in d["note"]:
+             d["note"] = (d["note"] + "; " if d["note"] else "") + "not counted in the range"
+     counted = [d["price"] for d in singles if d["in_range"]] or prices
++    if not any(d["in_range"] for d in singles):  # nothing else to show, so these prices are the range
++        for d in singles:
++            d["note"] = re.sub(r"(?:; )?not counted in the range", "", d["note"])
+     lo, hi = min(counted), max(counted)
+     return {"low": lo, "high": hi, "perTBLow": round(lo / native_tb, 2) if native_tb else None,
+             "perTBHigh": round(hi / native_tb, 2) if native_tb else None, "datapoints": dps}

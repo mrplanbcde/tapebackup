@@ -1,6 +1,6 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Dali <lida0407@gmail.com>
-Date: Thu, 24 Dec 2026 15:17:22 +0100
+Date: Thu, 24 Dec 2026 16:02:24 +0100
 Subject: [PATCH] LTO tape libraries: which models take LTO-10
 
 Page: /lto-tape-library
@@ -14,16 +14,16 @@ Page: /lto-tape-library
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 ---
- data/i18n/tm/de.q14.json | 64 +++++++++++++++++++++++++++++++++++++
- data/i18n/tm/es.q14.json | 64 +++++++++++++++++++++++++++++++++++++
- data/i18n/tm/fr.q14.json | 64 +++++++++++++++++++++++++++++++++++++
- data/i18n/tm/it.q14.json | 64 +++++++++++++++++++++++++++++++++++++
- data/i18n/tm/ja.q14.json | 64 +++++++++++++++++++++++++++++++++++++
- data/i18n/tm/nl.q14.json | 64 +++++++++++++++++++++++++++++++++++++
- data/i18n/tm/pl.q14.json | 64 +++++++++++++++++++++++++++++++++++++
- data/i18n/tm/zh.q14.json | 64 +++++++++++++++++++++++++++++++++++++
- scripts/build_guides.py  | 69 ++++++++++++++++++++++++++++++----------
- 9 files changed, 565 insertions(+), 16 deletions(-)
+ data/i18n/tm/de.q14.json | 64 +++++++++++++++++++++++++++++++++++
+ data/i18n/tm/es.q14.json | 64 +++++++++++++++++++++++++++++++++++
+ data/i18n/tm/fr.q14.json | 64 +++++++++++++++++++++++++++++++++++
+ data/i18n/tm/it.q14.json | 64 +++++++++++++++++++++++++++++++++++
+ data/i18n/tm/ja.q14.json | 64 +++++++++++++++++++++++++++++++++++
+ data/i18n/tm/nl.q14.json | 64 +++++++++++++++++++++++++++++++++++
+ data/i18n/tm/pl.q14.json | 64 +++++++++++++++++++++++++++++++++++
+ data/i18n/tm/zh.q14.json | 64 +++++++++++++++++++++++++++++++++++
+ scripts/build_guides.py  | 73 ++++++++++++++++++++++++++++++----------
+ 9 files changed, 567 insertions(+), 18 deletions(-)
  create mode 100644 data/i18n/tm/de.q14.json
  create mode 100644 data/i18n/tm/es.q14.json
  create mode 100644 data/i18n/tm/fr.q14.json
@@ -106,12 +106,12 @@ index 00000000..dd3390b9
 \ No newline at end of file
 diff --git a/data/i18n/tm/es.q14.json b/data/i18n/tm/es.q14.json
 new file mode 100644
-index 00000000..d32f8738
+index 00000000..0d93aacf
 --- /dev/null
 +++ b/data/i18n/tm/es.q14.json
 @@ -0,0 +1,64 @@
 +{
-+ "<a1>HPE {0}</a1>: end of sale. Read it before you buy a used one or spare parts.": "<a1>HPE {0}</a1>: fin de venta. Léala antes de comprar una usada o repuestos.",
++ "<a1>HPE {0}</a1>: end of sale. Read it before you buy a used one or spare parts.": "<a1>HPE {0}</a1>: fin de venta. Lea la guía antes de comprar una usada o repuestos.",
 + "<a1>HPE {0}</a1>: how the {1}-slot base grows to {2} slots, and which base part numbers stop earlier.": "<a1>HPE {0}</a1>: cómo la base de {1} ranuras crece hasta {2} y qué referencias de la base tienen un límite menor.",
 + "<a1>HPE {0}</a1>: the denser {1}U option with {2} slots per module, compared with the {3}.": "<a1>HPE {0}</a1>: la opción más densa, de {1}U y {2} ranuras por módulo, comparada con la {3}.",
 + "<a1>HPE {0}</a1>: which drive kits fit the {1}-slot G{2}, and what to check on older used units.": "<a1>HPE {0}</a1>: qué kits de unidad encajan en la G{2} de {1} ranuras y qué comprobar en equipos usados más antiguos.",
@@ -149,7 +149,7 @@ index 00000000..d32f8738
 + "Qualstar Q{0}": "Qualstar Q{0}",
 + "Qualstar Q{0}+": "Qualstar Q{0}+",
 + "Quantum Scalar i{0} RAPTOR": "Quantum Scalar i{0} RAPTOR",
-+ "Slot counts are for the base unit with its standard configuration. Library drives are sold as modules for that library.": "Las ranuras corresponden a la unidad base en su configuración estándar. Las unidades de biblioteca se venden como módulos para esa biblioteca.",
++ "Slot counts are for the base unit with its standard configuration. Library drives are sold as modules for that library.": "El número de ranuras corresponde a la unidad base en su configuración estándar. Las unidades de cinta para bibliotecas se venden como módulos específicos de cada biblioteca.",
 + "Spectra Cube": "Spectra Cube",
 + "Spectra Stack": "Spectra Stack",
 + "Spectra TFinity Plus": "Spectra TFinity Plus",
@@ -171,13 +171,13 @@ index 00000000..d32f8738
 + "{0} in machine type {1}": "{0} en el tipo de máquina {1}",
 + "{0} per module, up to {1}": "{0} por módulo, hasta {1}",
 + "{0} tape libraries: which models take {1} drives": "Bibliotecas de cintas {0}: qué modelos admiten unidades {1}",
-+ "{0}U modules, scales up. Lenovo also sells it, and Dell sells a version as the PowerVault {1}": "Módulos de {0}U, ampliables. Lenovo también la vende, y Dell vende una versión como PowerVault {1}",
++ "{0}U modules, scales up. Lenovo also sells it, and Dell sells a version as the PowerVault {1}": "Módulos de {0}U, ampliable. Lenovo también la vende, y Dell vende una versión como PowerVault {1}",
 + "{0}U, two half-height drives, cannot be expanded": "{0}U, dos unidades de media altura, no ampliable"
 +}
 \ No newline at end of file
 diff --git a/data/i18n/tm/fr.q14.json b/data/i18n/tm/fr.q14.json
 new file mode 100644
-index 00000000..bc033260
+index 00000000..89760d47
 --- /dev/null
 +++ b/data/i18n/tm/fr.q14.json
 @@ -0,0 +1,64 @@
@@ -200,7 +200,7 @@ index 00000000..bc033260
 + "<b1>Library version.</b1> An older library with the same name may not qualify. IBM lists {0} for {1} machine type {2} and not for type {3}. The exception is a {4} bought in {5} or {6}, which can get a full-height {7} drive <a2>by special request to IBM</a2>.": "<b1>Version de la bibliothèque.</b1> Une bibliothèque plus ancienne portant le même nom peut ne pas convenir. IBM indique le {0} pour la {1} de type de machine {2}, et non pour le type {3}. Seule exception : une {4} achetée en {5} ou {6} peut recevoir un lecteur {7} pleine hauteur <a2>sur demande spéciale auprès d'IBM</a2>.",
 + "<b1>Old tapes.</b1> {0} drives read only {1} cartridges. Keep an {2} drive in the library if you still need {3} or {4} tapes. See <a2>which drive reads which tape</a2>.": "<b1>Anciennes bandes.</b1> Les lecteurs {0} ne lisent que les cartouches {1}. Gardez un lecteur {2} dans la bibliothèque si vous avez encore besoin de bandes {3} ou {4}. Voir <a2>quel lecteur lit quelle bande</a2>.",
 + "<b1>Small library:</b1> one or more drives and about {0} to {1} slots per module. Most models expand by stacking modules. Good for a mid-size estate or several backup streams.": "<b1>Petite bibliothèque :</b1> un ou plusieurs lecteurs et environ {0} à {1} emplacements par module. La plupart des modèles s'étendent en empilant des modules. Adaptée à un parc de taille moyenne ou à plusieurs flux de sauvegarde.",
-+ "Compare LTO tape libraries and autoloaders by slots and drives, see which models take {0}, and work out how many slots and drives you need.": "Comparez bibliothèques et chargeurs de bandes LTO par emplacements et lecteurs, voyez les modèles compatibles {0} et calculez ce qu'il vous faut.",
++ "Compare LTO tape libraries and autoloaders by slots and drives, see which models take {0}, and work out how many slots and drives you need.": "Bibliothèques de bandes LTO et chargeurs automatiques comparés : emplacements, lecteurs, modèles compatibles {0}. Calculez vos besoins.",
 + "Confirm with the seller": "À confirmer auprès du vendeur",
 + "Every cartridge, drive and library part number is in the <a1>LTO part number lookup</a1>.": "Toutes les références de cartouches, de lecteurs et de bibliothèques figurent dans la <a1>recherche de références LTO</a1>.",
 + "Full height, Fibre Channel or SAS": "Pleine hauteur, Fibre Channel ou SAS",
@@ -220,7 +220,7 @@ index 00000000..bc033260
 + "Qualstar Q{0}": "Qualstar Q{0}",
 + "Qualstar Q{0}+": "Qualstar Q{0}+",
 + "Quantum Scalar i{0} RAPTOR": "Quantum Scalar i{0} RAPTOR",
-+ "Slot counts are for the base unit with its standard configuration. Library drives are sold as modules for that library.": "Le nombre d'emplacements correspond à l'unité de base en configuration standard. Les lecteurs de bibliothèque sont vendus comme modules pour cette bibliothèque.",
++ "Slot counts are for the base unit with its standard configuration. Library drives are sold as modules for that library.": "Le nombre d'emplacements correspond à l'unité de base en configuration standard. Les lecteurs de bibliothèque sont vendus en modules propres à la bibliothèque.",
 + "Spectra Cube": "Spectra Cube",
 + "Spectra Stack": "Spectra Stack",
 + "Spectra TFinity Plus": "Spectra TFinity Plus",
@@ -242,18 +242,18 @@ index 00000000..bc033260
 + "{0} in machine type {1}": "{0} avec le type de machine {1}",
 + "{0} per module, up to {1}": "{0} par module, jusqu'à {1}",
 + "{0} tape libraries: which models take {1} drives": "Bibliothèques de bandes {0} : quels modèles acceptent les lecteurs {1}",
-+ "{0}U modules, scales up. Lenovo also sells it, and Dell sells a version as the PowerVault {1}": "Modules de {0}U, extensible. Lenovo la vend aussi, et Dell en vend une version sous le nom PowerVault {1}",
++ "{0}U modules, scales up. Lenovo also sells it, and Dell sells a version as the PowerVault {1}": "Modules {0}U, extensible. Lenovo la vend aussi, et Dell en vend une version sous le nom PowerVault {1}",
 + "{0}U, two half-height drives, cannot be expanded": "{0}U, deux lecteurs demi-hauteur, non extensible"
 +}
 \ No newline at end of file
 diff --git a/data/i18n/tm/it.q14.json b/data/i18n/tm/it.q14.json
 new file mode 100644
-index 00000000..69a9b9fc
+index 00000000..41e44d83
 --- /dev/null
 +++ b/data/i18n/tm/it.q14.json
 @@ -0,0 +1,64 @@
 +{
-+ "<a1>HPE {0}</a1>: end of sale. Read it before you buy a used one or spare parts.": "<a1>HPE {0}</a1>: a fine vendita. Da leggere prima di acquistarne una usata o dei ricambi.",
++ "<a1>HPE {0}</a1>: end of sale. Read it before you buy a used one or spare parts.": "<a1>HPE {0}</a1>: a fine vendita. Da leggere prima di acquistarla usata o di comprare ricambi.",
 + "<a1>HPE {0}</a1>: how the {1}-slot base grows to {2} slots, and which base part numbers stop earlier.": "<a1>HPE {0}</a1>: come la base da {1} slot arriva a {2} slot e quali codici articolo della base si fermano prima.",
 + "<a1>HPE {0}</a1>: the denser {1}U option with {2} slots per module, compared with the {3}.": "<a1>HPE {0}</a1>: l'opzione più densa da {1}U con {2} slot per modulo, a confronto con la {3}.",
 + "<a1>HPE {0}</a1>: which drive kits fit the {1}-slot G{2}, and what to check on older used units.": "<a1>HPE {0}</a1>: quali kit di unità sono adatti alla G{2} da {1} slot e che cosa controllare sugli esemplari usati più vecchi.",
@@ -390,14 +390,14 @@ index 00000000..8b32a699
 \ No newline at end of file
 diff --git a/data/i18n/tm/nl.q14.json b/data/i18n/tm/nl.q14.json
 new file mode 100644
-index 00000000..99f7af30
+index 00000000..1e753800
 --- /dev/null
 +++ b/data/i18n/tm/nl.q14.json
 @@ -0,0 +1,64 @@
 +{
 + "<a1>HPE {0}</a1>: end of sale. Read it before you buy a used one or spare parts.": "<a1>HPE {0}</a1>: end of sale. Lees dit voordat u een gebruikt exemplaar of reserveonderdelen koopt.",
-+ "<a1>HPE {0}</a1>: how the {1}-slot base grows to {2} slots, and which base part numbers stop earlier.": "<a1>HPE {0}</a1>: hoe de basis met {1} slots groeit naar {2} slots, en welke basisonderdeelnummers eerder stoppen.",
-+ "<a1>HPE {0}</a1>: the denser {1}U option with {2} slots per module, compared with the {3}.": "<a1>HPE {0}</a1>: de compactere {1}U-optie met {2} slots per module, vergeleken met de {3}.",
++ "<a1>HPE {0}</a1>: how the {1}-slot base grows to {2} slots, and which base part numbers stop earlier.": "<a1>HPE {0}</a1>: hoe de basis met {1} slots groeit naar {2} slots, en bij welke onderdeelnummers van de basisunit de uitbreiding eerder stopt.",
++ "<a1>HPE {0}</a1>: the denser {1}U option with {2} slots per module, compared with the {3}.": "<a1>HPE {0}</a1>: de {1}U-optie met een hogere dichtheid en {2} slots per module, vergeleken met de {3}.",
 + "<a1>HPE {0}</a1>: which drive kits fit the {1}-slot G{2}, and what to check on older used units.": "<a1>HPE {0}</a1>: welke drivekits passen in de G{2} met {1} slots, en wat u controleert bij oudere gebruikte units.",
 + "<a1>IBM {0}</a1>, machine type {1}": "<a1>IBM {0}</a1>, machinetype {1}",
 + "<a1>IBM {0}</a1>: machine type {1} or {2}, and the {3} drive part number.": "<a1>IBM {0}</a1>: machinetype {1} of {2}, en het onderdeelnummer van de {3}-drive.",
@@ -461,7 +461,7 @@ index 00000000..99f7af30
 \ No newline at end of file
 diff --git a/data/i18n/tm/pl.q14.json b/data/i18n/tm/pl.q14.json
 new file mode 100644
-index 00000000..8090df4d
+index 00000000..1e37d4af
 --- /dev/null
 +++ b/data/i18n/tm/pl.q14.json
 @@ -0,0 +1,64 @@
@@ -481,7 +481,7 @@ index 00000000..8090df4d
 + "<a1>Spectra</a1>": "<a1>Spectra</a1>",
 + "<b1>An LTO tape library stores cartridges in slots and loads them into its drives with a robot. An autoloader has one drive and about {0} to {1} slots; a library has one or more drives and about {2} or more slots. IBM, Quantum, Spectra and Qualstar sell libraries that take {3} drives, while HPE's current MSL libraries stop at {4}.</b1>": "<b1>Biblioteka taśmowa LTO przechowuje kasety w slotach i za pomocą robota ładuje je do napędów taśmowych. Autoloader ma jeden napęd i około {0} do {1} slotów; biblioteka ma co najmniej jeden napęd i około {2} lub więcej slotów. IBM, Quantum, Spectra i Qualstar sprzedają biblioteki obsługujące napędy {3}, natomiast obecne biblioteki HPE MSL obsługują najwyżej {4}.</b1>",
 + "<b1>Drive bays.</b1> The {0} library drives these vendors list are full height. A {1} module takes up to three half-height {2} drives but only one {3} drive.": "<b1>Wnęki na napędy.</b1> Napędy biblioteczne {0} wymieniane przez tych producentów są pełnej wysokości. Moduł {1} mieści do trzech napędów {2} połówkowej wysokości, ale tylko jeden napęd {3}.",
-+ "<b1>Library version.</b1> An older library with the same name may not qualify. IBM lists {0} for {1} machine type {2} and not for type {3}. The exception is a {4} bought in {5} or {6}, which can get a full-height {7} drive <a2>by special request to IBM</a2>.": "<b1>Wersja biblioteki.</b1> Starsza biblioteka o tej samej nazwie może nie spełniać wymagań. IBM wymienia {0} dla {1} w maszynie typu {2}, ale nie dla typu {3}. Wyjątkiem jest biblioteka {4} kupiona w {5} lub {6} roku, do której można dostać napęd {7} pełnej wysokości <a2>na specjalne zamówienie w IBM</a2>.",
++ "<b1>Library version.</b1> An older library with the same name may not qualify. IBM lists {0} for {1} machine type {2} and not for type {3}. The exception is a {4} bought in {5} or {6}, which can get a full-height {7} drive <a2>by special request to IBM</a2>.": "<b1>Wersja biblioteki.</b1> Starsza biblioteka o tej samej nazwie może nie spełniać wymagań. IBM wymienia {0} dla {1} (maszyna typu {2}), ale nie dla typu {3}. Wyjątkiem jest biblioteka {4} kupiona w {5} lub {6} roku, do której można dostać napęd {7} pełnej wysokości <a2>na specjalne zamówienie w IBM</a2>.",
 + "<b1>Old tapes.</b1> {0} drives read only {1} cartridges. Keep an {2} drive in the library if you still need {3} or {4} tapes. See <a2>which drive reads which tape</a2>.": "<b1>Stare taśmy.</b1> Napędy {0} odczytują tylko kasety {1}. Jeśli nadal potrzebne są taśmy {3} lub {4}, w bibliotece należy zachować napęd {2}. Zobacz <a2>który napęd odczytuje którą taśmę</a2>.",
 + "<b1>Small library:</b1> one or more drives and about {0} to {1} slots per module. Most models expand by stacking modules. Good for a mid-size estate or several backup streams.": "<b1>Mała biblioteka:</b1> jeden lub więcej napędów i około {0} do {1} slotów na moduł. Większość modeli rozbudowuje się przez dokładanie modułów. Dla średniego środowiska lub kilku strumieni kopii zapasowych.",
 + "Compare LTO tape libraries and autoloaders by slots and drives, see which models take {0}, and work out how many slots and drives you need.": "Porównanie bibliotek taśmowych i autoloaderów LTO według slotów i napędów: które modele obsługują {0} oraz ile slotów i napędów potrzeba.",
@@ -499,7 +499,7 @@ index 00000000..8090df4d
 + "LTO Tape Libraries Compared: Models, Slots, {0} Support": "Biblioteki taśmowe LTO: porównanie, sloty, obsługa {0}",
 + "Most tape library solutions come from HPE, IBM, Dell, Quantum, Spectra and Qualstar. When you compare quotes, check how many slots are licensed in the base unit, whether the drives are SAS or Fibre Channel, and whether your backup software lists the exact library and firmware.": "Większość rozwiązań z zakresu bibliotek taśmowych pochodzi od HPE, IBM, Dell, Quantum, Spectra i Qualstar. Porównując wyceny, warto sprawdzić liczbę licencjonowanych slotów w jednostce bazowej, typ interfejsu napędów (SAS lub Fibre Channel) oraz to, czy oprogramowanie do kopii zapasowych wymienia dokładny model biblioteki i wersję firmware.",
 + "Newest LTO drive": "Najnowszy napęd LTO",
-+ "Open a model guide for part numbers and end-of-sale status:": "Numery katalogowe i status sprzedaży zawierają poradniki o poszczególnych modelach:",
++ "Open a model guide for part numbers and end-of-sale status:": "Numery katalogowe i informacje o zakończeniu sprzedaży są w poradnikach o poszczególnych modelach:",
 + "Overland NEOxl {0} and NEOxl {1}": "Overland NEOxl {0} i NEOxl {1}",
 + "Qualstar Q{0}": "Qualstar Q{0}",
 + "Qualstar Q{0}+": "Qualstar Q{0}+",
@@ -532,7 +532,7 @@ index 00000000..8090df4d
 \ No newline at end of file
 diff --git a/data/i18n/tm/zh.q14.json b/data/i18n/tm/zh.q14.json
 new file mode 100644
-index 00000000..666c14e0
+index 00000000..e018a797
 --- /dev/null
 +++ b/data/i18n/tm/zh.q14.json
 @@ -0,0 +1,64 @@
@@ -594,7 +594,7 @@ index 00000000..666c14e0
 + "Which tape libraries support {0}?": "哪些磁带库支持 {0}？",
 + "{0} data cartridges in one rack": "单机架 {0} 盒数据磁带",
 + "{0} drives": "{0} 磁带机",
-+ "{0} in machine type {1}": "{0}，机型 {1}",
++ "{0} in machine type {1}": "{0}（机型 {1}）",
 + "{0} per module, up to {1}": "每个模块 {0} 个，最多 {1} 个",
 + "{0} tape libraries: which models take {1} drives": "{0} 磁带库：哪些型号支持 {1} 磁带机",
 + "{0}U modules, scales up. Lenovo also sells it, and Dell sells a version as the PowerVault {1}": "{0}U 模块，可扩展。Lenovo 也有销售，Dell 销售的版本名为 PowerVault {1}",
@@ -602,7 +602,7 @@ index 00000000..666c14e0
 +}
 \ No newline at end of file
 diff --git a/scripts/build_guides.py b/scripts/build_guides.py
-index db86e992..f008b840 100644
+index f6108e58..7403c1cc 100644
 --- a/scripts/build_guides.py
 +++ b/scripts/build_guides.py
 @@ -344,6 +344,9 @@ def build_library(current):
@@ -623,7 +623,8 @@ index db86e992..f008b840 100644
 +<li><strong>Small library:</strong> one or more drives and about 24 to 50 slots per module. Most models expand by stacking modules. Good for a mid-size estate or several backup streams.</li>
  <li><strong>Enterprise library:</strong> hundreds to thousands of slots and dozens of drives, partitioned between applications.</li>
  </ul>
- <p>Any of these is an LTO tape storage library: the cartridges stay in their slots, offline and powered down, until the robot loads one. How a library fits into a complete tape storage system is in <a href="/lto-storage">LTO storage explained</a>.</p>"""),
+-<p>Any of these is an LTO tape storage library: the cartridges stay in their slots, offline and powered down, until the robot loads one. How a library fits into a complete tape storage system is in <a href="/lto-storage">LTO storage explained</a>.</p>"""),
++<p>Any of these is an LTO tape storage library: the cartridges stay in their slots and use no power until the robot loads one. How a library fits into a complete tape storage system is in <a href="/lto-storage">LTO storage explained</a>.</p>"""),
          sec("Models", "Tape library solutions: common autoloaders and libraries", f"""
 -{table(["Model", "Type", "Slots (base unit)", "Notes"], [
 -            ["HPE StoreEver 1/8 G2", "Autoloader", "8", "1U, one drive"],
@@ -684,10 +685,12 @@ index db86e992..f008b840 100644
          sec("Choose hardware", "How to choose an LTO tape library", """
  <ul>
  <li><strong>Slot count and growth.</strong> Divide retained data by native cartridge capacity, then allow room for rotation and cleaning media. Check the slots enabled in the quoted configuration and how expansion works. The MSL3040 grows by adding modules; do not assume every library uses the same licensing scheme.</li>
-@@ -410,6 +446,7 @@ def build_library(current):
+@@ -409,7 +445,8 @@ def build_library(current):
+     faqs = [
          ("What is an LTO tape library?", "A cabinet that holds many LTO cartridges in slots, one or more drives and a robot that moves cartridges between them, so backups and restores run without anyone changing tapes. Small ones are called autoloaders."),
          ("What is the difference between an autoloader and a tape library?", "An autoloader has one drive and a single magazine of about 8 to 16 slots. A library has one or more drives, more slots, and can usually be expanded with extra modules."),
-         ("How many tapes does a small LTO library hold?", "Base modules typically hold 25 to 50 cartridges, which is 450 to 900 TB on LTO-9, and most can be expanded by stacking modules."),
+-        ("How many tapes does a small LTO library hold?", "Base modules typically hold 25 to 50 cartridges, which is 450 to 900 TB on LTO-9, and most can be expanded by stacking modules."),
++        ("How many tapes does a small LTO library hold?", "Base modules typically hold 24 to 50 cartridges, which is 432 to 900 TB on LTO-9, and most can be expanded by stacking modules."),
 +        ("Which tape libraries support LTO-10?", "IBM TS4300 (machine type 5544), TS4500 and Diamondback; Quantum Scalar i6, i7 RAPTOR and i6000; Spectra Stack, Cube, T950 and TFinity; Qualstar Q40, Q80 and Q1000+; and Overland NEOxl 40 and 80 with MagStor drives. HPE's current MSL libraries support LTO-8 and LTO-9 only."),
          ("Do tape libraries need barcode labels?", "Yes. The library identifies each cartridge by its barcode label, so every data and cleaning cartridge needs one in the format the library expects."),
          ("Can I mix LTO generations in one library?", "Usually yes, with drives of each generation, as long as the library and your backup software support both. Each drive still only reads its supported generations."),

@@ -1,6 +1,6 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Dali <lida0407@gmail.com>
-Date: Thu, 24 Dec 2026 15:16:59 +0100
+Date: Thu, 24 Dec 2026 16:01:45 +0100
 Subject: [PATCH] About page, disclosure, redirects and HPE StoreOpen
  corrections
 
@@ -188,7 +188,7 @@ index eec8f654..485494f7 100644
  </body>
 diff --git a/data/i18n/tm/de.q02.json b/data/i18n/tm/de.q02.json
 new file mode 100644
-index 00000000..d80ebb36
+index 00000000..a488d91d
 --- /dev/null
 +++ b/data/i18n/tm/de.q02.json
 @@ -0,0 +1,46 @@
@@ -198,12 +198,12 @@ index 00000000..d80ebb36
 + "<a1>Quantum LTFS for macOS</a1>.": "<a1>Quantum LTFS for macOS</a1>.",
 + "<a1>{0} ({1}) i{2}Backup</a1>": "<a1>{0} ({1}) i{2}Backup</a1>",
 + "<b1>Backup software</b1> such as Veeam, Commvault or Bacula writes backup copies to tape and keeps the catalogue. See <a2>best tape backup software</a2>.": "<b1>Backup-Software</b1> wie Veeam, Commvault oder Bacula schreibt Backup-Kopien auf Band und führt den Katalog. Siehe <a2>beste Tape-Backup-Software</a2>.",
-+ "<b1>LTFS copy tools.</b1> LTFS software shows a tape as a drive or folder. Mount the source with compatible hardware, copy files through staging disk if needed, then write the target. Schedule file copies and keep a manifest with checksums. File access alone is not a migration catalog.": "<b1>LTFS-Kopierwerkzeuge.</b1> LTFS-Software zeigt ein Band als Laufwerk oder Ordner an. Binden Sie die Quelle mit kompatibler Hardware ein, kopieren Sie die Dateien bei Bedarf über eine Zwischenfestplatte und schreiben Sie anschließend das Ziel. Planen Sie Dateikopien und führen Sie eine Dateiliste mit Prüfsummen. Dateizugriff allein ersetzt keinen Migrationskatalog.",
++ "<b1>LTFS copy tools.</b1> LTFS software shows a tape as a drive or folder. Mount the source with compatible hardware, copy files through staging disk if needed, then write the target. Schedule file copies and keep a manifest with checksums. File access alone is not a migration catalog.": "<b1>LTFS-Kopierwerkzeuge.</b1> LTFS-Software zeigt ein Band als Laufwerk oder Ordner an. Binden Sie die Quelle mit kompatibler Hardware ein, kopieren Sie die Dateien bei Bedarf über eine Zwischenfestplatte und beschreiben Sie anschließend das Zielband. Führen Sie die Kopierläufe nach Zeitplan aus und pflegen Sie eine Dateiliste mit Prüfsummen. Dateizugriff allein ersetzt keinen Migrationskatalog.",
 + "<b1>TapeBackup.org is a reference site about LTO tape backup. It publishes tape and drive prices taken from seller listings, keeps earlier price editions online, and explains how to choose and run tape hardware and software.</b1>": "<b1>TapeBackup.org ist ein Nachschlagewerk zu LTO-Tape-Backup. Die Website veröffentlicht Band- und Laufwerkspreise aus Händlerangeboten, hält frühere Preisausgaben online und erklärt, wie man Tape-Hardware und -Software auswählt und betreibt.</b1>",
 + "A price that changed after the check date is updated in the next edition. Archived editions are not updated, so the history shows what we published at the time.": "Ein Preis, der sich nach dem Prüfdatum geändert hat, wird in der nächsten Ausgabe aktualisiert. Archivierte Ausgaben werden nicht aktualisiert; der Verlauf zeigt also, was wir zum jeweiligen Zeitpunkt veröffentlicht haben.",
 + "About TapeBackup.org": "Über TapeBackup.org",
 + "About TapeBackup.org: How We Check LTO Prices": "Über TapeBackup.org: So prüfen wir LTO-Preise",
-+ "Check IBM Storage Archive Single Drive Edition for your exact Windows release and drive. Canister is a paid option. HPE discontinued StoreOpen on {0} July {1}. Quantum's Windows LTFS is no longer supported.": "Prüfen Sie IBM Storage Archive Single Drive Edition für Ihre genaue Windows-Version und Ihr Laufwerk. Canister ist eine kostenpflichtige Option. HPE hat StoreOpen am {0}. Juli {1} eingestellt. Quantum unterstützt sein Windows-LTFS nicht mehr.",
++ "Check IBM Storage Archive Single Drive Edition for your exact Windows release and drive. Canister is a paid option. HPE discontinued StoreOpen on {0} July {1}. Quantum's Windows LTFS is no longer supported.": "Prüfen Sie, ob IBM Storage Archive Single Drive Edition genau Ihre Windows-Version und Ihr Laufwerk unterstützt. Canister ist eine kostenpflichtige Option. HPE hat StoreOpen am {0}. Juli {1} eingestellt. Quantum unterstützt sein Windows-LTFS nicht mehr.",
 + "Corrections": "Korrekturen",
 + "Disclosure: the publisher of TapeBackup.org does paid work for some of the backup software vendors listed on this site.": "Offenlegung: Der Herausgeber von TapeBackup.org arbeitet gegen Bezahlung für einige der auf dieser Website aufgeführten Hersteller von Backup-Software.",
 + "For a file archive, consider <a1>LTFS software</a1>. The right download depends on your drive brand and operating system, and the LTFS guide lists them.": "Für ein Dateiarchiv kommt <a1>LTFS-Software</a1> infrage. Welcher Download der richtige ist, hängt von Laufwerksmarke und Betriebssystem ab; der LTFS-Leitfaden listet die Downloads auf.",
@@ -241,7 +241,7 @@ index 00000000..d80ebb36
 \ No newline at end of file
 diff --git a/data/i18n/tm/es.q02.json b/data/i18n/tm/es.q02.json
 new file mode 100644
-index 00000000..e20176a5
+index 00000000..dad6aac4
 --- /dev/null
 +++ b/data/i18n/tm/es.q02.json
 @@ -0,0 +1,47 @@
@@ -287,7 +287,7 @@ index 00000000..e20176a5
 + "The site is not affiliated with the LTO Program.": "El sitio no está afiliado al LTO Program.",
 + "Use the <a1>contact form</a1> for corrections, questions about LTO drives and media, or a request for the LTO pricebook. For a volume quote, include the LTO generation and the number of cartridges.": "Use el <a1>formulario de contacto</a1> para correcciones, preguntas sobre unidades y soportes LTO o para solicitar la lista de precios LTO. Para un presupuesto por volumen, indique la generación LTO y el número de cartuchos.",
 + "We leave out listings the seller marks as inaccurate and prices that look like listing errors.": "Dejamos fuera las ofertas que el propio vendedor marca como inexactas y los precios que parecen errores de publicación.",
-+ "We load product pages at sellers in Spain and record the listed price, the part number and the stock note.": "Abrimos las páginas de producto de vendedores en España y anotamos el precio publicado, la referencia y la indicación de stock.",
++ "We load product pages at sellers in Spain and record the listed price, the part number and the stock note.": "Abrimos las páginas de producto de vendedores en España y anotamos el precio publicado, la referencia y la nota de existencias.",
 + "Who TapeBackup.org is for, how we collect LTO tape and drive prices and how often, how to report an error, and our disclosure of paid work.": "A quién se dirige TapeBackup.org, cómo y cada cuánto recogemos precios de cintas y unidades LTO, cómo avisar de un error y nuestros trabajos remunerados.",
 + "Who the site is for": "A quién se dirige el sitio",
 + "© {0} TapeBackup.org. LTO tape backup reference.": "© {0} TapeBackup.org. Sitio de consulta sobre copias de seguridad en cinta LTO."
@@ -295,7 +295,7 @@ index 00000000..e20176a5
 \ No newline at end of file
 diff --git a/data/i18n/tm/fr.q02.json b/data/i18n/tm/fr.q02.json
 new file mode 100644
-index 00000000..e7ad955b
+index 00000000..6cd982c2
 --- /dev/null
 +++ b/data/i18n/tm/fr.q02.json
 @@ -0,0 +1,49 @@
@@ -304,20 +304,20 @@ index 00000000..e7ad955b
 + "<a1>IBM Storage Archive Single Drive Edition</a1>; <a2>Quantum LTFS</a2>.": "<a1>IBM Storage Archive Single Drive Edition</a1> ; <a2>Quantum LTFS</a2>.",
 + "<a1>Quantum LTFS for macOS</a1>.": "<a1>Quantum LTFS pour macOS</a1>.",
 + "<a1>{0} ({1}) i{2}Backup</a1>": "<a1>{0} ({1}) i{2}Backup</a1>",
-+ "<b1>Backup software</b1> such as Veeam, Commvault or Bacula writes backup copies to tape and keeps the catalogue. See <a2>best tape backup software</a2>.": "Les <b1>logiciels de sauvegarde</b1> comme Veeam, Commvault ou Bacula écrivent des copies de sauvegarde sur bande et tiennent le catalogue. Voir <a2>meilleurs logiciels de sauvegarde sur bande</a2>.",
-+ "<b1>LTFS copy tools.</b1> LTFS software shows a tape as a drive or folder. Mount the source with compatible hardware, copy files through staging disk if needed, then write the target. Schedule file copies and keep a manifest with checksums. File access alone is not a migration catalog.": "<b1>Outils de copie LTFS.</b1> Un logiciel LTFS présente une bande comme un disque ou un dossier. Montez la source avec du matériel compatible, copiez les fichiers via un disque intermédiaire si nécessaire, puis écrivez la cible. Planifiez les copies et conservez un manifeste avec les sommes de contrôle. L'accès aux fichiers seul ne constitue pas un catalogue de migration.",
++ "<b1>Backup software</b1> such as Veeam, Commvault or Bacula writes backup copies to tape and keeps the catalogue. See <a2>best tape backup software</a2>.": "Les <b1>logiciels de sauvegarde</b1> comme Veeam, Commvault ou Bacula écrivent des copies de sauvegarde sur bande et tiennent le catalogue. Voir les <a2>meilleurs logiciels de sauvegarde sur bande</a2>.",
++ "<b1>LTFS copy tools.</b1> LTFS software shows a tape as a drive or folder. Mount the source with compatible hardware, copy files through staging disk if needed, then write the target. Schedule file copies and keep a manifest with checksums. File access alone is not a migration catalog.": "<b1>Outils de copie LTFS.</b1> Un logiciel LTFS présente une bande comme un disque ou un dossier. Montez la source avec du matériel compatible, copiez les fichiers via un disque intermédiaire si nécessaire, puis écrivez sur la bande cible. Planifiez les copies et conservez un manifeste avec les sommes de contrôle. L'accès aux fichiers seul ne constitue pas un catalogue de migration.",
 + "<b1>TapeBackup.org is a reference site about LTO tape backup. It publishes tape and drive prices taken from seller listings, keeps earlier price editions online, and explains how to choose and run tape hardware and software.</b1>": "<b1>TapeBackup.org est un site de référence sur la sauvegarde sur bande LTO. Il publie les prix des bandes et des lecteurs relevés dans les offres des vendeurs, garde en ligne les relevés de prix précédents et explique comment choisir et exploiter le matériel et les logiciels pour bandes.</b1>",
 + "<b1>{0}</b1><s2>Internal full-height SAS drive</s2>": "<b1>{0}</b1><s2>Lecteur SAS interne pleine hauteur</s2>",
 + "A price that changed after the check date is updated in the next edition. Archived editions are not updated, so the history shows what we published at the time.": "Un prix qui a changé après la date de vérification est mis à jour dans le relevé suivant. Les relevés archivés ne sont pas modifiés : l'historique montre donc ce que nous avions publié à l'époque.",
 + "About TapeBackup.org": "À propos de TapeBackup.org",
 + "About TapeBackup.org: How We Check LTO Prices": "À propos de TapeBackup.org : nos relevés de prix LTO",
-+ "Check IBM Storage Archive Single Drive Edition for your exact Windows release and drive. Canister is a paid option. HPE discontinued StoreOpen on {0} July {1}. Quantum's Windows LTFS is no longer supported.": "Vérifiez IBM Storage Archive Single Drive Edition pour votre version exacte de Windows et votre lecteur. Canister est une option payante. HPE a arrêté StoreOpen le {0} juillet {1}. Le LTFS Windows de Quantum n'est plus pris en charge.",
++ "Check IBM Storage Archive Single Drive Edition for your exact Windows release and drive. Canister is a paid option. HPE discontinued StoreOpen on {0} July {1}. Quantum's Windows LTFS is no longer supported.": "Vérifiez qu'IBM Storage Archive Single Drive Edition prend en charge votre version exacte de Windows et votre lecteur. Canister est une option payante. HPE a arrêté StoreOpen le {0} juillet {1}. Le LTFS Windows de Quantum n'est plus pris en charge.",
 + "Corrections": "Corrections",
 + "Disclosure: the publisher of TapeBackup.org does paid work for some of the backup software vendors listed on this site.": "Déclaration d'intérêts : l'éditeur de TapeBackup.org réalise des missions rémunérées pour certains des fournisseurs de logiciels de sauvegarde cités sur ce site.",
-+ "For a file archive, consider <a1>LTFS software</a1>. The right download depends on your drive brand and operating system, and the LTFS guide lists them.": "Pour une archive de fichiers, envisagez un <a1>logiciel LTFS</a1>. Le bon téléchargement dépend de la marque de votre lecteur et de votre système d'exploitation ; le guide LTFS les répertorie.",
++ "For a file archive, consider <a1>LTFS software</a1>. The right download depends on your drive brand and operating system, and the LTFS guide lists them.": "Pour une archive de fichiers, envisagez un <a1>logiciel LTFS</a1>. Le logiciel à télécharger dépend de la marque de votre lecteur et de votre système d'exploitation ; le guide LTFS en donne la liste.",
 + "For what counts as an offline copy, read <a1>what air gap backup really means</a1> by W. Curtis Preston at Backup Central. He separates a tape taken out of the drive from copies that are only protected by access rules.": "Pour savoir ce qui constitue une copie hors ligne, lisez <a1>ce que signifie vraiment une sauvegarde air gap</a1>, par W. Curtis Preston sur Backup Central. Il distingue une bande sortie du lecteur des copies protégées uniquement par des règles d'accès.",
 + "HPE discontinued its free StoreOpen tools on {0} July {1} and no longer offers the download (<a1>HPE support</a1>).": "HPE a arrêté ses outils gratuits StoreOpen le {0} juillet {1} et ne les propose plus au téléchargement (<a1>support HPE</a1>).",
-+ "How corrections work": "Comment fonctionnent les corrections",
++ "How corrections work": "Comment nous traitons les corrections",
 + "How prices are collected": "Comment les prix sont relevés",
 + "How to contact us": "Comment nous contacter",
 + "If a price, a specification or a statement on this site is wrong, tell us through the <a1>contact form</a1>. Send the address of the page and, if you have one, a link to a source. If the report is right, we correct the page. We reply by email.": "Si un prix, une caractéristique ou une affirmation de ce site comporte une erreur, signalez-la-nous via le <a1>formulaire de contact</a1>. Indiquez l'adresse de la page et, si vous en avez un, un lien vers une source. Si le signalement est fondé, nous corrigeons la page. Nous répondons par e-mail.",
@@ -327,7 +327,7 @@ index 00000000..e7ad955b
 + "LTO tape backup guides with March {0} prices for {1} to {2} tapes and drives, cost per TB, price history and buying tools.": "Guides sur la sauvegarde sur bande LTO : prix de mars {0} des bandes et lecteurs {1} à {2}, coût par To, historique des prix et outils d'achat.",
 + "Native capacity per cartridge, from {0} to the {1} TB {2}. The price tracker covers {3} to {4}.": "Capacité native par cartouche, du {0} au {2} de {1} To. Le suivi des prix couvre les générations {3} à {4}.",
 + "New internal full-height SAS {0} drives were listed at {1}.": "Les lecteurs {0} SAS internes pleine hauteur neufs étaient proposés à {1}.",
-+ "New to the format? Start with <a1>what LTO tape is and how it works</a1>. The <a2>LTO capacity chart</a2> lists every generation and the current roadmap.": "Le format vous est nouveau ? Commencez par <a1>ce qu'est la bande LTO et comment elle fonctionne</a1>. Le <a2>tableau des capacités LTO</a2> présente toutes les générations et la feuille de route actuelle.",
++ "New to the format? Start with <a1>what LTO tape is and how it works</a1>. The <a2>LTO capacity chart</a2> lists every generation and the current roadmap.": "Le format vous est nouveau ? Commencez par lire <a1>ce qu'est la bande LTO et comment elle fonctionne</a1>. Le <a2>tableau des capacités LTO</a2> présente toutes les générations et la feuille de route actuelle.",
 + "No half-height {0} drive was listed at the sellers checked. {1} drives so far ship as full-height units.": "Aucun lecteur {0} demi-hauteur n'était proposé chez les vendeurs vérifiés. Les lecteurs {1} n'existent pour l'instant qu'en pleine hauteur.",
 + "Prices are in euros, including {0}% VAT, before shipping.": "Les prix sont en euros, TVA de {0} % incluse, hors frais de port.",
 + "Readers": "Public visé",
@@ -351,12 +351,12 @@ index 00000000..e7ad955b
 \ No newline at end of file
 diff --git a/data/i18n/tm/it.q02.json b/data/i18n/tm/it.q02.json
 new file mode 100644
-index 00000000..f3f0bd0c
+index 00000000..2dbc6a67
 --- /dev/null
 +++ b/data/i18n/tm/it.q02.json
 @@ -0,0 +1,47 @@
 +{
-+ "<a1>IBM Storage Archive Single Drive Edition</a1>. Quantum Windows LTFS is no longer supported.": "<a1>IBM Storage Archive Single Drive Edition</a1>. Quantum Windows LTFS non è più supportato.",
++ "<a1>IBM Storage Archive Single Drive Edition</a1>. Quantum Windows LTFS is no longer supported.": "<a1>IBM Storage Archive Single Drive Edition</a1>. Quantum LTFS per Windows non è più supportato.",
 + "<a1>IBM Storage Archive Single Drive Edition</a1>; <a2>Quantum LTFS</a2>.": "<a1>IBM Storage Archive Single Drive Edition</a1>; <a2>Quantum LTFS</a2>.",
 + "<a1>Quantum LTFS for macOS</a1>.": "<a1>Quantum LTFS for macOS</a1>.",
 + "<a1>{0} ({1}) i{2}Backup</a1>": "<a1>{0} ({1}) i{2}Backup</a1>",
@@ -392,20 +392,20 @@ index 00000000..f3f0bd0c
 + "Since September {0} a new edition has come out every month or two. Every price page shows the date it was checked, and the current edition was checked on {1} March {2}. Current prices are on the <a1>LTO price tracker</a1> and earlier editions are in the <a2>LTO price history</a2>.": "Da settembre {0} esce una nuova edizione ogni mese o due. Ogni pagina dei prezzi riporta la data della verifica; l'edizione attuale è stata verificata il {1} marzo {2}. I prezzi attuali sono nel <a1>monitoraggio dei prezzi LTO</a1>, le edizioni precedenti nello <a2>storico dei prezzi LTO</a2>.",
 + "TapeBackup.org is a reference site for LTO tape backup technology, pricing, and workflows. Not affiliated with the LTO Program consortium.": "TapeBackup.org è un sito di riferimento su tecnologia, prezzi e flussi di lavoro del backup su nastro LTO. Nessuna affiliazione con il consorzio LTO Program.",
 + "TapeBackup.org is a reference site for LTO tape backup technology, pricing, and workflows. Not affiliated with the LTO Program.": "TapeBackup.org è un sito di riferimento su tecnologia, prezzi e flussi di lavoro del backup su nastro LTO. Non è affiliato all'LTO Program.",
-+ "TapeBackup.org is for people who buy or run LTO tape: backup and storage teams, media archives, small businesses and home labs. The guides cover drives, libraries, cartridges, backup software, storage and migration.": "TapeBackup.org si rivolge a chi acquista o gestisce nastri LTO: team di backup e storage, archivi multimediali, piccole imprese e home lab. Le guide trattano unità, librerie, cartucce, software di backup, conservazione e migrazione.",
++ "TapeBackup.org is for people who buy or run LTO tape: backup and storage teams, media archives, small businesses and home labs. The guides cover drives, libraries, cartridges, backup software, storage and migration.": "TapeBackup.org si rivolge a chi acquista o gestisce nastri LTO: team di backup e storage, archivi multimediali, piccole imprese e homelab. Le guide trattano unità, librerie, cartucce, software di backup, conservazione e migrazione.",
 + "The price pages cover new tapes and drives from {0} to {1}. Price ranges are for single cartridges, and packs are shown separately.": "Le pagine dei prezzi coprono nastri e unità nuovi da {0} a {1}. Le fasce di prezzo si riferiscono a cartucce singole; le confezioni sono indicate a parte.",
 + "The site is not affiliated with the LTO Program.": "Il sito non è affiliato all'LTO Program.",
 + "Use the <a1>contact form</a1> for corrections, questions about LTO drives and media, or a request for the LTO pricebook. For a volume quote, include the LTO generation and the number of cartridges.": "Usate il <a1>modulo di contatto</a1> per correzioni, domande su unità e supporti LTO o per richiedere il listino prezzi LTO. Per un preventivo su grandi quantità, indicate la generazione LTO e il numero di cartucce.",
 + "We leave out listings the seller marks as inaccurate and prices that look like listing errors.": "Escludiamo le offerte che il rivenditore segnala come inesatte e i prezzi che sembrano errori di inserimento.",
 + "We load product pages at sellers in Italy and record the listed price, the part number and the stock note.": "Apriamo le pagine prodotto dei rivenditori in Italia e registriamo il prezzo indicato, il codice articolo e l'indicazione di disponibilità.",
-+ "Who TapeBackup.org is for, how we collect LTO tape and drive prices and how often, how to report an error, and our disclosure of paid work.": "A chi si rivolge TapeBackup.org, come e ogni quanto rileviamo i prezzi di nastri e unità LTO, come segnalare un errore e quali lavori retribuiti svolgiamo.",
++ "Who TapeBackup.org is for, how we collect LTO tape and drive prices and how often, how to report an error, and our disclosure of paid work.": "A chi si rivolge TapeBackup.org, come e ogni quanto rileviamo i prezzi di nastri e unità LTO, come segnalare un errore e la nota sui lavori retribuiti.",
 + "Who the site is for": "A chi si rivolge il sito",
 + "© {0} TapeBackup.org. LTO tape backup reference.": "© {0} TapeBackup.org. Sito di riferimento sul backup su nastro LTO."
 +}
 \ No newline at end of file
 diff --git a/data/i18n/tm/ja.q02.json b/data/i18n/tm/ja.q02.json
 new file mode 100644
-index 00000000..8c345d75
+index 00000000..16aa9253
 --- /dev/null
 +++ b/data/i18n/tm/ja.q02.json
 @@ -0,0 +1,49 @@
@@ -415,13 +415,13 @@ index 00000000..8c345d75
 + "<a1>Quantum LTFS for macOS</a1>.": "<a1>Quantum LTFS for macOS</a1>。",
 + "<a1>{0} ({1}) i{2}Backup</a1>": "<a1>{0} ({1}) i{2}Backup</a1>",
 + "<b1>Backup software</b1> such as Veeam, Commvault or Bacula writes backup copies to tape and keeps the catalogue. See <a2>best tape backup software</a2>.": "Veeam、Commvault、Baculaなどの<b1>バックアップソフトウェア</b1>は、バックアップコピーをテープに書き込みカタログを保持します。<a2>おすすめのテープバックアップソフトウェア</a2>をご覧ください。",
-+ "<b1>LTFS copy tools.</b1> LTFS software shows a tape as a drive or folder. Mount the source with compatible hardware, copy files through staging disk if needed, then write the target. Schedule file copies and keep a manifest with checksums. File access alone is not a migration catalog.": "<b1>LTFSコピーツール。</b1>LTFSソフトウェアは、テープをドライブまたはフォルダとして表示します。対応機器でコピー元をマウントし、必要なら中間ディスクを経由してファイルをコピーしてから、移行先に書き込みます。ファイルコピーを定期実行し、チェックサム付きのファイル一覧を保管してください。ファイルアクセス機能だけでは移行カタログにはなりません。",
-+ "<b1>TapeBackup.org is a reference site about LTO tape backup. It publishes tape and drive prices taken from seller listings, keeps earlier price editions online, and explains how to choose and run tape hardware and software.</b1>": "<b1>TapeBackup.orgは、LTOテープバックアップに関するリファレンスサイトです。販売店の掲載情報に基づくテープとドライブの価格を公開し、過去の価格版もオンラインで保管しています。また、テープのハードウェアとソフトウェアの選び方と運用方法を解説しています。</b1>",
++ "<b1>LTFS copy tools.</b1> LTFS software shows a tape as a drive or folder. Mount the source with compatible hardware, copy files through staging disk if needed, then write the target. Schedule file copies and keep a manifest with checksums. File access alone is not a migration catalog.": "<b1>LTFSコピーツール。</b1>LTFSソフトウェアは、テープをドライブまたはフォルダとして表示します。対応機器でコピー元をマウントし、必要なら中間ディスクを経由してファイルをコピーしてから、移行先に書き込みます。ファイルコピーのスケジュールを組み、チェックサム付きのファイル一覧を保管してください。ファイルアクセス機能だけでは移行カタログにはなりません。",
++ "<b1>TapeBackup.org is a reference site about LTO tape backup. It publishes tape and drive prices taken from seller listings, keeps earlier price editions online, and explains how to choose and run tape hardware and software.</b1>": "<b1>TapeBackup.orgは、LTOテープバックアップに関するリファレンスサイトです。販売店の掲載情報に基づくテープとドライブの価格を公開し、過去の版の価格もオンラインで閲覧できるようにしています。また、テープのハードウェアとソフトウェアの選び方と運用方法を解説しています。</b1>",
 + "<b1>{0}</b1><s2>Internal full-height SAS drive</s2>": "<b1>{0}</b1><s2>内蔵フルハイトSASドライブ</s2>",
 + "A price that changed after the check date is updated in the next edition. Archived editions are not updated, so the history shows what we published at the time.": "確認日より後に変わった価格は、次の版で更新します。保管済みの版は更新しないため、履歴には公開当時の内容がそのまま残ります。",
 + "About TapeBackup.org": "TapeBackup.orgについて",
 + "About TapeBackup.org: How We Check LTO Prices": "TapeBackup.orgについて：LTO価格の確認方法",
-+ "Check IBM Storage Archive Single Drive Edition for your exact Windows release and drive. Canister is a paid option. HPE discontinued StoreOpen on {0} July {1}. Quantum's Windows LTFS is no longer supported.": "お使いのWindowsのリリースとドライブに対応しているか、IBM Storage Archive Single Drive Editionで確認してください。Canisterは有償の選択肢です。HPEは{1}年七月{0}日にStoreOpenの提供を終了しました。QuantumのWindows版LTFSのサポートは終了しています。",
++ "Check IBM Storage Archive Single Drive Edition for your exact Windows release and drive. Canister is a paid option. HPE discontinued StoreOpen on {0} July {1}. Quantum's Windows LTFS is no longer supported.": "IBM Storage Archive Single Drive Editionが、お使いのWindowsのリリースとドライブに対応しているかを確認してください。Canisterは有償の選択肢です。HPEは{1}年七月{0}日にStoreOpenの提供を終了しました。QuantumのWindows版LTFSのサポートは終了しています。",
 + "Corrections": "訂正",
 + "Disclosure: the publisher of TapeBackup.org does paid work for some of the backup software vendors listed on this site.": "開示事項：TapeBackup.orgの運営者は、当サイトに掲載しているバックアップソフトウェアベンダーの一部から有償の業務を受託しています。",
 + "For a file archive, consider <a1>LTFS software</a1>. The right download depends on your drive brand and operating system, and the LTFS guide lists them.": "ファイルアーカイブには<a1>LTFSソフトウェア</a1>を検討してください。どれをダウンロードすべきかはドライブのブランドとOSによって異なります。LTFSガイドに一覧があります。",
@@ -451,7 +451,7 @@ index 00000000..8c345d75
 + "TapeBackup.org is for people who buy or run LTO tape: backup and storage teams, media archives, small businesses and home labs. The guides cover drives, libraries, cartridges, backup software, storage and migration.": "TapeBackup.orgは、LTOテープを購入または運用する方のためのサイトです。バックアップやストレージの担当チーム、メディアアーカイブ、小規模企業、ホームラボを対象としています。ガイドでは、ドライブ、ライブラリ、カートリッジ、バックアップソフトウェア、保管、移行を扱います。",
 + "The price pages cover new tapes and drives from {0} to {1}. Price ranges are for single cartridges, and packs are shown separately.": "価格ページの対象は、{0}から{1}までの新品のテープとドライブです。価格帯はカートリッジ単品のもので、パック品は別に示します。",
 + "The site is not affiliated with the LTO Program.": "当サイトはLTO Programとは提携していません。",
-+ "Use the <a1>contact form</a1> for corrections, questions about LTO drives and media, or a request for the LTO pricebook. For a volume quote, include the LTO generation and the number of cartridges.": "訂正のご連絡、LTOドライブやメディアに関するご質問、LTO価格表のご請求には、<a1>お問い合わせフォーム</a1>をご利用ください。数量見積もりをご希望の場合は、LTOの世代とカートリッジの本数をお書きください。",
++ "Use the <a1>contact form</a1> for corrections, questions about LTO drives and media, or a request for the LTO pricebook. For a volume quote, include the LTO generation and the number of cartridges.": "訂正のご連絡、LTOドライブやメディアに関するご質問、LTO価格表のご請求には、<a1>お問い合わせフォーム</a1>をご利用ください。まとまった本数の見積もりをご希望の場合は、LTOの世代とカートリッジの本数をお書きください。",
 + "We leave out listings the seller marks as inaccurate and prices that look like listing errors.": "販売店が不正確と明記している掲載や、掲載ミスと思われる価格は除外します。",
 + "We load product pages at specialist tape resellers in the United States and record the listed price, the part number and the stock note.": "米国のテープ専門販売店の商品ページを開き、掲載価格、パーツ番号、在庫表示を記録します。",
 + "Who TapeBackup.org is for, how we collect LTO tape and drive prices and how often, how to report an error, and our disclosure of paid work.": "TapeBackup.orgの対象読者、LTOテープとドライブの価格の収集方法と頻度、誤りの報告方法、有償業務に関する開示事項をまとめています。",
@@ -461,7 +461,7 @@ index 00000000..8c345d75
 \ No newline at end of file
 diff --git a/data/i18n/tm/nl.q02.json b/data/i18n/tm/nl.q02.json
 new file mode 100644
-index 00000000..18dcb0d2
+index 00000000..1c6d8129
 --- /dev/null
 +++ b/data/i18n/tm/nl.q02.json
 @@ -0,0 +1,47 @@
@@ -470,13 +470,13 @@ index 00000000..18dcb0d2
 + "<a1>IBM Storage Archive Single Drive Edition</a1>; <a2>Quantum LTFS</a2>.": "<a1>IBM Storage Archive Single Drive Edition</a1>; <a2>Quantum LTFS</a2>.",
 + "<a1>Quantum LTFS for macOS</a1>.": "<a1>Quantum LTFS voor macOS</a1>.",
 + "<a1>{0} ({1}) i{2}Backup</a1>": "<a1>{0} ({1}) i{2}Backup</a1>",
-+ "<b1>Backup software</b1> such as Veeam, Commvault or Bacula writes backup copies to tape and keeps the catalogue. See <a2>best tape backup software</a2>.": "<b1>Back-upsoftware</b1> zoals Veeam, Commvault of Bacula schrijft back-upkopieën naar tape en houdt de catalogus bij. Zie <a2>beste tape-back-upsoftware</a2>.",
-+ "<b1>LTFS copy tools.</b1> LTFS software shows a tape as a drive or folder. Mount the source with compatible hardware, copy files through staging disk if needed, then write the target. Schedule file copies and keep a manifest with checksums. File access alone is not a migration catalog.": "<b1>LTFS-kopieertools.</b1> LTFS-software toont een tape als station of map. Koppel de bron met compatibele hardware, kopieer bestanden zo nodig via een tijdelijke schijf en schrijf daarna het doel. Plan bestandskopieën en bewaar een manifest met checksums. Bestandstoegang alleen is geen migratiecatalogus.",
++ "<b1>Backup software</b1> such as Veeam, Commvault or Bacula writes backup copies to tape and keeps the catalogue. See <a2>best tape backup software</a2>.": "<b1>Back-upsoftware</b1> zoals Veeam, Commvault of Bacula schrijft back-upkopieën naar tape en houdt de catalogus bij. Zie <a2>beste back-upsoftware voor tape</a2>.",
++ "<b1>LTFS copy tools.</b1> LTFS software shows a tape as a drive or folder. Mount the source with compatible hardware, copy files through staging disk if needed, then write the target. Schedule file copies and keep a manifest with checksums. File access alone is not a migration catalog.": "<b1>LTFS-kopieertools.</b1> LTFS-software toont een tape als station of map. Koppel de bron met compatibele hardware, kopieer bestanden zo nodig via een tijdelijke schijf en schrijf daarna naar de doeltape. Plan bestandskopieën en bewaar een manifest met checksums. Bestandstoegang alleen is geen migratiecatalogus.",
 + "<b1>TapeBackup.org is a reference site about LTO tape backup. It publishes tape and drive prices taken from seller listings, keeps earlier price editions online, and explains how to choose and run tape hardware and software.</b1>": "<b1>TapeBackup.org is een naslagsite over back-up op LTO-tape. De site publiceert tape- en driveprijzen uit aanbiedingen van verkopers, houdt eerdere prijsedities online en legt uit hoe u tapehardware en software kiest en gebruikt.</b1>",
 + "A price that changed after the check date is updated in the next edition. Archived editions are not updated, so the history shows what we published at the time.": "Een prijs die na de controledatum is gewijzigd, werken we bij in de volgende editie. Gearchiveerde edities werken we niet bij, zodat de geschiedenis laat zien wat we destijds publiceerden.",
 + "About TapeBackup.org": "Over TapeBackup.org",
 + "About TapeBackup.org: How We Check LTO Prices": "Over TapeBackup.org: zo controleren we LTO-prijzen",
-+ "Check IBM Storage Archive Single Drive Edition for your exact Windows release and drive. Canister is a paid option. HPE discontinued StoreOpen on {0} July {1}. Quantum's Windows LTFS is no longer supported.": "Controleer IBM Storage Archive Single Drive Edition voor uw exacte Windows-versie en drive. Canister is een betaalde optie. HPE is op {0} juli {1} gestopt met StoreOpen. Quantum Windows LTFS wordt niet meer ondersteund.",
++ "Check IBM Storage Archive Single Drive Edition for your exact Windows release and drive. Canister is a paid option. HPE discontinued StoreOpen on {0} July {1}. Quantum's Windows LTFS is no longer supported.": "Controleer of IBM Storage Archive Single Drive Edition uw exacte Windows-versie en drive ondersteunt. Canister is een betaalde optie. HPE is op {0} juli {1} gestopt met StoreOpen. Quantum Windows LTFS wordt niet meer ondersteund.",
 + "Corrections": "Correcties",
 + "Disclosure: the publisher of TapeBackup.org does paid work for some of the backup software vendors listed on this site.": "Transparantie: de uitgever van TapeBackup.org doet betaald werk voor enkele van de leveranciers van back-upsoftware die op deze site staan.",
 + "For a file archive, consider <a1>LTFS software</a1>. The right download depends on your drive brand and operating system, and the LTFS guide lists them.": "Overweeg voor een bestandsarchief <a1>LTFS-software</a1>. Welke download u nodig hebt, hangt af van het merk van uw drive en uw besturingssysteem; de LTFS-gids zet ze op een rij.",
@@ -486,13 +486,13 @@ index 00000000..18dcb0d2
 + "How prices are collected": "Hoe we prijzen verzamelen",
 + "How to contact us": "Zo neemt u contact met ons op",
 + "If a price, a specification or a statement on this site is wrong, tell us through the <a1>contact form</a1>. Send the address of the page and, if you have one, a link to a source. If the report is right, we correct the page. We reply by email.": "Klopt een prijs, een specificatie of een uitspraak op deze site niet, meld het dan via het <a1>contactformulier</a1>. Stuur het adres van de pagina mee en, als u die hebt, een link naar een bron. Is de melding juist, dan passen we de pagina aan. We antwoorden per e-mail.",
-+ "LTO tape backup guides with December {0} prices for {1} to {2} tapes and drives, cost per TB, price history and buying tools.": "Gidsen over back-up op LTO-tape met decemberprijzen {0} voor tapes en drives van {1} tot {2}, kosten per TB, prijsgeschiedenis en keuzehulpen.",
-+ "LTO tape backup guides with February {0} prices for {1} to {2} tapes and drives, cost per TB, price history and buying tools.": "Gidsen over back-up op LTO-tape met februariprijzen {0} voor tapes en drives van {1} tot {2}, kosten per TB, prijsgeschiedenis en keuzehulpen.",
-+ "LTO tape backup guides with January {0} prices for {1} to {2} tapes and drives, cost per TB, price history and buying tools.": "Gidsen over back-up op LTO-tape met januariprijzen {0} voor tapes en drives van {1} tot {2}, kosten per TB, prijsgeschiedenis en keuzehulpen.",
-+ "LTO tape backup guides with March {0} prices for {1} to {2} tapes and drives, cost per TB, price history and buying tools.": "Gidsen over back-up op LTO-tape met maartprijzen {0} voor tapes en drives van {1} tot {2}, kosten per TB, prijsgeschiedenis en keuzehulpen.",
++ "LTO tape backup guides with December {0} prices for {1} to {2} tapes and drives, cost per TB, price history and buying tools.": "Gidsen over back-up op LTO-tape met prijzen van december {0} voor tapes en drives van {1} tot {2}, kosten per TB, prijsgeschiedenis en keuzehulpen.",
++ "LTO tape backup guides with February {0} prices for {1} to {2} tapes and drives, cost per TB, price history and buying tools.": "Gidsen over back-up op LTO-tape met prijzen van februari {0} voor tapes en drives van {1} tot {2}, kosten per TB, prijsgeschiedenis en keuzehulpen.",
++ "LTO tape backup guides with January {0} prices for {1} to {2} tapes and drives, cost per TB, price history and buying tools.": "Gidsen over back-up op LTO-tape met prijzen van januari {0} voor tapes en drives van {1} tot {2}, kosten per TB, prijsgeschiedenis en keuzehulpen.",
++ "LTO tape backup guides with March {0} prices for {1} to {2} tapes and drives, cost per TB, price history and buying tools.": "Gidsen over back-up op LTO-tape met prijzen van maart {0} voor tapes en drives van {1} tot {2}, kosten per TB, prijsgeschiedenis en keuzehulpen.",
 + "Native capacity per cartridge, from {0} to the {1} TB {2}. The price tracker covers {3} to {4}.": "Native capaciteit per cartridge, van {0} tot de {2} van {1} TB. De prijstracker omvat {3} tot en met {4}.",
 + "New internal half-height SAS {0} drives were listed at {1}.": "Nieuwe interne half-height SAS-drives voor {0} werden aangeboden voor {1}.",
-+ "New to the format? Start with <a1>what LTO tape is and how it works</a1>. The <a2>LTO capacity chart</a2> lists every generation and the current roadmap.": "Nieuw met dit formaat? Begin met <a1>wat LTO-tape is en hoe het werkt</a1>. De <a2>LTO-capaciteitstabel</a2> toont alle generaties en de actuele roadmap.",
++ "New to the format? Start with <a1>what LTO tape is and how it works</a1>. The <a2>LTO capacity chart</a2> lists every generation and the current roadmap.": "Nog niet bekend met dit formaat? Begin met <a1>wat LTO-tape is en hoe het werkt</a1>. De <a2>LTO-capaciteitstabel</a2> toont alle generaties en de actuele roadmap.",
 + "Prices are in euros, including {0}% VAT, before shipping.": "Prijzen zijn in euro's, inclusief {0}% btw en exclusief verzendkosten.",
 + "Readers": "Lezers",
 + "Reference site for LTO tape backup technology, pricing, and long-term archive guidance.": "Naslagsite over back-up op LTO-tape: technologie, prijzen en advies voor langetermijnarchivering.",
@@ -515,7 +515,7 @@ index 00000000..18dcb0d2
 \ No newline at end of file
 diff --git a/data/i18n/tm/pl.q02.json b/data/i18n/tm/pl.q02.json
 new file mode 100644
-index 00000000..26fca0c2
+index 00000000..2d26fc72
 --- /dev/null
 +++ b/data/i18n/tm/pl.q02.json
 @@ -0,0 +1,46 @@
@@ -527,7 +527,7 @@ index 00000000..26fca0c2
 + "<b1>Backup software</b1> such as Veeam, Commvault or Bacula writes backup copies to tape and keeps the catalogue. See <a2>best tape backup software</a2>.": "<b1>Programy do kopii zapasowych</b1>, takie jak Veeam, Commvault czy Bacula, zapisują kopie na taśmie i prowadzą katalog. Zobacz <a2>najlepsze oprogramowanie do kopii zapasowych na taśmach</a2>.",
 + "<b1>LTFS copy tools.</b1> LTFS software shows a tape as a drive or folder. Mount the source with compatible hardware, copy files through staging disk if needed, then write the target. Schedule file copies and keep a manifest with checksums. File access alone is not a migration catalog.": "<b1>Narzędzia kopiowania LTFS.</b1> Oprogramowanie LTFS pokazuje taśmę jako dysk lub folder. Źródło należy zamontować przy użyciu zgodnego sprzętu, w razie potrzeby skopiować pliki przez dysk pośredni, a następnie zapisać je na nośniku docelowym. Kopiowanie warto zaplanować i zachować manifest z sumami kontrolnymi. Sam dostęp do plików nie zastępuje katalogu migracji.",
 + "<b1>TapeBackup.org is a reference site about LTO tape backup. It publishes tape and drive prices taken from seller listings, keeps earlier price editions online, and explains how to choose and run tape hardware and software.</b1>": "<b1>TapeBackup.org to kompendium wiedzy o kopiach zapasowych na taśmach LTO. Serwis publikuje ceny taśm i napędów z ofert sprzedawców, zachowuje online wcześniejsze zestawienia cen oraz wyjaśnia, jak wybierać i eksploatować sprzęt taśmowy i oprogramowanie.</b1>",
-+ "A price that changed after the check date is updated in the next edition. Archived editions are not updated, so the history shows what we published at the time.": "Cena, która zmieniła się po dacie sprawdzenia, zostanie zaktualizowana w następnym wydaniu. Wydań archiwalnych nie aktualizujemy, dlatego historia pokazuje to, co opublikowaliśmy w danym czasie.",
++ "A price that changed after the check date is updated in the next edition. Archived editions are not updated, so the history shows what we published at the time.": "Cena, która zmieniła się po dacie sprawdzenia, zostanie zaktualizowana w następnym wydaniu. Wydań archiwalnych nie aktualizujemy, dlatego historia pokazuje to, co wtedy opublikowaliśmy.",
 + "About TapeBackup.org": "O TapeBackup.org",
 + "About TapeBackup.org: How We Check LTO Prices": "O TapeBackup.org: jak sprawdzamy ceny LTO",
 + "Check IBM Storage Archive Single Drive Edition for your exact Windows release and drive. Canister is a paid option. HPE discontinued StoreOpen on {0} July {1}. Quantum's Windows LTFS is no longer supported.": "Dla konkretnego wydania Windows i napędu należy sprawdzić IBM Storage Archive Single Drive Edition. Canister to opcja płatna. Firma HPE wycofała StoreOpen {0} lipca {1}. Windows LTFS firmy Quantum nie jest już obsługiwany.",
@@ -546,7 +546,7 @@ index 00000000..26fca0c2
 + "LTO tape backup guides with March {0} prices for {1} to {2} tapes and drives, cost per TB, price history and buying tools.": "Poradniki o kopiach zapasowych na taśmach LTO i ceny z marca {0}: taśmy i napędy od {1} do {2}, koszt za TB, historia cen i narzędzia zakupowe.",
 + "Native capacity per cartridge, from {0} to the {1} TB {2}. The price tracker covers {3} to {4}.": "Pojemność natywna kasety, od {0} do {2} o pojemności {1} TB. Monitor cen obejmuje generacje od {3} do {4}.",
 + "New to the format? Start with <a1>what LTO tape is and how it works</a1>. The <a2>LTO capacity chart</a2> lists every generation and the current roadmap.": "Pierwszy kontakt z tym formatem? Warto zacząć od strony <a1>czym jest taśma LTO i jak działa</a1>. <a2>Tabela pojemności LTO</a2> zawiera wszystkie generacje i aktualny plan rozwoju.",
-+ "Prices are in Polish złoty, including {0}% VAT, before shipping.": "Ceny są podane w złotych, z VAT {0}% (brutto), bez kosztów wysyłki.",
++ "Prices are in Polish złoty, including {0}% VAT, before shipping.": "Ceny są podane w złotych, z {0}% VAT (brutto), bez kosztów wysyłki.",
 + "Readers": "Czytelnicy",
 + "Reference site for LTO tape backup technology, pricing, and long-term archive guidance.": "Kompendium wiedzy o technologii kopii zapasowych na taśmach LTO, cenach i archiwizacji długoterminowej.",
 + "Since September {0} a new edition has come out every month or two. Every price page shows the date it was checked, and the current edition was checked on {1} December {2}. Current prices are on the <a1>LTO price tracker</a1> and earlier editions are in the <a2>LTO price history</a2>.": "Od września {0} nowe wydanie ukazuje się co miesiąc lub co dwa miesiące. Każda strona z cenami podaje datę sprawdzenia, a bieżące wydanie sprawdzono {1} grudnia {2}. Aktualne ceny zawiera <a1>monitor cen LTO</a1>, a wcześniejsze wydania <a2>historia cen LTO</a2>.",
@@ -561,14 +561,14 @@ index 00000000..26fca0c2
 + "Use the <a1>contact form</a1> for corrections, questions about LTO drives and media, or a request for the LTO pricebook. For a volume quote, include the LTO generation and the number of cartridges.": "<a1>Formularz kontaktowy</a1> służy do zgłaszania poprawek, zadawania pytań o napędy i nośniki LTO oraz zamawiania cennika LTO. W zapytaniu o ofertę ilościową należy podać generację LTO i liczbę kaset.",
 + "We leave out listings the seller marks as inaccurate and prices that look like listing errors.": "Pomijamy oferty, które sprzedawca oznaczył jako niedokładne, oraz ceny, które wyglądają na błąd w ofercie.",
 + "We load product pages at sellers in Poland and record the listed price, the part number and the stock note.": "Otwieramy strony produktów u sprzedawców w Polsce i zapisujemy podaną cenę, numer katalogowy oraz informację o dostępności.",
-+ "Who TapeBackup.org is for, how we collect LTO tape and drive prices and how often, how to report an error, and our disclosure of paid work.": "Dla kogo jest TapeBackup.org, jak i jak często zbieramy ceny taśm i napędów LTO, jak zgłosić błąd oraz informacja o naszych płatnych zleceniach.",
++ "Who TapeBackup.org is for, how we collect LTO tape and drive prices and how often, how to report an error, and our disclosure of paid work.": "Dla kogo jest TapeBackup.org, jak i jak często zbieramy ceny taśm i napędów LTO, jak zgłosić błąd oraz informacja o wykonywanych płatnych pracach.",
 + "Who the site is for": "Dla kogo jest ten serwis",
 + "© {0} TapeBackup.org. LTO tape backup reference.": "© {0} TapeBackup.org. Kompendium wiedzy o kopiach zapasowych na taśmach LTO."
 +}
 \ No newline at end of file
 diff --git a/data/i18n/tm/zh.q02.json b/data/i18n/tm/zh.q02.json
 new file mode 100644
-index 00000000..5365fea5
+index 00000000..b0b982cf
 --- /dev/null
 +++ b/data/i18n/tm/zh.q02.json
 @@ -0,0 +1,49 @@
@@ -605,10 +605,10 @@ index 00000000..5365fea5
 + "Prices are listed prices in US dollars, before tax and shipping.": "价格均为美元标价，不含税费和运费。",
 + "Readers": "读者",
 + "Reference site for LTO tape backup technology, pricing, and long-term archive guidance.": "关于 LTO 磁带备份技术、价格和长期归档指导的参考网站。",
-+ "Since August {0} a new edition has come out every month or two. Every price page shows the date it was checked, and the current edition was checked on {1} December {2}. Current prices are on the <a1>LTO price tracker</a1> and earlier editions are in the <a2>LTO price history</a2>.": "自{0}年八月起，每一到两个月发布新一期。每个价格页面都注明核查日期，当前一期的核查日期为{2}年十二月{1}日。当前价格见 <a1>LTO 价格追踪</a1>，往期见 <a2>LTO 价格历史</a2>。",
-+ "Since August {0} a new edition has come out every month or two. Every price page shows the date it was checked, and the current edition was checked on {1} February {2}. Current prices are on the <a1>LTO price tracker</a1> and earlier editions are in the <a2>LTO price history</a2>.": "自{0}年八月起，每一到两个月发布新一期。每个价格页面都注明核查日期，当前一期的核查日期为{2}年二月{1}日。当前价格见 <a1>LTO 价格追踪</a1>，往期见 <a2>LTO 价格历史</a2>。",
-+ "Since August {0} a new edition has come out every month or two. Every price page shows the date it was checked, and the current edition was checked on {1} January {2}. Current prices are on the <a1>LTO price tracker</a1> and earlier editions are in the <a2>LTO price history</a2>.": "自{0}年八月起，每一到两个月发布新一期。每个价格页面都注明核查日期，当前一期的核查日期为{2}年一月{1}日。当前价格见 <a1>LTO 价格追踪</a1>，往期见 <a2>LTO 价格历史</a2>。",
-+ "Since August {0} a new edition has come out every month or two. Every price page shows the date it was checked, and the current edition was checked on {1} March {2}. Current prices are on the <a1>LTO price tracker</a1> and earlier editions are in the <a2>LTO price history</a2>.": "自{0}年八月起，每一到两个月发布新一期。每个价格页面都注明核查日期，当前一期的核查日期为{2}年三月{1}日。当前价格见 <a1>LTO 价格追踪</a1>，往期见 <a2>LTO 价格历史</a2>。",
++ "Since August {0} a new edition has come out every month or two. Every price page shows the date it was checked, and the current edition was checked on {1} December {2}. Current prices are on the <a1>LTO price tracker</a1> and earlier editions are in the <a2>LTO price history</a2>.": "自{0}年八月起，每隔一到两个月发布新一期。每个价格页面都注明核查日期，当前一期的核查日期为{2}年十二月{1}日。当前价格见 <a1>LTO 价格追踪</a1>，往期见 <a2>LTO 价格历史</a2>。",
++ "Since August {0} a new edition has come out every month or two. Every price page shows the date it was checked, and the current edition was checked on {1} February {2}. Current prices are on the <a1>LTO price tracker</a1> and earlier editions are in the <a2>LTO price history</a2>.": "自{0}年八月起，每隔一到两个月发布新一期。每个价格页面都注明核查日期，当前一期的核查日期为{2}年二月{1}日。当前价格见 <a1>LTO 价格追踪</a1>，往期见 <a2>LTO 价格历史</a2>。",
++ "Since August {0} a new edition has come out every month or two. Every price page shows the date it was checked, and the current edition was checked on {1} January {2}. Current prices are on the <a1>LTO price tracker</a1> and earlier editions are in the <a2>LTO price history</a2>.": "自{0}年八月起，每隔一到两个月发布新一期。每个价格页面都注明核查日期，当前一期的核查日期为{2}年一月{1}日。当前价格见 <a1>LTO 价格追踪</a1>，往期见 <a2>LTO 价格历史</a2>。",
++ "Since August {0} a new edition has come out every month or two. Every price page shows the date it was checked, and the current edition was checked on {1} March {2}. Current prices are on the <a1>LTO price tracker</a1> and earlier editions are in the <a2>LTO price history</a2>.": "自{0}年八月起，每隔一到两个月发布新一期。每个价格页面都注明核查日期，当前一期的核查日期为{2}年三月{1}日。当前价格见 <a1>LTO 价格追踪</a1>，往期见 <a2>LTO 价格历史</a2>。",
 + "TapeBackup.org is a reference site for LTO tape backup technology, pricing, and workflows. Not affiliated with the LTO Program consortium.": "TapeBackup.org 是关于 LTO 磁带备份技术、价格和工作流程的参考网站。与 LTO Program 联盟无隶属关系。",
 + "TapeBackup.org is a reference site for LTO tape backup technology, pricing, and workflows. Not affiliated with the LTO Program.": "TapeBackup.org 是关于 LTO 磁带备份技术、价格和工作流程的参考网站。与 LTO Program 无隶属关系。",
 + "TapeBackup.org is for people who buy or run LTO tape: backup and storage teams, media archives, small businesses and home labs. The guides cover drives, libraries, cartridges, backup software, storage and migration.": "TapeBackup.org 面向购买或运行 LTO 磁带的人：备份和存储团队、媒体档案库、小企业和家庭实验室。指南涵盖磁带机、磁带库、磁带盒、备份软件、磁带存放和迁移。",
@@ -843,7 +843,7 @@ index ffba45bd..4b9a34ec 100644
  <main class="page"><div class="container"><div class="section-stack">
  <section class="section-card"><h2>Find your tape backup software</h2>
 diff --git a/scripts/build_prices.py b/scripts/build_prices.py
-index 8a8ab6e4..832f9d3e 100644
+index 85e788b2..c8b62876 100644
 --- a/scripts/build_prices.py
 +++ b/scripts/build_prices.py
 @@ -396,7 +396,8 @@ def gen_faqs(gen, g):
@@ -879,7 +879,7 @@ index 8a8ab6e4..832f9d3e 100644
      parts.append(f"""<section class="section-card" id="drive-prices"><p class="eyebrow">Hardware</p><h2>{gen} tape drive prices</h2>
  <p>New standalone SAS drives. You also need a SAS HBA in the host, and backup software that supports the drive.</p>{drive_note}{''.join(drive_parts) or '<p>No new standalone drive listings were found.</p>'}</section>""")
 diff --git a/scripts/build_site.py b/scripts/build_site.py
-index 04f83064..167121b5 100644
+index 60274155..954da62d 100644
 --- a/scripts/build_site.py
 +++ b/scripts/build_site.py
 @@ -308,8 +308,9 @@ def remove_legacy_qa_schema():

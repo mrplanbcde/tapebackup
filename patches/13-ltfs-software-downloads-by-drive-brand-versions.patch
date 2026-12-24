@@ -1,6 +1,6 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Dali <lida0407@gmail.com>
-Date: Thu, 24 Dec 2026 15:17:19 +0100
+Date: Thu, 24 Dec 2026 16:02:20 +0100
 Subject: [PATCH] LTFS software: downloads by drive brand, versions and cost
 
 Page: /resources/ltfs
@@ -22,8 +22,9 @@ Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
  data/i18n/tm/nl.q13.json | 50 ++++++++++++++++++++++++++++++++++++++++
  data/i18n/tm/pl.q13.json | 50 ++++++++++++++++++++++++++++++++++++++++
  data/i18n/tm/zh.q13.json | 50 ++++++++++++++++++++++++++++++++++++++++
- scripts/build_guides.py  | 48 ++++++++++++++++++++++++++------------
- 9 files changed, 433 insertions(+), 15 deletions(-)
+ scripts/build_guides.py  | 50 +++++++++++++++++++++++++++-------------
+ scripts/build_pages.py   |  2 +-
+ 10 files changed, 435 insertions(+), 17 deletions(-)
  create mode 100644 data/i18n/tm/de.q13.json
  create mode 100644 data/i18n/tm/es.q13.json
  create mode 100644 data/i18n/tm/fr.q13.json
@@ -35,7 +36,7 @@ Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
 
 diff --git a/data/i18n/tm/de.q13.json b/data/i18n/tm/de.q13.json
 new file mode 100644
-index 00000000..d99ccd8b
+index 00000000..289f346f
 --- /dev/null
 +++ b/data/i18n/tm/de.q13.json
 @@ -0,0 +1,50 @@
@@ -54,7 +55,7 @@ index 00000000..d99ccd8b
 + "<b1>LTFS, the Linear Tape File System, lets an LTO tape mount like a disk so you can copy files by name. Choose LTFS software by drive brand first: IBM and Quantum offer free downloads for their drives, HPE discontinued StoreOpen in July {0}, and an open-source version runs on Linux.</b1>": "<b1>Mit LTFS, dem Linear Tape File System, lässt sich ein LTO-Band wie eine Festplatte einbinden, sodass Sie Dateien nach Namen kopieren können. Wählen Sie LTFS-Software zuerst nach der Laufwerksmarke: IBM und Quantum bieten kostenlose Downloads für ihre Laufwerke, HPE hat StoreOpen im Juli {0} eingestellt, und eine Open-Source-Version läuft unter Linux.</b1>",
 + "<b1>Small files.</b1> Large collections of small files can read slowly. Group related small files into archives when that fits the restore workflow. IBM asks for <a2>{0} GB of free memory per million files</a2> on the tape.": "<b1>Kleine Dateien.</b1> Große Mengen kleiner Dateien lassen sich unter Umständen nur langsam lesen. Fassen Sie zusammengehörige kleine Dateien in Archiven zusammen, wenn dies zum Wiederherstellungsablauf passt. IBM verlangt <a2>{0} GB freien Arbeitsspeicher pro Million Dateien</a2> auf dem Band.",
 + "<b1>WORM cartridges.</b1> IBM's LTFS software does not support them.": "<b1>WORM-Kassetten.</b1> Die LTFS-Software von IBM unterstützt sie nicht.",
-+ "Avoid open-source builds older than {0}. That release <a1>fixed data loss on Linux</a1> for writes larger than the tape block size.": "Meiden Sie Open-Source-Builds, die älter als {0} sind. Diese Version <a1>behob einen Datenverlust unter Linux</a1> bei Schreibvorgängen, die größer als die Blockgröße des Bandes sind.",
++ "Avoid open-source builds older than {0}. That release <a1>fixed data loss on Linux</a1> for writes larger than the tape block size.": "Meiden Sie Open-Source-Builds, die älter als {0} sind. Erst diese Version <a1>behob einen Fehler, der unter Linux zu Datenverlust führte</a1>, wenn ein Schreibvorgang größer als die Blockgröße des Bandes war.",
 + "Can I still download HPE StoreOpen?": "Kann ich HPE StoreOpen noch herunterladen?",
 + "Cost and licence": "Kosten und Lizenz",
 + "Current versions, supported systems and cost": "Aktuelle Versionen, unterstützte Systeme und Kosten",
@@ -84,7 +85,7 @@ index 00000000..d99ccd8b
 + "Version {0}": "Version {0}",
 + "Versions and cost": "Versionen und Kosten",
 + "Which LTFS software to download": "Welche LTFS-Software Sie herunterladen sollten",
-+ "Which LTFS software to download for IBM, HPE and Quantum drives on Windows, macOS and Linux, with current versions, cost and setup steps.": "Welche LTFS-Software Sie für Laufwerke von IBM, HPE und Quantum unter Windows, macOS und Linux herunterladen: Versionen, Kosten und Einrichtung.",
++ "Which LTFS software to download for IBM, HPE and Quantum drives on Windows, macOS and Linux, with current versions, cost and setup steps.": "Welche LTFS-Software Sie für Laufwerke von IBM, HPE und Quantum unter Windows, macOS und Linux herunterladen: aktuelle Versionen, Kosten und Einrichtung.",
 + "macOS: IBM {0} to {1}, HP and Quantum {2} to {3}. Windows: IBM {4} to {5}, Quantum Model C {6} to {7}. <a1>Requirements</a1>": "macOS: IBM {0} bis {1}, HP und Quantum {2} bis {3}. Windows: IBM {4} bis {5}, Quantum Model C {6} bis {7}. <a1>Anforderungen</a1>",
 + "{0} to {1}. macOS only": "{0} bis {1}. Nur macOS",
 + "{0}, June {1}": "{0}, Juni {1}"
@@ -92,7 +93,7 @@ index 00000000..d99ccd8b
 \ No newline at end of file
 diff --git a/data/i18n/tm/es.q13.json b/data/i18n/tm/es.q13.json
 new file mode 100644
-index 00000000..b697a0f2
+index 00000000..f5799be5
 --- /dev/null
 +++ b/data/i18n/tm/es.q13.json
 @@ -0,0 +1,50 @@
@@ -102,14 +103,14 @@ index 00000000..b697a0f2
 + "<a1>IBM Storage Archive Single Drive Edition</a1>": "<a1>IBM Storage Archive Single Drive Edition</a1>",
 + "<a1>IBM Storage Archive Single Drive Edition</a1>, free": "<a1>IBM Storage Archive Single Drive Edition</a1>, gratis",
 + "<a1>LTFS reference implementation</a1>": "<a1>Implementación de referencia de LTFS</a1>",
-+ "<a1>LTFS reference implementation</a1>, free, for {0} to {1}": "<a1>Implementación de referencia LTFS</a1>, gratis, para {0} a {1}",
++ "<a1>LTFS reference implementation</a1>, free, for {0} to {1}": "<a1>Implementación de referencia de LTFS</a1>, gratis, para {0} a {1}",
 + "<a1>Quantum LTFS</a1>": "<a1>Quantum LTFS</a1>",
 + "<a1>Quantum LTFS</a1>, free": "<a1>Quantum LTFS</a1>, gratis",
 + "<a1>{0} for macOS</a1>, October {1}; {2} for Windows, November {3}": "<a1>{0} para macOS</a1>, octubre de {1}; {2} para Windows, noviembre de {3}",
 + "<a1>{0}</a1>, November {1}": "<a1>{0}</a1>, noviembre de {1}",
 + "<b1>HPE StoreOpen is gone.</b1> HPE <a2>discontinued it on {0} July {1}</a2> and removed the download. Tapes written with StoreOpen are LTFS tapes, so another LTFS tool that supports your drive can mount them.": "<b1>HPE StoreOpen ya no está disponible.</b1> HPE <a2>lo retiró el {0} de julio de {1}</a2> y eliminó la descarga. Las cintas escritas con StoreOpen son cintas LTFS, así que puede montarlas otra herramienta LTFS compatible con su unidad.",
-+ "<b1>LTFS, the Linear Tape File System, lets an LTO tape mount like a disk so you can copy files by name. Choose LTFS software by drive brand first: IBM and Quantum offer free downloads for their drives, HPE discontinued StoreOpen in July {0}, and an open-source version runs on Linux.</b1>": "<b1>LTFS, el Linear Tape File System, permite montar una cinta LTO como un disco para copiar archivos por su nombre. Elija el software LTFS primero por la marca de la unidad: IBM y Quantum ofrecen descargas gratuitas para las suyas, HPE retiró StoreOpen en julio de {0} y en Linux funciona una versión de código abierto.</b1>",
-+ "<b1>Small files.</b1> Large collections of small files can read slowly. Group related small files into archives when that fits the restore workflow. IBM asks for <a2>{0} GB of free memory per million files</a2> on the tape.": "<b1>Archivos pequeños.</b1> Las grandes colecciones de archivos pequeños pueden leerse lentamente. Agrupe los archivos pequeños relacionados en ficheros de archivo cuando encaje con el proceso de restauración. IBM pide <a2>{0} GB de memoria libre por cada millón de archivos</a2> en la cinta.",
++ "<b1>LTFS, the Linear Tape File System, lets an LTO tape mount like a disk so you can copy files by name. Choose LTFS software by drive brand first: IBM and Quantum offer free downloads for their drives, HPE discontinued StoreOpen in July {0}, and an open-source version runs on Linux.</b1>": "<b1>LTFS, el Linear Tape File System, permite montar una cinta LTO como un disco para copiar archivos por su nombre. Elija el software LTFS en primer lugar por la marca de la unidad: IBM y Quantum ofrecen descargas gratuitas para las suyas, HPE retiró StoreOpen en julio de {0} y en Linux funciona una versión de código abierto.</b1>",
++ "<b1>Small files.</b1> Large collections of small files can read slowly. Group related small files into archives when that fits the restore workflow. IBM asks for <a2>{0} GB of free memory per million files</a2> on the tape.": "<b1>Archivos pequeños.</b1> Las grandes colecciones de archivos pequeños pueden leerse lentamente. Empaquete juntos los archivos pequeños relacionados cuando encaje con el proceso de restauración. IBM pide <a2>{0} GB de memoria libre por cada millón de archivos</a2> en la cinta.",
 + "<b1>WORM cartridges.</b1> IBM's LTFS software does not support them.": "<b1>Cartuchos WORM.</b1> El software LTFS de IBM no los admite.",
 + "Avoid open-source builds older than {0}. That release <a1>fixed data loss on Linux</a1> for writes larger than the tape block size.": "Evite las compilaciones de código abierto anteriores a la {0}. Esa versión <a1>corrigió una pérdida de datos en Linux</a1> con escrituras mayores que el tamaño de bloque de la cinta.",
 + "Can I still download HPE StoreOpen?": "¿Se puede descargar todavía HPE StoreOpen?",
@@ -119,7 +120,7 @@ index 00000000..b697a0f2
 + "Drives and systems listed": "Unidades y sistemas indicados",
 + "Free download": "Descarga gratuita",
 + "Free, open source under a BSD licence. Source code only, so you compile it": "Gratis, código abierto con licencia BSD. Solo código fuente, hay que compilarlo",
-+ "IBM Storage Archive Single Drive Edition is free and supports IBM {0} to {1} drives on Windows {2} and Windows Server {3} and {4}. Canister is a paid option for IBM drives and newer Quantum drives. HPE and Quantum no longer offer supported LTFS software for Windows.": "IBM Storage Archive Single Drive Edition es gratuito y admite unidades IBM {0} a {1} en Windows {2} y Windows Server {3} y {4}. Canister es una opción de pago para unidades IBM y unidades Quantum más nuevas. HPE y Quantum ya no ofrecen software LTFS con soporte para Windows.",
++ "IBM Storage Archive Single Drive Edition is free and supports IBM {0} to {1} drives on Windows {2} and Windows Server {3} and {4}. Canister is a paid option for IBM drives and newer Quantum drives. HPE and Quantum no longer offer supported LTFS software for Windows.": "IBM Storage Archive Single Drive Edition es gratuito y admite unidades IBM {0} a {1} en Windows {2} y Windows Server {3} y {4}. Canister es una opción de pago para unidades IBM y unidades Quantum más nuevas. HPE y Quantum ya no dan soporte a su software LTFS en Windows.",
 + "IBM and HP {0} to {1}, Quantum half-height {2} to {3}. Linux, macOS, FreeBSD and NetBSD": "IBM y HP {0} a {1}, Quantum de media altura {2} a {3}. Linux, macOS, FreeBSD y NetBSD",
 + "IBM {0} to {1}. Windows {2}, Windows Server {3} and {4}, Red Hat Enterprise Linux {5}, {6}, {7} and {8}": "IBM {0} a {1}. Windows {2}, Windows Server {3} y {4}, Red Hat Enterprise Linux {5}, {6}, {7} y {8}",
 + "IBM's requirements do not list macOS. <a1>Canister</a1> or <a2>YoYotta</a2>, both paid": "Los requisitos de IBM no incluyen macOS. <a1>Canister</a1> o <a2>YoYotta</a2>, ambos de pago",
@@ -206,7 +207,7 @@ index 00000000..ea4ee14d
 \ No newline at end of file
 diff --git a/data/i18n/tm/it.q13.json b/data/i18n/tm/it.q13.json
 new file mode 100644
-index 00000000..0f4e2566
+index 00000000..d1de168f
 --- /dev/null
 +++ b/data/i18n/tm/it.q13.json
 @@ -0,0 +1,50 @@
@@ -216,14 +217,14 @@ index 00000000..0f4e2566
 + "<a1>IBM Storage Archive Single Drive Edition</a1>": "<a1>IBM Storage Archive Single Drive Edition</a1>",
 + "<a1>IBM Storage Archive Single Drive Edition</a1>, free": "<a1>IBM Storage Archive Single Drive Edition</a1>, gratuito",
 + "<a1>LTFS reference implementation</a1>": "<a1>Implementazione di riferimento LTFS</a1>",
-+ "<a1>LTFS reference implementation</a1>, free, for {0} to {1}": "<a1>Implementazione di riferimento LTFS</a1>, gratuita, da {0} a {1}",
++ "<a1>LTFS reference implementation</a1>, free, for {0} to {1}": "<a1>Implementazione di riferimento LTFS</a1>, gratuita, per unità da {0} a {1}",
 + "<a1>Quantum LTFS</a1>": "<a1>Quantum LTFS</a1>",
 + "<a1>Quantum LTFS</a1>, free": "<a1>Quantum LTFS</a1>, gratuito",
 + "<a1>{0} for macOS</a1>, October {1}; {2} for Windows, November {3}": "<a1>{0} per macOS</a1>, ottobre {1}; {2} per Windows, novembre {3}",
 + "<a1>{0}</a1>, November {1}": "<a1>{0}</a1>, novembre {1}",
 + "<b1>HPE StoreOpen is gone.</b1> HPE <a2>discontinued it on {0} July {1}</a2> and removed the download. Tapes written with StoreOpen are LTFS tapes, so another LTFS tool that supports your drive can mount them.": "<b1>HPE StoreOpen non è più disponibile.</b1> HPE <a2>lo ha ritirato il {0} luglio {1}</a2> e ha rimosso il download. I nastri scritti con StoreOpen sono nastri LTFS, quindi può montarli un altro strumento LTFS che supporti la vostra unità.",
 + "<b1>LTFS, the Linear Tape File System, lets an LTO tape mount like a disk so you can copy files by name. Choose LTFS software by drive brand first: IBM and Quantum offer free downloads for their drives, HPE discontinued StoreOpen in July {0}, and an open-source version runs on Linux.</b1>": "<b1>LTFS, il Linear Tape File System, permette di montare un nastro LTO come un disco e di copiare i file per nome. Scegliete il software LTFS partendo dalla marca dell'unità: IBM e Quantum offrono download gratuiti per le proprie unità, HPE ha ritirato StoreOpen a luglio {0} e una versione open source funziona su Linux.</b1>",
-+ "<b1>Small files.</b1> Large collections of small files can read slowly. Group related small files into archives when that fits the restore workflow. IBM asks for <a2>{0} GB of free memory per million files</a2> on the tape.": "<b1>File piccoli.</b1> Grandi raccolte di file piccoli possono essere lente da leggere. Raggruppare i file piccoli correlati in archivi quando è compatibile con il flusso di ripristino. IBM richiede <a2>{0} GB di memoria libera per milione di file</a2> presenti sul nastro.",
++ "<b1>Small files.</b1> Large collections of small files can read slowly. Group related small files into archives when that fits the restore workflow. IBM asks for <a2>{0} GB of free memory per million files</a2> on the tape.": "<b1>File piccoli.</b1> Grandi raccolte di file piccoli possono essere lente da leggere. Raggruppare i file piccoli correlati in archivi quando è compatibile con il flusso di ripristino. IBM richiede <a2>{0} GB di memoria libera per ogni milione di file</a2> presenti sul nastro.",
 + "<b1>WORM cartridges.</b1> IBM's LTFS software does not support them.": "<b1>Cartucce WORM.</b1> Il software LTFS di IBM non le supporta.",
 + "Avoid open-source builds older than {0}. That release <a1>fixed data loss on Linux</a1> for writes larger than the tape block size.": "Evitate le build open source precedenti alla {0}. Quella versione <a1>ha corretto una perdita di dati su Linux</a1> nelle scritture più grandi della dimensione del blocco del nastro.",
 + "Can I still download HPE StoreOpen?": "Si può ancora scaricare HPE StoreOpen?",
@@ -263,7 +264,7 @@ index 00000000..0f4e2566
 \ No newline at end of file
 diff --git a/data/i18n/tm/ja.q13.json b/data/i18n/tm/ja.q13.json
 new file mode 100644
-index 00000000..45ff97b4
+index 00000000..9acff841
 --- /dev/null
 +++ b/data/i18n/tm/ja.q13.json
 @@ -0,0 +1,50 @@
@@ -282,7 +283,7 @@ index 00000000..45ff97b4
 + "<b1>LTFS, the Linear Tape File System, lets an LTO tape mount like a disk so you can copy files by name. Choose LTFS software by drive brand first: IBM and Quantum offer free downloads for their drives, HPE discontinued StoreOpen in July {0}, and an open-source version runs on Linux.</b1>": "<b1>LTFS（Linear Tape File System）を使うと、LTOテープをディスクのようにマウントし、ファイル名を指定してコピーできます。LTFSソフトウェアは、まずドライブのブランドで選びます。IBMとQuantumは自社ドライブ向けに無料のダウンロードを提供し、HPEは{0}年七月にStoreOpenの提供を終了しました。Linuxではオープンソース版が動作します。</b1>",
 + "<b1>Small files.</b1> Large collections of small files can read slowly. Group related small files into archives when that fits the restore workflow. IBM asks for <a2>{0} GB of free memory per million files</a2> on the tape.": "<b1>小さいファイル。</b1>小さいファイルが大量にあると、読み取りが遅くなる場合があります。復元手順に合うなら、関連する小さいファイルをアーカイブにまとめてください。IBMは、テープ上の<a2>百万ファイルにつき{0} GBの空きメモリ</a2>を求めています。",
 + "<b1>WORM cartridges.</b1> IBM's LTFS software does not support them.": "<b1>WORMカートリッジ。</b1>IBMのLTFSソフトウェアは対応していません。",
-+ "Avoid open-source builds older than {0}. That release <a1>fixed data loss on Linux</a1> for writes larger than the tape block size.": "{0}より古いオープンソース版のビルドは避けてください。このリリースでは、テープのブロックサイズを超える書き込みで発生する<a1>Linuxでのデータ損失が修正</a1>されています。",
++ "Avoid open-source builds older than {0}. That release <a1>fixed data loss on Linux</a1> for writes larger than the tape block size.": "オープンソース版は、{0}より古いビルドの使用を避けてください。テープのブロックサイズを超える書き込みで発生する<a1>Linuxでのデータ損失が修正</a1>されたのは、このリリースです。",
 + "Can I still download HPE StoreOpen?": "HPE StoreOpenは今でもダウンロードできますか？",
 + "Cost and licence": "費用とライセンス",
 + "Current versions, supported systems and cost": "現行バージョン、対応システム、費用",
@@ -320,7 +321,7 @@ index 00000000..45ff97b4
 \ No newline at end of file
 diff --git a/data/i18n/tm/nl.q13.json b/data/i18n/tm/nl.q13.json
 new file mode 100644
-index 00000000..548632c3
+index 00000000..5bd016a3
 --- /dev/null
 +++ b/data/i18n/tm/nl.q13.json
 @@ -0,0 +1,50 @@
@@ -346,7 +347,7 @@ index 00000000..548632c3
 + "Drive brand": "Drivemerk",
 + "Drives and systems listed": "Vermelde drives en systemen",
 + "Free download": "Gratis download",
-+ "Free, open source under a BSD licence. Source code only, so you compile it": "Gratis, open source onder een BSD-licentie. Alleen broncode, dus u compileert zelf",
++ "Free, open source under a BSD licence. Source code only, so you compile it": "Gratis, open source onder een BSD-licentie. Alleen broncode, dus u moet die zelf compileren",
 + "IBM Storage Archive Single Drive Edition is free and supports IBM {0} to {1} drives on Windows {2} and Windows Server {3} and {4}. Canister is a paid option for IBM drives and newer Quantum drives. HPE and Quantum no longer offer supported LTFS software for Windows.": "IBM Storage Archive Single Drive Edition is gratis en ondersteunt IBM-drives van {0} tot en met {1} op Windows {2} en Windows Server {3} en {4}. Canister is een betaalde optie voor IBM-drives en nieuwere Quantum-drives. HPE en Quantum bieden geen ondersteunde LTFS-software voor Windows meer aan.",
 + "IBM and HP {0} to {1}, Quantum half-height {2} to {3}. Linux, macOS, FreeBSD and NetBSD": "IBM en HP {0} tot en met {1}, Quantum half-height {2} tot en met {3}. Linux, macOS, FreeBSD en NetBSD",
 + "IBM {0} to {1}. Windows {2}, Windows Server {3} and {4}, Red Hat Enterprise Linux {5}, {6}, {7} and {8}": "IBM {0} tot en met {1}. Windows {2}, Windows Server {3} en {4}, Red Hat Enterprise Linux {5}, {6}, {7} en {8}",
@@ -355,7 +356,7 @@ index 00000000..548632c3
 + "LTFS Software: Downloads for Windows, macOS and Linux": "LTFS-software: downloads voor Windows, macOS en Linux",
 + "LTFS software by drive brand and operating system": "LTFS-software per drivemerk en besturingssysteem",
 + "LTFS software versions, drives and cost": "LTFS-softwareversies, drives en kosten",
-+ "LTFS works on {0} and every later generation, as long as the software lists your drive. IBM Storage Archive, Canister and YoYotta list {1}; Quantum LTFS and the open-source driver list stop at {2}. Newer LTFS versions read tapes written by older ones, but an old tool may refuse a tape formatted with a newer index version, so use the same or a newer version when exchanging tapes. The drive must still read the cartridge generation; see the <a1>LTO capacity chart</a1> for compatibility.": "LTFS werkt vanaf {0} met elke latere generatie, zolang de software uw drive vermeldt. IBM Storage Archive, Canister en YoYotta vermelden {1}; Quantum LTFS en de driverlijst van de opensourceversie stoppen bij {2}. Nieuwere LTFS-versies lezen tapes van oudere versies, maar een oude tool kan een tape met een nieuwere indexversie weigeren, dus gebruik bij uitwisseling dezelfde of een nieuwere versie. De drive moet de cartridgegeneratie nog steeds kunnen lezen; zie de <a1>LTO-capaciteitstabel</a1> voor compatibiliteit.",
++ "LTFS works on {0} and every later generation, as long as the software lists your drive. IBM Storage Archive, Canister and YoYotta list {1}; Quantum LTFS and the open-source driver list stop at {2}. Newer LTFS versions read tapes written by older ones, but an old tool may refuse a tape formatted with a newer index version, so use the same or a newer version when exchanging tapes. The drive must still read the cartridge generation; see the <a1>LTO capacity chart</a1> for compatibility.": "LTFS werkt vanaf {0} met elke latere generatie, zolang de software uw drive vermeldt. IBM Storage Archive, Canister en YoYotta vermelden {1}; bij Quantum LTFS en de opensourceversie stopt de lijst bij {2}. Nieuwere LTFS-versies lezen tapes van oudere versies, maar een oude tool kan een tape met een nieuwere indexversie weigeren, dus gebruik bij uitwisseling dezelfde of een nieuwere versie. De drive moet de cartridgegeneratie nog steeds kunnen lezen; zie de <a1>LTO-capaciteitstabel</a1> voor compatibiliteit.",
 + "Latest version": "Nieuwste versie",
 + "No charge. Download from IBM Fix Central with an IBM account": "Kosteloos. Download via IBM Fix Central met een IBM-account",
 + "No current download that lists HPE drives. Use a Linux or macOS machine": "Geen actuele download die HPE-drives vermeldt. Gebruik een Linux- of macOS-machine",
@@ -377,7 +378,7 @@ index 00000000..548632c3
 \ No newline at end of file
 diff --git a/data/i18n/tm/pl.q13.json b/data/i18n/tm/pl.q13.json
 new file mode 100644
-index 00000000..eba5306a
+index 00000000..4e4bd221
 --- /dev/null
 +++ b/data/i18n/tm/pl.q13.json
 @@ -0,0 +1,50 @@
@@ -415,11 +416,11 @@ index 00000000..eba5306a
 + "LTFS works on {0} and every later generation, as long as the software lists your drive. IBM Storage Archive, Canister and YoYotta list {1}; Quantum LTFS and the open-source driver list stop at {2}. Newer LTFS versions read tapes written by older ones, but an old tool may refuse a tape formatted with a newer index version, so use the same or a newer version when exchanging tapes. The drive must still read the cartridge generation; see the <a1>LTO capacity chart</a1> for compatibility.": "LTFS działa z {0} i każdą późniejszą generacją, o ile oprogramowanie wymienia dany napęd. IBM Storage Archive, Canister i YoYotta wymieniają {1}; listy Quantum LTFS i sterownika open source kończą się na {2}. Nowsze wersje LTFS odczytują taśmy zapisane przez starsze, ale stare narzędzie może odrzucić taśmę sformatowaną z nowszą wersją indeksu, dlatego przy wymianie taśm warto używać tej samej lub nowszej wersji. Napęd nadal musi odczytywać daną generację kasety; zgodność opisuje <a1>tabela pojemności LTO</a1>.",
 + "Latest version": "Najnowsza wersja",
 + "No charge. Download from IBM Fix Central with an IBM account": "Bez opłat. Pobieranie z IBM Fix Central po zalogowaniu na konto IBM",
-+ "No current download that lists HPE drives. Use a Linux or macOS machine": "Brak aktualnego programu, który wymienia napędy HPE. Należy użyć komputera z systemem Linux lub macOS",
-+ "No. HPE discontinued StoreOpen on {0} July {1} and it is no longer available for download. On Linux, the open-source LTFS reference implementation lists HP {2} to {3} drives. On a Mac, Canister and YoYotta are paid options.": "Nie. Firma HPE wycofała StoreOpen {0} lipca {1} i nie można go już pobrać. W Linuksie referencyjna implementacja LTFS o otwartym kodzie wymienia napędy HP od {2} do {3}. Na Macu Canister i YoYotta to opcje płatne.",
-+ "Often, yes. IBM and Quantum offer free LTFS downloads for the drives they support, and the LTFS reference implementation is open source. Canister and YoYotta are paid applications.": "Często tak. IBM i Quantum udostępniają bezpłatne oprogramowanie LTFS dla obsługiwanych przez siebie napędów, a referencyjna implementacja LTFS jest open source. Canister i YoYotta to aplikacje płatne.",
++ "No current download that lists HPE drives. Use a Linux or macOS machine": "Żaden dostępny obecnie program nie wymienia napędów HPE. Należy użyć komputera z systemem Linux lub macOS",
++ "No. HPE discontinued StoreOpen on {0} July {1} and it is no longer available for download. On Linux, the open-source LTFS reference implementation lists HP {2} to {3} drives. On a Mac, Canister and YoYotta are paid options.": "Nie. Firma HPE wycofała StoreOpen {0} lipca {1} i nie można go już pobrać. W Linuksie implementacja referencyjna LTFS (open source) wymienia napędy HP od {2} do {3}. Na Macu Canister i YoYotta to opcje płatne.",
++ "Often, yes. IBM and Quantum offer free LTFS downloads for the drives they support, and the LTFS reference implementation is open source. Canister and YoYotta are paid applications.": "Często tak. IBM i Quantum udostępniają bezpłatne oprogramowanie LTFS dla obsługiwanych przez siebie napędów, a implementacja referencyjna LTFS jest open source. Canister i YoYotta to aplikacje płatne.",
 + "On a Mac, check macFUSE before you upgrade macOS. YoYotta <a1>warns</a1> that the vendor LTFS packages may not install with recent macFUSE versions, and that older macFUSE versions do not install on macOS {0} or {1}.": "Na Macu przed aktualizacją macOS należy sprawdzić macFUSE. YoYotta <a1>ostrzega</a1>, że pakiety LTFS producentów mogą się nie zainstalować z najnowszymi wersjami macFUSE, a starsze wersje macFUSE nie instalują się w macOS {0} ani {1}.",
-+ "One-time licence with a year of updates, {0}-day trial": "Licencja jednorazowa z rokiem aktualizacji, {0} dni wersji próbnej",
++ "One-time licence with a year of updates, {0}-day trial": "Licencja jednorazowa z rokiem aktualizacji, {0}-dniowa wersja próbna",
 + "Quantum support has ended. <a1>Canister</a1>, paid, lists Model C drives from {0} to {1}": "Obsługa ze strony Quantum zakończona. <a1>Canister</a1>, płatny, wymienia napędy Model C od {0} do {1}",
 + "Quantum {0} Model C and later, IBM {1} to {2}. Red Hat {3}, {4} and {5}, SUSE {6}, macOS": "Quantum {0} Model C i nowsze, IBM od {1} do {2}. Red Hat {3}, {4} i {5}, SUSE {6}, macOS",
 + "Start with the brand of your drive, then look up your operating system. The brand decides more than the system does, because each vendor supports its own drives.": "Najlepiej zacząć od marki napędu, a potem sprawdzić system operacyjny. Marka decyduje o wyborze bardziej niż system, ponieważ każdy producent obsługuje własne napędy.",
@@ -434,7 +435,7 @@ index 00000000..eba5306a
 \ No newline at end of file
 diff --git a/data/i18n/tm/zh.q13.json b/data/i18n/tm/zh.q13.json
 new file mode 100644
-index 00000000..a7bbe59e
+index 00000000..bc3f5aed
 --- /dev/null
 +++ b/data/i18n/tm/zh.q13.json
 @@ -0,0 +1,50 @@
@@ -453,12 +454,12 @@ index 00000000..a7bbe59e
 + "<b1>LTFS, the Linear Tape File System, lets an LTO tape mount like a disk so you can copy files by name. Choose LTFS software by drive brand first: IBM and Quantum offer free downloads for their drives, HPE discontinued StoreOpen in July {0}, and an open-source version runs on Linux.</b1>": "<b1>LTFS（Linear Tape File System，线性磁带文件系统）让 LTO 磁带像磁盘一样挂载，可以按文件名复制文件。选择 LTFS 软件先看磁带机品牌：IBM 和 Quantum 为自家磁带机提供免费下载，HPE 已于{0}年七月停止提供 StoreOpen，Linux 上可运行开源版本。</b1>",
 + "<b1>Small files.</b1> Large collections of small files can read slowly. Group related small files into archives when that fits the restore workflow. IBM asks for <a2>{0} GB of free memory per million files</a2> on the tape.": "<b1>小文件。</b1>大量小文件的读取可能很慢。如果符合恢复流程，可将相关小文件打包为归档文件。IBM 要求磁带上<a2>每一百万个文件配备 {0} GB 可用内存</a2>。",
 + "<b1>WORM cartridges.</b1> IBM's LTFS software does not support them.": "<b1>WORM 磁带盒。</b1>IBM 的 LTFS 软件不支持此类磁带盒。",
-+ "Avoid open-source builds older than {0}. That release <a1>fixed data loss on Linux</a1> for writes larger than the tape block size.": "请避免使用早于 {0} 的开源版本。该版本<a1>修复了 Linux 上的数据丢失问题</a1>，这一问题在写入大小超过磁带块大小时出现。",
++ "Avoid open-source builds older than {0}. That release <a1>fixed data loss on Linux</a1> for writes larger than the tape block size.": "开源版本请使用 {0} 或更新的版本：从该版本起，<a1>Linux 上的数据丢失问题已得到修复</a1>，这一问题在写入大小超过磁带块大小时出现。",
 + "Can I still download HPE StoreOpen?": "现在还能下载 HPE StoreOpen 吗？",
 + "Cost and licence": "费用与许可",
 + "Current versions, supported systems and cost": "当前版本、支持的系统与费用",
 + "Drive brand": "磁带机品牌",
-+ "Drives and systems listed": "列出的磁带机和系统",
++ "Drives and systems listed": "支持列表中的磁带机和系统",
 + "Free download": "免费下载",
 + "Free, open source under a BSD licence. Source code only, so you compile it": "免费，采用 BSD 许可的开源软件。仅提供源代码，需自行编译",
 + "From {0}. One-time licence with a year of updates, {1}-day trial": "{0} 起。一次性许可，含一年更新，可试用 {1} 天",
@@ -470,14 +471,14 @@ index 00000000..a7bbe59e
 + "LTFS Software: Downloads for Windows, macOS and Linux": "LTFS 软件：Windows、macOS 和 Linux 下载",
 + "LTFS software by drive brand and operating system": "按磁带机品牌和操作系统划分的 LTFS 软件",
 + "LTFS software versions, drives and cost": "LTFS 软件版本、磁带机与费用",
-+ "LTFS works on {0} and every later generation, as long as the software lists your drive. IBM Storage Archive, Canister and YoYotta list {1}; Quantum LTFS and the open-source driver list stop at {2}. Newer LTFS versions read tapes written by older ones, but an old tool may refuse a tape formatted with a newer index version, so use the same or a newer version when exchanging tapes. The drive must still read the cartridge generation; see the <a1>LTO capacity chart</a1> for compatibility.": "LTFS 适用于 {0} 及之后的每一代，前提是软件列出了您的磁带机。IBM Storage Archive、Canister 和 YoYotta 列出了 {1}；Quantum LTFS 和开源版本的磁带机列表止于 {2}。较新的 LTFS 版本可读取较早版本写入的磁带，但旧工具可能会拒绝用更新索引版本格式化的磁带，因此交换磁带时请使用相同或更新的版本。磁带机仍须能读取该世代的磁带盒；兼容性请参阅 <a1>LTO 容量表</a1>。",
++ "LTFS works on {0} and every later generation, as long as the software lists your drive. IBM Storage Archive, Canister and YoYotta list {1}; Quantum LTFS and the open-source driver list stop at {2}. Newer LTFS versions read tapes written by older ones, but an old tool may refuse a tape formatted with a newer index version, so use the same or a newer version when exchanging tapes. The drive must still read the cartridge generation; see the <a1>LTO capacity chart</a1> for compatibility.": "LTFS 适用于 {0} 及之后的每一代，前提是软件的支持列表包含您的磁带机。IBM Storage Archive、Canister 和 YoYotta 的支持列表包含 {1}；Quantum LTFS 和开源版本的支持列表止于 {2}。较新的 LTFS 版本可读取较早版本写入的磁带，但旧工具可能会拒绝用更新索引版本格式化的磁带，因此交换磁带时请使用相同或更新的版本。磁带机仍须能读取该世代的磁带盒；兼容性请参阅 <a1>LTO 容量表</a1>。",
 + "Latest version": "最新版本",
 + "No charge. Download from IBM Fix Central with an IBM account": "免费。使用 IBM 账户从 IBM Fix Central 下载",
-+ "No current download that lists HPE drives. Use a Linux or macOS machine": "目前没有列出 HPE 磁带机的下载。请使用 Linux 或 macOS 机器",
-+ "No. HPE discontinued StoreOpen on {0} July {1} and it is no longer available for download. On Linux, the open-source LTFS reference implementation lists HP {2} to {3} drives. On a Mac, Canister and YoYotta are paid options.": "不能。HPE 已于{1}年七月{0}日停止提供 StoreOpen，该软件已无法下载。在 Linux 上，开源的 LTFS 参考实现列出了 HP {2} 至 {3} 磁带机。在 Mac 上，Canister 和 YoYotta 是付费选项。",
++ "No current download that lists HPE drives. Use a Linux or macOS machine": "目前可下载的软件均未将 HPE 磁带机列入支持列表。请改用 Linux 或 macOS 机器",
++ "No. HPE discontinued StoreOpen on {0} July {1} and it is no longer available for download. On Linux, the open-source LTFS reference implementation lists HP {2} to {3} drives. On a Mac, Canister and YoYotta are paid options.": "不能。HPE 已于{1}年七月{0}日停止提供 StoreOpen，该软件已无法下载。在 Linux 上，开源的 LTFS 参考实现的支持列表包含 HP {2} 至 {3} 磁带机。在 Mac 上，Canister 和 YoYotta 是付费选项。",
 + "Often, yes. IBM and Quantum offer free LTFS downloads for the drives they support, and the LTFS reference implementation is open source. Canister and YoYotta are paid applications.": "通常是。IBM 和 Quantum 为其支持的磁带机提供免费的 LTFS 下载，LTFS 参考实现是开源的。Canister 和 YoYotta 是付费应用。",
 + "On a Mac, check macFUSE before you upgrade macOS. YoYotta <a1>warns</a1> that the vendor LTFS packages may not install with recent macFUSE versions, and that older macFUSE versions do not install on macOS {0} or {1}.": "在 Mac 上，升级 macOS 之前请先检查 macFUSE。YoYotta <a1>提醒</a1>，厂商的 LTFS 安装包可能无法与较新的 macFUSE 版本一起安装，而较旧的 macFUSE 版本无法在 macOS {0} 或 {1} 上安装。",
-+ "Quantum support has ended. <a1>Canister</a1>, paid, lists Model C drives from {0} to {1}": "Quantum 已停止支持。<a1>Canister</a1>（付费）列出 {0} 至 {1} 的 Model C 磁带机",
++ "Quantum support has ended. <a1>Canister</a1>, paid, lists Model C drives from {0} to {1}": "Quantum 已停止支持。<a1>Canister</a1>（付费）的支持列表包含 {0} 至 {1} 的 Model C 磁带机",
 + "Quantum {0} Model C and later, IBM {1} to {2}. Red Hat {3}, {4} and {5}, SUSE {6}, macOS": "Quantum {0} Model C 及更新型号，IBM {1} 至 {2}。Red Hat {3}、{4} 和 {5}、SUSE {6}、macOS",
 + "Start with the brand of your drive, then look up your operating system. The brand decides more than the system does, because each vendor supports its own drives.": "先看磁带机品牌，再查操作系统。品牌比操作系统更关键，因为各厂商支持的是自家的磁带机。",
 + "Version {0}": "版本 {0}",
@@ -490,9 +491,18 @@ index 00000000..a7bbe59e
 +}
 \ No newline at end of file
 diff --git a/scripts/build_guides.py b/scripts/build_guides.py
-index b44065ba..db86e992 100644
+index 44120a03..f6108e58 100644
 --- a/scripts/build_guides.py
 +++ b/scripts/build_guides.py
+@@ -124,7 +124,7 @@ def build_pillar(current):
+         ("Is LTO tape still used?", "Yes. LTO shipped 160.3 exabytes of capacity in 2025, and shipments in the first quarter of 2026 were up 57% on a year earlier."),
+         ("How long does LTO tape last?", "Manufacturers rate LTO cartridges for 30 years of archival storage at 16 to 25 °C and 20 to 50% humidity. In practice the limit is usually drive availability, so plan to migrate every two or three generations."),
+         ("How much does LTO tape cost?", f"An 18 TB LTO-9 cartridge costs {rng(l9['cartridge'], True)}{where} as of {date_text()}, about {per_tb(l9['cartridge'])} per TB. A new LTO-9 drive costs {drive_rng(l9.get('driveInternal'))}."),
+-        ("Do I need special software for LTO tape?", "Yes, either backup software that supports tape drives or LTFS, which lets the operating system mount a tape like a disk. Windows, macOS and Linux all have free LTFS tools."),
++        ("Do I need special software for LTO tape?", "Yes, either backup software that supports tape drives or LTFS, which lets the operating system mount a tape like a disk. LTFS software is free on Linux. On Windows and macOS it depends on the drive brand."),
+     ]
+     return article(path, "What Is LTO? LTO Tape Meaning, Drives and Compatibility",
+                    "LTO stands for Linear Tape-Open, the tape format for backups and archives. How it works, which drive reads which tape, and capacity up to 40 TB.",
 @@ -430,18 +430,34 @@ def build_library(current):
  
  def build_ltfs(current):
@@ -574,3 +584,16 @@ index b44065ba..db86e992 100644
  
  
  # ---------------------------------------------------------------- data recovery
+diff --git a/scripts/build_pages.py b/scripts/build_pages.py
+index 05b37638..5315480f 100644
+--- a/scripts/build_pages.py
++++ b/scripts/build_pages.py
+@@ -457,7 +457,7 @@ GUIDE_FAQS = {
+         ],
+         [
+             "Do I need backup software to write to LTO tape?",
+-            "Not for a simple archive. LTFS lets you copy files to an LTO-5 or newer cartridge like a drive, using free tools from the drive vendors. Backup software adds what LTFS lacks: scheduling, a searchable catalogue across many cartridges, verification, retention rules and library control."
++            "Not for a simple archive. LTFS lets you copy files to an LTO-5 or newer cartridge like a drive, with free software for many drives. Backup software adds what LTFS lacks: scheduling, a searchable catalogue across many cartridges, verification, retention rules and library control."
+         ],
+         [
+             "Does Veeam back up to tape?",
