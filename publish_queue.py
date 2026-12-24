@@ -91,6 +91,33 @@ def pages():
     return len([f for f in sh("git", "ls-files", "-co", "--exclude-standard", "*index.html").splitlines() if os.path.exists(f)])
 
 
+def faults():
+    """Dead internal links, broken structured data and English titles used twice, over the whole site."""
+    files = [f for f in sh("git", "ls-files", "-co", "--exclude-standard", "*index.html").splitlines() if os.path.exists(f)]
+    known = {"/" + os.path.dirname(f) for f in files}
+    with open("cloudflare/_redirects", encoding="utf-8") as r:
+        known |= {l.split()[0].rstrip("/") or "/" for l in r if l.strip() and not l.startswith("#")}
+    out, titles = set(), {}
+    for f in files:
+        with open(f, encoding="utf-8") as page:
+            s = page.read()
+        for h in set(re.findall(r'href="(/[^"#?]*)', s)):
+            p = h.rstrip("/") or "/"
+            if p not in known and not os.path.exists(p.lstrip("/")):
+                out.add(f"dead link on {f}: {h}")
+        for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S):
+            try:
+                json.loads(block)
+            except ValueError as e:
+                out.add(f"broken structured data on {f}: {e}")
+        t = re.search(r"<title>(.*?)</title>", s, re.S)
+        if t and f.split("/")[0] not in LANGS:
+            if t.group(1) in titles:
+                out.add(f"same title on {f} and {titles[t.group(1)]}")
+            titles[t.group(1)] = f
+    return out
+
+
 def body_only(source):
     """The page without its shared header and footer."""
     source = re.sub(r'<header class="(?:site-header|topbar)".*?</header>|<footer\b.*?</footer>', "", source, flags=re.S)
@@ -115,7 +142,7 @@ def fix_sitemap():
 def apply(item, untranslated_ok=False):
     """Apply one item on the current commit, rebuild the whole site, check it, and commit it.
     With untranslated_ok, new sentences without a translation are listed instead of stopping the item."""
-    before_seg, before_pages = untranslated(), pages()
+    before_seg, before_pages, before_faults = untranslated(), pages(), faults()
     patch = os.path.join(QUEUE, item["patch"])
     p = subprocess.run(["git", "am", "--3way", "--keep-cr", patch], text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     if p.returncode:
@@ -134,6 +161,7 @@ def apply(item, untranslated_ok=False):
         problems.append(f"sentences without a translation: { {l: len(rows) for l, rows in new.items()} }")
     if pages() < before_pages:
         problems.append(f"page count fell from {before_pages} to {pages()}")
+    problems += sorted(faults() - before_faults)[:20]
     for pr in item["proof"]:
         f = local_file(pr["url"])
         if not os.path.exists(f):
@@ -203,6 +231,7 @@ def release(args):
     changed, shell, _ = apply(item)
     summary(f"**{item['id']} {item['title']}**: {len(changed)} pages rebuilt" + (f", {shell} more with a new header or footer." if shell else "."))
     if args.dry_run:
+        sh("git", "push", "--dry-run", "origin", "HEAD:main")  # shows that the job is allowed to push
         summary("Dry run: nothing was pushed.")
         return
     sh("git", "push", "origin", "HEAD:main")
@@ -225,6 +254,7 @@ def check_all(args):
             bad.append(item["id"])
             summary(f"- FAILED {item['id']} {item['title']}: {e}")
             break  # later items build on this one
+    print("Page checks for all languages after the last item:\n" + sh(sys.executable, "scripts/i18n_qa.py", "pages", check=False)[-6000:])
     if bad:
         raise Stop(f"items that need work: {', '.join(bad)}")
     summary("All waiting items apply in order, build and pass their checks. Nothing was published.")

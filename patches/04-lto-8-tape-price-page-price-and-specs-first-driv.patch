@@ -1,6 +1,6 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Dali <lida0407@gmail.com>
-Date: Thu, 24 Dec 2026 16:11:15 +0100
+Date: Thu, 24 Dec 2026 16:14:05 +0100
 Subject: [PATCH] LTO-8 tape price page: price and specs first, drive price
  answer
 
@@ -24,8 +24,8 @@ Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
  data/i18n/tm/pl.q04.json         | 26 ++++++++++++++++
  data/i18n/tm/zh.q04.json         | 18 +++++++++++
  data/price-guide-prose/lto8.html | 51 ++++----------------------------
- scripts/build_prices.py          | 27 ++++++++++++++---
- 10 files changed, 212 insertions(+), 50 deletions(-)
+ scripts/build_prices.py          | 25 ++++++++++++++--
+ 10 files changed, 211 insertions(+), 49 deletions(-)
  create mode 100644 data/i18n/tm/de.q04.json
  create mode 100644 data/i18n/tm/es.q04.json
  create mode 100644 data/i18n/tm/fr.q04.json
@@ -336,7 +336,7 @@ index 5e23ad2a..6a7cf6a4 100644
                </ul>
              </section>
 diff --git a/scripts/build_prices.py b/scripts/build_prices.py
-index 2a26df6d..a8be580e 100644
+index 0e452e3d..a8be580e 100644
 --- a/scripts/build_prices.py
 +++ b/scripts/build_prices.py
 @@ -50,9 +50,12 @@ READ_BY = {
@@ -353,15 +353,10 @@ index 2a26df6d..a8be580e 100644
      "LTO-9": 'A brand-new LTO-9 cartridge runs a one-time media optimization the first time it is loaded. The LTO Program says this takes 20 minutes on average and can take up to 2 hours (<a href="https://www.lto.org/faqs-about-lto/">LTO FAQ</a>), so load new tapes before the backup window.',
  }
  # November 2025 LTO Program roadmap (native and 2.5:1 compressed), not yet products.
-@@ -394,7 +397,22 @@ def lowest_sellers(gen, item, n=3):
-         if p["unit"] < item["low"]:
-             s += f" In a {p['pack']}-pack, it was {money(p['unit'], True)} per cartridge at {p['seller']}."
-         else:
--            s += " No pack was cheaper per cartridge."
-+            s += " No pack had a lower price per cartridge."
-+    return s
-+
-+
+@@ -398,6 +401,21 @@ def lowest_sellers(gen, item, n=3):
+     return s
+ 
+ 
 +def drive_answer(gen, g):
 +    """Direct answer to 'how much is a <gen> tape drive': both ranges, then the lowest listing. '' without listings."""
 +    wi, de = g.get("driveInternal") or {}, g.get("driveExternal") or {}
@@ -374,9 +369,12 @@ index 2a26df6d..a8be580e 100644
 +    low = min((d for d in (cheapest_listing(wi), cheapest_listing(de)) if d), key=lambda d: d["price"], default=None)
 +    if low:
 +        s += f" The lowest {gen} tape drive price we found was {money(low['price'], False)}" + (f" for {part_label(low['sku'])}" if low.get("sku") else "") + f" at {low['seller']}."
-     return s
- 
- 
++    return s
++
++
+ def drive_cell(wi, de, sym=None):
+     """History-table text for internal and external drive prices."""
+     a, b = rng(wi, False, sym), rng(de, False, sym)
 @@ -573,7 +591,8 @@ def build_gen_page(gen, g, history, current):
              drive_note = "<p>No half-height LTO-10 drive was listed at the sellers checked. LTO-10 drives so far ship as full-height units.</p>"
          else:
