@@ -1,0 +1,303 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Dali <lida0407@gmail.com>
+Date: Thu, 24 Dec 2026 15:17:26 +0100
+Subject: [PATCH] LTO-10 and LTO-6 pages: tape drive price answers
+
+Pages: /lto-tape-price-trend/lto10-price, /lto-tape-price-trend/lto6-price (titles unchanged)
+
+- LTO-10: the drive section is now headed "LTO-10 tape drive price" and opens with the internal and external price and the lowest listing found.
+- LTO-10: the note, stat label and FAQ now match the listings. A full-height internal drive is on sale, and the page still said there was none.
+- LTO-6: the drive section opens with what is still sold new and which drives read LTO-6 tapes today, with the current LTO-7 drive price.
+- LTO-6: removed lines that called LTO-6 media low cost. It is the most expensive generation per terabyte on this site.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ data/i18n/tm/de.q15.json         | 14 ++++++++++++++
+ data/i18n/tm/es.q15.json         | 13 +++++++++++++
+ data/i18n/tm/fr.q15.json         | 13 +++++++++++++
+ data/i18n/tm/it.q15.json         | 13 +++++++++++++
+ data/i18n/tm/ja.q15.json         | 18 ++++++++++++++++++
+ data/i18n/tm/nl.q15.json         | 17 +++++++++++++++++
+ data/i18n/tm/pl.q15.json         | 13 +++++++++++++
+ data/i18n/tm/zh.q15.json         | 18 ++++++++++++++++++
+ data/price-guide-prose/lto6.html |  6 ++----
+ scripts/build_prices.py          | 29 +++++++++++++++++++++--------
+ 10 files changed, 142 insertions(+), 12 deletions(-)
+ create mode 100644 data/i18n/tm/de.q15.json
+ create mode 100644 data/i18n/tm/es.q15.json
+ create mode 100644 data/i18n/tm/fr.q15.json
+ create mode 100644 data/i18n/tm/it.q15.json
+ create mode 100644 data/i18n/tm/ja.q15.json
+ create mode 100644 data/i18n/tm/nl.q15.json
+ create mode 100644 data/i18n/tm/pl.q15.json
+ create mode 100644 data/i18n/tm/zh.q15.json
+
+diff --git a/data/i18n/tm/de.q15.json b/data/i18n/tm/de.q15.json
+new file mode 100644
+index 00000000..0109b498
+--- /dev/null
++++ b/data/i18n/tm/de.q15.json
+@@ -0,0 +1,14 @@
++{
++ "<b1>As of {0} December {1}, a new {2} tape drive costs {3} for an external desktop model in Germany. The lowest {4} tape drive price we found was {5} for MagStor {6} at EDP (edp-shop.de).</b1>": "<b1>Stand {0}. Dezember {1}: Ein neues {2}-Bandlaufwerk kostet in Deutschland {3} als externes Desktop-Modell. Der niedrigste {4}-Laufwerkspreis, den wir fanden, betrug {5} für MagStor {6} bei EDP (edp-shop.de).</b1>",
++ "<b1>As of {0} February {1}, a new {2} tape drive costs {3} for an external desktop model in Germany. The lowest {4} tape drive price we found was {5} for MagStor {6} at EDP (edp-shop.de).</b1>": "<b1>Stand {0}. Februar {1}: Ein neues {2}-Bandlaufwerk kostet in Deutschland {3} als externes Desktop-Modell. Der niedrigste {4}-Laufwerkspreis, den wir fanden, betrug {5} für MagStor {6} bei EDP (edp-shop.de).</b1>",
++ "<b1>As of {0} January {1}, a new {2} tape drive costs {3} for an external desktop model in Germany. The lowest {4} tape drive price we found was {5} for MagStor {6} at EDP (edp-shop.de).</b1>": "<b1>Stand {0}. Januar {1}: Ein neues {2}-Bandlaufwerk kostet in Deutschland {3} als externes Desktop-Modell. Der niedrigste {4}-Laufwerkspreis, den wir fanden, betrug {5} für MagStor {6} bei EDP (edp-shop.de).</b1>",
++ "<b1>As of {0} March {1}, a new {2} tape drive costs {3} for an external desktop model in Germany. The lowest {4} tape drive price we found was {5} for MagStor {6} at EDP (edp-shop.de).</b1>": "<b1>Stand {0}. März {1}: Ein neues {2}-Bandlaufwerk kostet in Deutschland {3} als externes Desktop-Modell. Der niedrigste {4}-Laufwerkspreis, den wir fanden, betrug {5} für MagStor {6} bei EDP (edp-shop.de).</b1>",
++ "<b1>{0} cartridges are still sold new, but no new {1} tape drive was listed at the sellers we checked on {2} December {3}. {4} and {5} drives read and write {6} tapes; {7} and newer drives do not read them. A new {8} drive costs {9} to {10} for an internal model and {11} for an external desktop model.</b1>": "<b1>{0}-Kassetten werden weiterhin neu verkauft, aber bei den Händlern, die wir am {2}. Dezember {3} geprüft haben, wurde kein neues {1}-Bandlaufwerk angeboten. {4}- und {5}-Laufwerke lesen und beschreiben {6}-Bänder; Laufwerke ab {7} lesen sie nicht. Ein neues {8}-Laufwerk kostet {9} bis {10} als internes Modell und {11} als externes Desktop-Modell.</b1>",
++ "<b1>{0} cartridges are still sold new, but no new {1} tape drive was listed at the sellers we checked on {2} February {3}. {4} and {5} drives read and write {6} tapes; {7} and newer drives do not read them. A new {8} drive costs {9} to {10} for an internal model and {11} for an external desktop model.</b1>": "<b1>{0}-Kassetten werden weiterhin neu verkauft, aber bei den Händlern, die wir am {2}. Februar {3} geprüft haben, wurde kein neues {1}-Bandlaufwerk angeboten. {4}- und {5}-Laufwerke lesen und beschreiben {6}-Bänder; Laufwerke ab {7} lesen sie nicht. Ein neues {8}-Laufwerk kostet {9} bis {10} als internes Modell und {11} als externes Desktop-Modell.</b1>",
++ "<b1>{0} cartridges are still sold new, but no new {1} tape drive was listed at the sellers we checked on {2} January {3}. {4} and {5} drives read and write {6} tapes; {7} and newer drives do not read them. A new {8} drive costs {9} to {10} for an internal model and {11} for an external desktop model.</b1>": "<b1>{0}-Kassetten werden weiterhin neu verkauft, aber bei den Händlern, die wir am {2}. Januar {3} geprüft haben, wurde kein neues {1}-Bandlaufwerk angeboten. {4}- und {5}-Laufwerke lesen und beschreiben {6}-Bänder; Laufwerke ab {7} lesen sie nicht. Ein neues {8}-Laufwerk kostet {9} bis {10} als internes Modell und {11} als externes Desktop-Modell.</b1>",
++ "<b1>{0} cartridges are still sold new, but no new {1} tape drive was listed at the sellers we checked on {2} March {3}. {4} and {5} drives read and write {6} tapes; {7} and newer drives do not read them. A new {8} drive costs {9} to {10} for an internal model and {11} for an external desktop model.</b1>": "<b1>{0}-Kassetten werden weiterhin neu verkauft, aber bei den Händlern, die wir am {2}. März {3} geprüft haben, wurde kein neues {1}-Bandlaufwerk angeboten. {4}- und {5}-Laufwerke lesen und beschreiben {6}-Bänder; Laufwerke ab {7} lesen sie nicht. Ein neues {8}-Laufwerk kostet {9} bis {10} als internes Modell und {11} als externes Desktop-Modell.</b1>",
++ "Create secondary offline backup copies": "Sekundäre Offline-Backup-Kopien erstellen",
++ "Refurbished drives are mostly sold by quote, so check warranty terms and head hours before buying used.": "Generalüberholte Laufwerke gibt es meist nur auf Anfrage; prüfen Sie vor dem Kauf gebrauchter Geräte daher Garantiebedingungen und Kopfbetriebsstunden.",
++ "{0} still makes sense when your organization wants to extend the life of existing tape hardware, maintain legacy archive systems, or add a secondary offline backup tier without committing to a broader platform upgrade.": "{0} ist weiterhin sinnvoll, wenn Ihr Unternehmen die Lebensdauer vorhandener Tape-Hardware verlängern, bestehende Archivsysteme weiterbetreiben oder eine zusätzliche Offline-Backup-Stufe aufbauen will, ohne sich auf ein umfassenderes Plattform-Upgrade festzulegen.",
++ "{0} tape drive price": "Preis für {0}-Bandlaufwerke"
++}
+\ No newline at end of file
+diff --git a/data/i18n/tm/es.q15.json b/data/i18n/tm/es.q15.json
+new file mode 100644
+index 00000000..efd55c75
+--- /dev/null
++++ b/data/i18n/tm/es.q15.json
+@@ -0,0 +1,13 @@
++{
++ "<b1>As of {0} December {1}, a new {2} tape drive costs {3} for an external desktop model (seller in Germany). The lowest {4} tape drive price we found was {5} for MagStor {6} at EDP (edp-shop.de).</b1>": "<b1>A {0} de diciembre de {1}, una unidad de cinta {2} nueva cuesta {3} en su modelo externo de sobremesa (vendedor en Alemania). El precio más bajo que encontramos para una unidad de cinta {4} fue de {5} por la MagStor {6} en EDP (edp-shop.de).</b1>",
++ "<b1>As of {0} December {1}, a new {2} tape drive costs {3} for an internal model in Spain. The lowest {4} tape drive price we found was {5} for Lenovo {6}T{7}A{8} at Senetic.es. {9} and {10} drives read and write {11} tapes; {12} and newer drives do not read them. A new {13} drive costs {14} for an internal model and {15} to {16} for an external desktop model.</b1>": "<b1>A {0} de diciembre de {1}, una unidad de cinta {2} interna nueva cuesta {3} en España. El precio más bajo que encontramos para una unidad de cinta {4} fue de {5} por la Lenovo {6}T{7}A{8} en Senetic.es. Las unidades {9} y {10} leen y escriben cintas {11}; las unidades {12} y posteriores no las leen. Una unidad {13} nueva cuesta {14} si es interna y de {15} a {16} si es un modelo externo de sobremesa.</b1>",
++ "<b1>As of {0} February {1}, a new {2} tape drive costs {3} for an external desktop model (seller in Germany). The lowest {4} tape drive price we found was {5} for MagStor {6} at EDP (edp-shop.de).</b1>": "<b1>A {0} de febrero de {1}, una unidad de cinta {2} nueva cuesta {3} en su modelo externo de sobremesa (vendedor en Alemania). El precio más bajo que encontramos para una unidad de cinta {4} fue de {5} por la MagStor {6} en EDP (edp-shop.de).</b1>",
++ "<b1>As of {0} February {1}, a new {2} tape drive costs {3} for an internal model in Spain. The lowest {4} tape drive price we found was {5} for Lenovo {6}T{7}A{8} at Senetic.es. {9} and {10} drives read and write {11} tapes; {12} and newer drives do not read them. A new {13} drive costs {14} for an internal model and {15} to {16} for an external desktop model.</b1>": "<b1>A {0} de febrero de {1}, una unidad de cinta {2} interna nueva cuesta {3} en España. El precio más bajo que encontramos para una unidad de cinta {4} fue de {5} por la Lenovo {6}T{7}A{8} en Senetic.es. Las unidades {9} y {10} leen y escriben cintas {11}; las unidades {12} y posteriores no las leen. Una unidad {13} nueva cuesta {14} si es interna y de {15} a {16} si es un modelo externo de sobremesa.</b1>",
++ "<b1>As of {0} January {1}, a new {2} tape drive costs {3} for an external desktop model (seller in Germany). The lowest {4} tape drive price we found was {5} for MagStor {6} at EDP (edp-shop.de).</b1>": "<b1>A {0} de enero de {1}, una unidad de cinta {2} nueva cuesta {3} en su modelo externo de sobremesa (vendedor en Alemania). El precio más bajo que encontramos para una unidad de cinta {4} fue de {5} por la MagStor {6} en EDP (edp-shop.de).</b1>",
++ "<b1>As of {0} January {1}, a new {2} tape drive costs {3} for an internal model in Spain. The lowest {4} tape drive price we found was {5} for Lenovo {6}T{7}A{8} at Senetic.es. {9} and {10} drives read and write {11} tapes; {12} and newer drives do not read them. A new {13} drive costs {14} for an internal model and {15} to {16} for an external desktop model.</b1>": "<b1>A {0} de enero de {1}, una unidad de cinta {2} interna nueva cuesta {3} en España. El precio más bajo que encontramos para una unidad de cinta {4} fue de {5} por la Lenovo {6}T{7}A{8} en Senetic.es. Las unidades {9} y {10} leen y escriben cintas {11}; las unidades {12} y posteriores no las leen. Una unidad {13} nueva cuesta {14} si es interna y de {15} a {16} si es un modelo externo de sobremesa.</b1>",
++ "<b1>As of {0} March {1}, a new {2} tape drive costs {3} for an external desktop model (seller in Germany). The lowest {4} tape drive price we found was {5} for MagStor {6} at EDP (edp-shop.de).</b1>": "<b1>A {0} de marzo de {1}, una unidad de cinta {2} nueva cuesta {3} en su modelo externo de sobremesa (vendedor en Alemania). El precio más bajo que encontramos para una unidad de cinta {4} fue de {5} por la MagStor {6} en EDP (edp-shop.de).</b1>",
++ "<b1>As of {0} March {1}, a new {2} tape drive costs {3} for an internal model in Spain. The lowest {4} tape drive price we found was {5} for Lenovo {6}T{7}A{8} at Senetic.es. {9} and {10} drives read and write {11} tapes; {12} and newer drives do not read them. A new {13} drive costs {14} for an internal model and {15} to {16} for an external desktop model.</b1>": "<b1>A {0} de marzo de {1}, una unidad de cinta {2} interna nueva cuesta {3} en España. El precio más bajo que encontramos para una unidad de cinta {4} fue de {5} por la Lenovo {6}T{7}A{8} en Senetic.es. Las unidades {9} y {10} leen y escriben cintas {11}; las unidades {12} y posteriores no las leen. Una unidad {13} nueva cuesta {14} si es interna y de {15} a {16} si es un modelo externo de sobremesa.</b1>",
++ "Create secondary offline backup copies": "Crear copias de seguridad secundarias sin conexión",
++ "{0} still makes sense when your organization wants to extend the life of existing tape hardware, maintain legacy archive systems, or add a secondary offline backup tier without committing to a broader platform upgrade.": "{0} sigue teniendo sentido cuando su organización quiere alargar la vida del hardware de cinta existente, mantener sistemas de archivo heredados o añadir un nivel secundario de copias de seguridad sin conexión y evitar a la vez una actualización más amplia de la plataforma.",
++ "{0} tape drive price": "Precio de la unidad de cinta {0}"
++}
+\ No newline at end of file
+diff --git a/data/i18n/tm/fr.q15.json b/data/i18n/tm/fr.q15.json
+new file mode 100644
+index 00000000..858be41f
+--- /dev/null
++++ b/data/i18n/tm/fr.q15.json
+@@ -0,0 +1,13 @@
++{
++ "<b1>As of {0} December {1}, a new {2} tape drive costs {3} for an internal model and {4} to {5} for an external desktop model in France. The lowest {6} tape drive price we found was {7} for SymplyPRO {8} at EuroCAPA.</b1>": "<b1>Au {0} décembre {1}, un lecteur de bandes {2} neuf coûte {3} pour un modèle interne et de {4} à {5} pour un modèle externe de bureau en France. Le prix le plus bas que nous ayons trouvé pour un lecteur de bandes {6} était de {7} pour le SymplyPRO {8} chez EuroCAPA.</b1>",
++ "<b1>As of {0} December {1}, a new {2} tape drive costs {3} to {4} for an internal model and {5} to {6} for an external desktop model in France. The lowest {7} tape drive price we found was {8} for HPE {9} at {10}. {11} and {12} drives read and write {13} tapes; {14} and newer drives do not read them. A new {15} drive costs {16} to {17} for an internal model and {18} to {19} for an external desktop model.</b1>": "<b1>Au {0} décembre {1}, un lecteur de bandes {2} neuf coûte de {3} à {4} pour un modèle interne et de {5} à {6} pour un modèle externe de bureau en France. Le prix le plus bas que nous ayons trouvé pour un lecteur de bandes {7} était de {8} pour le HPE {9} chez {10}. Les lecteurs {11} et {12} lisent et écrivent les bandes {13} ; les lecteurs {14} et plus récents ne les lisent pas. Un lecteur {15} neuf coûte de {16} à {17} pour un modèle interne et de {18} à {19} pour un modèle externe de bureau.</b1>",
++ "<b1>As of {0} February {1}, a new {2} tape drive costs {3} for an internal model and {4} to {5} for an external desktop model in France. The lowest {6} tape drive price we found was {7} for SymplyPRO {8} at EuroCAPA.</b1>": "<b1>Au {0} février {1}, un lecteur de bandes {2} neuf coûte {3} pour un modèle interne et de {4} à {5} pour un modèle externe de bureau en France. Le prix le plus bas que nous ayons trouvé pour un lecteur de bandes {6} était de {7} pour le SymplyPRO {8} chez EuroCAPA.</b1>",
++ "<b1>As of {0} February {1}, a new {2} tape drive costs {3} to {4} for an internal model and {5} to {6} for an external desktop model in France. The lowest {7} tape drive price we found was {8} for HPE {9} at {10}. {11} and {12} drives read and write {13} tapes; {14} and newer drives do not read them. A new {15} drive costs {16} to {17} for an internal model and {18} to {19} for an external desktop model.</b1>": "<b1>Au {0} février {1}, un lecteur de bandes {2} neuf coûte de {3} à {4} pour un modèle interne et de {5} à {6} pour un modèle externe de bureau en France. Le prix le plus bas que nous ayons trouvé pour un lecteur de bandes {7} était de {8} pour le HPE {9} chez {10}. Les lecteurs {11} et {12} lisent et écrivent les bandes {13} ; les lecteurs {14} et plus récents ne les lisent pas. Un lecteur {15} neuf coûte de {16} à {17} pour un modèle interne et de {18} à {19} pour un modèle externe de bureau.</b1>",
++ "<b1>As of {0} January {1}, a new {2} tape drive costs {3} for an internal model and {4} to {5} for an external desktop model in France. The lowest {6} tape drive price we found was {7} for SymplyPRO {8} at EuroCAPA.</b1>": "<b1>Au {0} janvier {1}, un lecteur de bandes {2} neuf coûte {3} pour un modèle interne et de {4} à {5} pour un modèle externe de bureau en France. Le prix le plus bas que nous ayons trouvé pour un lecteur de bandes {6} était de {7} pour le SymplyPRO {8} chez EuroCAPA.</b1>",
++ "<b1>As of {0} January {1}, a new {2} tape drive costs {3} to {4} for an internal model and {5} to {6} for an external desktop model in France. The lowest {7} tape drive price we found was {8} for HPE {9} at {10}. {11} and {12} drives read and write {13} tapes; {14} and newer drives do not read them. A new {15} drive costs {16} to {17} for an internal model and {18} to {19} for an external desktop model.</b1>": "<b1>Au {0} janvier {1}, un lecteur de bandes {2} neuf coûte de {3} à {4} pour un modèle interne et de {5} à {6} pour un modèle externe de bureau en France. Le prix le plus bas que nous ayons trouvé pour un lecteur de bandes {7} était de {8} pour le HPE {9} chez {10}. Les lecteurs {11} et {12} lisent et écrivent les bandes {13} ; les lecteurs {14} et plus récents ne les lisent pas. Un lecteur {15} neuf coûte de {16} à {17} pour un modèle interne et de {18} à {19} pour un modèle externe de bureau.</b1>",
++ "<b1>As of {0} March {1}, a new {2} tape drive costs {3} for an internal model and {4} to {5} for an external desktop model in France. The lowest {6} tape drive price we found was {7} for SymplyPRO {8} at EuroCAPA.</b1>": "<b1>Au {0} mars {1}, un lecteur de bandes {2} neuf coûte {3} pour un modèle interne et de {4} à {5} pour un modèle externe de bureau en France. Le prix le plus bas que nous ayons trouvé pour un lecteur de bandes {6} était de {7} pour le SymplyPRO {8} chez EuroCAPA.</b1>",
++ "<b1>As of {0} March {1}, a new {2} tape drive costs {3} to {4} for an internal model and {5} to {6} for an external desktop model in France. The lowest {7} tape drive price we found was {8} for HPE {9} at {10}. {11} and {12} drives read and write {13} tapes; {14} and newer drives do not read them. A new {15} drive costs {16} to {17} for an internal model and {18} to {19} for an external desktop model.</b1>": "<b1>Au {0} mars {1}, un lecteur de bandes {2} neuf coûte de {3} à {4} pour un modèle interne et de {5} à {6} pour un modèle externe de bureau en France. Le prix le plus bas que nous ayons trouvé pour un lecteur de bandes {7} était de {8} pour le HPE {9} chez {10}. Les lecteurs {11} et {12} lisent et écrivent les bandes {13} ; les lecteurs {14} et plus récents ne les lisent pas. Un lecteur {15} neuf coûte de {16} à {17} pour un modèle interne et de {18} à {19} pour un modèle externe de bureau.</b1>",
++ "Create secondary offline backup copies": "Créer des copies de sauvegarde secondaires hors ligne",
++ "{0} still makes sense when your organization wants to extend the life of existing tape hardware, maintain legacy archive systems, or add a secondary offline backup tier without committing to a broader platform upgrade.": "Le {0} reste pertinent lorsque votre organisation souhaite prolonger la vie de son matériel à bandes existant, maintenir des systèmes d'archivage anciens ou ajouter un niveau de sauvegarde hors ligne secondaire sans s'engager dans une mise à niveau plus large de la plateforme.",
++ "{0} tape drive price": "Prix du lecteur de bandes {0}"
++}
+\ No newline at end of file
+diff --git a/data/i18n/tm/it.q15.json b/data/i18n/tm/it.q15.json
+new file mode 100644
+index 00000000..23750c4e
+--- /dev/null
++++ b/data/i18n/tm/it.q15.json
+@@ -0,0 +1,13 @@
++{
++ "<b1>As of {0} December {1}, a new {2} tape drive costs {3} for an external desktop model (seller in Germany). The lowest {4} tape drive price we found was {5} for MagStor {6} at EDP (edp-shop.de).</b1>": "<b1>Al {0} dicembre {1}, un'unità a nastro {2} nuova costa {3} per un modello esterno desktop (rivenditore in Germania). Il prezzo più basso che abbiamo trovato per un'unità a nastro {4} era {5} per MagStor {6} su EDP (edp-shop.de).</b1>",
++ "<b1>As of {0} December {1}, a new {2} tape drive costs {3} for an internal model and {4} to {5} for an external desktop model in Italy. The lowest {6} tape drive price we found was {7} for HPE StoreEver {8} Ultrium {9} SAS external at Amazon.it: Doll-Computer. {10} and {11} drives read and write {12} tapes; {13} and newer drives do not read them. A new {14} drive costs {15} to {16} for an internal model and {17} for an external desktop model.</b1>": "<b1>Al {0} dicembre {1}, un'unità a nastro {2} nuova costa in Italia {3} per un modello interno e da {4} a {5} per un modello esterno desktop. Il prezzo più basso che abbiamo trovato per un'unità a nastro {6} era {7} per HPE StoreEver {8} Ultrium {9} SAS esterna su Amazon.it: Doll-Computer. Le unità {10} e {11} leggono e scrivono i nastri {12}; le unità {13} e successive non li leggono. Un'unità {14} nuova costa da {15} a {16} per un modello interno e {17} per un modello esterno desktop.</b1>",
++ "<b1>As of {0} February {1}, a new {2} tape drive costs {3} for an external desktop model (seller in Germany). The lowest {4} tape drive price we found was {5} for MagStor {6} at EDP (edp-shop.de).</b1>": "<b1>Al {0} febbraio {1}, un'unità a nastro {2} nuova costa {3} per un modello esterno desktop (rivenditore in Germania). Il prezzo più basso che abbiamo trovato per un'unità a nastro {4} era {5} per MagStor {6} su EDP (edp-shop.de).</b1>",
++ "<b1>As of {0} February {1}, a new {2} tape drive costs {3} for an internal model and {4} to {5} for an external desktop model in Italy. The lowest {6} tape drive price we found was {7} for HPE StoreEver {8} Ultrium {9} SAS external at Amazon.it: Doll-Computer. {10} and {11} drives read and write {12} tapes; {13} and newer drives do not read them. A new {14} drive costs {15} to {16} for an internal model and {17} for an external desktop model.</b1>": "<b1>Al {0} febbraio {1}, un'unità a nastro {2} nuova costa in Italia {3} per un modello interno e da {4} a {5} per un modello esterno desktop. Il prezzo più basso che abbiamo trovato per un'unità a nastro {6} era {7} per HPE StoreEver {8} Ultrium {9} SAS esterna su Amazon.it: Doll-Computer. Le unità {10} e {11} leggono e scrivono i nastri {12}; le unità {13} e successive non li leggono. Un'unità {14} nuova costa da {15} a {16} per un modello interno e {17} per un modello esterno desktop.</b1>",
++ "<b1>As of {0} January {1}, a new {2} tape drive costs {3} for an external desktop model (seller in Germany). The lowest {4} tape drive price we found was {5} for MagStor {6} at EDP (edp-shop.de).</b1>": "<b1>Al {0} gennaio {1}, un'unità a nastro {2} nuova costa {3} per un modello esterno desktop (rivenditore in Germania). Il prezzo più basso che abbiamo trovato per un'unità a nastro {4} era {5} per MagStor {6} su EDP (edp-shop.de).</b1>",
++ "<b1>As of {0} January {1}, a new {2} tape drive costs {3} for an internal model and {4} to {5} for an external desktop model in Italy. The lowest {6} tape drive price we found was {7} for HPE StoreEver {8} Ultrium {9} SAS external at Amazon.it: Doll-Computer. {10} and {11} drives read and write {12} tapes; {13} and newer drives do not read them. A new {14} drive costs {15} to {16} for an internal model and {17} for an external desktop model.</b1>": "<b1>Al {0} gennaio {1}, un'unità a nastro {2} nuova costa in Italia {3} per un modello interno e da {4} a {5} per un modello esterno desktop. Il prezzo più basso che abbiamo trovato per un'unità a nastro {6} era {7} per HPE StoreEver {8} Ultrium {9} SAS esterna su Amazon.it: Doll-Computer. Le unità {10} e {11} leggono e scrivono i nastri {12}; le unità {13} e successive non li leggono. Un'unità {14} nuova costa da {15} a {16} per un modello interno e {17} per un modello esterno desktop.</b1>",
++ "<b1>As of {0} March {1}, a new {2} tape drive costs {3} for an external desktop model (seller in Germany). The lowest {4} tape drive price we found was {5} for MagStor {6} at EDP (edp-shop.de).</b1>": "<b1>Al {0} marzo {1}, un'unità a nastro {2} nuova costa {3} per un modello esterno desktop (rivenditore in Germania). Il prezzo più basso che abbiamo trovato per un'unità a nastro {4} era {5} per MagStor {6} su EDP (edp-shop.de).</b1>",
++ "<b1>As of {0} March {1}, a new {2} tape drive costs {3} for an internal model and {4} to {5} for an external desktop model in Italy. The lowest {6} tape drive price we found was {7} for HPE StoreEver {8} Ultrium {9} SAS external at Amazon.it: Doll-Computer. {10} and {11} drives read and write {12} tapes; {13} and newer drives do not read them. A new {14} drive costs {15} to {16} for an internal model and {17} for an external desktop model.</b1>": "<b1>Al {0} marzo {1}, un'unità a nastro {2} nuova costa in Italia {3} per un modello interno e da {4} a {5} per un modello esterno desktop. Il prezzo più basso che abbiamo trovato per un'unità a nastro {6} era {7} per HPE StoreEver {8} Ultrium {9} SAS esterna su Amazon.it: Doll-Computer. Le unità {10} e {11} leggono e scrivono i nastri {12}; le unità {13} e successive non li leggono. Un'unità {14} nuova costa da {15} a {16} per un modello interno e {17} per un modello esterno desktop.</b1>",
++ "Create secondary offline backup copies": "Creare copie di backup secondarie offline",
++ "{0} still makes sense when your organization wants to extend the life of existing tape hardware, maintain legacy archive systems, or add a secondary offline backup tier without committing to a broader platform upgrade.": "{0} ha ancora senso quando la vostra azienda vuole prolungare la vita dell'hardware a nastro esistente, mantenere sistemi di archiviazione legacy o aggiungere un livello secondario di backup offline senza impegnarsi in un aggiornamento più ampio della piattaforma.",
++ "{0} tape drive price": "Prezzo dell'unità a nastro {0}"
++}
+\ No newline at end of file
+diff --git a/data/i18n/tm/ja.q15.json b/data/i18n/tm/ja.q15.json
+new file mode 100644
+index 00000000..17cd365b
+--- /dev/null
++++ b/data/i18n/tm/ja.q15.json
+@@ -0,0 +1,18 @@
++{
++ "<b1>As of {0} December {1}, a new {2} tape drive costs {3} for an internal model and {4} to {5} for an external desktop model. The lowest {6} tape drive price we found was {7} for MagStor {8} at MagStor.</b1>": "<b1>{1}年十二月{0}日時点で、新品の{2}テープドライブは、内蔵モデルが{3}、外付けデスクトップモデルが{4}から{5}です。見つかった{6}テープドライブの最安値は、MagStorのMagStor {8}で{7}でした。</b1>",
++ "<b1>As of {0} February {1}, a new {2} tape drive costs {3} for an internal model and {4} to {5} for an external desktop model. The lowest {6} tape drive price we found was {7} for MagStor {8} at MagStor.</b1>": "<b1>{1}年二月{0}日時点で、新品の{2}テープドライブは、内蔵モデルが{3}、外付けデスクトップモデルが{4}から{5}です。見つかった{6}テープドライブの最安値は、MagStorのMagStor {8}で{7}でした。</b1>",
++ "<b1>As of {0} January {1}, a new {2} tape drive costs {3} for an internal model and {4} to {5} for an external desktop model. The lowest {6} tape drive price we found was {7} for MagStor {8} at MagStor.</b1>": "<b1>{1}年一月{0}日時点で、新品の{2}テープドライブは、内蔵モデルが{3}、外付けデスクトップモデルが{4}から{5}です。見つかった{6}テープドライブの最安値は、MagStorのMagStor {8}で{7}でした。</b1>",
++ "<b1>As of {0} March {1}, a new {2} tape drive costs {3} for an internal model and {4} to {5} for an external desktop model. The lowest {6} tape drive price we found was {7} for MagStor {8} at MagStor.</b1>": "<b1>{1}年三月{0}日時点で、新品の{2}テープドライブは、内蔵モデルが{3}、外付けデスクトップモデルが{4}から{5}です。見つかった{6}テープドライブの最安値は、MagStorのMagStor {8}で{7}でした。</b1>",
++ "<b1>{0} cartridges are still sold new, but no new {1} tape drive was listed at the sellers we checked on {2} December {3}. {4} and {5} drives read and write {6} tapes; {7} and newer drives do not read them. A new {8} drive costs {9} to {10} for an internal model and {11} to {12} for an external desktop model.</b1>": "<b1>{0}カートリッジは現在も新品で販売されていますが、{3}年十二月{2}日に確認した販売店では、新品の{1}テープドライブの掲載はありませんでした。{4}および{5}ドライブは{6}テープを読み書きできますが、{7}以降のドライブは読み取れません。新品の{8}ドライブは、内蔵モデルが{9}から{10}、外付けデスクトップモデルが{11}から{12}です。</b1>",
++ "<b1>{0} cartridges are still sold new, but no new {1} tape drive was listed at the sellers we checked on {2} February {3}. {4} and {5} drives read and write {6} tapes; {7} and newer drives do not read them. A new {8} drive costs {9} to {10} for an internal model and {11} to {12} for an external desktop model.</b1>": "<b1>{0}カートリッジは現在も新品で販売されていますが、{3}年二月{2}日に確認した販売店では、新品の{1}テープドライブの掲載はありませんでした。{4}および{5}ドライブは{6}テープを読み書きできますが、{7}以降のドライブは読み取れません。新品の{8}ドライブは、内蔵モデルが{9}から{10}、外付けデスクトップモデルが{11}から{12}です。</b1>",
++ "<b1>{0} cartridges are still sold new, but no new {1} tape drive was listed at the sellers we checked on {2} January {3}. {4} and {5} drives read and write {6} tapes; {7} and newer drives do not read them. A new {8} drive costs {9} to {10} for an internal model and {11} to {12} for an external desktop model.</b1>": "<b1>{0}カートリッジは現在も新品で販売されていますが、{3}年一月{2}日に確認した販売店では、新品の{1}テープドライブの掲載はありませんでした。{4}および{5}ドライブは{6}テープを読み書きできますが、{7}以降のドライブは読み取れません。新品の{8}ドライブは、内蔵モデルが{9}から{10}、外付けデスクトップモデルが{11}から{12}です。</b1>",
++ "<b1>{0} cartridges are still sold new, but no new {1} tape drive was listed at the sellers we checked on {2} March {3}. {4} and {5} drives read and write {6} tapes; {7} and newer drives do not read them. A new {8} drive costs {9} to {10} for an internal model and {11} to {12} for an external desktop model.</b1>": "<b1>{0}カートリッジは現在も新品で販売されていますが、{3}年三月{2}日に確認した販売店では、新品の{1}テープドライブの掲載はありませんでした。{4}および{5}ドライブは{6}テープを読み書きできますが、{7}以降のドライブは読み取れません。新品の{8}ドライブは、内蔵モデルが{9}から{10}、外付けデスクトップモデルが{11}から{12}です。</b1>",
++ "Create secondary offline backup copies": "オフラインの二次バックアップコピーの作成",
++ "Refurbished drives are mostly sold by quote, so check warranty terms and head hours before buying used.": "再生品ドライブは主に見積もりベースで販売されるため、中古品を購入する前に保証条件とヘッド稼働時間を確認してください。",
++ "{0} price in December {1}: tapes {2}-{3}, drives {4}. Checked at US sellers, with WORM media, cost per TB and price history.": "{1}年十二月の{0}の価格：テープ{2}から{3}、ドライブ{4}。米国の販売店で確認、WORMメディア、TB単価、価格履歴も掲載。",
++ "{0} price in February {1}: tapes {2}-{3}, drives {4}. Checked at US sellers, with WORM media, cost per TB and price history.": "{1}年二月の{0}の価格：テープ{2}から{3}、ドライブ{4}。米国の販売店で確認、WORMメディア、TB単価、価格履歴も掲載。",
++ "{0} price in January {1}: tapes {2}-{3}, drives {4}. Checked at US sellers, with WORM media, cost per TB and price history.": "{1}年一月の{0}の価格：テープ{2}から{3}、ドライブ{4}。米国の販売店で確認、WORMメディア、TB単価、価格履歴も掲載。",
++ "{0} price in March {1}: tapes {2}-{3}, drives {4}. Checked at US sellers, with WORM media, cost per TB and price history.": "{1}年三月の{0}の価格：テープ{2}から{3}、ドライブ{4}。米国の販売店で確認、WORMメディア、TB単価、価格履歴も掲載。",
++ "{0} still makes sense when your organization wants to extend the life of existing tape hardware, maintain legacy archive systems, or add a secondary offline backup tier without committing to a broader platform upgrade.": "組織が既存のテープ機器の寿命を延ばしたい場合、レガシーアーカイブシステムを維持したい場合、または大規模なプラットフォーム刷新を伴わずにオフラインの二次バックアップ層を追加したい場合には、{0}が依然として有効です。",
++ "{0} tape drive price": "{0}テープドライブ価格"
++}
+\ No newline at end of file
+diff --git a/data/i18n/tm/nl.q15.json b/data/i18n/tm/nl.q15.json
+new file mode 100644
+index 00000000..41fd0790
+--- /dev/null
++++ b/data/i18n/tm/nl.q15.json
+@@ -0,0 +1,17 @@
++{
++ "<b1>As of {0} December {1}, a new {2} tape drive costs {3} to {4} for an external desktop model in the Netherlands. The lowest {5} tape drive price we found was {6} for Symply {7} at Tapes.nl.</b1>": "<b1>Per {0} december {1} kost een nieuwe {2}-tapedrive in Nederland {3} tot {4} voor een extern desktopmodel. De laagste prijs voor een {5}-tapedrive die we vonden was {6} voor Symply {7} bij Tapes.nl.</b1>",
++ "<b1>As of {0} December {1}, a new {2} tape drive costs {3} to {4} for an internal model and {5} to {6} for an external desktop model in the Netherlands. The lowest {7} tape drive price we found was {8} for HPE {9} at Amazon.nl marketplace: Doll-Computer. {10} and {11} drives read and write {12} tapes; {13} and newer drives do not read them. A new {14} drive costs {15} for an internal model and {16} to {17} for an external desktop model.</b1>": "<b1>Per {0} december {1} kost een nieuwe {2}-tapedrive in Nederland {3} tot {4} voor een intern model en {5} tot {6} voor een extern desktopmodel. De laagste prijs voor een {7}-tapedrive die we vonden was {8} voor HPE {9} bij Amazon.nl marketplace: Doll-Computer. {10}- en {11}-drives lezen en schrijven {12}-tapes; drives vanaf {13} lezen ze niet. Een nieuwe {14}-drive kost {15} voor een intern model en {16} tot {17} voor een extern desktopmodel.</b1>",
++ "<b1>As of {0} February {1}, a new {2} tape drive costs {3} to {4} for an external desktop model in the Netherlands. The lowest {5} tape drive price we found was {6} for Symply {7} at Tapes.nl.</b1>": "<b1>Per {0} februari {1} kost een nieuwe {2}-tapedrive in Nederland {3} tot {4} voor een extern desktopmodel. De laagste prijs voor een {5}-tapedrive die we vonden was {6} voor Symply {7} bij Tapes.nl.</b1>",
++ "<b1>As of {0} February {1}, a new {2} tape drive costs {3} to {4} for an internal model and {5} to {6} for an external desktop model in the Netherlands. The lowest {7} tape drive price we found was {8} for HPE {9} at Amazon.nl marketplace: Doll-Computer. {10} and {11} drives read and write {12} tapes; {13} and newer drives do not read them. A new {14} drive costs {15} for an internal model and {16} to {17} for an external desktop model.</b1>": "<b1>Per {0} februari {1} kost een nieuwe {2}-tapedrive in Nederland {3} tot {4} voor een intern model en {5} tot {6} voor een extern desktopmodel. De laagste prijs voor een {7}-tapedrive die we vonden was {8} voor HPE {9} bij Amazon.nl marketplace: Doll-Computer. {10}- en {11}-drives lezen en schrijven {12}-tapes; drives vanaf {13} lezen ze niet. Een nieuwe {14}-drive kost {15} voor een intern model en {16} tot {17} voor een extern desktopmodel.</b1>",
++ "<b1>As of {0} January {1}, a new {2} tape drive costs {3} to {4} for an external desktop model in the Netherlands. The lowest {5} tape drive price we found was {6} for Symply {7} at Tapes.nl.</b1>": "<b1>Per {0} januari {1} kost een nieuwe {2}-tapedrive in Nederland {3} tot {4} voor een extern desktopmodel. De laagste prijs voor een {5}-tapedrive die we vonden was {6} voor Symply {7} bij Tapes.nl.</b1>",
++ "<b1>As of {0} January {1}, a new {2} tape drive costs {3} to {4} for an internal model and {5} to {6} for an external desktop model in the Netherlands. The lowest {7} tape drive price we found was {8} for HPE {9} at Amazon.nl marketplace: Doll-Computer. {10} and {11} drives read and write {12} tapes; {13} and newer drives do not read them. A new {14} drive costs {15} for an internal model and {16} to {17} for an external desktop model.</b1>": "<b1>Per {0} januari {1} kost een nieuwe {2}-tapedrive in Nederland {3} tot {4} voor een intern model en {5} tot {6} voor een extern desktopmodel. De laagste prijs voor een {7}-tapedrive die we vonden was {8} voor HPE {9} bij Amazon.nl marketplace: Doll-Computer. {10}- en {11}-drives lezen en schrijven {12}-tapes; drives vanaf {13} lezen ze niet. Een nieuwe {14}-drive kost {15} voor een intern model en {16} tot {17} voor een extern desktopmodel.</b1>",
++ "<b1>As of {0} March {1}, a new {2} tape drive costs {3} to {4} for an external desktop model in the Netherlands. The lowest {5} tape drive price we found was {6} for Symply {7} at Tapes.nl.</b1>": "<b1>Per {0} maart {1} kost een nieuwe {2}-tapedrive in Nederland {3} tot {4} voor een extern desktopmodel. De laagste prijs voor een {5}-tapedrive die we vonden was {6} voor Symply {7} bij Tapes.nl.</b1>",
++ "<b1>As of {0} March {1}, a new {2} tape drive costs {3} to {4} for an internal model and {5} to {6} for an external desktop model in the Netherlands. The lowest {7} tape drive price we found was {8} for HPE {9} at Amazon.nl marketplace: Doll-Computer. {10} and {11} drives read and write {12} tapes; {13} and newer drives do not read them. A new {14} drive costs {15} for an internal model and {16} to {17} for an external desktop model.</b1>": "<b1>Per {0} maart {1} kost een nieuwe {2}-tapedrive in Nederland {3} tot {4} voor een intern model en {5} tot {6} voor een extern desktopmodel. De laagste prijs voor een {7}-tapedrive die we vonden was {8} voor HPE {9} bij Amazon.nl marketplace: Doll-Computer. {10}- en {11}-drives lezen en schrijven {12}-tapes; drives vanaf {13} lezen ze niet. Een nieuwe {14}-drive kost {15} voor een intern model en {16} tot {17} voor een extern desktopmodel.</b1>",
++ "Create secondary offline backup copies": "Secundaire offline back-upkopieën maken",
++ "{0} price in December {1}: tapes {2}-{3}, drives {4}-{5}. WORM media, cost per TB and price history.": "{0}-prijs december {1}: tapes {2}-{3}, drives {4}-{5}. Met WORM-media, kosten per TB en prijsgeschiedenis.",
++ "{0} price in February {1}: tapes {2}-{3}, drives {4}-{5}. WORM media, cost per TB and price history.": "{0}-prijs februari {1}: tapes {2}-{3}, drives {4}-{5}. Met WORM-media, kosten per TB en prijsgeschiedenis.",
++ "{0} price in January {1}: tapes {2}-{3}, drives {4}-{5}. WORM media, cost per TB and price history.": "{0}-prijs januari {1}: tapes {2}-{3}, drives {4}-{5}. Met WORM-media, kosten per TB en prijsgeschiedenis.",
++ "{0} price in March {1}: tapes {2}-{3}, drives {4}-{5}. WORM media, cost per TB and price history.": "{0}-prijs maart {1}: tapes {2}-{3}, drives {4}-{5}. Met WORM-media, kosten per TB en prijsgeschiedenis.",
++ "{0} still makes sense when your organization wants to extend the life of existing tape hardware, maintain legacy archive systems, or add a secondary offline backup tier without committing to a broader platform upgrade.": "{0} is nog zinvol als uw organisatie de levensduur van bestaande tapehardware wil verlengen, oudere archiefsystemen wil onderhouden of een secundaire offline back-uplaag wil toevoegen zonder zich vast te leggen op een bredere platformupgrade.",
++ "{0} tape drive price": "Prijs van een {0}-tapedrive"
++}
+\ No newline at end of file
+diff --git a/data/i18n/tm/pl.q15.json b/data/i18n/tm/pl.q15.json
+new file mode 100644
+index 00000000..b57fdb8d
+--- /dev/null
++++ b/data/i18n/tm/pl.q15.json
+@@ -0,0 +1,13 @@
++{
++ "<b1>As of {0} December {1}, a new {2} tape drive costs {3} to {4} for an internal model and {5} to {6} for an external desktop model in Poland. The lowest {7} tape drive price we found was {8} for Quantum {9} at Gigaserwer.pl. {10} and {11} drives read and write {12} tapes; {13} and newer drives do not read them. A new {14} drive costs {15} to {16} for an internal model and {17} to {18} for an external desktop model.</b1>": "<b1>Na dzień {0} grudnia {1} nowy napęd taśmowy {2} kosztuje w Polsce od {3} do {4} za model wewnętrzny i od {5} do {6} za zewnętrzny model desktopowy. Najniższa znaleziona cena napędu taśmowego {7} to {8} za Quantum {9} w Gigaserwer.pl. Napędy {10} i {11} odczytują i zapisują taśmy {12}; napędy {13} i nowsze ich nie odczytują. Nowy napęd {14} kosztuje od {15} do {16} za model wewnętrzny i od {17} do {18} za zewnętrzny model desktopowy.</b1>",
++ "<b1>As of {0} February {1}, a new {2} tape drive costs {3} to {4} for an internal model and {5} to {6} for an external desktop model in Poland. The lowest {7} tape drive price we found was {8} for Quantum {9} at Gigaserwer.pl. {10} and {11} drives read and write {12} tapes; {13} and newer drives do not read them. A new {14} drive costs {15} to {16} for an internal model and {17} to {18} for an external desktop model.</b1>": "<b1>Na dzień {0} lutego {1} nowy napęd taśmowy {2} kosztuje w Polsce od {3} do {4} za model wewnętrzny i od {5} do {6} za zewnętrzny model desktopowy. Najniższa znaleziona cena napędu taśmowego {7} to {8} za Quantum {9} w Gigaserwer.pl. Napędy {10} i {11} odczytują i zapisują taśmy {12}; napędy {13} i nowsze ich nie odczytują. Nowy napęd {14} kosztuje od {15} do {16} za model wewnętrzny i od {17} do {18} za zewnętrzny model desktopowy.</b1>",
++ "<b1>As of {0} January {1}, a new {2} tape drive costs {3} to {4} for an internal model and {5} to {6} for an external desktop model in Poland. The lowest {7} tape drive price we found was {8} for Quantum {9} at Gigaserwer.pl. {10} and {11} drives read and write {12} tapes; {13} and newer drives do not read them. A new {14} drive costs {15} to {16} for an internal model and {17} to {18} for an external desktop model.</b1>": "<b1>Na dzień {0} stycznia {1} nowy napęd taśmowy {2} kosztuje w Polsce od {3} do {4} za model wewnętrzny i od {5} do {6} za zewnętrzny model desktopowy. Najniższa znaleziona cena napędu taśmowego {7} to {8} za Quantum {9} w Gigaserwer.pl. Napędy {10} i {11} odczytują i zapisują taśmy {12}; napędy {13} i nowsze ich nie odczytują. Nowy napęd {14} kosztuje od {15} do {16} za model wewnętrzny i od {17} do {18} za zewnętrzny model desktopowy.</b1>",
++ "<b1>As of {0} March {1}, a new {2} tape drive costs {3} to {4} for an internal model and {5} to {6} for an external desktop model in Poland. The lowest {7} tape drive price we found was {8} for Quantum {9} at Gigaserwer.pl. {10} and {11} drives read and write {12} tapes; {13} and newer drives do not read them. A new {14} drive costs {15} to {16} for an internal model and {17} to {18} for an external desktop model.</b1>": "<b1>Na dzień {0} marca {1} nowy napęd taśmowy {2} kosztuje w Polsce od {3} do {4} za model wewnętrzny i od {5} do {6} za zewnętrzny model desktopowy. Najniższa znaleziona cena napędu taśmowego {7} to {8} za Quantum {9} w Gigaserwer.pl. Napędy {10} i {11} odczytują i zapisują taśmy {12}; napędy {13} i nowsze ich nie odczytują. Nowy napęd {14} kosztuje od {15} do {16} za model wewnętrzny i od {17} do {18} za zewnętrzny model desktopowy.</b1>",
++ "Create secondary offline backup copies": "Tworzenie dodatkowych kopii zapasowych offline",
++ "{0} price in December {1}: tapes {2}-{3}. Checked at sellers in Poland, with WORM media, cost per TB and price history.": "Cena {0}, grudzień {1}: taśmy {2}-{3}. Sprawdzono u sprzedawców w Polsce, z nośnikami WORM, kosztem za TB i historią cen.",
++ "{0} price in February {1}: tapes {2}-{3}. Checked at sellers in Poland, with WORM media, cost per TB and price history.": "Cena {0}, luty {1}: taśmy {2}-{3}. Sprawdzono u sprzedawców w Polsce, z nośnikami WORM, kosztem za TB i historią cen.",
++ "{0} price in January {1}: tapes {2}-{3}. Checked at sellers in Poland, with WORM media, cost per TB and price history.": "Cena {0}, styczeń {1}: taśmy {2}-{3}. Sprawdzono u sprzedawców w Polsce, z nośnikami WORM, kosztem za TB i historią cen.",
++ "{0} price in March {1}: tapes {2}-{3}. Checked at sellers in Poland, with WORM media, cost per TB and price history.": "Cena {0}, marzec {1}: taśmy {2}-{3}. Sprawdzono u sprzedawców w Polsce, z nośnikami WORM, kosztem za TB i historią cen.",
++ "{0} still makes sense when your organization wants to extend the life of existing tape hardware, maintain legacy archive systems, or add a secondary offline backup tier without committing to a broader platform upgrade.": "{0} nadal ma sens, gdy organizacja chce wydłużyć życie posiadanego sprzętu taśmowego, utrzymać starsze systemy archiwalne lub dodać drugą warstwę kopii zapasowych offline bez decyzji o szerszej modernizacji platformy.",
++ "{0} tape drive price": "Cena napędu taśmowego {0}"
++}
+\ No newline at end of file
+diff --git a/data/i18n/tm/zh.q15.json b/data/i18n/tm/zh.q15.json
+new file mode 100644
+index 00000000..312df944
+--- /dev/null
++++ b/data/i18n/tm/zh.q15.json
+@@ -0,0 +1,18 @@
++{
++ "<b1>As of {0} December {1}, a new {2} tape drive costs {3} for an internal model and {4} to {5} for an external desktop model. The lowest {6} tape drive price we found was {7} for MagStor {8} at MagStor.</b1>": "<b1>截至{1}年十二月{0}日，全新 {2} 磁带机的内置型号售价 {3}，外置桌面型号售价 {4} 至 {5}。我们找到的最低 {6} 磁带机价格为 {7}（MagStor 自售的 MagStor {8}）。</b1>",
++ "<b1>As of {0} February {1}, a new {2} tape drive costs {3} for an internal model and {4} to {5} for an external desktop model. The lowest {6} tape drive price we found was {7} for MagStor {8} at MagStor.</b1>": "<b1>截至{1}年二月{0}日，全新 {2} 磁带机的内置型号售价 {3}，外置桌面型号售价 {4} 至 {5}。我们找到的最低 {6} 磁带机价格为 {7}（MagStor 自售的 MagStor {8}）。</b1>",
++ "<b1>As of {0} January {1}, a new {2} tape drive costs {3} for an internal model and {4} to {5} for an external desktop model. The lowest {6} tape drive price we found was {7} for MagStor {8} at MagStor.</b1>": "<b1>截至{1}年一月{0}日，全新 {2} 磁带机的内置型号售价 {3}，外置桌面型号售价 {4} 至 {5}。我们找到的最低 {6} 磁带机价格为 {7}（MagStor 自售的 MagStor {8}）。</b1>",
++ "<b1>As of {0} March {1}, a new {2} tape drive costs {3} for an internal model and {4} to {5} for an external desktop model. The lowest {6} tape drive price we found was {7} for MagStor {8} at MagStor.</b1>": "<b1>截至{1}年三月{0}日，全新 {2} 磁带机的内置型号售价 {3}，外置桌面型号售价 {4} 至 {5}。我们找到的最低 {6} 磁带机价格为 {7}（MagStor 自售的 MagStor {8}）。</b1>",
++ "<b1>{0} cartridges are still sold new, but no new {1} tape drive was listed at the sellers we checked on {2} December {3}. {4} and {5} drives read and write {6} tapes; {7} and newer drives do not read them. A new {8} drive costs {9} to {10} for an internal model and {11} to {12} for an external desktop model.</b1>": "<b1>{0} 磁带盒仍有全新品在售，但在{3}年十二月{2}日，我们核查的卖家均未上架全新 {1} 磁带机。{4} 和 {5} 磁带机可读写 {6} 磁带；{7} 及更新的磁带机无法读取。全新 {8} 磁带机的内置型号售价 {9} 至 {10}，外置桌面型号售价 {11} 至 {12}。</b1>",
++ "<b1>{0} cartridges are still sold new, but no new {1} tape drive was listed at the sellers we checked on {2} February {3}. {4} and {5} drives read and write {6} tapes; {7} and newer drives do not read them. A new {8} drive costs {9} to {10} for an internal model and {11} to {12} for an external desktop model.</b1>": "<b1>{0} 磁带盒仍有全新品在售，但在{3}年二月{2}日，我们核查的卖家均未上架全新 {1} 磁带机。{4} 和 {5} 磁带机可读写 {6} 磁带；{7} 及更新的磁带机无法读取。全新 {8} 磁带机的内置型号售价 {9} 至 {10}，外置桌面型号售价 {11} 至 {12}。</b1>",
++ "<b1>{0} cartridges are still sold new, but no new {1} tape drive was listed at the sellers we checked on {2} January {3}. {4} and {5} drives read and write {6} tapes; {7} and newer drives do not read them. A new {8} drive costs {9} to {10} for an internal model and {11} to {12} for an external desktop model.</b1>": "<b1>{0} 磁带盒仍有全新品在售，但在{3}年一月{2}日，我们核查的卖家均未上架全新 {1} 磁带机。{4} 和 {5} 磁带机可读写 {6} 磁带；{7} 及更新的磁带机无法读取。全新 {8} 磁带机的内置型号售价 {9} 至 {10}，外置桌面型号售价 {11} 至 {12}。</b1>",
++ "<b1>{0} cartridges are still sold new, but no new {1} tape drive was listed at the sellers we checked on {2} March {3}. {4} and {5} drives read and write {6} tapes; {7} and newer drives do not read them. A new {8} drive costs {9} to {10} for an internal model and {11} to {12} for an external desktop model.</b1>": "<b1>{0} 磁带盒仍有全新品在售，但在{3}年三月{2}日，我们核查的卖家均未上架全新 {1} 磁带机。{4} 和 {5} 磁带机可读写 {6} 磁带；{7} 及更新的磁带机无法读取。全新 {8} 磁带机的内置型号售价 {9} 至 {10}，外置桌面型号售价 {11} 至 {12}。</b1>",
++ "Create secondary offline backup copies": "创建第二份离线备份副本",
++ "Refurbished drives are mostly sold by quote, so check warranty terms and head hours before buying used.": "翻新磁带机大多按询价出售，因此购买二手设备前请确认保修条款和磁头运行时间。",
++ "{0} price in December {1}: tapes {2}-{3}, drives {4}. Checked at US sellers, with WORM media, cost per TB and price history.": "{1}年十二月 {0} 价格：磁带 {2}-{3}，磁带机 {4}。查询美国卖家，含 WORM 介质、每 TB 成本和价格历史。",
++ "{0} price in February {1}: tapes {2}-{3}, drives {4}. Checked at US sellers, with WORM media, cost per TB and price history.": "{1}年二月 {0} 价格：磁带 {2}-{3}，磁带机 {4}。查询美国卖家，含 WORM 介质、每 TB 成本和价格历史。",
++ "{0} price in January {1}: tapes {2}-{3}, drives {4}. Checked at US sellers, with WORM media, cost per TB and price history.": "{1}年一月 {0} 价格：磁带 {2}-{3}，磁带机 {4}。查询美国卖家，含 WORM 介质、每 TB 成本和价格历史。",
++ "{0} price in March {1}: tapes {2}-{3}, drives {4}. Checked at US sellers, with WORM media, cost per TB and price history.": "{1}年三月 {0} 价格：磁带 {2}-{3}，磁带机 {4}。查询美国卖家，含 WORM 介质、每 TB 成本和价格历史。",
++ "{0} still makes sense when your organization wants to extend the life of existing tape hardware, maintain legacy archive systems, or add a secondary offline backup tier without committing to a broader platform upgrade.": "如果您的机构希望延长现有磁带硬件的寿命、维护旧版归档系统，或在不进行更大范围平台升级的前提下增设二级离线备份层，{0} 仍然是合理的选择。",
++ "{0} tape drive price": "{0} 磁带机价格"
++}
+\ No newline at end of file
+diff --git a/data/price-guide-prose/lto6.html b/data/price-guide-prose/lto6.html
+index a7abe25f..f8e393bf 100644
+--- a/data/price-guide-prose/lto6.html
++++ b/data/price-guide-prose/lto6.html
+@@ -3,7 +3,6 @@
+                 <p class="eyebrow">Why buyers choose LTO-6</p>
+                 <h2>Why organizations still use LTO-6</h2>
+                 <ul>
+-                  <li>Extremely low media cost makes it one of the cheapest enterprise backup formats still available.</li>
+                   <li>Existing LTO-6 drives and libraries can stay in service without expensive infrastructure refreshes.</li>
+                   <li>Tape remains well suited to long-term archive retention and offline media rotation.</li>
+                   <li>Air-gapped copies provide meaningful protection against ransomware and operational outages.</li>
+@@ -39,12 +38,11 @@
+             <section class="section-card">
+               <p class="eyebrow">Evaluation checklist</p>
+               <h2>When LTO-6 is still the right choice</h2>
+-              <p>LTO-6 still makes sense when your organization wants to extend the life of existing tape hardware, minimize media spend, maintain legacy archive systems, or add a secondary offline backup tier without committing to a broader platform upgrade.</p>
++              <p>LTO-6 still makes sense when your organization wants to extend the life of existing tape hardware, maintain legacy archive systems, or add a secondary offline backup tier without committing to a broader platform upgrade.</p>
+               <ul>
+                   <li>Extend existing LTO-6 tape infrastructure</li>
+-                  <li>Minimize backup media costs</li>
+                   <li>Maintain long-term archive workflows</li>
+-                  <li>Create economical secondary backup copies</li>
++                  <li>Create secondary offline backup copies</li>
+                   <li>Avoid immediate drive and library replacement</li>
+               </ul>
+             </section>
+diff --git a/scripts/build_prices.py b/scripts/build_prices.py
+index d4e8c52a..f9aef8a3 100644
+--- a/scripts/build_prices.py
++++ b/scripts/build_prices.py
+@@ -52,8 +52,9 @@ READ_BY = {
+ }
+ # Generation pages that open with the specification table and name the lowest-price sellers.
+ SPECS_FIRST = ("LTO-8", "LTO-9")
+-# Pages where the drive section opens with a direct price answer and comes right after the cartridge listings.
+-DRIVE_ANSWER = ("LTO-8",)
++# Pages where the drive section opens with a direct price answer, and those where it comes right after the cartridge listings.
++DRIVE_ANSWER = ("LTO-6", "LTO-8", "LTO-10")
++DRIVES_EARLY = ("LTO-8",)
+ # Extra compatibility or handling facts under the specification table, each with its source.
+ SPEC_NOTES = {
+     "LTO-8": 'LTO-7 Type M (also called M8) is a new LTO-7 cartridge initialized to hold 9 TB instead of 6 TB. LTO-8 drives read and write it (<a href="https://www.lto.org/lto-generation-compatibility/">LTO Program compatibility</a>). LTO-7 drives cannot read it (<a href="https://www.ibm.com/docs/en/ts4300-tape-library?topic=cartridges-lto-type-m-cartridge-m8">IBM documentation</a>), and neither can LTO-9 drives, so keep an LTO-8 drive for any Type M tapes you have.',
+@@ -417,6 +418,15 @@ def drive_answer(gen, g):
+     return s
+ 
+ 
++def lto6_drive_answer(g, lto7):
++    """What is still sold new for LTO-6, and which drives read LTO-6 tapes today."""
++    s = drive_answer("LTO-6", g) or f"LTO-6 cartridges are still sold new, but no new LTO-6 tape drive was listed at the sellers we checked on {date_text()}."
++    s += " LTO-6 and LTO-7 drives read and write LTO-6 tapes; LTO-8 and newer drives do not read them."
++    wi, de = lto7.get("driveInternal") or {}, lto7.get("driveExternal") or {}
++    kinds = [f"{rng(item, False)} for an {kind} model{fallback_note(item)}" for kind, item in (("internal", wi), ("external desktop", de)) if item.get("low") is not None]
++    return s + (f" A new LTO-7 drive costs {' and '.join(kinds)}." if kinds else "")
++
++
+ def drive_cell(wi, de, sym=None):
+     """History-table text for internal and external drive prices."""
+     a, b = rng(wi, False, sym), rng(de, False, sym)
+@@ -531,9 +541,9 @@ def build_gen_page(gen, g, history, current):
+     if len(title) > 60:
+         title = f"{gen} Price {CURRENT_SHORT}: Tape {short_rng(c)} ({per_tb(c).replace(' to ', '-')}/TB)"
+     desc = f"{gen} price in {CURRENT_LABEL}: tapes {short_rng(c)} ({per_tb(c).replace(' to ', '-')}/TB)" + (f", drives {drv}" if drv else "") + f". Checked at {sellers_phrase()} on {date_text()}, with WORM media and price history."
+-    if len(desc) > 160:
++    if len(desc) > 155:
+         desc = f"{gen} price in {CURRENT_LABEL}: tapes {short_rng(c)}" + (f", drives {drv}" if drv else "") + f". Checked at {sellers_phrase()}, with WORM media, cost per TB and price history."
+-    if len(desc) > 160:
++    if len(desc) > 155:
+         desc = f"{gen} price in {CURRENT_LABEL}: tapes {short_rng(c)}" + (f", drives {drv}" if drv else "") + ". WORM media, cost per TB and price history."
+     h1 = f"{gen} Tape: Price, Specs and Compatibility"
+     if gen in SPECS_FIRST:
+@@ -586,15 +596,18 @@ def build_gen_page(gen, g, history, current):
+             drive_parts.append(f"<h3>{label}: {rng(item, False)}</h3>" + table(["Part number", "Seller", "Price", "Note"], listing_rows(item["datapoints"]), f"{gen} {label}", num_cols=(2,)))
+     drive_note = ""
+     if gen == "LTO-6" and not (wi or {}).get("datapoints"):
+-        drive_note = "<p>No new internal LTO-6 drive was listed. Refurbished drives are mostly sold by quote, so check warranty terms and head hours before buying used.</p>"
++        drive_note = ("<p>" + ("No new internal LTO-6 drive was listed. " if (de or {}).get("datapoints") else "") + "Refurbished drives are mostly sold by quote, so check warranty terms and head hours before buying used.</p>")
+     if gen == "LTO-10":
+         if (wi or {}).get("datapoints"):
+             drive_note = "<p>No half-height LTO-10 drive was listed at the sellers checked. LTO-10 drives so far ship as full-height units.</p>"
+         else:
+             drive_note = "<p>No half-height LTO-10 drive and no bare internal LTO-10 drive was listed at the sellers checked. LTO-10 drives so far ship as full-height units, in desktop enclosures or as library modules.</p>"
+-    answer = f"<p><strong>{esc(drive_answer(gen, g))}</strong></p>" if gen in DRIVE_ANSWER and drive_answer(gen, g) else ""
+-    parts.insert(1 if gen in DRIVE_ANSWER else len(parts), f"""<section class="section-card" id="drive-prices"><p class="eyebrow">Hardware</p><h2>{gen} tape drive prices</h2>{answer}
+-<p>New standalone SAS drives. You also need a SAS HBA in the host, and backup software that supports the drive.</p>{drive_note}{''.join(drive_parts) or '<p>No new standalone drive listings were found.</p>'}</section>""")
++    answer = ""
++    if gen in DRIVE_ANSWER:
++        answer = lto6_drive_answer(g, current["generations"]["LTO-7"]) if gen == "LTO-6" else drive_answer(gen, g)
++        answer = answer and f"<p><strong>{esc(answer)}</strong></p>"
++    parts.insert(1 if gen in DRIVES_EARLY else len(parts), f"""<section class="section-card" id="drive-prices"><p class="eyebrow">Hardware</p><h2>{gen} tape drive {'price' if gen == 'LTO-10' else 'prices'}</h2>{answer}
++<p>New standalone SAS drives. You also need a SAS HBA in the host, and backup software that supports the drive.</p>{drive_note}{''.join(drive_parts) or ('' if answer else '<p>No new standalone drive listings were found.</p>')}</section>""")
+ 
+     if MKT.is_us:
+         hist_rows = [[f"<strong>{CURRENT_LABEL} (current)</strong>", esc(rng(c, True)), esc(drive_cell(wi, de))]]

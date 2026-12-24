@@ -1,0 +1,497 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Dali <lida0407@gmail.com>
+Date: Thu, 24 Dec 2026 15:17:00 +0100
+Subject: [PATCH] LTO-9 tape price page: price, specs and lowest-price sellers
+ first
+
+Page: /lto-tape-price-trend/lto9-price
+
+- Title and description start with "LTO-9 Tape Price", followed by the price range, 18 TB capacity and specs. The other generation pages keep their titles.
+- The specification table is the first section.
+- First paragraph and FAQ answer where LTO-9 tapes cost least, built from the seller listings: three lowest-price sellers with part numbers, and the lowest pack price.
+- One sourced note on the first-load media optimization (LTO Program FAQ).
+- General LTO text at the end of the page cut to three LTO-9 points.
+- Link to the LTO tape price tracker.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ data/i18n/tm/de.q03.json         | 25 +++++++++++++
+ data/i18n/tm/es.q03.json         | 25 +++++++++++++
+ data/i18n/tm/fr.q03.json         | 25 +++++++++++++
+ data/i18n/tm/it.q03.json         | 25 +++++++++++++
+ data/i18n/tm/ja.q03.json         | 25 +++++++++++++
+ data/i18n/tm/nl.q03.json         | 25 +++++++++++++
+ data/i18n/tm/pl.q03.json         | 25 +++++++++++++
+ data/i18n/tm/zh.q03.json         | 25 +++++++++++++
+ data/price-guide-prose/lto9.html | 49 ++-----------------------
+ scripts/build_prices.py          | 63 +++++++++++++++++++++++++++-----
+ 10 files changed, 258 insertions(+), 54 deletions(-)
+ create mode 100644 data/i18n/tm/de.q03.json
+ create mode 100644 data/i18n/tm/es.q03.json
+ create mode 100644 data/i18n/tm/fr.q03.json
+ create mode 100644 data/i18n/tm/it.q03.json
+ create mode 100644 data/i18n/tm/ja.q03.json
+ create mode 100644 data/i18n/tm/nl.q03.json
+ create mode 100644 data/i18n/tm/pl.q03.json
+ create mode 100644 data/i18n/tm/zh.q03.json
+
+diff --git a/data/i18n/tm/de.q03.json b/data/i18n/tm/de.q03.json
+new file mode 100644
+index 00000000..c6ff0bf1
+--- /dev/null
++++ b/data/i18n/tm/de.q03.json
+@@ -0,0 +1,25 @@
++{
++ "<b1>As of {0} December {1}, a new {2} tape ({3} TB native) costs {4} to {5} in Germany, or {6} to {7} per TB; internal drives {8} to {9} and external drives {10} to {11}.</b1> The lowest {12} tape price we found was {13} for Quantum {14} at Alternate, then {15} for Quantum {16} at Reichelt and {17} for Fujifilm {18} at printabout.de. No pack was cheaper per cartridge. {19} is the volume generation and has the lowest cost per native terabyte of any LTO cartridge on sale. Media and half-height SAS drives are broadly in stock.": "<b1>Stand {0}. Dezember {1}: Ein neues {2}-Band ({3} TB nativ) kostet in Deutschland {4} bis {5}, also {6} bis {7} pro TB; interne Laufwerke {8} bis {9}, externe Laufwerke {10} bis {11}.</b1> Der niedrigste {12}-Bandpreis, den wir fanden, betrug {13} für Quantum {14} bei Alternate, gefolgt von {15} für Quantum {16} bei Reichelt und {17} für Fujifilm {18} bei printabout.de. Kein Pack war pro Kassette günstiger. {19} ist die Volumengeneration und hat die niedrigsten Kosten pro nativem Terabyte aller lieferbaren LTO-Kassetten. Medien und Half-Height-SAS-Laufwerke sind weitgehend auf Lager.",
++ "<b1>As of {0} February {1}, a new {2} tape ({3} TB native) costs {4} to {5} in Germany, or {6} to {7} per TB; internal drives {8} to {9} and external drives {10} to {11}.</b1> The lowest {12} tape price we found was {13} for Quantum {14} at Alternate, then {15} for Quantum {16} at Reichelt and {17} for Fujifilm {18} at printabout.de. No pack was cheaper per cartridge. {19} is the volume generation and has the lowest cost per native terabyte of any LTO cartridge on sale. Media and half-height SAS drives are broadly in stock.": "<b1>Stand {0}. Februar {1}: Ein neues {2}-Band ({3} TB nativ) kostet in Deutschland {4} bis {5}, also {6} bis {7} pro TB; interne Laufwerke {8} bis {9}, externe Laufwerke {10} bis {11}.</b1> Der niedrigste {12}-Bandpreis, den wir fanden, betrug {13} für Quantum {14} bei Alternate, gefolgt von {15} für Quantum {16} bei Reichelt und {17} für Fujifilm {18} bei printabout.de. Kein Pack war pro Kassette günstiger. {19} ist die Volumengeneration und hat die niedrigsten Kosten pro nativem Terabyte aller lieferbaren LTO-Kassetten. Medien und Half-Height-SAS-Laufwerke sind weitgehend auf Lager.",
++ "<b1>As of {0} January {1}, a new {2} tape ({3} TB native) costs {4} to {5} in Germany, or {6} to {7} per TB; internal drives {8} to {9} and external drives {10} to {11}.</b1> The lowest {12} tape price we found was {13} for Quantum {14} at Alternate, then {15} for Quantum {16} at Reichelt and {17} for Fujifilm {18} at printabout.de. No pack was cheaper per cartridge. {19} is the volume generation and has the lowest cost per native terabyte of any LTO cartridge on sale. Media and half-height SAS drives are broadly in stock.": "<b1>Stand {0}. Januar {1}: Ein neues {2}-Band ({3} TB nativ) kostet in Deutschland {4} bis {5}, also {6} bis {7} pro TB; interne Laufwerke {8} bis {9}, externe Laufwerke {10} bis {11}.</b1> Der niedrigste {12}-Bandpreis, den wir fanden, betrug {13} für Quantum {14} bei Alternate, gefolgt von {15} für Quantum {16} bei Reichelt und {17} für Fujifilm {18} bei printabout.de. Kein Pack war pro Kassette günstiger. {19} ist die Volumengeneration und hat die niedrigsten Kosten pro nativem Terabyte aller lieferbaren LTO-Kassetten. Medien und Half-Height-SAS-Laufwerke sind weitgehend auf Lager.",
++ "<b1>As of {0} March {1}, a new {2} tape ({3} TB native) costs {4} to {5} in Germany, or {6} to {7} per TB; internal drives {8} to {9} and external drives {10} to {11}.</b1> The lowest {12} tape price we found was {13} for Quantum {14} at Alternate, then {15} for Quantum {16} at Reichelt and {17} for Fujifilm {18} at printabout.de. No pack was cheaper per cartridge. {19} is the volume generation and has the lowest cost per native terabyte of any LTO cartridge on sale. Media and half-height SAS drives are broadly in stock.": "<b1>Stand {0}. März {1}: Ein neues {2}-Band ({3} TB nativ) kostet in Deutschland {4} bis {5}, also {6} bis {7} pro TB; interne Laufwerke {8} bis {9}, externe Laufwerke {10} bis {11}.</b1> Der niedrigste {12}-Bandpreis, den wir fanden, betrug {13} für Quantum {14} bei Alternate, gefolgt von {15} für Quantum {16} bei Reichelt und {17} für Fujifilm {18} bei printabout.de. Kein Pack war pro Kassette günstiger. {19} ist die Volumengeneration und hat die niedrigsten Kosten pro nativem Terabyte aller lieferbaren LTO-Kassetten. Medien und Half-Height-SAS-Laufwerke sind weitgehend auf Lager.",
++ "A brand-new {0} cartridge runs a one-time media optimization the first time it is loaded. The LTO Program says this takes {1} minutes on average and can take up to {2} hours (<a1>LTO FAQ</a1>), so load new tapes before the backup window.": "Eine fabrikneue {0}-Kassette durchläuft beim ersten Laden eine einmalige Medienoptimierung. Laut LTO Program dauert sie im Schnitt {1} Minuten, im Einzelfall bis zu {2} Stunden (<a1>LTO-FAQ</a1>); laden Sie neue Bänder daher vor dem Backup-Fenster.",
++ "An {0} drive reads": "Ein {0}-Laufwerk liest",
++ "An {0} drive writes": "Ein {0}-Laufwerk schreibt",
++ "The lowest {0} tape price we found was {1} for Quantum {2} at Alternate, then {3} for Quantum {4} at Reichelt and {5} for Fujifilm {6} at printabout.de. No pack was cheaper per cartridge. We checked on {7} December {8}. The seller table on this page has the links and every other new {9} cartridge we found.": "Der niedrigste {0}-Bandpreis, den wir fanden, betrug {1} für Quantum {2} bei Alternate, gefolgt von {3} für Quantum {4} bei Reichelt und {5} für Fujifilm {6} bei printabout.de. Kein Pack war pro Kassette günstiger. Geprüft haben wir am {7}. Dezember {8}. Die Händlertabelle auf dieser Seite enthält die Links und alle weiteren neuen {9}-Kassetten, die wir fanden.",
++ "The lowest {0} tape price we found was {1} for Quantum {2} at Alternate, then {3} for Quantum {4} at Reichelt and {5} for Fujifilm {6} at printabout.de. No pack was cheaper per cartridge. We checked on {7} February {8}. The seller table on this page has the links and every other new {9} cartridge we found.": "Der niedrigste {0}-Bandpreis, den wir fanden, betrug {1} für Quantum {2} bei Alternate, gefolgt von {3} für Quantum {4} bei Reichelt und {5} für Fujifilm {6} bei printabout.de. Kein Pack war pro Kassette günstiger. Geprüft haben wir am {7}. Februar {8}. Die Händlertabelle auf dieser Seite enthält die Links und alle weiteren neuen {9}-Kassetten, die wir fanden.",
++ "The lowest {0} tape price we found was {1} for Quantum {2} at Alternate, then {3} for Quantum {4} at Reichelt and {5} for Fujifilm {6} at printabout.de. No pack was cheaper per cartridge. We checked on {7} January {8}. The seller table on this page has the links and every other new {9} cartridge we found.": "Der niedrigste {0}-Bandpreis, den wir fanden, betrug {1} für Quantum {2} bei Alternate, gefolgt von {3} für Quantum {4} bei Reichelt und {5} für Fujifilm {6} bei printabout.de. Kein Pack war pro Kassette günstiger. Geprüft haben wir am {7}. Januar {8}. Die Händlertabelle auf dieser Seite enthält die Links und alle weiteren neuen {9}-Kassetten, die wir fanden.",
++ "The lowest {0} tape price we found was {1} for Quantum {2} at Alternate, then {3} for Quantum {4} at Reichelt and {5} for Fujifilm {6} at printabout.de. No pack was cheaper per cartridge. We checked on {7} March {8}. The seller table on this page has the links and every other new {9} cartridge we found.": "Der niedrigste {0}-Bandpreis, den wir fanden, betrug {1} für Quantum {2} bei Alternate, gefolgt von {3} für Quantum {4} bei Reichelt und {5} für Fujifilm {6} bei printabout.de. Kein Pack war pro Kassette günstiger. Geprüft haben wir am {7}. März {8}. Die Händlertabelle auf dieser Seite enthält die Links und alle weiteren neuen {9}-Kassetten, die wir fanden.",
++ "You are starting with tape and {0} TB per cartridge is enough.": "Sie steigen neu in Tape ein, und {0} TB pro Kassette reichen aus.",
++ "You do not plan to move to {0} drives soon. {1} drives do not read {2} tapes, so an {3} archive needs an {4} drive for as long as you keep it.": "Sie planen in nächster Zeit keinen Umstieg auf {0}-Laufwerke. {1}-Laufwerke lesen keine {2}-Bänder; ein {3}-Archiv braucht also ein {4}-Laufwerk, solange Sie es aufbewahren.",
++ "You have {0} tapes to keep using. An {1} drive reads and writes {2}, but not {3}.": "Sie haben {0}-Bänder, die Sie weiter nutzen wollen. Ein {1}-Laufwerk liest und schreibt {2}, aber nicht {3}.",
++ "{0} Tape Price Dec {1}: {2}-{3}, {4} TB Specs and Drives": "{0}-Bandpreis Dez. {1}: {2}-{3}, {4} TB, Laufwerke",
++ "{0} Tape Price Feb {1}: {2}-{3}, {4} TB Specs and Drives": "{0}-Bandpreis Feb. {1}: {2}-{3}, {4} TB, Laufwerke",
++ "{0} Tape Price Jan {1}: {2}-{3}, {4} TB Specs and Drives": "{0}-Bandpreis Jan. {1}: {2}-{3}, {4} TB, Laufwerke",
++ "{0} Tape Price Mar {1}: {2}-{3}, {4} TB Specs and Drives": "{0}-Bandpreis März {1}: {2}-{3}, {4} TB, Laufwerke",
++ "{0} Tape Price, Specs and Compatibility": "{0}-Band: Preis, technische Daten und Kompatibilität",
++ "{0} tape price in December {1}: {2}-{3} for {4} TB ({5}-{6}/TB). Lowest-price sellers, capacity, speed, compatibility and drive prices.": "{0}-Bandpreis Dezember {1}: {2}-{3} für {4} TB ({5}-{6}/TB). Günstigste Händler, Kapazität, Tempo, Kompatibilität, Laufwerkspreise.",
++ "{0} tape price in February {1}: {2}-{3} for {4} TB ({5}-{6}/TB). Lowest-price sellers, capacity, speed, compatibility and drive prices.": "{0}-Bandpreis Februar {1}: {2}-{3} für {4} TB ({5}-{6}/TB). Günstigste Händler, Kapazität, Tempo, Kompatibilität, Laufwerkspreise.",
++ "{0} tape price in January {1}: {2}-{3} for {4} TB ({5}-{6}/TB). Lowest-price sellers, capacity, speed, compatibility and drive prices.": "{0}-Bandpreis Januar {1}: {2}-{3} für {4} TB ({5}-{6}/TB). Günstigste Händler, Kapazität, Tempo, Kompatibilität, Laufwerkspreise.",
++ "{0} tape price in March {1}: {2}-{3} for {4} TB ({5}-{6}/TB). Lowest-price sellers, capacity, speed, compatibility and drive prices.": "{0}-Bandpreis März {1}: {2}-{3} für {4} TB ({5}-{6}/TB). Günstigste Händler, Kapazität, Tempo, Kompatibilität, Laufwerkspreise."
++}
+\ No newline at end of file
+diff --git a/data/i18n/tm/es.q03.json b/data/i18n/tm/es.q03.json
+new file mode 100644
+index 00000000..479193f1
+--- /dev/null
++++ b/data/i18n/tm/es.q03.json
+@@ -0,0 +1,25 @@
++{
++ "<b1>As of {0} December {1}, a new {2} tape ({3} TB native) costs {4} to {5} in Spain, or {6} to {7} per TB; internal drives {8} to {9} and external drives {10} to {11}.</b1> The lowest {12} tape price we found was {13} for HPE Q{14}A at PcComponentes (via idealo.es), then {15} for Quantum {16} at Alternate.es and {17} for Quantum {18} at Reichelt (reichelt.com/es). No pack was cheaper per cartridge. {19} is the volume generation and has the lowest cost per native terabyte of any LTO cartridge on sale. Media and half-height SAS drives are broadly in stock.": "<b1>A {0} de diciembre de {1}, una cinta {2} nueva ({3} TB nativos) cuesta de {4} a {5} en España, es decir, de {6} a {7} por TB; las unidades internas, de {8} a {9}, y las externas, de {10} a {11}.</b1> El precio más bajo que encontramos para una cinta {12} fue de {13} por la HPE Q{14}A en PcComponentes (vía idealo.es), seguido de {15} por la Quantum {16} en Alternate.es y {17} por la Quantum {18} en Reichelt (reichelt.com/es). Ningún pack salía más barato por cartucho. {19} es la generación de mayor volumen y tiene el menor coste por terabyte nativo de todos los cartuchos LTO a la venta. Los soportes y las unidades SAS de media altura están disponibles en general.",
++ "<b1>As of {0} February {1}, a new {2} tape ({3} TB native) costs {4} to {5} in Spain, or {6} to {7} per TB; internal drives {8} to {9} and external drives {10} to {11}.</b1> The lowest {12} tape price we found was {13} for HPE Q{14}A at PcComponentes (via idealo.es), then {15} for Quantum {16} at Alternate.es and {17} for Quantum {18} at Reichelt (reichelt.com/es). No pack was cheaper per cartridge. {19} is the volume generation and has the lowest cost per native terabyte of any LTO cartridge on sale. Media and half-height SAS drives are broadly in stock.": "<b1>A {0} de febrero de {1}, una cinta {2} nueva ({3} TB nativos) cuesta de {4} a {5} en España, es decir, de {6} a {7} por TB; las unidades internas, de {8} a {9}, y las externas, de {10} a {11}.</b1> El precio más bajo que encontramos para una cinta {12} fue de {13} por la HPE Q{14}A en PcComponentes (vía idealo.es), seguido de {15} por la Quantum {16} en Alternate.es y {17} por la Quantum {18} en Reichelt (reichelt.com/es). Ningún pack salía más barato por cartucho. {19} es la generación de mayor volumen y tiene el menor coste por terabyte nativo de todos los cartuchos LTO a la venta. Los soportes y las unidades SAS de media altura están disponibles en general.",
++ "<b1>As of {0} January {1}, a new {2} tape ({3} TB native) costs {4} to {5} in Spain, or {6} to {7} per TB; internal drives {8} to {9} and external drives {10} to {11}.</b1> The lowest {12} tape price we found was {13} for HPE Q{14}A at PcComponentes (via idealo.es), then {15} for Quantum {16} at Alternate.es and {17} for Quantum {18} at Reichelt (reichelt.com/es). No pack was cheaper per cartridge. {19} is the volume generation and has the lowest cost per native terabyte of any LTO cartridge on sale. Media and half-height SAS drives are broadly in stock.": "<b1>A {0} de enero de {1}, una cinta {2} nueva ({3} TB nativos) cuesta de {4} a {5} en España, es decir, de {6} a {7} por TB; las unidades internas, de {8} a {9}, y las externas, de {10} a {11}.</b1> El precio más bajo que encontramos para una cinta {12} fue de {13} por la HPE Q{14}A en PcComponentes (vía idealo.es), seguido de {15} por la Quantum {16} en Alternate.es y {17} por la Quantum {18} en Reichelt (reichelt.com/es). Ningún pack salía más barato por cartucho. {19} es la generación de mayor volumen y tiene el menor coste por terabyte nativo de todos los cartuchos LTO a la venta. Los soportes y las unidades SAS de media altura están disponibles en general.",
++ "<b1>As of {0} March {1}, a new {2} tape ({3} TB native) costs {4} to {5} in Spain, or {6} to {7} per TB; internal drives {8} to {9} and external drives {10} to {11}.</b1> The lowest {12} tape price we found was {13} for HPE Q{14}A at PcComponentes (via idealo.es), then {15} for Quantum {16} at Alternate.es and {17} for Quantum {18} at Reichelt (reichelt.com/es). No pack was cheaper per cartridge. {19} is the volume generation and has the lowest cost per native terabyte of any LTO cartridge on sale. Media and half-height SAS drives are broadly in stock.": "<b1>A {0} de marzo de {1}, una cinta {2} nueva ({3} TB nativos) cuesta de {4} a {5} en España, es decir, de {6} a {7} por TB; las unidades internas, de {8} a {9}, y las externas, de {10} a {11}.</b1> El precio más bajo que encontramos para una cinta {12} fue de {13} por la HPE Q{14}A en PcComponentes (vía idealo.es), seguido de {15} por la Quantum {16} en Alternate.es y {17} por la Quantum {18} en Reichelt (reichelt.com/es). Ningún pack salía más barato por cartucho. {19} es la generación de mayor volumen y tiene el menor coste por terabyte nativo de todos los cartuchos LTO a la venta. Los soportes y las unidades SAS de media altura están disponibles en general.",
++ "A brand-new {0} cartridge runs a one-time media optimization the first time it is loaded. The LTO Program says this takes {1} minutes on average and can take up to {2} hours (<a1>LTO FAQ</a1>), so load new tapes before the backup window.": "Un cartucho {0} recién estrenado realiza una optimización del soporte, una sola vez, la primera vez que se carga. El LTO Program indica que tarda {1} minutos de media y que puede llegar a {2} horas (<a1>preguntas frecuentes sobre LTO</a1>), así que cargue las cintas nuevas antes de la ventana de copia de seguridad.",
++ "An {0} drive reads": "Una unidad {0} lee",
++ "An {0} drive writes": "Una unidad {0} escribe",
++ "The lowest {0} tape price we found was {1} for HPE Q{2}A at PcComponentes (via idealo.es), then {3} for Quantum {4} at Alternate.es and {5} for Quantum {6} at Reichelt (reichelt.com/es). No pack was cheaper per cartridge. We checked on {7} December {8}. The seller table on this page has the links and every other new {9} cartridge we found.": "El precio más bajo que encontramos para una cinta {0} fue de {1} por la HPE Q{2}A en PcComponentes (vía idealo.es), seguido de {3} por la Quantum {4} en Alternate.es y {5} por la Quantum {6} en Reichelt (reichelt.com/es). Ningún pack salía más barato por cartucho. Consultamos los precios el {7} de diciembre de {8}. La tabla de vendedores de esta página incluye los enlaces y todos los demás cartuchos {9} nuevos que encontramos.",
++ "The lowest {0} tape price we found was {1} for HPE Q{2}A at PcComponentes (via idealo.es), then {3} for Quantum {4} at Alternate.es and {5} for Quantum {6} at Reichelt (reichelt.com/es). No pack was cheaper per cartridge. We checked on {7} February {8}. The seller table on this page has the links and every other new {9} cartridge we found.": "El precio más bajo que encontramos para una cinta {0} fue de {1} por la HPE Q{2}A en PcComponentes (vía idealo.es), seguido de {3} por la Quantum {4} en Alternate.es y {5} por la Quantum {6} en Reichelt (reichelt.com/es). Ningún pack salía más barato por cartucho. Consultamos los precios el {7} de febrero de {8}. La tabla de vendedores de esta página incluye los enlaces y todos los demás cartuchos {9} nuevos que encontramos.",
++ "The lowest {0} tape price we found was {1} for HPE Q{2}A at PcComponentes (via idealo.es), then {3} for Quantum {4} at Alternate.es and {5} for Quantum {6} at Reichelt (reichelt.com/es). No pack was cheaper per cartridge. We checked on {7} January {8}. The seller table on this page has the links and every other new {9} cartridge we found.": "El precio más bajo que encontramos para una cinta {0} fue de {1} por la HPE Q{2}A en PcComponentes (vía idealo.es), seguido de {3} por la Quantum {4} en Alternate.es y {5} por la Quantum {6} en Reichelt (reichelt.com/es). Ningún pack salía más barato por cartucho. Consultamos los precios el {7} de enero de {8}. La tabla de vendedores de esta página incluye los enlaces y todos los demás cartuchos {9} nuevos que encontramos.",
++ "The lowest {0} tape price we found was {1} for HPE Q{2}A at PcComponentes (via idealo.es), then {3} for Quantum {4} at Alternate.es and {5} for Quantum {6} at Reichelt (reichelt.com/es). No pack was cheaper per cartridge. We checked on {7} March {8}. The seller table on this page has the links and every other new {9} cartridge we found.": "El precio más bajo que encontramos para una cinta {0} fue de {1} por la HPE Q{2}A en PcComponentes (vía idealo.es), seguido de {3} por la Quantum {4} en Alternate.es y {5} por la Quantum {6} en Reichelt (reichelt.com/es). Ningún pack salía más barato por cartucho. Consultamos los precios el {7} de marzo de {8}. La tabla de vendedores de esta página incluye los enlaces y todos los demás cartuchos {9} nuevos que encontramos.",
++ "You are starting with tape and {0} TB per cartridge is enough.": "Empieza con la cinta y le basta con {0} TB por cartucho.",
++ "You do not plan to move to {0} drives soon. {1} drives do not read {2} tapes, so an {3} archive needs an {4} drive for as long as you keep it.": "No tiene previsto pasar pronto a unidades {0}. Las unidades {1} no leen cintas {2}, así que un archivo en {3} necesita una unidad {4} mientras lo conserve.",
++ "You have {0} tapes to keep using. An {1} drive reads and writes {2}, but not {3}.": "Tiene cintas {0} que quiere seguir usando. Una unidad {1} lee y escribe {2}, pero no {3}.",
++ "{0} Tape Price Dec {1}: {2}-{3}, {4} TB Specs and Drives": "Precio cinta {0} dic {1}: {2}-{3}, {4} TB y unidad",
++ "{0} Tape Price Feb {1}: {2}-{3}, {4} TB Specs and Drives": "Precio cinta {0} feb {1}: {2}-{3}, {4} TB y unidad",
++ "{0} Tape Price Jan {1}: {2}-{3}, {4} TB Specs and Drives": "Precio cinta {0} ene {1}: {2}-{3}, {4} TB y unidad",
++ "{0} Tape Price Mar {1}: {2}-{3}, {4} TB Specs and Drives": "Precio cinta {0} mar {1}: {2}-{3}, {4} TB y unidad",
++ "{0} Tape Price, Specs and Compatibility": "Cinta {0}: precio, especificaciones y compatibilidad",
++ "{0} tape price in December {1}: {2}-{3} for {4} TB ({5}-{6}/TB). Lowest-price sellers, capacity, speed, compatibility and drive prices.": "Precio cinta {0} diciembre {1}: {2}-{3} por {4} TB ({5}-{6}/TB). Mejores precios, capacidad, velocidad, compatibilidad y unidades.",
++ "{0} tape price in February {1}: {2}-{3} for {4} TB ({5}-{6}/TB). Lowest-price sellers, capacity, speed, compatibility and drive prices.": "Precio cinta {0} febrero {1}: {2}-{3} por {4} TB ({5}-{6}/TB). Mejores precios, capacidad, velocidad, compatibilidad y unidades.",
++ "{0} tape price in January {1}: {2}-{3} for {4} TB ({5}-{6}/TB). Lowest-price sellers, capacity, speed, compatibility and drive prices.": "Precio cinta {0} enero {1}: {2}-{3} por {4} TB ({5}-{6}/TB). Mejores precios, capacidad, velocidad, compatibilidad y unidades.",
++ "{0} tape price in March {1}: {2}-{3} for {4} TB ({5}-{6}/TB). Lowest-price sellers, capacity, speed, compatibility and drive prices.": "Precio cinta {0} marzo {1}: {2}-{3} por {4} TB ({5}-{6}/TB). Mejores precios, capacidad, velocidad, compatibilidad y unidades."
++}
+\ No newline at end of file
+diff --git a/data/i18n/tm/fr.q03.json b/data/i18n/tm/fr.q03.json
+new file mode 100644
+index 00000000..7bb7e19c
+--- /dev/null
++++ b/data/i18n/tm/fr.q03.json
+@@ -0,0 +1,25 @@
++{
++ "<b1>As of {0} December {1}, a new {2} tape ({3} TB native) costs {4} to {5} in France, or {6} to {7} per TB; internal drives {8} to {9} and external drives {10} to {11}.</b1> The lowest {12} tape price we found was {13} for Fujifilm {14} at PrintAbout via LeDénicheur, then {15} for Fujifilm {16} at {17} and {18} for Quantum {19} at EuroCAPA. No pack was cheaper per cartridge. {20} is the volume generation and has the lowest cost per native terabyte of any LTO cartridge on sale. Media and half-height SAS drives are broadly in stock.": "<b1>Au {0} décembre {1}, une bande {2} neuve ({3} To natifs) coûte de {4} à {5} en France, soit de {6} à {7} par To ; les lecteurs internes de {8} à {9} et les lecteurs externes de {10} à {11}.</b1> Le prix le plus bas que nous ayons trouvé pour une bande {12} était de {13} pour la Fujifilm {14} chez PrintAbout via LeDénicheur, puis de {15} pour la Fujifilm {16} chez {17} et de {18} pour la Quantum {19} chez EuroCAPA. Aucun lot n'était moins cher par cartouche. Le {20} est la génération de volume et offre le coût par téraoctet natif le plus bas de toutes les cartouches LTO en vente. Les supports et les lecteurs SAS demi-hauteur sont largement disponibles.",
++ "<b1>As of {0} February {1}, a new {2} tape ({3} TB native) costs {4} to {5} in France, or {6} to {7} per TB; internal drives {8} to {9} and external drives {10} to {11}.</b1> The lowest {12} tape price we found was {13} for Fujifilm {14} at PrintAbout via LeDénicheur, then {15} for Fujifilm {16} at {17} and {18} for Quantum {19} at EuroCAPA. No pack was cheaper per cartridge. {20} is the volume generation and has the lowest cost per native terabyte of any LTO cartridge on sale. Media and half-height SAS drives are broadly in stock.": "<b1>Au {0} février {1}, une bande {2} neuve ({3} To natifs) coûte de {4} à {5} en France, soit de {6} à {7} par To ; les lecteurs internes de {8} à {9} et les lecteurs externes de {10} à {11}.</b1> Le prix le plus bas que nous ayons trouvé pour une bande {12} était de {13} pour la Fujifilm {14} chez PrintAbout via LeDénicheur, puis de {15} pour la Fujifilm {16} chez {17} et de {18} pour la Quantum {19} chez EuroCAPA. Aucun lot n'était moins cher par cartouche. Le {20} est la génération de volume et offre le coût par téraoctet natif le plus bas de toutes les cartouches LTO en vente. Les supports et les lecteurs SAS demi-hauteur sont largement disponibles.",
++ "<b1>As of {0} January {1}, a new {2} tape ({3} TB native) costs {4} to {5} in France, or {6} to {7} per TB; internal drives {8} to {9} and external drives {10} to {11}.</b1> The lowest {12} tape price we found was {13} for Fujifilm {14} at PrintAbout via LeDénicheur, then {15} for Fujifilm {16} at {17} and {18} for Quantum {19} at EuroCAPA. No pack was cheaper per cartridge. {20} is the volume generation and has the lowest cost per native terabyte of any LTO cartridge on sale. Media and half-height SAS drives are broadly in stock.": "<b1>Au {0} janvier {1}, une bande {2} neuve ({3} To natifs) coûte de {4} à {5} en France, soit de {6} à {7} par To ; les lecteurs internes de {8} à {9} et les lecteurs externes de {10} à {11}.</b1> Le prix le plus bas que nous ayons trouvé pour une bande {12} était de {13} pour la Fujifilm {14} chez PrintAbout via LeDénicheur, puis de {15} pour la Fujifilm {16} chez {17} et de {18} pour la Quantum {19} chez EuroCAPA. Aucun lot n'était moins cher par cartouche. Le {20} est la génération de volume et offre le coût par téraoctet natif le plus bas de toutes les cartouches LTO en vente. Les supports et les lecteurs SAS demi-hauteur sont largement disponibles.",
++ "<b1>As of {0} March {1}, a new {2} tape ({3} TB native) costs {4} to {5} in France, or {6} to {7} per TB; internal drives {8} to {9} and external drives {10} to {11}.</b1> The lowest {12} tape price we found was {13} for Fujifilm {14} at PrintAbout via LeDénicheur, then {15} for Fujifilm {16} at {17} and {18} for Quantum {19} at EuroCAPA. No pack was cheaper per cartridge. {20} is the volume generation and has the lowest cost per native terabyte of any LTO cartridge on sale. Media and half-height SAS drives are broadly in stock.": "<b1>Au {0} mars {1}, une bande {2} neuve ({3} To natifs) coûte de {4} à {5} en France, soit de {6} à {7} par To ; les lecteurs internes de {8} à {9} et les lecteurs externes de {10} à {11}.</b1> Le prix le plus bas que nous ayons trouvé pour une bande {12} était de {13} pour la Fujifilm {14} chez PrintAbout via LeDénicheur, puis de {15} pour la Fujifilm {16} chez {17} et de {18} pour la Quantum {19} chez EuroCAPA. Aucun lot n'était moins cher par cartouche. Le {20} est la génération de volume et offre le coût par téraoctet natif le plus bas de toutes les cartouches LTO en vente. Les supports et les lecteurs SAS demi-hauteur sont largement disponibles.",
++ "A brand-new {0} cartridge runs a one-time media optimization the first time it is loaded. The LTO Program says this takes {1} minutes on average and can take up to {2} hours (<a1>LTO FAQ</a1>), so load new tapes before the backup window.": "Une cartouche {0} neuve effectue une optimisation unique du support lors de son premier chargement. Selon le LTO Program, elle prend {1} minutes en moyenne et peut durer jusqu'à {2} heures (<a1>FAQ LTO</a1>) : chargez donc les bandes neuves avant la fenêtre de sauvegarde.",
++ "An {0} drive reads": "Un lecteur {0} lit",
++ "An {0} drive writes": "Un lecteur {0} écrit",
++ "The lowest {0} tape price we found was {1} for Fujifilm {2} at PrintAbout via LeDénicheur, then {3} for Fujifilm {4} at {5} and {6} for Quantum {7} at EuroCAPA. No pack was cheaper per cartridge. We checked on {8} December {9}. The seller table on this page has the links and every other new {10} cartridge we found.": "Le prix le plus bas que nous ayons trouvé pour une bande {0} était de {1} pour la Fujifilm {2} chez PrintAbout via LeDénicheur, puis de {3} pour la Fujifilm {4} chez {5} et de {6} pour la Quantum {7} chez EuroCAPA. Aucun lot n'était moins cher par cartouche. Prix vérifiés le {8} décembre {9}. Le tableau des vendeurs de cette page contient les liens et toutes les autres cartouches {10} neuves que nous avons trouvées.",
++ "The lowest {0} tape price we found was {1} for Fujifilm {2} at PrintAbout via LeDénicheur, then {3} for Fujifilm {4} at {5} and {6} for Quantum {7} at EuroCAPA. No pack was cheaper per cartridge. We checked on {8} February {9}. The seller table on this page has the links and every other new {10} cartridge we found.": "Le prix le plus bas que nous ayons trouvé pour une bande {0} était de {1} pour la Fujifilm {2} chez PrintAbout via LeDénicheur, puis de {3} pour la Fujifilm {4} chez {5} et de {6} pour la Quantum {7} chez EuroCAPA. Aucun lot n'était moins cher par cartouche. Prix vérifiés le {8} février {9}. Le tableau des vendeurs de cette page contient les liens et toutes les autres cartouches {10} neuves que nous avons trouvées.",
++ "The lowest {0} tape price we found was {1} for Fujifilm {2} at PrintAbout via LeDénicheur, then {3} for Fujifilm {4} at {5} and {6} for Quantum {7} at EuroCAPA. No pack was cheaper per cartridge. We checked on {8} January {9}. The seller table on this page has the links and every other new {10} cartridge we found.": "Le prix le plus bas que nous ayons trouvé pour une bande {0} était de {1} pour la Fujifilm {2} chez PrintAbout via LeDénicheur, puis de {3} pour la Fujifilm {4} chez {5} et de {6} pour la Quantum {7} chez EuroCAPA. Aucun lot n'était moins cher par cartouche. Prix vérifiés le {8} janvier {9}. Le tableau des vendeurs de cette page contient les liens et toutes les autres cartouches {10} neuves que nous avons trouvées.",
++ "The lowest {0} tape price we found was {1} for Fujifilm {2} at PrintAbout via LeDénicheur, then {3} for Fujifilm {4} at {5} and {6} for Quantum {7} at EuroCAPA. No pack was cheaper per cartridge. We checked on {8} March {9}. The seller table on this page has the links and every other new {10} cartridge we found.": "Le prix le plus bas que nous ayons trouvé pour une bande {0} était de {1} pour la Fujifilm {2} chez PrintAbout via LeDénicheur, puis de {3} pour la Fujifilm {4} chez {5} et de {6} pour la Quantum {7} chez EuroCAPA. Aucun lot n'était moins cher par cartouche. Prix vérifiés le {8} mars {9}. Le tableau des vendeurs de cette page contient les liens et toutes les autres cartouches {10} neuves que nous avons trouvées.",
++ "You are starting with tape and {0} TB per cartridge is enough.": "Vous débutez avec la bande et {0} To par cartouche vous suffisent.",
++ "You do not plan to move to {0} drives soon. {1} drives do not read {2} tapes, so an {3} archive needs an {4} drive for as long as you keep it.": "Vous ne prévoyez pas de passer bientôt aux lecteurs {0}. Les lecteurs {1} ne lisent pas les bandes {2} : une archive {3} nécessite donc un lecteur {4} tant que vous la conservez.",
++ "You have {0} tapes to keep using. An {1} drive reads and writes {2}, but not {3}.": "Vous avez des bandes {0} que vous voulez continuer à utiliser. Un lecteur {1} lit et écrit le {2}, mais pas le {3}.",
++ "{0} Tape Price Dec {1}: {2}-{3}, {4} TB Specs and Drives": "Prix bande {0} déc. {1} : {2}-{3} pour {4} To",
++ "{0} Tape Price Feb {1}: {2}-{3}, {4} TB Specs and Drives": "Prix bande {0} févr. {1} : {2}-{3} pour {4} To",
++ "{0} Tape Price Jan {1}: {2}-{3}, {4} TB Specs and Drives": "Prix bande {0} janv. {1} : {2}-{3} pour {4} To",
++ "{0} Tape Price Mar {1}: {2}-{3}, {4} TB Specs and Drives": "Prix bande {0} mars {1} : {2}-{3} pour {4} To",
++ "{0} Tape Price, Specs and Compatibility": "Bande {0} : prix, caractéristiques et compatibilité",
++ "{0} tape price in December {1}: {2}-{3} for {4} TB ({5}-{6}/TB). Lowest-price sellers, capacity, speed, compatibility and drive prices.": "Prix bande {0} déc. {1} : {2}-{3} pour {4} To ({5}-{6}/To). Vendeurs les moins chers, capacité, vitesse, compatibilité, lecteurs.",
++ "{0} tape price in February {1}: {2}-{3} for {4} TB ({5}-{6}/TB). Lowest-price sellers, capacity, speed, compatibility and drive prices.": "Prix bande {0} févr. {1} : {2}-{3} pour {4} To ({5}-{6}/To). Vendeurs les moins chers, capacité, vitesse, compatibilité, lecteurs.",
++ "{0} tape price in January {1}: {2}-{3} for {4} TB ({5}-{6}/TB). Lowest-price sellers, capacity, speed, compatibility and drive prices.": "Prix bande {0} janv. {1} : {2}-{3} pour {4} To ({5}-{6}/To). Vendeurs les moins chers, capacité, vitesse, compatibilité, lecteurs.",
++ "{0} tape price in March {1}: {2}-{3} for {4} TB ({5}-{6}/TB). Lowest-price sellers, capacity, speed, compatibility and drive prices.": "Prix bande {0} mars {1} : {2}-{3} pour {4} To ({5}-{6}/To). Vendeurs les moins chers, capacité, vitesse, compatibilité, lecteurs."
++}
+\ No newline at end of file
+diff --git a/data/i18n/tm/it.q03.json b/data/i18n/tm/it.q03.json
+new file mode 100644
+index 00000000..9f9ba3ae
+--- /dev/null
++++ b/data/i18n/tm/it.q03.json
+@@ -0,0 +1,25 @@
++{
++ "<b1>As of {0} December {1}, a new {2} tape ({3} TB native) costs {4} to {5} in Italy, or {6} to {7} per TB; internal drives {8} to {9} and external drives {10} to {11}.</b1> The lowest {12} tape price we found was {13} for HPE Q{14}A at {15} (via Trovaprezzi), then {16} for HPE {17} Ultrium RW at PC Componentes (via Idealo) and {18} for Quantum {19} at Alternate.it. No pack was cheaper per cartridge. {20} is the volume generation and has the lowest cost per native terabyte of any LTO cartridge on sale. Media and half-height SAS drives are broadly in stock.": "<b1>Al {0} dicembre {1}, un nastro {2} nuovo ({3} TB nativi) costa in Italia da {4} a {5}, ovvero da {6} a {7} per TB; le unità interne da {8} a {9} e quelle esterne da {10} a {11}.</b1> Il prezzo più basso che abbiamo trovato per un nastro {12} era {13} per HPE Q{14}A su {15} (via Trovaprezzi), seguito da {16} per HPE {17} Ultrium RW su PC Componentes (via Idealo) e da {18} per Quantum {19} su Alternate.it. Nessuna confezione costava meno per cartuccia. {20} è la generazione più venduta e ha il costo per terabyte nativo più basso tra tutte le cartucce LTO in vendita. Supporti e unità SAS a mezza altezza sono ampiamente disponibili.",
++ "<b1>As of {0} February {1}, a new {2} tape ({3} TB native) costs {4} to {5} in Italy, or {6} to {7} per TB; internal drives {8} to {9} and external drives {10} to {11}.</b1> The lowest {12} tape price we found was {13} for HPE Q{14}A at {15} (via Trovaprezzi), then {16} for HPE {17} Ultrium RW at PC Componentes (via Idealo) and {18} for Quantum {19} at Alternate.it. No pack was cheaper per cartridge. {20} is the volume generation and has the lowest cost per native terabyte of any LTO cartridge on sale. Media and half-height SAS drives are broadly in stock.": "<b1>Al {0} febbraio {1}, un nastro {2} nuovo ({3} TB nativi) costa in Italia da {4} a {5}, ovvero da {6} a {7} per TB; le unità interne da {8} a {9} e quelle esterne da {10} a {11}.</b1> Il prezzo più basso che abbiamo trovato per un nastro {12} era {13} per HPE Q{14}A su {15} (via Trovaprezzi), seguito da {16} per HPE {17} Ultrium RW su PC Componentes (via Idealo) e da {18} per Quantum {19} su Alternate.it. Nessuna confezione costava meno per cartuccia. {20} è la generazione più venduta e ha il costo per terabyte nativo più basso tra tutte le cartucce LTO in vendita. Supporti e unità SAS a mezza altezza sono ampiamente disponibili.",
++ "<b1>As of {0} January {1}, a new {2} tape ({3} TB native) costs {4} to {5} in Italy, or {6} to {7} per TB; internal drives {8} to {9} and external drives {10} to {11}.</b1> The lowest {12} tape price we found was {13} for HPE Q{14}A at {15} (via Trovaprezzi), then {16} for HPE {17} Ultrium RW at PC Componentes (via Idealo) and {18} for Quantum {19} at Alternate.it. No pack was cheaper per cartridge. {20} is the volume generation and has the lowest cost per native terabyte of any LTO cartridge on sale. Media and half-height SAS drives are broadly in stock.": "<b1>Al {0} gennaio {1}, un nastro {2} nuovo ({3} TB nativi) costa in Italia da {4} a {5}, ovvero da {6} a {7} per TB; le unità interne da {8} a {9} e quelle esterne da {10} a {11}.</b1> Il prezzo più basso che abbiamo trovato per un nastro {12} era {13} per HPE Q{14}A su {15} (via Trovaprezzi), seguito da {16} per HPE {17} Ultrium RW su PC Componentes (via Idealo) e da {18} per Quantum {19} su Alternate.it. Nessuna confezione costava meno per cartuccia. {20} è la generazione più venduta e ha il costo per terabyte nativo più basso tra tutte le cartucce LTO in vendita. Supporti e unità SAS a mezza altezza sono ampiamente disponibili.",
++ "<b1>As of {0} March {1}, a new {2} tape ({3} TB native) costs {4} to {5} in Italy, or {6} to {7} per TB; internal drives {8} to {9} and external drives {10} to {11}.</b1> The lowest {12} tape price we found was {13} for HPE Q{14}A at {15} (via Trovaprezzi), then {16} for HPE {17} Ultrium RW at PC Componentes (via Idealo) and {18} for Quantum {19} at Alternate.it. No pack was cheaper per cartridge. {20} is the volume generation and has the lowest cost per native terabyte of any LTO cartridge on sale. Media and half-height SAS drives are broadly in stock.": "<b1>Al {0} marzo {1}, un nastro {2} nuovo ({3} TB nativi) costa in Italia da {4} a {5}, ovvero da {6} a {7} per TB; le unità interne da {8} a {9} e quelle esterne da {10} a {11}.</b1> Il prezzo più basso che abbiamo trovato per un nastro {12} era {13} per HPE Q{14}A su {15} (via Trovaprezzi), seguito da {16} per HPE {17} Ultrium RW su PC Componentes (via Idealo) e da {18} per Quantum {19} su Alternate.it. Nessuna confezione costava meno per cartuccia. {20} è la generazione più venduta e ha il costo per terabyte nativo più basso tra tutte le cartucce LTO in vendita. Supporti e unità SAS a mezza altezza sono ampiamente disponibili.",
++ "A brand-new {0} cartridge runs a one-time media optimization the first time it is loaded. The LTO Program says this takes {1} minutes on average and can take up to {2} hours (<a1>LTO FAQ</a1>), so load new tapes before the backup window.": "Al primo caricamento, una cartuccia {0} nuova di fabbrica esegue un'ottimizzazione del supporto una tantum. Secondo l'LTO Program dura in media {1} minuti e può richiedere fino a {2} ore (<a1>FAQ LTO</a1>), quindi conviene caricare i nastri nuovi prima della finestra di backup.",
++ "An {0} drive reads": "Un'unità {0} legge",
++ "An {0} drive writes": "Un'unità {0} scrive",
++ "The lowest {0} tape price we found was {1} for HPE Q{2}A at {3} (via Trovaprezzi), then {4} for HPE {5} Ultrium RW at PC Componentes (via Idealo) and {6} for Quantum {7} at Alternate.it. No pack was cheaper per cartridge. We checked on {8} December {9}. The seller table on this page has the links and every other new {10} cartridge we found.": "Il prezzo più basso che abbiamo trovato per un nastro {0} era {1} per HPE Q{2}A su {3} (via Trovaprezzi), seguito da {4} per HPE {5} Ultrium RW su PC Componentes (via Idealo) e da {6} per Quantum {7} su Alternate.it. Nessuna confezione costava meno per cartuccia. I prezzi sono stati verificati il {8} dicembre {9}. La tabella dei rivenditori in questa pagina riporta i link e tutte le altre cartucce {10} nuove che abbiamo trovato.",
++ "The lowest {0} tape price we found was {1} for HPE Q{2}A at {3} (via Trovaprezzi), then {4} for HPE {5} Ultrium RW at PC Componentes (via Idealo) and {6} for Quantum {7} at Alternate.it. No pack was cheaper per cartridge. We checked on {8} February {9}. The seller table on this page has the links and every other new {10} cartridge we found.": "Il prezzo più basso che abbiamo trovato per un nastro {0} era {1} per HPE Q{2}A su {3} (via Trovaprezzi), seguito da {4} per HPE {5} Ultrium RW su PC Componentes (via Idealo) e da {6} per Quantum {7} su Alternate.it. Nessuna confezione costava meno per cartuccia. I prezzi sono stati verificati il {8} febbraio {9}. La tabella dei rivenditori in questa pagina riporta i link e tutte le altre cartucce {10} nuove che abbiamo trovato.",
++ "The lowest {0} tape price we found was {1} for HPE Q{2}A at {3} (via Trovaprezzi), then {4} for HPE {5} Ultrium RW at PC Componentes (via Idealo) and {6} for Quantum {7} at Alternate.it. No pack was cheaper per cartridge. We checked on {8} January {9}. The seller table on this page has the links and every other new {10} cartridge we found.": "Il prezzo più basso che abbiamo trovato per un nastro {0} era {1} per HPE Q{2}A su {3} (via Trovaprezzi), seguito da {4} per HPE {5} Ultrium RW su PC Componentes (via Idealo) e da {6} per Quantum {7} su Alternate.it. Nessuna confezione costava meno per cartuccia. I prezzi sono stati verificati il {8} gennaio {9}. La tabella dei rivenditori in questa pagina riporta i link e tutte le altre cartucce {10} nuove che abbiamo trovato.",
++ "The lowest {0} tape price we found was {1} for HPE Q{2}A at {3} (via Trovaprezzi), then {4} for HPE {5} Ultrium RW at PC Componentes (via Idealo) and {6} for Quantum {7} at Alternate.it. No pack was cheaper per cartridge. We checked on {8} March {9}. The seller table on this page has the links and every other new {10} cartridge we found.": "Il prezzo più basso che abbiamo trovato per un nastro {0} era {1} per HPE Q{2}A su {3} (via Trovaprezzi), seguito da {4} per HPE {5} Ultrium RW su PC Componentes (via Idealo) e da {6} per Quantum {7} su Alternate.it. Nessuna confezione costava meno per cartuccia. I prezzi sono stati verificati il {8} marzo {9}. La tabella dei rivenditori in questa pagina riporta i link e tutte le altre cartucce {10} nuove che abbiamo trovato.",
++ "You are starting with tape and {0} TB per cartridge is enough.": "State iniziando con il nastro e {0} TB per cartuccia vi bastano.",
++ "You do not plan to move to {0} drives soon. {1} drives do not read {2} tapes, so an {3} archive needs an {4} drive for as long as you keep it.": "Non prevedete di passare presto a unità {0}. Le unità {1} non leggono i nastri {2}, quindi un archivio {3} richiede un'unità {4} per tutto il tempo in cui lo conservate.",
++ "You have {0} tapes to keep using. An {1} drive reads and writes {2}, but not {3}.": "Avete nastri {0} che volete continuare a usare. Un'unità {1} legge e scrive {2}, ma non {3}.",
++ "{0} Tape Price Dec {1}: {2}-{3}, {4} TB Specs and Drives": "Prezzo nastro {0} dic. {1}: {2}-{3}, {4} TB, unità",
++ "{0} Tape Price Feb {1}: {2}-{3}, {4} TB Specs and Drives": "Prezzo nastro {0} feb. {1}: {2}-{3}, {4} TB, unità",
++ "{0} Tape Price Jan {1}: {2}-{3}, {4} TB Specs and Drives": "Prezzo nastro {0} gen. {1}: {2}-{3}, {4} TB, unità",
++ "{0} Tape Price Mar {1}: {2}-{3}, {4} TB Specs and Drives": "Prezzo nastro {0} mar. {1}: {2}-{3}, {4} TB, unità",
++ "{0} Tape Price, Specs and Compatibility": "Prezzo del nastro {0}, specifiche e compatibilità",
++ "{0} tape price in December {1}: {2}-{3} for {4} TB ({5}-{6}/TB). Lowest-price sellers, capacity, speed, compatibility and drive prices.": "Prezzo nastro {0} a dicembre {1}: {2}-{3} per {4} TB ({5}-{6}/TB). Rivenditori meno cari, capacità, velocità, compatibilità, unità.",
++ "{0} tape price in February {1}: {2}-{3} for {4} TB ({5}-{6}/TB). Lowest-price sellers, capacity, speed, compatibility and drive prices.": "Prezzo nastro {0} a febbraio {1}: {2}-{3} per {4} TB ({5}-{6}/TB). Rivenditori meno cari, capacità, velocità, compatibilità, unità.",
++ "{0} tape price in January {1}: {2}-{3} for {4} TB ({5}-{6}/TB). Lowest-price sellers, capacity, speed, compatibility and drive prices.": "Prezzo nastro {0} a gennaio {1}: {2}-{3} per {4} TB ({5}-{6}/TB). Rivenditori meno cari, capacità, velocità, compatibilità, unità.",
++ "{0} tape price in March {1}: {2}-{3} for {4} TB ({5}-{6}/TB). Lowest-price sellers, capacity, speed, compatibility and drive prices.": "Prezzo nastro {0} a marzo {1}: {2}-{3} per {4} TB ({5}-{6}/TB). Rivenditori meno cari, capacità, velocità, compatibilità, unità."
++}
+\ No newline at end of file
+diff --git a/data/i18n/tm/ja.q03.json b/data/i18n/tm/ja.q03.json
+new file mode 100644
+index 00000000..4d90a3b9
+--- /dev/null
++++ b/data/i18n/tm/ja.q03.json
+@@ -0,0 +1,25 @@
++{
++ "<b1>As of {0} December {1}, a new {2} tape ({3} TB native) costs {4} to {5}, or {6} to {7} per TB; internal drives {8} to {9} and external drives {10} to {11}.</b1> The lowest {12} tape price we found was {13} for HPE Q{14}A at LTO World, then {15} for Quantum {16} at {17} and {18} for HPE Q{19}A at DatacenterDisk. In a {20}-pack, it was {21} per cartridge at DatacenterDisk. {22} is the volume generation and has the lowest cost per native terabyte of any LTO cartridge on sale. Media and half-height SAS drives are broadly in stock.": "<b1>{1}年十二月{0}日時点で、新品の{2}テープ（ネイティブ{3} TB）は{4}から{5}、TBあたり{6}から{7}です。内蔵ドライブは{8}から{9}、外付けドライブは{10}から{11}です。</b1>見つかった{12}テープの最安値は、LTO WorldのHPE Q{14}Aで{13}でした。次いで{17}のQuantum {16}が{15}、DatacenterDiskのHPE Q{19}Aが{18}です。{20}本パックでは、DatacenterDiskでカートリッジ一本あたり{21}でした。{22}は現在の主力世代で、販売中のLTOカートリッジの中でネイティブTBあたりの費用が最も低くなっています。メディアとハーフハイトSASドライブは、おおむね在庫があります。",
++ "<b1>As of {0} February {1}, a new {2} tape ({3} TB native) costs {4} to {5}, or {6} to {7} per TB; internal drives {8} to {9} and external drives {10} to {11}.</b1> The lowest {12} tape price we found was {13} for HPE Q{14}A at LTO World, then {15} for Quantum {16} at {17} and {18} for HPE Q{19}A at DatacenterDisk. In a {20}-pack, it was {21} per cartridge at DatacenterDisk. {22} is the volume generation and has the lowest cost per native terabyte of any LTO cartridge on sale. Media and half-height SAS drives are broadly in stock.": "<b1>{1}年二月{0}日時点で、新品の{2}テープ（ネイティブ{3} TB）は{4}から{5}、TBあたり{6}から{7}です。内蔵ドライブは{8}から{9}、外付けドライブは{10}から{11}です。</b1>見つかった{12}テープの最安値は、LTO WorldのHPE Q{14}Aで{13}でした。次いで{17}のQuantum {16}が{15}、DatacenterDiskのHPE Q{19}Aが{18}です。{20}本パックでは、DatacenterDiskでカートリッジ一本あたり{21}でした。{22}は現在の主力世代で、販売中のLTOカートリッジの中でネイティブTBあたりの費用が最も低くなっています。メディアとハーフハイトSASドライブは、おおむね在庫があります。",
++ "<b1>As of {0} January {1}, a new {2} tape ({3} TB native) costs {4} to {5}, or {6} to {7} per TB; internal drives {8} to {9} and external drives {10} to {11}.</b1> The lowest {12} tape price we found was {13} for HPE Q{14}A at LTO World, then {15} for Quantum {16} at {17} and {18} for HPE Q{19}A at DatacenterDisk. In a {20}-pack, it was {21} per cartridge at DatacenterDisk. {22} is the volume generation and has the lowest cost per native terabyte of any LTO cartridge on sale. Media and half-height SAS drives are broadly in stock.": "<b1>{1}年一月{0}日時点で、新品の{2}テープ（ネイティブ{3} TB）は{4}から{5}、TBあたり{6}から{7}です。内蔵ドライブは{8}から{9}、外付けドライブは{10}から{11}です。</b1>見つかった{12}テープの最安値は、LTO WorldのHPE Q{14}Aで{13}でした。次いで{17}のQuantum {16}が{15}、DatacenterDiskのHPE Q{19}Aが{18}です。{20}本パックでは、DatacenterDiskでカートリッジ一本あたり{21}でした。{22}は現在の主力世代で、販売中のLTOカートリッジの中でネイティブTBあたりの費用が最も低くなっています。メディアとハーフハイトSASドライブは、おおむね在庫があります。",
++ "<b1>As of {0} March {1}, a new {2} tape ({3} TB native) costs {4} to {5}, or {6} to {7} per TB; internal drives {8} to {9} and external drives {10} to {11}.</b1> The lowest {12} tape price we found was {13} for HPE Q{14}A at LTO World, then {15} for Quantum {16} at {17} and {18} for HPE Q{19}A at DatacenterDisk. In a {20}-pack, it was {21} per cartridge at DatacenterDisk. {22} is the volume generation and has the lowest cost per native terabyte of any LTO cartridge on sale. Media and half-height SAS drives are broadly in stock.": "<b1>{1}年三月{0}日時点で、新品の{2}テープ（ネイティブ{3} TB）は{4}から{5}、TBあたり{6}から{7}です。内蔵ドライブは{8}から{9}、外付けドライブは{10}から{11}です。</b1>見つかった{12}テープの最安値は、LTO WorldのHPE Q{14}Aで{13}でした。次いで{17}のQuantum {16}が{15}、DatacenterDiskのHPE Q{19}Aが{18}です。{20}本パックでは、DatacenterDiskでカートリッジ一本あたり{21}でした。{22}は現在の主力世代で、販売中のLTOカートリッジの中でネイティブTBあたりの費用が最も低くなっています。メディアとハーフハイトSASドライブは、おおむね在庫があります。",
++ "A brand-new {0} cartridge runs a one-time media optimization the first time it is loaded. The LTO Program says this takes {1} minutes on average and can take up to {2} hours (<a1>LTO FAQ</a1>), so load new tapes before the backup window.": "新品の{0}カートリッジは、初めて装填したときに一回限りのメディア最適化を実行します。LTO Programによると、所要時間は平均{1}分、最長{2}時間です（<a1>LTO FAQ</a1>）。新しいテープは、バックアップの時間帯より前に装填しておいてください。",
++ "An {0} drive reads": "{0}ドライブの読み取り対象",
++ "An {0} drive writes": "{0}ドライブの書き込み対象",
++ "The lowest {0} tape price we found was {1} for HPE Q{2}A at LTO World, then {3} for Quantum {4} at {5} and {6} for HPE Q{7}A at DatacenterDisk. In a {8}-pack, it was {9} per cartridge at DatacenterDisk. We checked on {10} December {11}. The seller table on this page has the links and every other new {12} cartridge we found.": "見つかった{0}テープの最安値は、LTO WorldのHPE Q{2}Aで{1}でした。次いで{5}のQuantum {4}が{3}、DatacenterDiskのHPE Q{7}Aが{6}です。{8}本パックでは、DatacenterDiskでカートリッジ一本あたり{9}でした。確認日は{11}年十二月{10}日です。このページの販売店の表に、リンクと、ほかに見つかった新品の{12}カートリッジをすべて掲載しています。",
++ "The lowest {0} tape price we found was {1} for HPE Q{2}A at LTO World, then {3} for Quantum {4} at {5} and {6} for HPE Q{7}A at DatacenterDisk. In a {8}-pack, it was {9} per cartridge at DatacenterDisk. We checked on {10} February {11}. The seller table on this page has the links and every other new {12} cartridge we found.": "見つかった{0}テープの最安値は、LTO WorldのHPE Q{2}Aで{1}でした。次いで{5}のQuantum {4}が{3}、DatacenterDiskのHPE Q{7}Aが{6}です。{8}本パックでは、DatacenterDiskでカートリッジ一本あたり{9}でした。確認日は{11}年二月{10}日です。このページの販売店の表に、リンクと、ほかに見つかった新品の{12}カートリッジをすべて掲載しています。",
++ "The lowest {0} tape price we found was {1} for HPE Q{2}A at LTO World, then {3} for Quantum {4} at {5} and {6} for HPE Q{7}A at DatacenterDisk. In a {8}-pack, it was {9} per cartridge at DatacenterDisk. We checked on {10} January {11}. The seller table on this page has the links and every other new {12} cartridge we found.": "見つかった{0}テープの最安値は、LTO WorldのHPE Q{2}Aで{1}でした。次いで{5}のQuantum {4}が{3}、DatacenterDiskのHPE Q{7}Aが{6}です。{8}本パックでは、DatacenterDiskでカートリッジ一本あたり{9}でした。確認日は{11}年一月{10}日です。このページの販売店の表に、リンクと、ほかに見つかった新品の{12}カートリッジをすべて掲載しています。",
++ "The lowest {0} tape price we found was {1} for HPE Q{2}A at LTO World, then {3} for Quantum {4} at {5} and {6} for HPE Q{7}A at DatacenterDisk. In a {8}-pack, it was {9} per cartridge at DatacenterDisk. We checked on {10} March {11}. The seller table on this page has the links and every other new {12} cartridge we found.": "見つかった{0}テープの最安値は、LTO WorldのHPE Q{2}Aで{1}でした。次いで{5}のQuantum {4}が{3}、DatacenterDiskのHPE Q{7}Aが{6}です。{8}本パックでは、DatacenterDiskでカートリッジ一本あたり{9}でした。確認日は{11}年三月{10}日です。このページの販売店の表に、リンクと、ほかに見つかった新品の{12}カートリッジをすべて掲載しています。",
++ "You are starting with tape and {0} TB per cartridge is enough.": "これからテープを使い始める方で、カートリッジあたり{0} TBで足りる場合。",
++ "You do not plan to move to {0} drives soon. {1} drives do not read {2} tapes, so an {3} archive needs an {4} drive for as long as you keep it.": "当面は{0}ドライブへ移行する予定がない場合。{1}ドライブは{2}テープを読み取れないため、{3}のアーカイブを保管する限り、{4}ドライブが必要です。",
++ "You have {0} tapes to keep using. An {1} drive reads and writes {2}, but not {3}.": "引き続き使いたい{0}テープがある場合。{1}ドライブは{2}の読み書きができますが、{3}には対応していません。",
++ "{0} Tape Price Dec {1}: {2}-{3}, {4} TB Specs and Drives": "{0}テープ価格 {1}年十二月：{2}〜{3}、{4} TBの仕様",
++ "{0} Tape Price Feb {1}: {2}-{3}, {4} TB Specs and Drives": "{0}テープ価格 {1}年二月：{2}〜{3}、{4} TBの仕様",
++ "{0} Tape Price Jan {1}: {2}-{3}, {4} TB Specs and Drives": "{0}テープ価格 {1}年一月：{2}〜{3}、{4} TBの仕様",
++ "{0} Tape Price Mar {1}: {2}-{3}, {4} TB Specs and Drives": "{0}テープ価格 {1}年三月：{2}〜{3}、{4} TBの仕様",
++ "{0} Tape Price, Specs and Compatibility": "{0}テープの価格、仕様、互換性",
++ "{0} tape price in December {1}: {2}-{3} for {4} TB ({5}-{6}/TB). Lowest-price sellers, capacity, speed, compatibility and drive prices.": "{1}年十二月の{0}テープ価格は{4} TBで{2}〜{3}（TBあたり{5}〜{6}）。最安の販売店、容量、速度、互換性、ドライブ価格を掲載。",
++ "{0} tape price in February {1}: {2}-{3} for {4} TB ({5}-{6}/TB). Lowest-price sellers, capacity, speed, compatibility and drive prices.": "{1}年二月の{0}テープ価格は{4} TBで{2}〜{3}（TBあたり{5}〜{6}）。最安の販売店、容量、速度、互換性、ドライブ価格を掲載。",
++ "{0} tape price in January {1}: {2}-{3} for {4} TB ({5}-{6}/TB). Lowest-price sellers, capacity, speed, compatibility and drive prices.": "{1}年一月の{0}テープ価格は{4} TBで{2}〜{3}（TBあたり{5}〜{6}）。最安の販売店、容量、速度、互換性、ドライブ価格を掲載。",
++ "{0} tape price in March {1}: {2}-{3} for {4} TB ({5}-{6}/TB). Lowest-price sellers, capacity, speed, compatibility and drive prices.": "{1}年三月の{0}テープ価格は{4} TBで{2}〜{3}（TBあたり{5}〜{6}）。最安の販売店、容量、速度、互換性、ドライブ価格を掲載。"
++}
+\ No newline at end of file
+diff --git a/data/i18n/tm/nl.q03.json b/data/i18n/tm/nl.q03.json
+new file mode 100644
+index 00000000..21031feb
+--- /dev/null
++++ b/data/i18n/tm/nl.q03.json
+@@ -0,0 +1,25 @@
++{
++ "<b1>As of {0} December {1}, a new {2} tape ({3} TB native) costs {4} to {5} in the Netherlands, or {6} to {7} per TB; internal drives {8} to {9} and external drives {10} to {11}.</b1> The lowest {12} tape price we found was {13} for Fujifilm {14} at {15}inkt.nl, then {16} for Quantum {17} at Alternate.be and {18} for Quantum {19} at Alternate.nl. In a {20}-pack, it was {21} per cartridge at Bechtle NL. {22} is the volume generation and has the lowest cost per native terabyte of any LTO cartridge on sale. Media and half-height SAS drives are broadly in stock.": "<b1>Per {0} december {1} kost een nieuwe {2}-tape ({3} TB native) in Nederland {4} tot {5}, oftewel {6} tot {7} per TB; interne drives kosten {8} tot {9} en externe drives {10} tot {11}.</b1> De laagste {12}-tapeprijs die we vonden was {13} voor Fujifilm {14} bij {15}inkt.nl, daarna {16} voor Quantum {17} bij Alternate.be en {18} voor Quantum {19} bij Alternate.nl. In een {20}-pack was het {21} per cartridge bij Bechtle NL. {22} is de generatie met de grootste volumes en heeft de laagste kosten per native terabyte van alle LTO-cartridges in de verkoop. Media en half-height SAS-drives zijn ruim op voorraad.",
++ "<b1>As of {0} February {1}, a new {2} tape ({3} TB native) costs {4} to {5} in the Netherlands, or {6} to {7} per TB; internal drives {8} to {9} and external drives {10} to {11}.</b1> The lowest {12} tape price we found was {13} for Fujifilm {14} at {15}inkt.nl, then {16} for Quantum {17} at Alternate.be and {18} for Quantum {19} at Alternate.nl. In a {20}-pack, it was {21} per cartridge at Bechtle NL. {22} is the volume generation and has the lowest cost per native terabyte of any LTO cartridge on sale. Media and half-height SAS drives are broadly in stock.": "<b1>Per {0} februari {1} kost een nieuwe {2}-tape ({3} TB native) in Nederland {4} tot {5}, oftewel {6} tot {7} per TB; interne drives kosten {8} tot {9} en externe drives {10} tot {11}.</b1> De laagste {12}-tapeprijs die we vonden was {13} voor Fujifilm {14} bij {15}inkt.nl, daarna {16} voor Quantum {17} bij Alternate.be en {18} voor Quantum {19} bij Alternate.nl. In een {20}-pack was het {21} per cartridge bij Bechtle NL. {22} is de generatie met de grootste volumes en heeft de laagste kosten per native terabyte van alle LTO-cartridges in de verkoop. Media en half-height SAS-drives zijn ruim op voorraad.",
++ "<b1>As of {0} January {1}, a new {2} tape ({3} TB native) costs {4} to {5} in the Netherlands, or {6} to {7} per TB; internal drives {8} to {9} and external drives {10} to {11}.</b1> The lowest {12} tape price we found was {13} for Fujifilm {14} at {15}inkt.nl, then {16} for Quantum {17} at Alternate.be and {18} for Quantum {19} at Alternate.nl. In a {20}-pack, it was {21} per cartridge at Bechtle NL. {22} is the volume generation and has the lowest cost per native terabyte of any LTO cartridge on sale. Media and half-height SAS drives are broadly in stock.": "<b1>Per {0} januari {1} kost een nieuwe {2}-tape ({3} TB native) in Nederland {4} tot {5}, oftewel {6} tot {7} per TB; interne drives kosten {8} tot {9} en externe drives {10} tot {11}.</b1> De laagste {12}-tapeprijs die we vonden was {13} voor Fujifilm {14} bij {15}inkt.nl, daarna {16} voor Quantum {17} bij Alternate.be en {18} voor Quantum {19} bij Alternate.nl. In een {20}-pack was het {21} per cartridge bij Bechtle NL. {22} is de generatie met de grootste volumes en heeft de laagste kosten per native terabyte van alle LTO-cartridges in de verkoop. Media en half-height SAS-drives zijn ruim op voorraad.",
++ "<b1>As of {0} March {1}, a new {2} tape ({3} TB native) costs {4} to {5} in the Netherlands, or {6} to {7} per TB; internal drives {8} to {9} and external drives {10} to {11}.</b1> The lowest {12} tape price we found was {13} for Fujifilm {14} at {15}inkt.nl, then {16} for Quantum {17} at Alternate.be and {18} for Quantum {19} at Alternate.nl. In a {20}-pack, it was {21} per cartridge at Bechtle NL. {22} is the volume generation and has the lowest cost per native terabyte of any LTO cartridge on sale. Media and half-height SAS drives are broadly in stock.": "<b1>Per {0} maart {1} kost een nieuwe {2}-tape ({3} TB native) in Nederland {4} tot {5}, oftewel {6} tot {7} per TB; interne drives kosten {8} tot {9} en externe drives {10} tot {11}.</b1> De laagste {12}-tapeprijs die we vonden was {13} voor Fujifilm {14} bij {15}inkt.nl, daarna {16} voor Quantum {17} bij Alternate.be en {18} voor Quantum {19} bij Alternate.nl. In een {20}-pack was het {21} per cartridge bij Bechtle NL. {22} is de generatie met de grootste volumes en heeft de laagste kosten per native terabyte van alle LTO-cartridges in de verkoop. Media en half-height SAS-drives zijn ruim op voorraad.",
++ "A brand-new {0} cartridge runs a one-time media optimization the first time it is loaded. The LTO Program says this takes {1} minutes on average and can take up to {2} hours (<a1>LTO FAQ</a1>), so load new tapes before the backup window.": "Een gloednieuwe {0}-cartridge voert bij de eerste keer laden een eenmalige media-optimalisatie uit. Volgens het LTO Program duurt dat gemiddeld {1} minuten en kan het oplopen tot {2} uur (<a1>LTO FAQ</a1>), dus laad nieuwe tapes vóór het back-upvenster.",
++ "An {0} drive reads": "Een {0}-drive leest",
++ "An {0} drive writes": "Een {0}-drive schrijft",
++ "The lowest {0} tape price we found was {1} for Fujifilm {2} at {3}inkt.nl, then {4} for Quantum {5} at Alternate.be and {6} for Quantum {7} at Alternate.nl. In a {8}-pack, it was {9} per cartridge at Bechtle NL. We checked on {10} December {11}. The seller table on this page has the links and every other new {12} cartridge we found.": "De laagste {0}-tapeprijs die we vonden was {1} voor Fujifilm {2} bij {3}inkt.nl, daarna {4} voor Quantum {5} bij Alternate.be en {6} voor Quantum {7} bij Alternate.nl. In een {8}-pack was het {9} per cartridge bij Bechtle NL. We hebben dit gecontroleerd op {10} december {11}. De verkopertabel op deze pagina bevat de links en alle andere nieuwe {12}-cartridges die we vonden.",
++ "The lowest {0} tape price we found was {1} for Fujifilm {2} at {3}inkt.nl, then {4} for Quantum {5} at Alternate.be and {6} for Quantum {7} at Alternate.nl. In a {8}-pack, it was {9} per cartridge at Bechtle NL. We checked on {10} February {11}. The seller table on this page has the links and every other new {12} cartridge we found.": "De laagste {0}-tapeprijs die we vonden was {1} voor Fujifilm {2} bij {3}inkt.nl, daarna {4} voor Quantum {5} bij Alternate.be en {6} voor Quantum {7} bij Alternate.nl. In een {8}-pack was het {9} per cartridge bij Bechtle NL. We hebben dit gecontroleerd op {10} februari {11}. De verkopertabel op deze pagina bevat de links en alle andere nieuwe {12}-cartridges die we vonden.",
++ "The lowest {0} tape price we found was {1} for Fujifilm {2} at {3}inkt.nl, then {4} for Quantum {5} at Alternate.be and {6} for Quantum {7} at Alternate.nl. In a {8}-pack, it was {9} per cartridge at Bechtle NL. We checked on {10} January {11}. The seller table on this page has the links and every other new {12} cartridge we found.": "De laagste {0}-tapeprijs die we vonden was {1} voor Fujifilm {2} bij {3}inkt.nl, daarna {4} voor Quantum {5} bij Alternate.be en {6} voor Quantum {7} bij Alternate.nl. In een {8}-pack was het {9} per cartridge bij Bechtle NL. We hebben dit gecontroleerd op {10} januari {11}. De verkopertabel op deze pagina bevat de links en alle andere nieuwe {12}-cartridges die we vonden.",
++ "The lowest {0} tape price we found was {1} for Fujifilm {2} at {3}inkt.nl, then {4} for Quantum {5} at Alternate.be and {6} for Quantum {7} at Alternate.nl. In a {8}-pack, it was {9} per cartridge at Bechtle NL. We checked on {10} March {11}. The seller table on this page has the links and every other new {12} cartridge we found.": "De laagste {0}-tapeprijs die we vonden was {1} voor Fujifilm {2} bij {3}inkt.nl, daarna {4} voor Quantum {5} bij Alternate.be en {6} voor Quantum {7} bij Alternate.nl. In een {8}-pack was het {9} per cartridge bij Bechtle NL. We hebben dit gecontroleerd op {10} maart {11}. De verkopertabel op deze pagina bevat de links en alle andere nieuwe {12}-cartridges die we vonden.",
++ "You are starting with tape and {0} TB per cartridge is enough.": "U begint met tape en {0} TB per cartridge is genoeg.",
++ "You do not plan to move to {0} drives soon. {1} drives do not read {2} tapes, so an {3} archive needs an {4} drive for as long as you keep it.": "U bent niet van plan binnenkort over te stappen op {0}-drives. {1}-drives lezen geen {2}-tapes, dus voor een {3}-archief hebt u een {4}-drive nodig zolang u het bewaart.",
++ "You have {0} tapes to keep using. An {1} drive reads and writes {2}, but not {3}.": "U hebt {0}-tapes die u wilt blijven gebruiken. Een {1}-drive leest en schrijft {2}, maar niet {3}.",
++ "{0} Tape Price Dec {1}: {2}-{3}, {4} TB Specs and Drives": "{0}-tape prijs dec {1}: {2}-{3}, {4} TB, specs",
++ "{0} Tape Price Feb {1}: {2}-{3}, {4} TB Specs and Drives": "{0}-tape prijs feb {1}: {2}-{3}, {4} TB, specs",
++ "{0} Tape Price Jan {1}: {2}-{3}, {4} TB Specs and Drives": "{0}-tape prijs jan {1}: {2}-{3}, {4} TB, specs",
++ "{0} Tape Price Mar {1}: {2}-{3}, {4} TB Specs and Drives": "{0}-tape prijs mrt {1}: {2}-{3}, {4} TB, specs",
++ "{0} Tape Price, Specs and Compatibility": "{0}-tape: prijs, specificaties en compatibiliteit",
++ "{0} tape price in December {1}: {2}-{3} for {4} TB ({5}-{6}/TB). Lowest-price sellers, capacity, speed, compatibility and drive prices.": "{0}-tapeprijs in december {1}: {2}-{3} voor {4} TB ({5}-{6}/TB). Goedkoopste verkopers, snelheid, compatibiliteit en driveprijzen.",
++ "{0} tape price in February {1}: {2}-{3} for {4} TB ({5}-{6}/TB). Lowest-price sellers, capacity, speed, compatibility and drive prices.": "{0}-tapeprijs in februari {1}: {2}-{3} voor {4} TB ({5}-{6}/TB). Goedkoopste verkopers, snelheid, compatibiliteit en driveprijzen.",
++ "{0} tape price in January {1}: {2}-{3} for {4} TB ({5}-{6}/TB). Lowest-price sellers, capacity, speed, compatibility and drive prices.": "{0}-tapeprijs in januari {1}: {2}-{3} voor {4} TB ({5}-{6}/TB). Goedkoopste verkopers, snelheid, compatibiliteit en driveprijzen.",
++ "{0} tape price in March {1}: {2}-{3} for {4} TB ({5}-{6}/TB). Lowest-price sellers, capacity, speed, compatibility and drive prices.": "{0}-tapeprijs in maart {1}: {2}-{3} voor {4} TB ({5}-{6}/TB). Goedkoopste verkopers, snelheid, compatibiliteit en driveprijzen."
++}
+\ No newline at end of file
+diff --git a/data/i18n/tm/pl.q03.json b/data/i18n/tm/pl.q03.json
+new file mode 100644
+index 00000000..20c99275
+--- /dev/null
++++ b/data/i18n/tm/pl.q03.json
+@@ -0,0 +1,25 @@
++{
++ "<b1>As of {0} December {1}, a new {2} tape ({3} TB native) costs {4} to {5} in Poland, or {6} to {7} per TB; internal drives {8} to {9} and external drives {10} to {11}.</b1> The lowest {12} tape price we found was {13} for Quantum {14} at Balta.pl, then {15} for Quantum {16} at Bestokazje.pl and {17} for Quantum {18} at Proshop. No pack was cheaper per cartridge. {19} is the volume generation and has the lowest cost per native terabyte of any LTO cartridge on sale. Media and half-height SAS drives are broadly in stock.": "<b1>Na dzień {0} grudnia {1} nowa taśma {2} ({3} TB natywnie) kosztuje w Polsce od {4} do {5}, czyli od {6} do {7} za TB; napędy wewnętrzne od {8} do {9}, a zewnętrzne od {10} do {11}.</b1> Najniższa znaleziona cena taśmy {12} to {13} za Quantum {14} w Balta.pl, następnie {15} za Quantum {16} w Bestokazje.pl i {17} za Quantum {18} w Proshop. Żaden pakiet nie był tańszy w przeliczeniu na kasetę. {19} to generacja o największym wolumenie sprzedaży i najniższym koszcie za natywny terabajt spośród wszystkich kaset LTO w sprzedaży. Nośniki i napędy SAS połówkowej wysokości są szeroko dostępne.",
++ "<b1>As of {0} February {1}, a new {2} tape ({3} TB native) costs {4} to {5} in Poland, or {6} to {7} per TB; internal drives {8} to {9} and external drives {10} to {11}.</b1> The lowest {12} tape price we found was {13} for Quantum {14} at Balta.pl, then {15} for Quantum {16} at Bestokazje.pl and {17} for Quantum {18} at Proshop. No pack was cheaper per cartridge. {19} is the volume generation and has the lowest cost per native terabyte of any LTO cartridge on sale. Media and half-height SAS drives are broadly in stock.": "<b1>Na dzień {0} lutego {1} nowa taśma {2} ({3} TB natywnie) kosztuje w Polsce od {4} do {5}, czyli od {6} do {7} za TB; napędy wewnętrzne od {8} do {9}, a zewnętrzne od {10} do {11}.</b1> Najniższa znaleziona cena taśmy {12} to {13} za Quantum {14} w Balta.pl, następnie {15} za Quantum {16} w Bestokazje.pl i {17} za Quantum {18} w Proshop. Żaden pakiet nie był tańszy w przeliczeniu na kasetę. {19} to generacja o największym wolumenie sprzedaży i najniższym koszcie za natywny terabajt spośród wszystkich kaset LTO w sprzedaży. Nośniki i napędy SAS połówkowej wysokości są szeroko dostępne.",
++ "<b1>As of {0} January {1}, a new {2} tape ({3} TB native) costs {4} to {5} in Poland, or {6} to {7} per TB; internal drives {8} to {9} and external drives {10} to {11}.</b1> The lowest {12} tape price we found was {13} for Quantum {14} at Balta.pl, then {15} for Quantum {16} at Bestokazje.pl and {17} for Quantum {18} at Proshop. No pack was cheaper per cartridge. {19} is the volume generation and has the lowest cost per native terabyte of any LTO cartridge on sale. Media and half-height SAS drives are broadly in stock.": "<b1>Na dzień {0} stycznia {1} nowa taśma {2} ({3} TB natywnie) kosztuje w Polsce od {4} do {5}, czyli od {6} do {7} za TB; napędy wewnętrzne od {8} do {9}, a zewnętrzne od {10} do {11}.</b1> Najniższa znaleziona cena taśmy {12} to {13} za Quantum {14} w Balta.pl, następnie {15} za Quantum {16} w Bestokazje.pl i {17} za Quantum {18} w Proshop. Żaden pakiet nie był tańszy w przeliczeniu na kasetę. {19} to generacja o największym wolumenie sprzedaży i najniższym koszcie za natywny terabajt spośród wszystkich kaset LTO w sprzedaży. Nośniki i napędy SAS połówkowej wysokości są szeroko dostępne.",
++ "<b1>As of {0} March {1}, a new {2} tape ({3} TB native) costs {4} to {5} in Poland, or {6} to {7} per TB; internal drives {8} to {9} and external drives {10} to {11}.</b1> The lowest {12} tape price we found was {13} for Quantum {14} at Balta.pl, then {15} for Quantum {16} at Bestokazje.pl and {17} for Quantum {18} at Proshop. No pack was cheaper per cartridge. {19} is the volume generation and has the lowest cost per native terabyte of any LTO cartridge on sale. Media and half-height SAS drives are broadly in stock.": "<b1>Na dzień {0} marca {1} nowa taśma {2} ({3} TB natywnie) kosztuje w Polsce od {4} do {5}, czyli od {6} do {7} za TB; napędy wewnętrzne od {8} do {9}, a zewnętrzne od {10} do {11}.</b1> Najniższa znaleziona cena taśmy {12} to {13} za Quantum {14} w Balta.pl, następnie {15} za Quantum {16} w Bestokazje.pl i {17} za Quantum {18} w Proshop. Żaden pakiet nie był tańszy w przeliczeniu na kasetę. {19} to generacja o największym wolumenie sprzedaży i najniższym koszcie za natywny terabajt spośród wszystkich kaset LTO w sprzedaży. Nośniki i napędy SAS połówkowej wysokości są szeroko dostępne.",
++ "A brand-new {0} cartridge runs a one-time media optimization the first time it is loaded. The LTO Program says this takes {1} minutes on average and can take up to {2} hours (<a1>LTO FAQ</a1>), so load new tapes before the backup window.": "Fabrycznie nowa kaseta {0} przy pierwszym załadowaniu przechodzi jednorazową optymalizację nośnika. Według LTO Program trwa ona średnio {1} minut i może zająć do {2} godzin (<a1>FAQ LTO</a1>), dlatego nowe taśmy warto załadować przed oknem kopii zapasowej.",
++ "An {0} drive reads": "Napęd {0} odczytuje",
++ "An {0} drive writes": "Napęd {0} zapisuje",
++ "The lowest {0} tape price we found was {1} for Quantum {2} at Balta.pl, then {3} for Quantum {4} at Bestokazje.pl and {5} for Quantum {6} at Proshop. No pack was cheaper per cartridge. We checked on {7} December {8}. The seller table on this page has the links and every other new {9} cartridge we found.": "Najniższa znaleziona cena taśmy {0} to {1} za Quantum {2} w Balta.pl, następnie {3} za Quantum {4} w Bestokazje.pl i {5} za Quantum {6} w Proshop. Żaden pakiet nie był tańszy w przeliczeniu na kasetę. Ceny sprawdzono {7} grudnia {8}. Tabela sprzedawców na tej stronie zawiera linki i wszystkie pozostałe znalezione nowe kasety {9}.",
++ "The lowest {0} tape price we found was {1} for Quantum {2} at Balta.pl, then {3} for Quantum {4} at Bestokazje.pl and {5} for Quantum {6} at Proshop. No pack was cheaper per cartridge. We checked on {7} February {8}. The seller table on this page has the links and every other new {9} cartridge we found.": "Najniższa znaleziona cena taśmy {0} to {1} za Quantum {2} w Balta.pl, następnie {3} za Quantum {4} w Bestokazje.pl i {5} za Quantum {6} w Proshop. Żaden pakiet nie był tańszy w przeliczeniu na kasetę. Ceny sprawdzono {7} lutego {8}. Tabela sprzedawców na tej stronie zawiera linki i wszystkie pozostałe znalezione nowe kasety {9}.",
++ "The lowest {0} tape price we found was {1} for Quantum {2} at Balta.pl, then {3} for Quantum {4} at Bestokazje.pl and {5} for Quantum {6} at Proshop. No pack was cheaper per cartridge. We checked on {7} January {8}. The seller table on this page has the links and every other new {9} cartridge we found.": "Najniższa znaleziona cena taśmy {0} to {1} za Quantum {2} w Balta.pl, następnie {3} za Quantum {4} w Bestokazje.pl i {5} za Quantum {6} w Proshop. Żaden pakiet nie był tańszy w przeliczeniu na kasetę. Ceny sprawdzono {7} stycznia {8}. Tabela sprzedawców na tej stronie zawiera linki i wszystkie pozostałe znalezione nowe kasety {9}.",
++ "The lowest {0} tape price we found was {1} for Quantum {2} at Balta.pl, then {3} for Quantum {4} at Bestokazje.pl and {5} for Quantum {6} at Proshop. No pack was cheaper per cartridge. We checked on {7} March {8}. The seller table on this page has the links and every other new {9} cartridge we found.": "Najniższa znaleziona cena taśmy {0} to {1} za Quantum {2} w Balta.pl, następnie {3} za Quantum {4} w Bestokazje.pl i {5} za Quantum {6} w Proshop. Żaden pakiet nie był tańszy w przeliczeniu na kasetę. Ceny sprawdzono {7} marca {8}. Tabela sprzedawców na tej stronie zawiera linki i wszystkie pozostałe znalezione nowe kasety {9}.",
++ "You are starting with tape and {0} TB per cartridge is enough.": "Taśma jest wdrażana po raz pierwszy, a {0} TB na kasetę wystarcza.",
++ "You do not plan to move to {0} drives soon. {1} drives do not read {2} tapes, so an {3} archive needs an {4} drive for as long as you keep it.": "Przejście na napędy {0} nie jest planowane w najbliższym czasie. Napędy {1} nie odczytują taśm {2}, dlatego archiwum {3} wymaga napędu {4} przez cały okres przechowywania.",
++ "You have {0} tapes to keep using. An {1} drive reads and writes {2}, but not {3}.": "W użyciu pozostają taśmy {0}. Napęd {1} odczytuje i zapisuje {2}, ale nie {3}.",
++ "{0} Tape Price Dec {1}: {2} TB Capacity, Specs, Drives": "Cena taśmy {0}, grudzień {1}: {2} TB, parametry, napędy",
++ "{0} Tape Price Feb {1}: {2} TB Capacity, Specs, Drives": "Cena taśmy {0}, luty {1}: {2} TB, parametry, napędy",
++ "{0} Tape Price Jan {1}: {2} TB Capacity, Specs, Drives": "Cena taśmy {0}, styczeń {1}: {2} TB, parametry, napędy",
++ "{0} Tape Price Mar {1}: {2} TB Capacity, Specs, Drives": "Cena taśmy {0}, marzec {1}: {2} TB, parametry, napędy",
++ "{0} Tape Price, Specs and Compatibility": "Cena taśmy {0}, specyfikacja i zgodność",
++ "{0} tape price in December {1}: {2}-{3} for {4} TB ({5}-{6}/TB). Lowest-price sellers, capacity, speed, compatibility and drive prices.": "Cena taśmy {0}, grudzień {1}: {2}-{3} za {4} TB ({5}-{6}/TB). Najtańsze oferty, pojemność, prędkość, zgodność, ceny napędów.",
++ "{0} tape price in February {1}: {2}-{3} for {4} TB ({5}-{6}/TB). Lowest-price sellers, capacity, speed, compatibility and drive prices.": "Cena taśmy {0}, luty {1}: {2}-{3} za {4} TB ({5}-{6}/TB). Najtańsze oferty, pojemność, prędkość, zgodność, ceny napędów.",
++ "{0} tape price in January {1}: {2}-{3} for {4} TB ({5}-{6}/TB). Lowest-price sellers, capacity, speed, compatibility and drive prices.": "Cena taśmy {0}, styczeń {1}: {2}-{3} za {4} TB ({5}-{6}/TB). Najtańsze oferty, pojemność, prędkość, zgodność, ceny napędów.",
++ "{0} tape price in March {1}: {2}-{3} for {4} TB ({5}-{6}/TB). Lowest-price sellers, capacity, speed, compatibility and drive prices.": "Cena taśmy {0}, marzec {1}: {2}-{3} za {4} TB ({5}-{6}/TB). Najtańsze oferty, pojemność, prędkość, zgodność, ceny napędów."
++}
+\ No newline at end of file
+diff --git a/data/i18n/tm/zh.q03.json b/data/i18n/tm/zh.q03.json
+new file mode 100644
+index 00000000..86c375d2
+--- /dev/null
++++ b/data/i18n/tm/zh.q03.json
+@@ -0,0 +1,25 @@
++{
++ "<b1>As of {0} December {1}, a new {2} tape ({3} TB native) costs {4} to {5}, or {6} to {7} per TB; internal drives {8} to {9} and external drives {10} to {11}.</b1> The lowest {12} tape price we found was {13} for HPE Q{14}A at LTO World, then {15} for Quantum {16} at {17} and {18} for HPE Q{19}A at DatacenterDisk. In a {20}-pack, it was {21} per cartridge at DatacenterDisk. {22} is the volume generation and has the lowest cost per native terabyte of any LTO cartridge on sale. Media and half-height SAS drives are broadly in stock.": "<b1>截至{1}年十二月{0}日，一盒全新 {2} 磁带（原生容量 {3} TB）售价 {4} 至 {5}，即每 TB {6} 至 {7}；内置磁带机 {8} 至 {9}，外置磁带机 {10} 至 {11}。</b1>我们找到的最低 {12} 磁带价格为 {13}（LTO World 的 HPE Q{14}A），其次为 {15}（{17} 的 Quantum {16}）和 {18}（DatacenterDisk 的 HPE Q{19}A）。DatacenterDisk 的 {20} 盒装折合每盒 {21}。{22} 是当前的主力世代，在所有在售 LTO 磁带盒中每原生 TB 成本最低。介质和半高 SAS 磁带机总体上都有现货。",
++ "<b1>As of {0} February {1}, a new {2} tape ({3} TB native) costs {4} to {5}, or {6} to {7} per TB; internal drives {8} to {9} and external drives {10} to {11}.</b1> The lowest {12} tape price we found was {13} for HPE Q{14}A at LTO World, then {15} for Quantum {16} at {17} and {18} for HPE Q{19}A at DatacenterDisk. In a {20}-pack, it was {21} per cartridge at DatacenterDisk. {22} is the volume generation and has the lowest cost per native terabyte of any LTO cartridge on sale. Media and half-height SAS drives are broadly in stock.": "<b1>截至{1}年二月{0}日，一盒全新 {2} 磁带（原生容量 {3} TB）售价 {4} 至 {5}，即每 TB {6} 至 {7}；内置磁带机 {8} 至 {9}，外置磁带机 {10} 至 {11}。</b1>我们找到的最低 {12} 磁带价格为 {13}（LTO World 的 HPE Q{14}A），其次为 {15}（{17} 的 Quantum {16}）和 {18}（DatacenterDisk 的 HPE Q{19}A）。DatacenterDisk 的 {20} 盒装折合每盒 {21}。{22} 是当前的主力世代，在所有在售 LTO 磁带盒中每原生 TB 成本最低。介质和半高 SAS 磁带机总体上都有现货。",
++ "<b1>As of {0} January {1}, a new {2} tape ({3} TB native) costs {4} to {5}, or {6} to {7} per TB; internal drives {8} to {9} and external drives {10} to {11}.</b1> The lowest {12} tape price we found was {13} for HPE Q{14}A at LTO World, then {15} for Quantum {16} at {17} and {18} for HPE Q{19}A at DatacenterDisk. In a {20}-pack, it was {21} per cartridge at DatacenterDisk. {22} is the volume generation and has the lowest cost per native terabyte of any LTO cartridge on sale. Media and half-height SAS drives are broadly in stock.": "<b1>截至{1}年一月{0}日，一盒全新 {2} 磁带（原生容量 {3} TB）售价 {4} 至 {5}，即每 TB {6} 至 {7}；内置磁带机 {8} 至 {9}，外置磁带机 {10} 至 {11}。</b1>我们找到的最低 {12} 磁带价格为 {13}（LTO World 的 HPE Q{14}A），其次为 {15}（{17} 的 Quantum {16}）和 {18}（DatacenterDisk 的 HPE Q{19}A）。DatacenterDisk 的 {20} 盒装折合每盒 {21}。{22} 是当前的主力世代，在所有在售 LTO 磁带盒中每原生 TB 成本最低。介质和半高 SAS 磁带机总体上都有现货。",
++ "<b1>As of {0} March {1}, a new {2} tape ({3} TB native) costs {4} to {5}, or {6} to {7} per TB; internal drives {8} to {9} and external drives {10} to {11}.</b1> The lowest {12} tape price we found was {13} for HPE Q{14}A at LTO World, then {15} for Quantum {16} at {17} and {18} for HPE Q{19}A at DatacenterDisk. In a {20}-pack, it was {21} per cartridge at DatacenterDisk. {22} is the volume generation and has the lowest cost per native terabyte of any LTO cartridge on sale. Media and half-height SAS drives are broadly in stock.": "<b1>截至{1}年三月{0}日，一盒全新 {2} 磁带（原生容量 {3} TB）售价 {4} 至 {5}，即每 TB {6} 至 {7}；内置磁带机 {8} 至 {9}，外置磁带机 {10} 至 {11}。</b1>我们找到的最低 {12} 磁带价格为 {13}（LTO World 的 HPE Q{14}A），其次为 {15}（{17} 的 Quantum {16}）和 {18}（DatacenterDisk 的 HPE Q{19}A）。DatacenterDisk 的 {20} 盒装折合每盒 {21}。{22} 是当前的主力世代，在所有在售 LTO 磁带盒中每原生 TB 成本最低。介质和半高 SAS 磁带机总体上都有现货。",
++ "A brand-new {0} cartridge runs a one-time media optimization the first time it is loaded. The LTO Program says this takes {1} minutes on average and can take up to {2} hours (<a1>LTO FAQ</a1>), so load new tapes before the backup window.": "全新 {0} 磁带盒首次装入时会执行一次性的介质优化。LTO Program 称平均需要 {1} 分钟，最长可达 {2} 小时（<a1>LTO 常见问题</a1>），所以请在备份窗口开始之前装入新磁带。",
++ "An {0} drive reads": "{0} 磁带机可读取",
++ "An {0} drive writes": "{0} 磁带机可写入",
++ "The lowest {0} tape price we found was {1} for HPE Q{2}A at LTO World, then {3} for Quantum {4} at {5} and {6} for HPE Q{7}A at DatacenterDisk. In a {8}-pack, it was {9} per cartridge at DatacenterDisk. We checked on {10} December {11}. The seller table on this page has the links and every other new {12} cartridge we found.": "我们找到的最低 {0} 磁带价格为 {1}（LTO World 的 HPE Q{2}A），其次为 {3}（{5} 的 Quantum {4}）和 {6}（DatacenterDisk 的 HPE Q{7}A）。DatacenterDisk 的 {8} 盒装折合每盒 {9}。核查日期为{11}年十二月{10}日。本页的卖家表格附有链接，并列出我们找到的其他所有全新 {12} 磁带盒。",
++ "The lowest {0} tape price we found was {1} for HPE Q{2}A at LTO World, then {3} for Quantum {4} at {5} and {6} for HPE Q{7}A at DatacenterDisk. In a {8}-pack, it was {9} per cartridge at DatacenterDisk. We checked on {10} February {11}. The seller table on this page has the links and every other new {12} cartridge we found.": "我们找到的最低 {0} 磁带价格为 {1}（LTO World 的 HPE Q{2}A），其次为 {3}（{5} 的 Quantum {4}）和 {6}（DatacenterDisk 的 HPE Q{7}A）。DatacenterDisk 的 {8} 盒装折合每盒 {9}。核查日期为{11}年二月{10}日。本页的卖家表格附有链接，并列出我们找到的其他所有全新 {12} 磁带盒。",
++ "The lowest {0} tape price we found was {1} for HPE Q{2}A at LTO World, then {3} for Quantum {4} at {5} and {6} for HPE Q{7}A at DatacenterDisk. In a {8}-pack, it was {9} per cartridge at DatacenterDisk. We checked on {10} January {11}. The seller table on this page has the links and every other new {12} cartridge we found.": "我们找到的最低 {0} 磁带价格为 {1}（LTO World 的 HPE Q{2}A），其次为 {3}（{5} 的 Quantum {4}）和 {6}（DatacenterDisk 的 HPE Q{7}A）。DatacenterDisk 的 {8} 盒装折合每盒 {9}。核查日期为{11}年一月{10}日。本页的卖家表格附有链接，并列出我们找到的其他所有全新 {12} 磁带盒。",
++ "The lowest {0} tape price we found was {1} for HPE Q{2}A at LTO World, then {3} for Quantum {4} at {5} and {6} for HPE Q{7}A at DatacenterDisk. In a {8}-pack, it was {9} per cartridge at DatacenterDisk. We checked on {10} March {11}. The seller table on this page has the links and every other new {12} cartridge we found.": "我们找到的最低 {0} 磁带价格为 {1}（LTO World 的 HPE Q{2}A），其次为 {3}（{5} 的 Quantum {4}）和 {6}（DatacenterDisk 的 HPE Q{7}A）。DatacenterDisk 的 {8} 盒装折合每盒 {9}。核查日期为{11}年三月{10}日。本页的卖家表格附有链接，并列出我们找到的其他所有全新 {12} 磁带盒。",
++ "You are starting with tape and {0} TB per cartridge is enough.": "您刚开始使用磁带，每盒 {0} TB 已经够用。",
++ "You do not plan to move to {0} drives soon. {1} drives do not read {2} tapes, so an {3} archive needs an {4} drive for as long as you keep it.": "您近期不打算升级到 {0} 磁带机。{1} 磁带机无法读取 {2} 磁带，因此 {3} 归档保存多久，{4} 磁带机就需要保留多久。",
++ "You have {0} tapes to keep using. An {1} drive reads and writes {2}, but not {3}.": "您有 {0} 磁带要继续使用。{1} 磁带机可读写 {2}，但不支持 {3}。",
++ "{0} Tape Price Dec {1}: {2}-{3}, {4} TB Specs and Drives": "{0} 磁带价格 {1}年十二月：{2}-{3}，{4} TB 规格",
++ "{0} Tape Price Feb {1}: {2}-{3}, {4} TB Specs and Drives": "{0} 磁带价格 {1}年二月：{2}-{3}，{4} TB 规格",
++ "{0} Tape Price Jan {1}: {2}-{3}, {4} TB Specs and Drives": "{0} 磁带价格 {1}年一月：{2}-{3}，{4} TB 规格",
++ "{0} Tape Price Mar {1}: {2}-{3}, {4} TB Specs and Drives": "{0} 磁带价格 {1}年三月：{2}-{3}，{4} TB 规格",
++ "{0} Tape Price, Specs and Compatibility": "{0} 磁带价格、规格与兼容性",
++ "{0} tape price in December {1}: {2}-{3} for {4} TB ({5}-{6}/TB). Lowest-price sellers, capacity, speed, compatibility and drive prices.": "{1}年十二月 {0} 磁带价格：{4} TB 售价 {2}-{3}（每 TB {5}-{6}）。列出最低价卖家、容量、速度、兼容性和磁带机价格。",
++ "{0} tape price in February {1}: {2}-{3} for {4} TB ({5}-{6}/TB). Lowest-price sellers, capacity, speed, compatibility and drive prices.": "{1}年二月 {0} 磁带价格：{4} TB 售价 {2}-{3}（每 TB {5}-{6}）。列出最低价卖家、容量、速度、兼容性和磁带机价格。",
++ "{0} tape price in January {1}: {2}-{3} for {4} TB ({5}-{6}/TB). Lowest-price sellers, capacity, speed, compatibility and drive prices.": "{1}年一月 {0} 磁带价格：{4} TB 售价 {2}-{3}（每 TB {5}-{6}）。列出最低价卖家、容量、速度、兼容性和磁带机价格。",
++ "{0} tape price in March {1}: {2}-{3} for {4} TB ({5}-{6}/TB). Lowest-price sellers, capacity, speed, compatibility and drive prices.": "{1}年三月 {0} 磁带价格：{4} TB 售价 {2}-{3}（每 TB {5}-{6}）。列出最低价卖家、容量、速度、兼容性和磁带机价格。"
++}
+\ No newline at end of file
+diff --git a/data/price-guide-prose/lto9.html b/data/price-guide-prose/lto9.html
+index dc0ec216..86a2d459 100644
+--- a/data/price-guide-prose/lto9.html
++++ b/data/price-guide-prose/lto9.html
+@@ -1,50 +1,9 @@
+-<section class="vendor-grid" aria-label="Why buyers choose it and vendor ecosystems">
+-              <article class="section-card">
+-                <p class="eyebrow">Why buyers choose LTO-9</p>
+-                <h2>Why many organizations still use LTO-9</h2>
+-                <ul>
+-                  <li>LTO-9 offers one of the most practical balances between capacity growth and price stability.</li>
+-                  <li>Its ecosystem is mature, with widely available drives, libraries, and media.</li>
+-                  <li>Tape continues to support long-term archive retention with predictable offline workflows.</li>
+-                  <li>Air-gapped media strengthens ransomware resilience and disaster recovery planning.</li>
+-                  <li>High native throughput helps large enterprise backup jobs complete efficiently.</li>
+-                </ul>
+-              </article>
+-              <article class="section-card">
+-                <p class="eyebrow">Vendor ecosystems</p>
+-                <h2>Ecosystems supporting LTO-9</h2>
+-                <ul>
+-                  <li>HPE tape infrastructure</li>
+-                  <li>IBM tape drives and libraries</li>
+-                  <li>Dell enterprise storage platforms</li>
+-                  <li>Fujifilm LTO media cartridges</li>
+-                  <li>Sony LTO tape media</li>
+-                </ul>
+-                <p>Pricing differences across ecosystems are usually modest, but inventory timing and reseller channels can still change what buyers see in the market.</p>
+-              </article>
+-            </section>
+-
+-            <section class="section-card">
+-              <p class="eyebrow">Budget planning</p>
+-              <h2>What affects LTO-9 price</h2>
+-              <ol>
+-                <li>Production maturity. LTO-9 is more stable than newer generations still in early release cycles.</li>
+-                <li>Market demand. Archive and backup growth continue to keep enterprise demand active.</li>
+-                <li>Media type. WORM cartridges usually cost more than standard data media.</li>
+-                <li>Volume purchases. Larger orders often reduce effective per-cartridge cost.</li>
+-                <li>Vendor distribution. Supplier channel differences can shift street pricing.</li>
+-              </ol>
+-            </section>
+-
+-            <section class="section-card">
++<section class="section-card">
+               <p class="eyebrow">Evaluation checklist</p>
+               <h2>When LTO-9 is the right choice</h2>
+-              <p>LTO-9 is often the right fit when your organization wants a modern, high-capacity tape generation with relatively stable pricing, strong throughput, and a lower price per TB than the newest media still in launch-premium territory.</p>
+               <ul>
+-                  <li>Adopt a mature high-capacity tape generation</li>
+-                  <li>Scale cost-efficient archive storage</li>
+-                  <li>Improve offline ransomware protection</li>
+-                  <li>Support large backup workloads</li>
+-                  <li>Avoid the earliest-generation pricing premium of LTO-10</li>
++                  <li>You are starting with tape and 18 TB per cartridge is enough.</li>
++                  <li>You have LTO-8 tapes to keep using. An LTO-9 drive reads and writes LTO-8, but not LTO-7.</li>
++                  <li>You do not plan to move to LTO-10 drives soon. LTO-10 drives do not read LTO-9 tapes, so an LTO-9 archive needs an LTO-9 drive for as long as you keep it.</li>
+               </ul>
+             </section>
+diff --git a/scripts/build_prices.py b/scripts/build_prices.py
+index 832f9d3e..4c961ef0 100644
+--- a/scripts/build_prices.py
++++ b/scripts/build_prices.py
+@@ -19,7 +19,7 @@ import math
+ import os
+ import re
+ 
+-from markets import EU_START_LABEL, MARKETS, PREV_LABEL, Market, load_fx, previous_generations
++from markets import EU_START_LABEL, MARKETS, OUT_OF_STOCK, PREV_LABEL, Market, load_fx, previous_generations
+ from site_shell import GENS, ROOT, breadcrumb_ld, esc, faq_html, faq_ld, hubspot_cta, page, slug_for, write
+ 
+ CURRENT_LABEL = "December 2026"
+@@ -49,6 +49,12 @@ READ_BY = {
+     "LTO-9": "LTO-9 cartridges need an LTO-9 drive: LTO-10 drives do not read them.",
+     "LTO-10": "LTO-10 cartridges need an LTO-10 drive, and LTO-10 drives read no older generation.",
+ }
++# Generation pages that open with the specification table and name the lowest-price sellers.
++SPECS_FIRST = ("LTO-9",)
++# Extra compatibility or handling facts under the specification table, each with its source.
++SPEC_NOTES = {
++    "LTO-9": 'A brand-new LTO-9 cartridge runs a one-time media optimization the first time it is loaded. The LTO Program says this takes 20 minutes on average and can take up to 2 hours (<a href="https://www.lto.org/faqs-about-lto/">LTO FAQ</a>), so load new tapes before the backup window.',
++}
+ # November 2025 LTO Program roadmap (native and 2.5:1 compressed), not yet products.
+ ROADMAP = [("LTO-11", "70 TB", "175 TB"), ("LTO-12", "120 TB", "300 TB"), ("LTO-13", "210 TB", "525 TB"), ("LTO-14", "365 TB", "913 TB")]
+ 
+@@ -302,7 +308,7 @@ GEN_COPY = {
+         "title": "LTO-8 Tape 2026: Price, Specs and Drives | TapeBackup",
+     },
+     "LTO-9": {
+-        "lead": "LTO-9 is the volume generation in 2026 and has {lto9_rank} cost per native terabyte of any LTO cartridge on sale. Media and half-height SAS drives are broadly in stock.",
++        "lead": "LTO-9 is the volume generation and has {lto9_rank} cost per native terabyte of any LTO cartridge on sale. Media and half-height SAS drives are broadly in stock.",
+         "verdict": "For most new tape deployments LTO-9 is the default: {lto9_reason}, mature drives, and wide library support.",
+         "title": "LTO-9 Tape 2026: Price, Specs and Drives | TapeBackup",
+     },
+@@ -367,6 +373,31 @@ def where_to_buy(gen, item):
+     return f"The cheapest new single {gen} cartridge we found was {money(d['price'], True)} at {d['seller']}{sku}, checked on {date_text()}."
+ 
+ 
++def part_label(sku):
++    """'Q2079A (HPE)' -> 'HPE Q2079A'; other names lose a trailing remark such as '(listing title)'."""
++    m = re.match(r"^(\S+) \(([A-Za-z]+)\b[^)]*\)$", sku or "")
++    return f"{m[2]} {m[1]}" if m else re.sub(r"\s*\([^)]*\)$", "", sku or "")
++
++
++def lowest_sellers(gen, item, n=3):
++    """The lowest single-cartridge price at each of the n lowest-price sellers, and the lowest pack price."""
++    best = {}
++    for d in sorted((d for d in (item or {}).get("datapoints", []) if d.get("in_range")), key=lambda d: d["price"]):
++        best.setdefault(d["seller"], d)
++    top = [money(d["price"], True) + (f" for {part_label(d['sku'])}" if d.get("sku") else "") + f" at {seller}" for seller, d in list(best.items())[:n]]
++    if not top:
++        return ""
++    s = f"The lowest {gen} tape price we found was {top[0]}" + (f", then {and_list(top[1:])}" if top[1:] else "") + "."
++    packs = [d for d in item["datapoints"] if d.get("pack") and not OUT_OF_STOCK.search(d.get("note") or "")]
++    if packs:
++        p = min(packs, key=lambda d: d["unit"])
++        if p["unit"] < item["low"]:
++            s += f" In a {p['pack']}-pack, it was {money(p['unit'], True)} per cartridge at {p['seller']}."
++        else:
++            s += " No pack was cheaper per cartridge."
++    return s
++
++
+ def drive_cell(wi, de, sym=None):
+     """History-table text for internal and external drive prices."""
+     a, b = rng(wi, False, sym), rng(de, False, sym)
+@@ -390,7 +421,10 @@ def gen_faqs(gen, g):
+          f"New single {gen} cartridges were listed at {rng(c, True)} at the specialist {sellers_phrase()} we checked on {date_text()}, which works out to {per_tb(c)} per native terabyte."),
+     ]
+     wtb = where_to_buy(gen, c)
+-    if wtb:
++    if gen in SPECS_FIRST:
++        faqs.append((f"Where can I buy {gen} tapes at the lowest price?",
++                     lowest_sellers(gen, c) + f" We checked on {date_text()}. The seller table on this page has the links and every other new {gen} cartridge we found."))
++    elif wtb:
+         faqs.append((f"Where can I buy {gen} tapes at the lowest price?",
+                      wtb + f" The seller table on this page lists every new single {gen} cartridge we found, sorted by price, with links. Packs are not always cheaper per cartridge, so compare the per-unit price."))
+     spread = "differ by several thousand dollars between sellers" if MKT.is_us else "differ widely between sellers"
+@@ -444,16 +478,18 @@ def specs_section(gen):
+     sp = SPECS[gen]
+     i = list(SPECS).index(gen)
+     prev_next = [x for x in (list(SPECS)[i - 1] if i else None, list(SPECS)[i + 1] if i + 1 < len(SPECS) else None) if x]
++    article = "An" if gen in SPECS_FIRST else "A"
+     rows = [["Native capacity", sp["native"]], ["Compressed capacity", f"{sp['compressed']} ({sp['ratio']})"],
+             ["Native speed", f"up to {sp['speed']} MB/s"], ["Released", str(sp["year"])],
+-            ["A {gen} drive reads".format(gen=gen), sp["reads"]], ["A {gen} drive writes".format(gen=gen), sp["writes"]],
++            [f"{article} {gen} drive reads", sp["reads"]], [f"{article} {gen} drive writes", sp["writes"]],
+             ["WORM cartridges", "Yes"], ["Hardware encryption", "AES-256"], ["LTFS", "Yes"]]
+     read_by = READ_BY[gen]
+     tb = "".join(f"<tr><th scope=\"row\">{esc(a)}</th><td>{esc(b)}</td></tr>" for a, b in rows)
+     links = " ".join(f'<a href="/lto-tape-price-trend/{slug_for(x)}">{x}</a>' for x in prev_next if x in GENS)
++    note = f"\n<p>{SPEC_NOTES[gen]}</p>" if gen in SPEC_NOTES else ""
+     return f"""<section class="section-card" id="specs"><p class="eyebrow">Specifications</p><h2>{gen} specifications and compatibility</h2>
+ <div class="table-wrap"><table class="price-table" aria-label="{gen} specifications"><tbody>{tb}</tbody></table></div>
+-<p>{read_by} Half-height drives are often rated below the full-height speed, so check the data sheet of the exact model. See every generation side by side in the <a href="/lto-tape-capacity">LTO capacity chart</a>, how to choose a drive in the <a href="/why-tape/lto-tape-drive">LTO tape drive buying guide</a>, and how long cartridges last in <a href="/why-tape/lto-tape-lifespan">LTO tape lifespan</a>.{(" Nearby generations: " + links + ".") if links else ""}</p></section>"""
++<p>{read_by} Half-height drives are often rated below the full-height speed, so check the data sheet of the exact model. See every generation side by side in the <a href="/lto-tape-capacity">LTO capacity chart</a>, how to choose a drive in the <a href="/why-tape/lto-tape-drive">LTO tape drive buying guide</a>, and how long cartridges last in <a href="/why-tape/lto-tape-lifespan">LTO tape lifespan</a>.{(" Nearby generations: " + links + ".") if links else ""}</p>{note}</section>"""
+ 
+ 
+ def drive_headline(g):
+@@ -480,6 +516,15 @@ def build_gen_page(gen, g, history, current):
+         desc = f"{gen} price in {CURRENT_LABEL}: tapes {short_rng(c)}" + (f", drives {drv}" if drv else "") + f". Checked at {sellers_phrase()}, with WORM media, cost per TB and price history."
+     if len(desc) > 160:
+         desc = f"{gen} price in {CURRENT_LABEL}: tapes {short_rng(c)}" + (f", drives {drv}" if drv else "") + ". WORM media, cost per TB and price history."
++    h1 = f"{gen} Tape: Price, Specs and Compatibility"
++    if gen in SPECS_FIRST:
++        h1 = f"{gen} Tape Price, Specs and Compatibility"
++        title = f"{gen} Tape Price {CURRENT_SHORT}: {short_rng(c)}, {native:g} TB Specs and Drives"
++        if len(title) > 60:
++            title = f"{gen} Tape Price {CURRENT_SHORT}: {native:g} TB Capacity, Specs, Drives"
++        desc = f"{gen} tape price in {CURRENT_LABEL}: {short_rng(c)} for {native:g} TB ({per_tb(c).replace(' to ', '-')}/TB). Lowest-price sellers, capacity, speed, compatibility and drive prices."
++        if len(desc) > 155:
++            desc = f"{gen} tape price in {CURRENT_LABEL}: {short_rng(c)} for {native:g} TB. Lowest-price sellers, capacity, speed, compatibility and drive prices."
+ 
+     stats = [
+         (short_rng(c), f"New single {gen} cartridge, {native:g} TB native"),
+@@ -548,7 +593,7 @@ def build_gen_page(gen, g, history, current):
+ {table(["Snapshot", "Cartridge price", "Drive price"], hist_rows, f"{gen} price history")}
+ <p><a href="/lto-tape-price-trend/history">See the price history for every generation</a></p></section>""")
+ 
+-    tracker_line = '<p>Prices for every generation are in the <a href="/lto-tape-price-trend">LTO tape price tracker</a>.</p>' if gen in ("LTO-6", "LTO-7", "LTO-10") else ""
++    tracker_line = '<p>Prices for every generation are in the <a href="/lto-tape-price-trend">LTO tape price tracker</a>.</p>' if gen in ("LTO-6", "LTO-7", "LTO-9", "LTO-10") else ""
+     comp_rows = []
+     for n in neighbours(gen):
+         ng = current["generations"][n]
+@@ -557,7 +602,7 @@ def build_gen_page(gen, g, history, current):
+ {table(["Generation", "Native capacity", "Cartridge price", "Per native TB"], comp_rows, f"{gen} comparison")}
+ <p>{esc(copy['verdict'])}</p>{tracker_line}</section>""")
+ 
+-    parts.append(specs_section(gen))
++    parts.insert(0 if gen in SPECS_FIRST else len(parts), specs_section(gen))
+     with open(os.path.join(ROOT, "data", "price-guide-prose", slug_for(gen).replace("-price", "") + ".html"), encoding="utf-8") as f:
+         parts.append(f.read())
+ 
+@@ -572,8 +617,8 @@ def build_gen_page(gen, g, history, current):
+ 
+     body = f"""<section class="hero"><div class="container hero-grid"><div class="hero-copy">
+ <p class="eyebrow">{gen} price · updated {CURRENT_LABEL}</p>
+-<h1>{gen} Tape: Price, Specs and Compatibility</h1>
+-<p><strong>{esc(answer_sentence(gen, g))}</strong> {esc(where_to_buy(gen, c))} {esc(copy['lead'])}</p>
++<h1>{h1}</h1>
++<p><strong>{esc(answer_sentence(gen, g))}</strong> {esc(lowest_sellers(gen, c) if gen in SPECS_FIRST else where_to_buy(gen, c))} {esc(copy['lead'])}</p>
+ <div class="signal-row"><span class="signal-chip">{esc(cap_text)}</span><span class="signal-chip">Tapes {esc(short_rng(c))}</span><span class="signal-chip">Checked {date_text()}</span></div>
+ </div>
+ <aside class="hero-panel"><p class="panel-label">Buyer summary</p><p class="panel-copy">{esc(copy['verdict'])}</p>

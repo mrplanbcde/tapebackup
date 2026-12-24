@@ -1,0 +1,416 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Dali <lida0407@gmail.com>
+Date: Thu, 24 Dec 2026 15:16:58 +0100
+Subject: [PATCH] LTO tape price tracker: tracker title back, LTO-9 price first
+
+Page: /lto-tape-price-trend, plus one link line on /lto-tape-price-trend/lto6-price, lto7-price, lto10-price, /lto-tape-price-trend/history and /lto-tape.
+
+- Title starts with "LTO Tape Price Tracker" again, with the month from CURRENT_SHORT. Description lists what the page holds.
+- First lines answer the LTO-9 tape price, the LTO tape price range and the LTO-9 drive price.
+- The price table is now the first section; the animated chart moved down to the cost per TB section.
+- The note under the table is built from the data. It said no internal LTO-10 drive was listed while the table showed one.
+- Links with the text "LTO tape price tracker" from the pages above.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ data/i18n/tm/de.q01.json | 25 +++++++++++++++++++++++++
+ data/i18n/tm/es.q01.json | 21 +++++++++++++++++++++
+ data/i18n/tm/fr.q01.json | 21 +++++++++++++++++++++
+ data/i18n/tm/it.q01.json | 21 +++++++++++++++++++++
+ data/i18n/tm/ja.q01.json | 25 +++++++++++++++++++++++++
+ data/i18n/tm/nl.q01.json | 21 +++++++++++++++++++++
+ data/i18n/tm/pl.q01.json | 25 +++++++++++++++++++++++++
+ data/i18n/tm/zh.q01.json | 25 +++++++++++++++++++++++++
+ scripts/build_guides.py  |  4 ++--
+ scripts/build_prices.py  | 36 ++++++++++++++++++++++--------------
+ scripts/jsvideo.py       |  6 ++++--
+ 11 files changed, 212 insertions(+), 18 deletions(-)
+ create mode 100644 data/i18n/tm/de.q01.json
+ create mode 100644 data/i18n/tm/es.q01.json
+ create mode 100644 data/i18n/tm/fr.q01.json
+ create mode 100644 data/i18n/tm/it.q01.json
+ create mode 100644 data/i18n/tm/ja.q01.json
+ create mode 100644 data/i18n/tm/nl.q01.json
+ create mode 100644 data/i18n/tm/pl.q01.json
+ create mode 100644 data/i18n/tm/zh.q01.json
+
+diff --git a/data/i18n/tm/de.q01.json b/data/i18n/tm/de.q01.json
+new file mode 100644
+index 00000000..d4405dbd
+--- /dev/null
++++ b/data/i18n/tm/de.q01.json
+@@ -0,0 +1,25 @@
++{
++ "<b1>As of {0} December {1}, a new {2} TB {3} tape costs {4} to {5} in Germany, or {6} to {7} per TB, the lowest cost per terabyte of any LTO generation.</b1> LTO tape prices run from {8} for a {9} TB {10} tape to {11} for a {12} TB {13} tape. A new internal {14} tape drive costs {15} to {16}. The table below lists tape and drive prices for {17} to {18}, taken from seller listings, with cost per terabyte. See every listing on the <a2>{19} tape price</a2> page.": "<b1>Stand {0}. Dezember {1}: Ein neues {3}-Band mit {2} TB kostet in Deutschland {4} bis {5}, also {6} bis {7} pro TB. Das sind die niedrigsten Kosten pro Terabyte aller LTO-Generationen.</b1> Die Preise für LTO-Bänder reichen von {8} für ein {10}-Band mit {9} TB bis {11} für ein {13}-Band mit {12} TB. Ein neues internes {14}-Bandlaufwerk kostet {15} bis {16}. Die Tabelle unten nennt Band- und Laufwerkspreise für {17} bis {18} aus Händlerangeboten, mit Kosten pro Terabyte. Alle Angebote finden Sie auf der Seite <a2>{19}-Bandpreis</a2>.",
++ "<b1>As of {0} February {1}, a new {2} TB {3} tape costs {4} to {5} in Germany, or {6} to {7} per TB, the lowest cost per terabyte of any LTO generation.</b1> LTO tape prices run from {8} for a {9} TB {10} tape to {11} for a {12} TB {13} tape. A new internal {14} tape drive costs {15} to {16}. The table below lists tape and drive prices for {17} to {18}, taken from seller listings, with cost per terabyte. See every listing on the <a2>{19} tape price</a2> page.": "<b1>Stand {0}. Februar {1}: Ein neues {3}-Band mit {2} TB kostet in Deutschland {4} bis {5}, also {6} bis {7} pro TB. Das sind die niedrigsten Kosten pro Terabyte aller LTO-Generationen.</b1> Die Preise für LTO-Bänder reichen von {8} für ein {10}-Band mit {9} TB bis {11} für ein {13}-Band mit {12} TB. Ein neues internes {14}-Bandlaufwerk kostet {15} bis {16}. Die Tabelle unten nennt Band- und Laufwerkspreise für {17} bis {18} aus Händlerangeboten, mit Kosten pro Terabyte. Alle Angebote finden Sie auf der Seite <a2>{19}-Bandpreis</a2>.",
++ "<b1>As of {0} January {1}, a new {2} TB {3} tape costs {4} to {5} in Germany, or {6} to {7} per TB, the lowest cost per terabyte of any LTO generation.</b1> LTO tape prices run from {8} for a {9} TB {10} tape to {11} for a {12} TB {13} tape. A new internal {14} tape drive costs {15} to {16}. The table below lists tape and drive prices for {17} to {18}, taken from seller listings, with cost per terabyte. See every listing on the <a2>{19} tape price</a2> page.": "<b1>Stand {0}. Januar {1}: Ein neues {3}-Band mit {2} TB kostet in Deutschland {4} bis {5}, also {6} bis {7} pro TB. Das sind die niedrigsten Kosten pro Terabyte aller LTO-Generationen.</b1> Die Preise für LTO-Bänder reichen von {8} für ein {10}-Band mit {9} TB bis {11} für ein {13}-Band mit {12} TB. Ein neues internes {14}-Bandlaufwerk kostet {15} bis {16}. Die Tabelle unten nennt Band- und Laufwerkspreise für {17} bis {18} aus Händlerangeboten, mit Kosten pro Terabyte. Alle Angebote finden Sie auf der Seite <a2>{19}-Bandpreis</a2>.",
++ "<b1>As of {0} March {1}, a new {2} TB {3} tape costs {4} to {5} in Germany, or {6} to {7} per TB, the lowest cost per terabyte of any LTO generation.</b1> LTO tape prices run from {8} for a {9} TB {10} tape to {11} for a {12} TB {13} tape. A new internal {14} tape drive costs {15} to {16}. The table below lists tape and drive prices for {17} to {18}, taken from seller listings, with cost per terabyte. See every listing on the <a2>{19} tape price</a2> page.": "<b1>Stand {0}. März {1}: Ein neues {3}-Band mit {2} TB kostet in Deutschland {4} bis {5}, also {6} bis {7} pro TB. Das sind die niedrigsten Kosten pro Terabyte aller LTO-Generationen.</b1> Die Preise für LTO-Bänder reichen von {8} für ein {10}-Band mit {9} TB bis {11} für ein {13}-Band mit {12} TB. Ein neues internes {14}-Bandlaufwerk kostet {15} bis {16}. Die Tabelle unten nennt Band- und Laufwerkspreise für {17} bis {18} aus Händlerangeboten, mit Kosten pro Terabyte. Alle Angebote finden Sie auf der Seite <a2>{19}-Bandpreis</a2>.",
++ "Because the drive is a fixed cost and media is cheap, tape gets cheaper per terabyte the more you store. Below about {0} TB, disk or cloud is usually cheaper; for large archives, tape wins. See the <a1>LTO tape price tracker</a1> and the <a2>tape vs cloud cost comparison</a2>.": "Weil das Laufwerk Fixkosten verursacht und Medien günstig sind, wird Band pro Terabyte umso billiger, je mehr Sie speichern. Unter etwa {0} TB sind Festplatte oder Cloud meist günstiger; bei großen Archiven gewinnt Band. Siehe den <a1>LTO-Bandpreis-Tracker</a1> und den <a2>Kostenvergleich Band vs. Cloud</a2>.",
++ "Checked {0} December {1}. No new {2} drive was listed at the sellers checked.": "Geprüft am {0}. Dezember {1}. Bei den geprüften Händlern wurde kein neues {2}-Laufwerk angeboten.",
++ "Checked {0} February {1}. No new {2} drive was listed at the sellers checked.": "Geprüft am {0}. Februar {1}. Bei den geprüften Händlern wurde kein neues {2}-Laufwerk angeboten.",
++ "Checked {0} January {1}. No new {2} drive was listed at the sellers checked.": "Geprüft am {0}. Januar {1}. Bei den geprüften Händlern wurde kein neues {2}-Laufwerk angeboten.",
++ "Checked {0} March {1}. No new {2} drive was listed at the sellers checked.": "Geprüft am {0}. März {1}. Bei den geprüften Händlern wurde kein neues {2}-Laufwerk angeboten.",
++ "Every LTO price snapshot TapeBackup.org has published since September {0}, side by side. Prices in Germany start with the September {1} edition; the older columns are US snapshots in US dollars before sales tax. For current LTO tape prices, see the <a1>LTO tape price tracker</a1>.": "Alle LTO-Preisstände, die TapeBackup.org seit September {0} veröffentlicht hat, im direkten Vergleich. Preise für Deutschland beginnen mit der Ausgabe vom September {1}; die älteren Spalten sind US-Preisstände in US-Dollar ohne Sales Tax. Aktuelle Preise für LTO-Bänder finden Sie im <a1>LTO-Bandpreis-Tracker</a1>.",
++ "LTO Tape Price Tracker Dec {0}: {1} to {2} Costs": "LTO-Bandpreis-Tracker Dez. {0}: Kosten {1} bis {2}",
++ "LTO Tape Price Tracker Feb {0}: {1} to {2} Costs": "LTO-Bandpreis-Tracker Feb. {0}: Kosten {1} bis {2}",
++ "LTO Tape Price Tracker Jan {0}: {1} to {2} Costs": "LTO-Bandpreis-Tracker Jan. {0}: Kosten {1} bis {2}",
++ "LTO Tape Price Tracker Mar {0}: {1} to {2} Costs": "LTO-Bandpreis-Tracker März {0}: Kosten {1} bis {2}",
++ "LTO tape price tracker · December {0}": "LTO-Bandpreis-Tracker · Dezember {0}",
++ "LTO tape price tracker · February {0}": "LTO-Bandpreis-Tracker · Februar {0}",
++ "LTO tape price tracker · January {0}": "LTO-Bandpreis-Tracker · Januar {0}",
++ "LTO tape price tracker · March {0}": "LTO-Bandpreis-Tracker · März {0}",
++ "LTO tape prices for December {0}: {1} to {2} cartridges, WORM media and drives from seller listings, with cost per TB and price history.": "LTO-Bandpreise im Dezember {0}: Kassetten von {1} bis {2}, WORM-Medien und Laufwerke aus Händlerangeboten, mit Kosten pro TB und Preisverlauf.",
++ "LTO tape prices for February {0}: {1} to {2} cartridges, WORM media and drives from seller listings, with cost per TB and price history.": "LTO-Bandpreise im Februar {0}: Kassetten von {1} bis {2}, WORM-Medien und Laufwerke aus Händlerangeboten, mit Kosten pro TB und Preisverlauf.",
++ "LTO tape prices for January {0}: {1} to {2} cartridges, WORM media and drives from seller listings, with cost per TB and price history.": "LTO-Bandpreise im Januar {0}: Kassetten von {1} bis {2}, WORM-Medien und Laufwerke aus Händlerangeboten, mit Kosten pro TB und Preisverlauf.",
++ "LTO tape prices for March {0}: {1} to {2} cartridges, WORM media and drives from seller listings, with cost per TB and price history.": "LTO-Bandpreise im März {0}: Kassetten von {1} bis {2}, WORM-Medien und Laufwerke aus Händlerangeboten, mit Kosten pro TB und Preisverlauf.",
++ "Prices for every generation are in the <a1>LTO tape price tracker</a1>.": "Die Preise aller Generationen stehen im <a1>LTO-Bandpreis-Tracker</a1>."
++}
+\ No newline at end of file
+diff --git a/data/i18n/tm/es.q01.json b/data/i18n/tm/es.q01.json
+new file mode 100644
+index 00000000..a4a36296
+--- /dev/null
++++ b/data/i18n/tm/es.q01.json
+@@ -0,0 +1,21 @@
++{
++ "<b1>As of {0} December {1}, a new {2} TB {3} tape costs {4} to {5} in Spain, or {6} to {7} per TB, the lowest cost per terabyte of any LTO generation.</b1> LTO tape prices run from {8} for a {9} TB {10} tape to {11} for a {12} TB {13} tape. A new internal {14} tape drive costs {15} to {16}. The table below lists tape and drive prices for {17} to {18}, taken from seller listings, with cost per terabyte. See every listing on the <a2>{19} tape price</a2> page.": "<b1>A {0} de diciembre de {1}, una cinta {3} nueva de {2} TB cuesta de {4} a {5} en España, es decir, de {6} a {7} por TB, el coste por terabyte más bajo de todas las generaciones LTO.</b1> Los precios de las cintas LTO van de {8} por una cinta {10} de {9} TB a {11} por una cinta {13} de {12} TB. Una unidad de cinta {14} interna nueva cuesta de {15} a {16}. La tabla siguiente recoge los precios de cintas y unidades de {17} a {18}, tomados de ofertas de vendedores, con el coste por terabyte. Consulte todas las ofertas en la página del <a2>precio de la cinta {19}</a2>.",
++ "<b1>As of {0} February {1}, a new {2} TB {3} tape costs {4} to {5} in Spain, or {6} to {7} per TB, the lowest cost per terabyte of any LTO generation.</b1> LTO tape prices run from {8} for a {9} TB {10} tape to {11} for a {12} TB {13} tape. A new internal {14} tape drive costs {15} to {16}. The table below lists tape and drive prices for {17} to {18}, taken from seller listings, with cost per terabyte. See every listing on the <a2>{19} tape price</a2> page.": "<b1>A {0} de febrero de {1}, una cinta {3} nueva de {2} TB cuesta de {4} a {5} en España, es decir, de {6} a {7} por TB, el coste por terabyte más bajo de todas las generaciones LTO.</b1> Los precios de las cintas LTO van de {8} por una cinta {10} de {9} TB a {11} por una cinta {13} de {12} TB. Una unidad de cinta {14} interna nueva cuesta de {15} a {16}. La tabla siguiente recoge los precios de cintas y unidades de {17} a {18}, tomados de ofertas de vendedores, con el coste por terabyte. Consulte todas las ofertas en la página del <a2>precio de la cinta {19}</a2>.",
++ "<b1>As of {0} January {1}, a new {2} TB {3} tape costs {4} to {5} in Spain, or {6} to {7} per TB, the lowest cost per terabyte of any LTO generation.</b1> LTO tape prices run from {8} for a {9} TB {10} tape to {11} for a {12} TB {13} tape. A new internal {14} tape drive costs {15} to {16}. The table below lists tape and drive prices for {17} to {18}, taken from seller listings, with cost per terabyte. See every listing on the <a2>{19} tape price</a2> page.": "<b1>A {0} de enero de {1}, una cinta {3} nueva de {2} TB cuesta de {4} a {5} en España, es decir, de {6} a {7} por TB, el coste por terabyte más bajo de todas las generaciones LTO.</b1> Los precios de las cintas LTO van de {8} por una cinta {10} de {9} TB a {11} por una cinta {13} de {12} TB. Una unidad de cinta {14} interna nueva cuesta de {15} a {16}. La tabla siguiente recoge los precios de cintas y unidades de {17} a {18}, tomados de ofertas de vendedores, con el coste por terabyte. Consulte todas las ofertas en la página del <a2>precio de la cinta {19}</a2>.",
++ "<b1>As of {0} March {1}, a new {2} TB {3} tape costs {4} to {5} in Spain, or {6} to {7} per TB, the lowest cost per terabyte of any LTO generation.</b1> LTO tape prices run from {8} for a {9} TB {10} tape to {11} for a {12} TB {13} tape. A new internal {14} tape drive costs {15} to {16}. The table below lists tape and drive prices for {17} to {18}, taken from seller listings, with cost per terabyte. See every listing on the <a2>{19} tape price</a2> page.": "<b1>A {0} de marzo de {1}, una cinta {3} nueva de {2} TB cuesta de {4} a {5} en España, es decir, de {6} a {7} por TB, el coste por terabyte más bajo de todas las generaciones LTO.</b1> Los precios de las cintas LTO van de {8} por una cinta {10} de {9} TB a {11} por una cinta {13} de {12} TB. Una unidad de cinta {14} interna nueva cuesta de {15} a {16}. La tabla siguiente recoge los precios de cintas y unidades de {17} a {18}, tomados de ofertas de vendedores, con el coste por terabyte. Consulte todas las ofertas en la página del <a2>precio de la cinta {19}</a2>.",
++ "Because the drive is a fixed cost and media is cheap, tape gets cheaper per terabyte the more you store. Below about {0} TB, disk or cloud is usually cheaper; for large archives, tape wins. See the <a1>LTO tape price tracker</a1> and the <a2>tape vs cloud cost comparison</a2>.": "Como la unidad es un coste fijo y el soporte es barato, la cinta sale más barata por terabyte cuanto más almacena. Por debajo de unos {0} TB, el disco o la nube suelen ser más baratos; en archivos grandes gana la cinta. Consulte el <a1>seguimiento de precios de cintas LTO</a1> y la <a2>comparación de costes entre cinta y nube</a2>.",
++ "Every LTO price snapshot TapeBackup.org has published since September {0}, side by side. Prices in Spain start with the September {1} edition; the older columns are US snapshots in US dollars before sales tax. For current LTO tape prices, see the <a1>LTO tape price tracker</a1>.": "Todas las ediciones de precios LTO que TapeBackup.org ha publicado desde septiembre de {0}, una junto a otra. Los precios de España empiezan con la edición de septiembre de {1}; las columnas anteriores son ediciones de EE. UU. en dólares estadounidenses, sin impuesto sobre las ventas. Para los precios actuales de las cintas LTO, consulte el <a1>seguimiento de precios de cintas LTO</a1>.",
++ "LTO Tape Price Tracker Dec {0}: {1} to {2} Costs": "Precios de cintas LTO en diciembre de {0}: {1} a {2}",
++ "LTO Tape Price Tracker Feb {0}: {1} to {2} Costs": "Precios de cintas LTO en febrero de {0}: {1} a {2}",
++ "LTO Tape Price Tracker Jan {0}: {1} to {2} Costs": "Precios de cintas LTO en enero de {0}: {1} a {2}",
++ "LTO Tape Price Tracker Mar {0}: {1} to {2} Costs": "Precios de cintas LTO en marzo de {0}: {1} a {2}",
++ "LTO tape price tracker · December {0}": "Seguimiento de precios de cintas LTO · diciembre de {0}",
++ "LTO tape price tracker · February {0}": "Seguimiento de precios de cintas LTO · febrero de {0}",
++ "LTO tape price tracker · January {0}": "Seguimiento de precios de cintas LTO · enero de {0}",
++ "LTO tape price tracker · March {0}": "Seguimiento de precios de cintas LTO · marzo de {0}",
++ "LTO tape prices for December {0}: {1} to {2} cartridges, WORM media and drives from seller listings, with cost per TB and price history.": "Precios de cintas LTO en diciembre de {0}: cartuchos {1} a {2}, soportes WORM y unidades de vendedores, con coste por TB e historial de precios.",
++ "LTO tape prices for February {0}: {1} to {2} cartridges, WORM media and drives from seller listings, with cost per TB and price history.": "Precios de cintas LTO en febrero de {0}: cartuchos {1} a {2}, soportes WORM y unidades de vendedores, con coste por TB e historial de precios.",
++ "LTO tape prices for January {0}: {1} to {2} cartridges, WORM media and drives from seller listings, with cost per TB and price history.": "Precios de cintas LTO en enero de {0}: cartuchos {1} a {2}, soportes WORM y unidades de vendedores, con coste por TB e historial de precios.",
++ "LTO tape prices for March {0}: {1} to {2} cartridges, WORM media and drives from seller listings, with cost per TB and price history.": "Precios de cintas LTO en marzo de {0}: cartuchos {1} a {2}, soportes WORM y unidades de vendedores, con coste por TB e historial de precios.",
++ "Prices for every generation are in the <a1>LTO tape price tracker</a1>.": "Los precios de todas las generaciones están en el <a1>seguimiento de precios de cintas LTO</a1>."
++}
+\ No newline at end of file
+diff --git a/data/i18n/tm/fr.q01.json b/data/i18n/tm/fr.q01.json
+new file mode 100644
+index 00000000..6cda006f
+--- /dev/null
++++ b/data/i18n/tm/fr.q01.json
+@@ -0,0 +1,21 @@
++{
++ "<b1>As of {0} December {1}, a new {2} TB {3} tape costs {4} to {5} in France, or {6} to {7} per TB, the lowest cost per terabyte of any LTO generation.</b1> LTO tape prices run from {8} for a {9} TB {10} tape to {11} for a {12} TB {13} tape. A new internal {14} tape drive costs {15} to {16}. The table below lists tape and drive prices for {17} to {18}, taken from seller listings, with cost per terabyte. See every listing on the <a2>{19} tape price</a2> page.": "<b1>Au {0} décembre {1}, une bande {3} neuve de {2} To coûte de {4} à {5} en France, soit de {6} à {7} par To, le coût par téraoctet le plus bas de toutes les générations LTO.</b1> Les prix des bandes LTO vont de {8} pour une bande {10} de {9} To à {11} pour une bande {13} de {12} To. Un lecteur de bandes {14} interne neuf coûte de {15} à {16}. Le tableau ci-dessous présente les prix des bandes et des lecteurs, du {17} au {18}, relevés dans les offres des vendeurs, avec le coût par téraoctet. Toutes les offres figurent sur la page <a2>prix des bandes {19}</a2>.",
++ "<b1>As of {0} February {1}, a new {2} TB {3} tape costs {4} to {5} in France, or {6} to {7} per TB, the lowest cost per terabyte of any LTO generation.</b1> LTO tape prices run from {8} for a {9} TB {10} tape to {11} for a {12} TB {13} tape. A new internal {14} tape drive costs {15} to {16}. The table below lists tape and drive prices for {17} to {18}, taken from seller listings, with cost per terabyte. See every listing on the <a2>{19} tape price</a2> page.": "<b1>Au {0} février {1}, une bande {3} neuve de {2} To coûte de {4} à {5} en France, soit de {6} à {7} par To, le coût par téraoctet le plus bas de toutes les générations LTO.</b1> Les prix des bandes LTO vont de {8} pour une bande {10} de {9} To à {11} pour une bande {13} de {12} To. Un lecteur de bandes {14} interne neuf coûte de {15} à {16}. Le tableau ci-dessous présente les prix des bandes et des lecteurs, du {17} au {18}, relevés dans les offres des vendeurs, avec le coût par téraoctet. Toutes les offres figurent sur la page <a2>prix des bandes {19}</a2>.",
++ "<b1>As of {0} January {1}, a new {2} TB {3} tape costs {4} to {5} in France, or {6} to {7} per TB, the lowest cost per terabyte of any LTO generation.</b1> LTO tape prices run from {8} for a {9} TB {10} tape to {11} for a {12} TB {13} tape. A new internal {14} tape drive costs {15} to {16}. The table below lists tape and drive prices for {17} to {18}, taken from seller listings, with cost per terabyte. See every listing on the <a2>{19} tape price</a2> page.": "<b1>Au {0} janvier {1}, une bande {3} neuve de {2} To coûte de {4} à {5} en France, soit de {6} à {7} par To, le coût par téraoctet le plus bas de toutes les générations LTO.</b1> Les prix des bandes LTO vont de {8} pour une bande {10} de {9} To à {11} pour une bande {13} de {12} To. Un lecteur de bandes {14} interne neuf coûte de {15} à {16}. Le tableau ci-dessous présente les prix des bandes et des lecteurs, du {17} au {18}, relevés dans les offres des vendeurs, avec le coût par téraoctet. Toutes les offres figurent sur la page <a2>prix des bandes {19}</a2>.",
++ "<b1>As of {0} March {1}, a new {2} TB {3} tape costs {4} to {5} in France, or {6} to {7} per TB, the lowest cost per terabyte of any LTO generation.</b1> LTO tape prices run from {8} for a {9} TB {10} tape to {11} for a {12} TB {13} tape. A new internal {14} tape drive costs {15} to {16}. The table below lists tape and drive prices for {17} to {18}, taken from seller listings, with cost per terabyte. See every listing on the <a2>{19} tape price</a2> page.": "<b1>Au {0} mars {1}, une bande {3} neuve de {2} To coûte de {4} à {5} en France, soit de {6} à {7} par To, le coût par téraoctet le plus bas de toutes les générations LTO.</b1> Les prix des bandes LTO vont de {8} pour une bande {10} de {9} To à {11} pour une bande {13} de {12} To. Un lecteur de bandes {14} interne neuf coûte de {15} à {16}. Le tableau ci-dessous présente les prix des bandes et des lecteurs, du {17} au {18}, relevés dans les offres des vendeurs, avec le coût par téraoctet. Toutes les offres figurent sur la page <a2>prix des bandes {19}</a2>.",
++ "Because the drive is a fixed cost and media is cheap, tape gets cheaper per terabyte the more you store. Below about {0} TB, disk or cloud is usually cheaper; for large archives, tape wins. See the <a1>LTO tape price tracker</a1> and the <a2>tape vs cloud cost comparison</a2>.": "Comme le lecteur est un coût fixe et que le support est bon marché, la bande revient moins cher par téraoctet à mesure que vous stockez davantage. En dessous d'environ {0} To, le disque ou le cloud est généralement moins cher ; pour les grandes archives, la bande l'emporte. Voir le <a1>suivi des prix des bandes LTO</a1> et la <a2>comparaison des coûts bande et cloud</a2>.",
++ "Every LTO price snapshot TapeBackup.org has published since September {0}, side by side. Prices in France start with the September {1} edition; the older columns are US snapshots in US dollars before sales tax. For current LTO tape prices, see the <a1>LTO tape price tracker</a1>.": "Tous les relevés de prix LTO publiés par TapeBackup.org depuis septembre {0}, côte à côte. Les prix en France commencent avec le relevé de septembre {1} ; les colonnes plus anciennes sont des relevés américains en dollars, hors taxe de vente. Pour les prix actuels des bandes LTO, consultez le <a1>suivi des prix des bandes LTO</a1>.",
++ "LTO Tape Price Tracker Dec {0}: {1} to {2} Costs": "Suivi des prix des bandes LTO déc. {0} : {1} à {2}",
++ "LTO Tape Price Tracker Feb {0}: {1} to {2} Costs": "Suivi des prix des bandes LTO févr. {0} : {1} à {2}",
++ "LTO Tape Price Tracker Jan {0}: {1} to {2} Costs": "Suivi des prix des bandes LTO janv. {0} : {1} à {2}",
++ "LTO Tape Price Tracker Mar {0}: {1} to {2} Costs": "Suivi des prix des bandes LTO mars {0} : {1} à {2}",
++ "LTO tape price tracker · December {0}": "Suivi des prix des bandes LTO · décembre {0}",
++ "LTO tape price tracker · February {0}": "Suivi des prix des bandes LTO · février {0}",
++ "LTO tape price tracker · January {0}": "Suivi des prix des bandes LTO · janvier {0}",
++ "LTO tape price tracker · March {0}": "Suivi des prix des bandes LTO · mars {0}",
++ "LTO tape prices for December {0}: {1} to {2} cartridges, WORM media and drives from seller listings, with cost per TB and price history.": "Prix des bandes LTO en décembre {0} : cartouches {1} à {2}, supports WORM et lecteurs chez les vendeurs, coût par To et historique des prix.",
++ "LTO tape prices for February {0}: {1} to {2} cartridges, WORM media and drives from seller listings, with cost per TB and price history.": "Prix des bandes LTO en février {0} : cartouches {1} à {2}, supports WORM et lecteurs chez les vendeurs, coût par To et historique des prix.",
++ "LTO tape prices for January {0}: {1} to {2} cartridges, WORM media and drives from seller listings, with cost per TB and price history.": "Prix des bandes LTO en janvier {0} : cartouches {1} à {2}, supports WORM et lecteurs chez les vendeurs, coût par To et historique des prix.",
++ "LTO tape prices for March {0}: {1} to {2} cartridges, WORM media and drives from seller listings, with cost per TB and price history.": "Prix des bandes LTO en mars {0} : cartouches {1} à {2}, supports WORM et lecteurs chez les vendeurs, coût par To et historique des prix.",
++ "Prices for every generation are in the <a1>LTO tape price tracker</a1>.": "Les prix de toutes les générations figurent dans le <a1>suivi des prix des bandes LTO</a1>."
++}
+\ No newline at end of file
+diff --git a/data/i18n/tm/it.q01.json b/data/i18n/tm/it.q01.json
+new file mode 100644
+index 00000000..dc014d12
+--- /dev/null
++++ b/data/i18n/tm/it.q01.json
+@@ -0,0 +1,21 @@
++{
++ "<b1>As of {0} December {1}, a new {2} TB {3} tape costs {4} to {5} in Italy, or {6} to {7} per TB, the lowest cost per terabyte of any LTO generation.</b1> LTO tape prices run from {8} for a {9} TB {10} tape to {11} for a {12} TB {13} tape. A new internal {14} tape drive costs {15} to {16}. The table below lists tape and drive prices for {17} to {18}, taken from seller listings, with cost per terabyte. See every listing on the <a2>{19} tape price</a2> page.": "<b1>Al {0} dicembre {1}, un nastro {3} nuovo da {2} TB costa in Italia da {4} a {5}, ovvero da {6} a {7} per TB, il costo per terabyte più basso di tutte le generazioni LTO.</b1> I prezzi dei nastri LTO vanno da {8} per un nastro {10} da {9} TB a {11} per un nastro {13} da {12} TB. Un'unità a nastro {14} interna nuova costa da {15} a {16}. La tabella qui sotto riporta i prezzi di nastri e unità da {17} a {18}, tratti dalle offerte dei rivenditori, con il costo per terabyte. Tutte le offerte sono nella pagina <a2>prezzo dei nastri {19}</a2>.",
++ "<b1>As of {0} February {1}, a new {2} TB {3} tape costs {4} to {5} in Italy, or {6} to {7} per TB, the lowest cost per terabyte of any LTO generation.</b1> LTO tape prices run from {8} for a {9} TB {10} tape to {11} for a {12} TB {13} tape. A new internal {14} tape drive costs {15} to {16}. The table below lists tape and drive prices for {17} to {18}, taken from seller listings, with cost per terabyte. See every listing on the <a2>{19} tape price</a2> page.": "<b1>Al {0} febbraio {1}, un nastro {3} nuovo da {2} TB costa in Italia da {4} a {5}, ovvero da {6} a {7} per TB, il costo per terabyte più basso di tutte le generazioni LTO.</b1> I prezzi dei nastri LTO vanno da {8} per un nastro {10} da {9} TB a {11} per un nastro {13} da {12} TB. Un'unità a nastro {14} interna nuova costa da {15} a {16}. La tabella qui sotto riporta i prezzi di nastri e unità da {17} a {18}, tratti dalle offerte dei rivenditori, con il costo per terabyte. Tutte le offerte sono nella pagina <a2>prezzo dei nastri {19}</a2>.",
++ "<b1>As of {0} January {1}, a new {2} TB {3} tape costs {4} to {5} in Italy, or {6} to {7} per TB, the lowest cost per terabyte of any LTO generation.</b1> LTO tape prices run from {8} for a {9} TB {10} tape to {11} for a {12} TB {13} tape. A new internal {14} tape drive costs {15} to {16}. The table below lists tape and drive prices for {17} to {18}, taken from seller listings, with cost per terabyte. See every listing on the <a2>{19} tape price</a2> page.": "<b1>Al {0} gennaio {1}, un nastro {3} nuovo da {2} TB costa in Italia da {4} a {5}, ovvero da {6} a {7} per TB, il costo per terabyte più basso di tutte le generazioni LTO.</b1> I prezzi dei nastri LTO vanno da {8} per un nastro {10} da {9} TB a {11} per un nastro {13} da {12} TB. Un'unità a nastro {14} interna nuova costa da {15} a {16}. La tabella qui sotto riporta i prezzi di nastri e unità da {17} a {18}, tratti dalle offerte dei rivenditori, con il costo per terabyte. Tutte le offerte sono nella pagina <a2>prezzo dei nastri {19}</a2>.",
++ "<b1>As of {0} March {1}, a new {2} TB {3} tape costs {4} to {5} in Italy, or {6} to {7} per TB, the lowest cost per terabyte of any LTO generation.</b1> LTO tape prices run from {8} for a {9} TB {10} tape to {11} for a {12} TB {13} tape. A new internal {14} tape drive costs {15} to {16}. The table below lists tape and drive prices for {17} to {18}, taken from seller listings, with cost per terabyte. See every listing on the <a2>{19} tape price</a2> page.": "<b1>Al {0} marzo {1}, un nastro {3} nuovo da {2} TB costa in Italia da {4} a {5}, ovvero da {6} a {7} per TB, il costo per terabyte più basso di tutte le generazioni LTO.</b1> I prezzi dei nastri LTO vanno da {8} per un nastro {10} da {9} TB a {11} per un nastro {13} da {12} TB. Un'unità a nastro {14} interna nuova costa da {15} a {16}. La tabella qui sotto riporta i prezzi di nastri e unità da {17} a {18}, tratti dalle offerte dei rivenditori, con il costo per terabyte. Tutte le offerte sono nella pagina <a2>prezzo dei nastri {19}</a2>.",
++ "Because the drive is a fixed cost and media is cheap, tape gets cheaper per terabyte the more you store. Below about {0} TB, disk or cloud is usually cheaper; for large archives, tape wins. See the <a1>LTO tape price tracker</a1> and the <a2>tape vs cloud cost comparison</a2>.": "Poiché l'unità è un costo fisso e il supporto è economico, il nastro costa meno per terabyte quanto più si archivia. Sotto circa {0} TB conviene di solito il disco o il cloud; per i grandi archivi vince il nastro. Vedi il <a1>monitoraggio dei prezzi dei nastri LTO</a1> e il <a2>confronto dei costi tra nastro e cloud</a2>.",
++ "Every LTO price snapshot TapeBackup.org has published since September {0}, side by side. Prices in Italy start with the September {1} edition; the older columns are US snapshots in US dollars before sales tax. For current LTO tape prices, see the <a1>LTO tape price tracker</a1>.": "Tutte le rilevazioni dei prezzi LTO pubblicate da TapeBackup.org da settembre {0}, a confronto. I prezzi per l'Italia partono dall'edizione di settembre {1}; le colonne più vecchie sono rilevazioni USA in dollari, imposta sulle vendite esclusa. Per i prezzi attuali dei nastri LTO, vedi il <a1>monitoraggio dei prezzi dei nastri LTO</a1>.",
++ "LTO Tape Price Tracker Dec {0}: {1} to {2} Costs": "Monitoraggio prezzi nastri LTO dic. {0}: da {1} a {2}",
++ "LTO Tape Price Tracker Feb {0}: {1} to {2} Costs": "Monitoraggio prezzi nastri LTO feb. {0}: da {1} a {2}",
++ "LTO Tape Price Tracker Jan {0}: {1} to {2} Costs": "Monitoraggio prezzi nastri LTO gen. {0}: da {1} a {2}",
++ "LTO Tape Price Tracker Mar {0}: {1} to {2} Costs": "Monitoraggio prezzi nastri LTO mar. {0}: da {1} a {2}",
++ "LTO tape price tracker · December {0}": "Monitoraggio dei prezzi dei nastri LTO · dicembre {0}",
++ "LTO tape price tracker · February {0}": "Monitoraggio dei prezzi dei nastri LTO · febbraio {0}",
++ "LTO tape price tracker · January {0}": "Monitoraggio dei prezzi dei nastri LTO · gennaio {0}",
++ "LTO tape price tracker · March {0}": "Monitoraggio dei prezzi dei nastri LTO · marzo {0}",
++ "LTO tape prices for December {0}: {1} to {2} cartridges, WORM media and drives from seller listings, with cost per TB and price history.": "Prezzi dei nastri LTO a dicembre {0}: cartucce da {1} a {2}, supporti WORM e unità presso i rivenditori, con costo per TB e storico dei prezzi.",
++ "LTO tape prices for February {0}: {1} to {2} cartridges, WORM media and drives from seller listings, with cost per TB and price history.": "Prezzi dei nastri LTO a febbraio {0}: cartucce da {1} a {2}, supporti WORM e unità presso i rivenditori, con costo per TB e storico dei prezzi.",
++ "LTO tape prices for January {0}: {1} to {2} cartridges, WORM media and drives from seller listings, with cost per TB and price history.": "Prezzi dei nastri LTO a gennaio {0}: cartucce da {1} a {2}, supporti WORM e unità presso i rivenditori, con costo per TB e storico dei prezzi.",
++ "LTO tape prices for March {0}: {1} to {2} cartridges, WORM media and drives from seller listings, with cost per TB and price history.": "Prezzi dei nastri LTO a marzo {0}: cartucce da {1} a {2}, supporti WORM e unità presso i rivenditori, con costo per TB e storico dei prezzi.",
++ "Prices for every generation are in the <a1>LTO tape price tracker</a1>.": "I prezzi di tutte le generazioni sono nel <a1>monitoraggio dei prezzi dei nastri LTO</a1>."
++}
+\ No newline at end of file
+diff --git a/data/i18n/tm/ja.q01.json b/data/i18n/tm/ja.q01.json
+new file mode 100644
+index 00000000..42d17da2
+--- /dev/null
++++ b/data/i18n/tm/ja.q01.json
+@@ -0,0 +1,25 @@
++{
++ "<b1>As of {0} December {1}, a new {2} TB {3} tape costs {4} to {5}, or {6} to {7} per TB, the lowest cost per terabyte of any LTO generation.</b1> LTO tape prices run from {8} for a {9} TB {10} tape to {11} for a {12} TB {13} tape. A new internal {14} tape drive costs {15} to {16}. The table below lists tape and drive prices for {17} to {18}, taken from seller listings, with cost per terabyte. See every listing on the <a2>{19} tape price</a2> page.": "<b1>{1}年十二月{0}日時点で、新品の{2} TB {3}テープは{4}から{5}、TBあたり{6}から{7}で、全LTO世代の中でTB単価が最も低くなっています。</b1>LTOテープの価格は、{9} TBの{10}テープの{8}から、{12} TBの{13}テープの{11}までの範囲です。新品の内蔵{14}テープドライブは{15}から{16}です。下の表には、販売店の掲載情報に基づく{17}から{18}までのテープとドライブの価格を、TB単価とともに示しています。すべての掲載は<a2>{19}テープ価格</a2>のページでご覧ください。",
++ "<b1>As of {0} February {1}, a new {2} TB {3} tape costs {4} to {5}, or {6} to {7} per TB, the lowest cost per terabyte of any LTO generation.</b1> LTO tape prices run from {8} for a {9} TB {10} tape to {11} for a {12} TB {13} tape. A new internal {14} tape drive costs {15} to {16}. The table below lists tape and drive prices for {17} to {18}, taken from seller listings, with cost per terabyte. See every listing on the <a2>{19} tape price</a2> page.": "<b1>{1}年二月{0}日時点で、新品の{2} TB {3}テープは{4}から{5}、TBあたり{6}から{7}で、全LTO世代の中でTB単価が最も低くなっています。</b1>LTOテープの価格は、{9} TBの{10}テープの{8}から、{12} TBの{13}テープの{11}までの範囲です。新品の内蔵{14}テープドライブは{15}から{16}です。下の表には、販売店の掲載情報に基づく{17}から{18}までのテープとドライブの価格を、TB単価とともに示しています。すべての掲載は<a2>{19}テープ価格</a2>のページでご覧ください。",
++ "<b1>As of {0} January {1}, a new {2} TB {3} tape costs {4} to {5}, or {6} to {7} per TB, the lowest cost per terabyte of any LTO generation.</b1> LTO tape prices run from {8} for a {9} TB {10} tape to {11} for a {12} TB {13} tape. A new internal {14} tape drive costs {15} to {16}. The table below lists tape and drive prices for {17} to {18}, taken from seller listings, with cost per terabyte. See every listing on the <a2>{19} tape price</a2> page.": "<b1>{1}年一月{0}日時点で、新品の{2} TB {3}テープは{4}から{5}、TBあたり{6}から{7}で、全LTO世代の中でTB単価が最も低くなっています。</b1>LTOテープの価格は、{9} TBの{10}テープの{8}から、{12} TBの{13}テープの{11}までの範囲です。新品の内蔵{14}テープドライブは{15}から{16}です。下の表には、販売店の掲載情報に基づく{17}から{18}までのテープとドライブの価格を、TB単価とともに示しています。すべての掲載は<a2>{19}テープ価格</a2>のページでご覧ください。",
++ "<b1>As of {0} March {1}, a new {2} TB {3} tape costs {4} to {5}, or {6} to {7} per TB, the lowest cost per terabyte of any LTO generation.</b1> LTO tape prices run from {8} for a {9} TB {10} tape to {11} for a {12} TB {13} tape. A new internal {14} tape drive costs {15} to {16}. The table below lists tape and drive prices for {17} to {18}, taken from seller listings, with cost per terabyte. See every listing on the <a2>{19} tape price</a2> page.": "<b1>{1}年三月{0}日時点で、新品の{2} TB {3}テープは{4}から{5}、TBあたり{6}から{7}で、全LTO世代の中でTB単価が最も低くなっています。</b1>LTOテープの価格は、{9} TBの{10}テープの{8}から、{12} TBの{13}テープの{11}までの範囲です。新品の内蔵{14}テープドライブは{15}から{16}です。下の表には、販売店の掲載情報に基づく{17}から{18}までのテープとドライブの価格を、TB単価とともに示しています。すべての掲載は<a2>{19}テープ価格</a2>のページでご覧ください。",
++ "Because the drive is a fixed cost and media is cheap, tape gets cheaper per terabyte the more you store. Below about {0} TB, disk or cloud is usually cheaper; for large archives, tape wins. See the <a1>LTO tape price tracker</a1> and the <a2>tape vs cloud cost comparison</a2>.": "ドライブ費用が固定費でありメディアが安価であるため、保存容量が増えるほどテープのTB単価は下がります。約{0} TB未満ではディスクやクラウドの方が安いのが一般的ですが、大規模アーカイブではテープが優位に立ちます。<a1>LTOテープ価格トラッカー</a1>および<a2>テープとクラウドのコスト比較</a2>をご覧ください。",
++ "Checked {0} December {1}. No new {2} drive was listed at the sellers checked.": "{1}年十二月{0}日に確認しました。確認した販売店では、新品の{2}ドライブの掲載はありませんでした。",
++ "Checked {0} February {1}. No new {2} drive was listed at the sellers checked.": "{1}年二月{0}日に確認しました。確認した販売店では、新品の{2}ドライブの掲載はありませんでした。",
++ "Checked {0} January {1}. No new {2} drive was listed at the sellers checked.": "{1}年一月{0}日に確認しました。確認した販売店では、新品の{2}ドライブの掲載はありませんでした。",
++ "Checked {0} March {1}. No new {2} drive was listed at the sellers checked.": "{1}年三月{0}日に確認しました。確認した販売店では、新品の{2}ドライブの掲載はありませんでした。",
++ "Every LTO price snapshot TapeBackup.org has published since September {0}, side by side. For current LTO tape prices, see the <a1>LTO tape price tracker</a1>; when a new edition goes out, the previous one is archived here.": "TapeBackup.orgが{0}年九月以降に公開したすべてのLTO価格スナップショットを並べて掲載しています。LTOテープの最新価格は<a1>LTOテープ価格トラッカー</a1>をご覧ください。新版が公開されると、旧版がここに保管されます。",
++ "LTO Tape Price Tracker Dec {0}: {1} to {2} Costs": "LTOテープ価格推移 {0}年十二月：{1}〜{2}の費用",
++ "LTO Tape Price Tracker Feb {0}: {1} to {2} Costs": "LTOテープ価格推移 {0}年二月：{1}〜{2}の費用",
++ "LTO Tape Price Tracker Jan {0}: {1} to {2} Costs": "LTOテープ価格推移 {0}年一月：{1}〜{2}の費用",
++ "LTO Tape Price Tracker Mar {0}: {1} to {2} Costs": "LTOテープ価格推移 {0}年三月：{1}〜{2}の費用",
++ "LTO tape price tracker · December {0}": "LTOテープ価格トラッカー・{0}年十二月",
++ "LTO tape price tracker · February {0}": "LTOテープ価格トラッカー・{0}年二月",
++ "LTO tape price tracker · January {0}": "LTOテープ価格トラッカー・{0}年一月",
++ "LTO tape price tracker · March {0}": "LTOテープ価格トラッカー・{0}年三月",
++ "LTO tape prices for December {0}: {1} to {2} cartridges, WORM media and drives from seller listings, with cost per TB and price history.": "{0}年十二月のLTOテープ価格：販売店の{1}〜{2}カートリッジ、WORMメディア、ドライブのTB単価と価格履歴。",
++ "LTO tape prices for February {0}: {1} to {2} cartridges, WORM media and drives from seller listings, with cost per TB and price history.": "{0}年二月のLTOテープ価格：販売店の{1}〜{2}カートリッジ、WORMメディア、ドライブのTB単価と価格履歴。",
++ "LTO tape prices for January {0}: {1} to {2} cartridges, WORM media and drives from seller listings, with cost per TB and price history.": "{0}年一月のLTOテープ価格：販売店の{1}〜{2}カートリッジ、WORMメディア、ドライブのTB単価と価格履歴。",
++ "LTO tape prices for March {0}: {1} to {2} cartridges, WORM media and drives from seller listings, with cost per TB and price history.": "{0}年三月のLTOテープ価格：販売店の{1}〜{2}カートリッジ、WORMメディア、ドライブのTB単価と価格履歴。",
++ "Prices for every generation are in the <a1>LTO tape price tracker</a1>.": "全世代の価格は<a1>LTOテープ価格トラッカー</a1>に掲載しています。"
++}
+\ No newline at end of file
+diff --git a/data/i18n/tm/nl.q01.json b/data/i18n/tm/nl.q01.json
+new file mode 100644
+index 00000000..1df2b265
+--- /dev/null
++++ b/data/i18n/tm/nl.q01.json
+@@ -0,0 +1,21 @@
++{
++ "<b1>As of {0} December {1}, a new {2} TB {3} tape costs {4} to {5} in the Netherlands, or {6} to {7} per TB, the lowest cost per terabyte of any LTO generation.</b1> LTO tape prices run from {8} for a {9} TB {10} tape to {11} for a {12} TB {13} tape. A new internal {14} tape drive costs {15} to {16}. The table below lists tape and drive prices for {17} to {18}, taken from seller listings, with cost per terabyte. See every listing on the <a2>{19} tape price</a2> page.": "<b1>Per {0} december {1} kost een nieuwe {3}-tape van {2} TB in Nederland {4} tot {5}, oftewel {6} tot {7} per TB, de laagste kosten per terabyte van alle LTO-generaties.</b1> LTO-tapeprijzen lopen van {8} voor een {10}-tape van {9} TB tot {11} voor een {13}-tape van {12} TB. Een nieuwe interne {14}-tapedrive kost {15} tot {16}. De tabel hieronder toont tape- en driveprijzen voor {17} tot en met {18}, afkomstig uit aanbiedingen van verkopers, met de kosten per terabyte. Alle aanbiedingen staan op de pagina <a2>{19}-tapeprijs</a2>.",
++ "<b1>As of {0} February {1}, a new {2} TB {3} tape costs {4} to {5} in the Netherlands, or {6} to {7} per TB, the lowest cost per terabyte of any LTO generation.</b1> LTO tape prices run from {8} for a {9} TB {10} tape to {11} for a {12} TB {13} tape. A new internal {14} tape drive costs {15} to {16}. The table below lists tape and drive prices for {17} to {18}, taken from seller listings, with cost per terabyte. See every listing on the <a2>{19} tape price</a2> page.": "<b1>Per {0} februari {1} kost een nieuwe {3}-tape van {2} TB in Nederland {4} tot {5}, oftewel {6} tot {7} per TB, de laagste kosten per terabyte van alle LTO-generaties.</b1> LTO-tapeprijzen lopen van {8} voor een {10}-tape van {9} TB tot {11} voor een {13}-tape van {12} TB. Een nieuwe interne {14}-tapedrive kost {15} tot {16}. De tabel hieronder toont tape- en driveprijzen voor {17} tot en met {18}, afkomstig uit aanbiedingen van verkopers, met de kosten per terabyte. Alle aanbiedingen staan op de pagina <a2>{19}-tapeprijs</a2>.",
++ "<b1>As of {0} January {1}, a new {2} TB {3} tape costs {4} to {5} in the Netherlands, or {6} to {7} per TB, the lowest cost per terabyte of any LTO generation.</b1> LTO tape prices run from {8} for a {9} TB {10} tape to {11} for a {12} TB {13} tape. A new internal {14} tape drive costs {15} to {16}. The table below lists tape and drive prices for {17} to {18}, taken from seller listings, with cost per terabyte. See every listing on the <a2>{19} tape price</a2> page.": "<b1>Per {0} januari {1} kost een nieuwe {3}-tape van {2} TB in Nederland {4} tot {5}, oftewel {6} tot {7} per TB, de laagste kosten per terabyte van alle LTO-generaties.</b1> LTO-tapeprijzen lopen van {8} voor een {10}-tape van {9} TB tot {11} voor een {13}-tape van {12} TB. Een nieuwe interne {14}-tapedrive kost {15} tot {16}. De tabel hieronder toont tape- en driveprijzen voor {17} tot en met {18}, afkomstig uit aanbiedingen van verkopers, met de kosten per terabyte. Alle aanbiedingen staan op de pagina <a2>{19}-tapeprijs</a2>.",
++ "<b1>As of {0} March {1}, a new {2} TB {3} tape costs {4} to {5} in the Netherlands, or {6} to {7} per TB, the lowest cost per terabyte of any LTO generation.</b1> LTO tape prices run from {8} for a {9} TB {10} tape to {11} for a {12} TB {13} tape. A new internal {14} tape drive costs {15} to {16}. The table below lists tape and drive prices for {17} to {18}, taken from seller listings, with cost per terabyte. See every listing on the <a2>{19} tape price</a2> page.": "<b1>Per {0} maart {1} kost een nieuwe {3}-tape van {2} TB in Nederland {4} tot {5}, oftewel {6} tot {7} per TB, de laagste kosten per terabyte van alle LTO-generaties.</b1> LTO-tapeprijzen lopen van {8} voor een {10}-tape van {9} TB tot {11} voor een {13}-tape van {12} TB. Een nieuwe interne {14}-tapedrive kost {15} tot {16}. De tabel hieronder toont tape- en driveprijzen voor {17} tot en met {18}, afkomstig uit aanbiedingen van verkopers, met de kosten per terabyte. Alle aanbiedingen staan op de pagina <a2>{19}-tapeprijs</a2>.",
++ "Because the drive is a fixed cost and media is cheap, tape gets cheaper per terabyte the more you store. Below about {0} TB, disk or cloud is usually cheaper; for large archives, tape wins. See the <a1>LTO tape price tracker</a1> and the <a2>tape vs cloud cost comparison</a2>.": "Omdat de drive een vaste kostenpost is en media goedkoop zijn, wordt tape per terabyte goedkoper naarmate u meer opslaat. Onder ongeveer {0} TB zijn disk of cloud meestal goedkoper; bij grote archieven wint tape. Zie de <a1>prijstracker voor LTO-tape</a1> en de <a2>kostenvergelijking tape vs cloud</a2>.",
++ "Every LTO price snapshot TapeBackup.org has published since September {0}, side by side. Prices in the Netherlands start with the September {1} edition; the older columns are US snapshots in US dollars before sales tax. For current LTO tape prices, see the <a1>LTO tape price tracker</a1>.": "Alle momentopnamen van LTO-prijzen die TapeBackup.org sinds september {0} heeft gepubliceerd, naast elkaar. Nederlandse prijzen beginnen bij de editie van september {1}; de oudere kolommen zijn Amerikaanse momentopnamen in Amerikaanse dollars, zonder sales tax. Actuele LTO-tapeprijzen staan in de <a1>prijstracker voor LTO-tape</a1>.",
++ "LTO Tape Price Tracker Dec {0}: {1} to {2} Costs": "Prijstracker LTO-tape dec {0}: kosten {1} tot {2}",
++ "LTO Tape Price Tracker Feb {0}: {1} to {2} Costs": "Prijstracker LTO-tape feb {0}: kosten {1} tot {2}",
++ "LTO Tape Price Tracker Jan {0}: {1} to {2} Costs": "Prijstracker LTO-tape jan {0}: kosten {1} tot {2}",
++ "LTO Tape Price Tracker Mar {0}: {1} to {2} Costs": "Prijstracker LTO-tape mrt {0}: kosten {1} tot {2}",
++ "LTO tape price tracker · December {0}": "Prijstracker voor LTO-tape · december {0}",
++ "LTO tape price tracker · February {0}": "Prijstracker voor LTO-tape · februari {0}",
++ "LTO tape price tracker · January {0}": "Prijstracker voor LTO-tape · januari {0}",
++ "LTO tape price tracker · March {0}": "Prijstracker voor LTO-tape · maart {0}",
++ "LTO tape prices for December {0}: {1} to {2} cartridges, WORM media and drives from seller listings, with cost per TB and price history.": "LTO-tapeprijzen voor december {0}: cartridges van {1} tot {2}, WORM-media en drives bij verkopers, met kosten per TB en prijsgeschiedenis.",
++ "LTO tape prices for February {0}: {1} to {2} cartridges, WORM media and drives from seller listings, with cost per TB and price history.": "LTO-tapeprijzen voor februari {0}: cartridges van {1} tot {2}, WORM-media en drives bij verkopers, met kosten per TB en prijsgeschiedenis.",
++ "LTO tape prices for January {0}: {1} to {2} cartridges, WORM media and drives from seller listings, with cost per TB and price history.": "LTO-tapeprijzen voor januari {0}: cartridges van {1} tot {2}, WORM-media en drives bij verkopers, met kosten per TB en prijsgeschiedenis.",
++ "LTO tape prices for March {0}: {1} to {2} cartridges, WORM media and drives from seller listings, with cost per TB and price history.": "LTO-tapeprijzen voor maart {0}: cartridges van {1} tot {2}, WORM-media en drives bij verkopers, met kosten per TB en prijsgeschiedenis.",
++ "Prices for every generation are in the <a1>LTO tape price tracker</a1>.": "Prijzen voor alle generaties staan in de <a1>prijstracker voor LTO-tape</a1>."
++}
+\ No newline at end of file
+diff --git a/data/i18n/tm/pl.q01.json b/data/i18n/tm/pl.q01.json
+new file mode 100644
+index 00000000..5ae4354e
+--- /dev/null
++++ b/data/i18n/tm/pl.q01.json
+@@ -0,0 +1,25 @@
++{
++ "<b1>As of {0} December {1}, a new {2} TB {3} tape costs {4} to {5} in Poland, or {6} to {7} per TB, the lowest cost per terabyte of any LTO generation.</b1> LTO tape prices run from {8} for a {9} TB {10} tape to {11} for a {12} TB {13} tape. A new internal {14} tape drive costs {15} to {16}. The table below lists tape and drive prices for {17} to {18}, taken from seller listings, with cost per terabyte. See every listing on the <a2>{19} tape price</a2> page.": "<b1>Na dzień {0} grudnia {1} nowa taśma {3} o pojemności {2} TB kosztuje w Polsce od {4} do {5}, czyli od {6} do {7} za TB. To najniższy koszt za terabajt spośród wszystkich generacji LTO.</b1> Ceny taśm LTO zaczynają się od {8} za taśmę {10} o pojemności {9} TB i sięgają {11} za taśmę {13} o pojemności {12} TB. Nowy wewnętrzny napęd taśmowy {14} kosztuje od {15} do {16}. Poniższa tabela zawiera ceny taśm i napędów od {17} do {18} z ofert sprzedawców wraz z kosztem za terabajt. Wszystkie oferty zawiera strona <a2>cena taśmy {19}</a2>.",
++ "<b1>As of {0} February {1}, a new {2} TB {3} tape costs {4} to {5} in Poland, or {6} to {7} per TB, the lowest cost per terabyte of any LTO generation.</b1> LTO tape prices run from {8} for a {9} TB {10} tape to {11} for a {12} TB {13} tape. A new internal {14} tape drive costs {15} to {16}. The table below lists tape and drive prices for {17} to {18}, taken from seller listings, with cost per terabyte. See every listing on the <a2>{19} tape price</a2> page.": "<b1>Na dzień {0} lutego {1} nowa taśma {3} o pojemności {2} TB kosztuje w Polsce od {4} do {5}, czyli od {6} do {7} za TB. To najniższy koszt za terabajt spośród wszystkich generacji LTO.</b1> Ceny taśm LTO zaczynają się od {8} za taśmę {10} o pojemności {9} TB i sięgają {11} za taśmę {13} o pojemności {12} TB. Nowy wewnętrzny napęd taśmowy {14} kosztuje od {15} do {16}. Poniższa tabela zawiera ceny taśm i napędów od {17} do {18} z ofert sprzedawców wraz z kosztem za terabajt. Wszystkie oferty zawiera strona <a2>cena taśmy {19}</a2>.",
++ "<b1>As of {0} January {1}, a new {2} TB {3} tape costs {4} to {5} in Poland, or {6} to {7} per TB, the lowest cost per terabyte of any LTO generation.</b1> LTO tape prices run from {8} for a {9} TB {10} tape to {11} for a {12} TB {13} tape. A new internal {14} tape drive costs {15} to {16}. The table below lists tape and drive prices for {17} to {18}, taken from seller listings, with cost per terabyte. See every listing on the <a2>{19} tape price</a2> page.": "<b1>Na dzień {0} stycznia {1} nowa taśma {3} o pojemności {2} TB kosztuje w Polsce od {4} do {5}, czyli od {6} do {7} za TB. To najniższy koszt za terabajt spośród wszystkich generacji LTO.</b1> Ceny taśm LTO zaczynają się od {8} za taśmę {10} o pojemności {9} TB i sięgają {11} za taśmę {13} o pojemności {12} TB. Nowy wewnętrzny napęd taśmowy {14} kosztuje od {15} do {16}. Poniższa tabela zawiera ceny taśm i napędów od {17} do {18} z ofert sprzedawców wraz z kosztem za terabajt. Wszystkie oferty zawiera strona <a2>cena taśmy {19}</a2>.",
++ "<b1>As of {0} March {1}, a new {2} TB {3} tape costs {4} to {5} in Poland, or {6} to {7} per TB, the lowest cost per terabyte of any LTO generation.</b1> LTO tape prices run from {8} for a {9} TB {10} tape to {11} for a {12} TB {13} tape. A new internal {14} tape drive costs {15} to {16}. The table below lists tape and drive prices for {17} to {18}, taken from seller listings, with cost per terabyte. See every listing on the <a2>{19} tape price</a2> page.": "<b1>Na dzień {0} marca {1} nowa taśma {3} o pojemności {2} TB kosztuje w Polsce od {4} do {5}, czyli od {6} do {7} za TB. To najniższy koszt za terabajt spośród wszystkich generacji LTO.</b1> Ceny taśm LTO zaczynają się od {8} za taśmę {10} o pojemności {9} TB i sięgają {11} za taśmę {13} o pojemności {12} TB. Nowy wewnętrzny napęd taśmowy {14} kosztuje od {15} do {16}. Poniższa tabela zawiera ceny taśm i napędów od {17} do {18} z ofert sprzedawców wraz z kosztem za terabajt. Wszystkie oferty zawiera strona <a2>cena taśmy {19}</a2>.",
++ "Because the drive is a fixed cost and media is cheap, tape gets cheaper per terabyte the more you store. Below about {0} TB, disk or cloud is usually cheaper; for large archives, tape wins. See the <a1>LTO tape price tracker</a1> and the <a2>tape vs cloud cost comparison</a2>.": "Ponieważ napęd to koszt stały, a nośniki są tanie, taśma tanieje w przeliczeniu na terabajt, im więcej danych się na niej przechowuje. Poniżej około {0} TB tańszy jest zwykle dysk lub chmura; przy dużych archiwach wygrywa taśma. Zobacz <a1>monitor cen taśm LTO</a1> i <a2>porównanie kosztów taśmy i chmury</a2>.",
++ "Checked {0} December {1}. No new {2} drive was listed at the sellers checked.": "Sprawdzono {0} grudnia {1}. Żaden ze sprawdzonych sprzedawców nie miał w ofercie nowego napędu {2}.",
++ "Checked {0} February {1}. No new {2} drive was listed at the sellers checked.": "Sprawdzono {0} lutego {1}. Żaden ze sprawdzonych sprzedawców nie miał w ofercie nowego napędu {2}.",
++ "Checked {0} January {1}. No new {2} drive was listed at the sellers checked.": "Sprawdzono {0} stycznia {1}. Żaden ze sprawdzonych sprzedawców nie miał w ofercie nowego napędu {2}.",
++ "Checked {0} March {1}. No new {2} drive was listed at the sellers checked.": "Sprawdzono {0} marca {1}. Żaden ze sprawdzonych sprzedawców nie miał w ofercie nowego napędu {2}.",
++ "Every LTO price snapshot TapeBackup.org has published since September {0}, side by side. Prices in Poland start with the September {1} edition; the older columns are US snapshots in US dollars before sales tax. For current LTO tape prices, see the <a1>LTO tape price tracker</a1>.": "Wszystkie zestawienia cen LTO opublikowane przez TapeBackup.org od września {0}, obok siebie. Ceny w Polsce zaczynają się od wydania z września {1}; starsze kolumny to zestawienia z USA w dolarach, bez amerykańskiego podatku od sprzedaży. Aktualne ceny taśm LTO zawiera <a1>monitor cen taśm LTO</a1>.",
++ "LTO Tape Price Tracker Dec {0}: {1} to {2} Costs": "Monitor cen taśm LTO, grudzień {0}: od {1} do {2}",
++ "LTO Tape Price Tracker Feb {0}: {1} to {2} Costs": "Monitor cen taśm LTO, luty {0}: od {1} do {2}",
++ "LTO Tape Price Tracker Jan {0}: {1} to {2} Costs": "Monitor cen taśm LTO, styczeń {0}: od {1} do {2}",
++ "LTO Tape Price Tracker Mar {0}: {1} to {2} Costs": "Monitor cen taśm LTO, marzec {0}: od {1} do {2}",
++ "LTO tape price tracker · December {0}": "Monitor cen taśm LTO · grudzień {0}",
++ "LTO tape price tracker · February {0}": "Monitor cen taśm LTO · luty {0}",
++ "LTO tape price tracker · January {0}": "Monitor cen taśm LTO · styczeń {0}",
++ "LTO tape price tracker · March {0}": "Monitor cen taśm LTO · marzec {0}",
++ "LTO tape prices for December {0}: {1} to {2} cartridges, WORM media and drives from seller listings, with cost per TB and price history.": "Ceny taśm LTO w grudniu {0}: kasety od {1} do {2}, nośniki WORM i napędy z ofert sprzedawców, z kosztem za TB i historią cen.",
++ "LTO tape prices for February {0}: {1} to {2} cartridges, WORM media and drives from seller listings, with cost per TB and price history.": "Ceny taśm LTO w lutym {0}: kasety od {1} do {2}, nośniki WORM i napędy z ofert sprzedawców, z kosztem za TB i historią cen.",
++ "LTO tape prices for January {0}: {1} to {2} cartridges, WORM media and drives from seller listings, with cost per TB and price history.": "Ceny taśm LTO w styczniu {0}: kasety od {1} do {2}, nośniki WORM i napędy z ofert sprzedawców, z kosztem za TB i historią cen.",
++ "LTO tape prices for March {0}: {1} to {2} cartridges, WORM media and drives from seller listings, with cost per TB and price history.": "Ceny taśm LTO w marcu {0}: kasety od {1} do {2}, nośniki WORM i napędy z ofert sprzedawców, z kosztem za TB i historią cen.",
++ "Prices for every generation are in the <a1>LTO tape price tracker</a1>.": "Ceny wszystkich generacji zawiera <a1>monitor cen taśm LTO</a1>."
++}
+\ No newline at end of file
+diff --git a/data/i18n/tm/zh.q01.json b/data/i18n/tm/zh.q01.json
+new file mode 100644
+index 00000000..b161e478
+--- /dev/null
++++ b/data/i18n/tm/zh.q01.json
+@@ -0,0 +1,25 @@
++{
++ "<b1>As of {0} December {1}, a new {2} TB {3} tape costs {4} to {5}, or {6} to {7} per TB, the lowest cost per terabyte of any LTO generation.</b1> LTO tape prices run from {8} for a {9} TB {10} tape to {11} for a {12} TB {13} tape. A new internal {14} tape drive costs {15} to {16}. The table below lists tape and drive prices for {17} to {18}, taken from seller listings, with cost per terabyte. See every listing on the <a2>{19} tape price</a2> page.": "<b1>截至{1}年十二月{0}日，一盒全新 {2} TB {3} 磁带售价 {4} 至 {5}，即每 TB {6} 至 {7}，是所有 LTO 世代中每 TB 成本最低的。</b1>LTO 磁带价格从 {9} TB {10} 磁带的 {8} 到 {12} TB {13} 磁带的 {11} 不等。全新内置 {14} 磁带机售价 {15} 至 {16}。下表列出 {17} 至 {18} 的磁带和磁带机价格（取自卖家报价）以及每 TB 成本。所有报价见 <a2>{19} 磁带价格</a2>页面。",
++ "<b1>As of {0} February {1}, a new {2} TB {3} tape costs {4} to {5}, or {6} to {7} per TB, the lowest cost per terabyte of any LTO generation.</b1> LTO tape prices run from {8} for a {9} TB {10} tape to {11} for a {12} TB {13} tape. A new internal {14} tape drive costs {15} to {16}. The table below lists tape and drive prices for {17} to {18}, taken from seller listings, with cost per terabyte. See every listing on the <a2>{19} tape price</a2> page.": "<b1>截至{1}年二月{0}日，一盒全新 {2} TB {3} 磁带售价 {4} 至 {5}，即每 TB {6} 至 {7}，是所有 LTO 世代中每 TB 成本最低的。</b1>LTO 磁带价格从 {9} TB {10} 磁带的 {8} 到 {12} TB {13} 磁带的 {11} 不等。全新内置 {14} 磁带机售价 {15} 至 {16}。下表列出 {17} 至 {18} 的磁带和磁带机价格（取自卖家报价）以及每 TB 成本。所有报价见 <a2>{19} 磁带价格</a2>页面。",
++ "<b1>As of {0} January {1}, a new {2} TB {3} tape costs {4} to {5}, or {6} to {7} per TB, the lowest cost per terabyte of any LTO generation.</b1> LTO tape prices run from {8} for a {9} TB {10} tape to {11} for a {12} TB {13} tape. A new internal {14} tape drive costs {15} to {16}. The table below lists tape and drive prices for {17} to {18}, taken from seller listings, with cost per terabyte. See every listing on the <a2>{19} tape price</a2> page.": "<b1>截至{1}年一月{0}日，一盒全新 {2} TB {3} 磁带售价 {4} 至 {5}，即每 TB {6} 至 {7}，是所有 LTO 世代中每 TB 成本最低的。</b1>LTO 磁带价格从 {9} TB {10} 磁带的 {8} 到 {12} TB {13} 磁带的 {11} 不等。全新内置 {14} 磁带机售价 {15} 至 {16}。下表列出 {17} 至 {18} 的磁带和磁带机价格（取自卖家报价）以及每 TB 成本。所有报价见 <a2>{19} 磁带价格</a2>页面。",
++ "<b1>As of {0} March {1}, a new {2} TB {3} tape costs {4} to {5}, or {6} to {7} per TB, the lowest cost per terabyte of any LTO generation.</b1> LTO tape prices run from {8} for a {9} TB {10} tape to {11} for a {12} TB {13} tape. A new internal {14} tape drive costs {15} to {16}. The table below lists tape and drive prices for {17} to {18}, taken from seller listings, with cost per terabyte. See every listing on the <a2>{19} tape price</a2> page.": "<b1>截至{1}年三月{0}日，一盒全新 {2} TB {3} 磁带售价 {4} 至 {5}，即每 TB {6} 至 {7}，是所有 LTO 世代中每 TB 成本最低的。</b1>LTO 磁带价格从 {9} TB {10} 磁带的 {8} 到 {12} TB {13} 磁带的 {11} 不等。全新内置 {14} 磁带机售价 {15} 至 {16}。下表列出 {17} 至 {18} 的磁带和磁带机价格（取自卖家报价）以及每 TB 成本。所有报价见 <a2>{19} 磁带价格</a2>页面。",
++ "Because the drive is a fixed cost and media is cheap, tape gets cheaper per terabyte the more you store. Below about {0} TB, disk or cloud is usually cheaper; for large archives, tape wins. See the <a1>LTO tape price tracker</a1> and the <a2>tape vs cloud cost comparison</a2>.": "磁带机是固定成本，介质又便宜，所以存的数据越多，磁带每 TB 的成本就越低。在约 {0} TB 以下，磁盘或云通常更便宜；对于大规模归档，磁带更划算。参见 <a1>LTO 磁带价格追踪</a1>和<a2>磁带与云成本对比</a2>。",
++ "Checked {0} December {1}. No new {2} drive was listed at the sellers checked.": "核查日期：{1}年十二月{0}日。所核查的卖家均未上架全新 {2} 磁带机。",
++ "Checked {0} February {1}. No new {2} drive was listed at the sellers checked.": "核查日期：{1}年二月{0}日。所核查的卖家均未上架全新 {2} 磁带机。",
++ "Checked {0} January {1}. No new {2} drive was listed at the sellers checked.": "核查日期：{1}年一月{0}日。所核查的卖家均未上架全新 {2} 磁带机。",
++ "Checked {0} March {1}. No new {2} drive was listed at the sellers checked.": "核查日期：{1}年三月{0}日。所核查的卖家均未上架全新 {2} 磁带机。",
++ "Every LTO price snapshot TapeBackup.org has published since September {0}, side by side. For current LTO tape prices, see the <a1>LTO tape price tracker</a1>; when a new edition goes out, the previous one is archived here.": "这里并排列出 TapeBackup.org 自{0}年九月以来发布的每一期 LTO 价格快照。当前 LTO 磁带价格见 <a1>LTO 磁带价格追踪</a1>；新一期发布后，上一期会归档到这里。",
++ "LTO Tape Price Tracker Dec {0}: {1} to {2} Costs": "LTO 磁带价格追踪 {0}年十二月：{1} 至 {2} 成本",
++ "LTO Tape Price Tracker Feb {0}: {1} to {2} Costs": "LTO 磁带价格追踪 {0}年二月：{1} 至 {2} 成本",
++ "LTO Tape Price Tracker Jan {0}: {1} to {2} Costs": "LTO 磁带价格追踪 {0}年一月：{1} 至 {2} 成本",
++ "LTO Tape Price Tracker Mar {0}: {1} to {2} Costs": "LTO 磁带价格追踪 {0}年三月：{1} 至 {2} 成本",
++ "LTO tape price tracker · December {0}": "LTO 磁带价格追踪 · {0}年十二月",
++ "LTO tape price tracker · February {0}": "LTO 磁带价格追踪 · {0}年二月",
++ "LTO tape price tracker · January {0}": "LTO 磁带价格追踪 · {0}年一月",
++ "LTO tape price tracker · March {0}": "LTO 磁带价格追踪 · {0}年三月",
++ "LTO tape prices for December {0}: {1} to {2} cartridges, WORM media and drives from seller listings, with cost per TB and price history.": "{0}年十二月 LTO 磁带价格：来自卖家报价的 {1} 至 {2} 磁带盒、WORM 介质和磁带机价格，附每 TB 成本与价格历史。",
++ "LTO tape prices for February {0}: {1} to {2} cartridges, WORM media and drives from seller listings, with cost per TB and price history.": "{0}年二月 LTO 磁带价格：来自卖家报价的 {1} 至 {2} 磁带盒、WORM 介质和磁带机价格，附每 TB 成本与价格历史。",
++ "LTO tape prices for January {0}: {1} to {2} cartridges, WORM media and drives from seller listings, with cost per TB and price history.": "{0}年一月 LTO 磁带价格：来自卖家报价的 {1} 至 {2} 磁带盒、WORM 介质和磁带机价格，附每 TB 成本与价格历史。",
++ "LTO tape prices for March {0}: {1} to {2} cartridges, WORM media and drives from seller listings, with cost per TB and price history.": "{0}年三月 LTO 磁带价格：来自卖家报价的 {1} 至 {2} 磁带盒、WORM 介质和磁带机价格，附每 TB 成本与价格历史。",
++ "Prices for every generation are in the <a1>LTO tape price tracker</a1>.": "各世代的价格见 <a1>LTO 磁带价格追踪</a1>。"
++}
+\ No newline at end of file
+diff --git a/scripts/build_guides.py b/scripts/build_guides.py
+index 82ae0f4b..f60b7f76 100644
+--- a/scripts/build_guides.py
++++ b/scripts/build_guides.py
+@@ -79,7 +79,7 @@ def build_pillar(current):
+ <p>This is the rule that decides when an archive has to be migrated: once no drive you own can read a generation, its tapes become a recovery job. See <a href="/resources/lto-tape-migration">LTO tape migration</a>.</p>"""),
+         sec("Cost", "What LTO tape costs", f"""
+ <p>As of {date_text()}, an 18 TB LTO-9 cartridge costs {rng(l9['cartridge'], True)}{where}, or {per_tb(l9['cartridge'])} per TB, which makes it the cheapest LTO media per terabyte. A 30 TB LTO-10 cartridge costs {rng(l10['cartridge'], True)}. The drive is the larger cost: a new internal LTO-9 drive is listed at {drive_rng(l9.get('driveInternal'))}.</p>
+-<p>Because the drive is a fixed cost and media is cheap, tape gets cheaper per terabyte the more you store. Below about 15 TB, disk or cloud is usually cheaper; for large archives, tape wins. See the <a href="/lto-tape-price-trend">LTO price tracker</a> and the <a href="/comparisons/tape-vs-cloud-5-year-cost">tape vs cloud cost comparison</a>.</p>
++<p>Because the drive is a fixed cost and media is cheap, tape gets cheaper per terabyte the more you store. Below about 15 TB, disk or cloud is usually cheaper; for large archives, tape wins. See the <a href="/lto-tape-price-trend">LTO tape price tracker</a> and the <a href="/comparisons/tape-vs-cloud-5-year-cost">tape vs cloud cost comparison</a>.</p>
+ <p>Price by generation: <a href="/lto-tape-price-trend/lto9-price">LTO-9 price</a> and <a href="/lto-tape-price-trend/lto10-price">LTO-10 price</a>. Ready to buy hardware? See the <a href="/why-tape/lto-tape-drive">LTO tape drive buying guide</a> and the <a href="/lto-tape-capacity">LTO capacity chart</a>.</p>"""),
+         sec("Why use it", "What LTO tape is good at", """
+ <ul>
+@@ -111,7 +111,7 @@ def build_pillar(current):
+                    f"What LTO tape is, how cartridges and drives work, capacity by generation (up to 40 TB native), {CURRENT_LABEL} prices from {per_tb(l9['cartridge']).split(' to ')[0]} per TB, and lifespan.",
+                    "What Is LTO Tape?",
+                    f"LTO tape is magnetic tape storage for backups and archives. LTO stands for Linear Tape-Open; its tape format is called Ultrium. An LTO-9 cartridge holds {SPECS['LTO-9']['native']} native and costs {rng(l9['cartridge'], True)}{where}. Reading it needs a compatible LTO tape drive and software.",
+-                   "LTO tape guide", sections, faqs, PUBLISHED, [("Home", "/"), ("LTO tape", path)], modified="2026-12-01")
++                   "LTO tape guide", sections, faqs, PUBLISHED, [("Home", "/"), ("LTO tape", path)], modified="2026-12-29")
+ 
+ 
+ # ---------------------------------------------------------------- capacity chart
+diff --git a/scripts/build_prices.py b/scripts/build_prices.py
+index 4d4ff695..8a8ab6e4 100644
+--- a/scripts/build_prices.py
++++ b/scripts/build_prices.py
+@@ -547,13 +547,14 @@ def build_gen_page(gen, g, history, current):
+ {table(["Snapshot", "Cartridge price", "Drive price"], hist_rows, f"{gen} price history")}
+ <p><a href="/lto-tape-price-trend/history">See the price history for every generation</a></p></section>""")
+ 
++    tracker_line = '<p>Prices for every generation are in the <a href="/lto-tape-price-trend">LTO tape price tracker</a>.</p>' if gen in ("LTO-6", "LTO-7", "LTO-10") else ""
+     comp_rows = []
+     for n in neighbours(gen):
+         ng = current["generations"][n]
+         comp_rows.append([f'<a href="/lto-tape-price-trend/{slug_for(n)}">{n}</a>' if n != gen else f"<strong>{n}</strong>", f"{ng['nativeTB']:g} TB", esc(rng(ng["cartridge"], True)), esc(per_tb(ng["cartridge"]))])
+     parts.append(f"""<section class="section-card" id="compare"><p class="eyebrow">Compare</p><h2>{gen} compared with nearby generations</h2>
+ {table(["Generation", "Native capacity", "Cartridge price", "Per native TB"], comp_rows, f"{gen} comparison")}
+-<p>{esc(copy['verdict'])}</p></section>""")
++<p>{esc(copy['verdict'])}</p>{tracker_line}</section>""")
+ 
+     parts.append(specs_section(gen))
+     with open(os.path.join(ROOT, "data", "price-guide-prose", slug_for(gen).replace("-price", "") + ".html"), encoding="utf-8") as f:
+@@ -671,13 +672,26 @@ def build_hub(current, history):
+                   + (f" Where no seller in {MKT.country} listed an item, the table shows a listing from Germany and says so in the note." if MKT.fallback_used else "")
+                   + " When a new edition is published, the previous one moves to the price history.")
+ 
++    where = "" if MKT.is_us else f" in {MKT.country}"
++    l9, l9_drive = gens["LTO-9"]["cartridge"], gens["LTO-9"].get("driveInternal") or {}
++    singles = [(gens[g]["cartridge"], f"a {gens[g]['nativeTB']:g} TB {g} tape") for g in GENS] + [(c40, "a 40 TB LTO-10 tape")]
++    singles = [(item, name) for item, name in singles if item.get("low") is not None]
++    lowest, highest = min(singles, key=lambda x: x[0]["low"]), max(singles, key=lambda x: x[0]["high"])
++    lead_answer = (f"As of {date_text()}, a new 18 TB LTO-9 tape costs {rng(l9, True)}{where}, or {per_tb(l9)} per TB"
++                   + (", the lowest cost per terabyte of any LTO generation." if cheap == "LTO-9" else f". {cheap} has the lowest cost per terabyte, at {per_tb(gens[cheap]['cartridge'])}."))
++    lead_more = f"LTO tape prices run from {money(lowest[0]['low'], True)} for {lowest[1]} to {money(highest[0]['high'], True)} for {highest[1]}."
++    if l9_drive.get("low") is not None:
++        lead_more += f" A new internal LTO-9 tape drive costs {rng(l9_drive, False)}{fallback_note(l9_drive)}."
++    no_drive = [g for g in GENS if (gens[g].get("driveInternal") or {}).get("low") is None and (gens[g].get("driveExternal") or {}).get("low") is None]
++    drive_gap = f" No new {and_list(no_drive)} drive was listed at the sellers checked." if no_drive else ""
++
+     glance = (f"{cheap} media has the lowest cost per native terabyte. LTO-10 30 TB tapes cost {rng0(l10['cartridge'])}"
+               + (", and the 40 TB cartridge is now in stock." if c40.get("low") is not None else ".")
+               + " Drives cost far more than earlier estimates suggested.")
+     body = f"""<section class="hero"><div class="container hero-grid"><div class="hero-copy">
+-<p class="eyebrow">LTO price tracker · {CURRENT_LABEL}</p>
++<p class="eyebrow">LTO tape price tracker · {CURRENT_LABEL}</p>
+ <h1>LTO Tape Prices: LTO-6 to LTO-10</h1>
+-<p><strong>As of {date_text()}, the cheapest LTO media per terabyte{'' if MKT.is_us else ' in ' + MKT.country} is {cheap} at {rng(gens[cheap]['cartridge'], True)} per {gens[cheap]['nativeTB']:g} TB cartridge ({per_tb(gens[cheap]['cartridge'])} per TB); LTO-10 30 TB cartridges cost {rng(l10['cartridge'], True)}.</strong> Current cartridge and drive prices for every LTO generation still on sale, taken from seller listings on {date_text()}, with cost per terabyte and links to each earlier snapshot.</p>
++<p><strong>{esc(lead_answer)}</strong> {esc(lead_more)} The table below lists tape and drive prices for LTO-6 to LTO-10, taken from seller listings, with cost per terabyte. See every listing on the <a href="/lto-tape-price-trend/lto9-price">LTO-9 tape price</a> page.</p>
+ <div class="signal-row"><span class="signal-chip">{sum(len((gens[g].get(k) or {}).get('datapoints', [])) for g in GENS for k in ('cartridge', 'worm', 'driveInternal', 'driveExternal'))} listings checked</span><span class="signal-chip">{cheap} cheapest per TB</span><span class="signal-chip">Updated {date_text()}</span></div>
+ </div>
+ <aside class="hero-panel"><p class="panel-label">At a glance</p><p class="panel-copy">{esc(glance)}</p>
+@@ -687,7 +701,7 @@ def build_hub(current, history):
+ <section class="section-card" id="summary"><p class="eyebrow">Summary</p><h2>LTO tape and drive prices, {CURRENT_LABEL}</h2>
+ <p>New items only, {currency_phrase()}. Ranges cover single cartridges; see each generation guide for packs and individual listings.</p>
+ {summary}
+-<p class="updated-note">Checked {date_text()}.{' No new internal LTO-6 or LTO-10 drive, and only one new external LTO-6 drive, was listed at the sellers checked.' if MKT.is_us else ''}</p></section>
++<p class="updated-note">Checked {date_text()}.{esc(drive_gap)}</p></section>
+ <section class="section-card" id="cost-per-tb"><p class="eyebrow">Cost per TB</p><h2>LTO tape storage cost per TB in 2026</h2>
+ <ul>{"".join(f"<li><strong>{g}</strong>: {per_tb(gens[g]['cartridge'])} per native TB</li>" for g in GENS if gens[g]['cartridge'].get('perTBLow') is not None)}</ul>
+ <p>Media is only part of the cost of LTO storage. A drive is a fixed cost of {rng(gens['LTO-9']['driveInternal'], False)} for a new internal LTO-9 drive, so the cost per terabyte of a whole tape storage system falls the more you store. How the parts fit together is in <a href="/lto-storage">LTO storage explained</a>, and the five-year comparison with cloud storage in <a href="/comparisons/tape-vs-cloud-5-year-cost">tape vs cloud cost</a>.</p><p>New to the format? Read <a href="/lto-tape">what LTO tape is, how it works and what each generation holds</a>. Choosing hardware? The <a href="/why-tape/lto-tape-drive">LTO tape drive buying guide</a> covers internal vs external drives, SAS vs Thunderbolt and which drive reads which tape.</p></section>
+@@ -705,14 +719,8 @@ def build_hub(current, history):
+ {faq_html(faqs, "LTO price FAQ")}
+ </div></div></main>"""
+ 
+-    hub_title = f"LTO Tape Price {CURRENT_SHORT}: LTO-9 {short_rng(gens['LTO-9']['cartridge'])}, LTO-10 {short_rng(l10['cartridge'])}"
+-    if len(hub_title) > 60:
+-        hub_title = f"LTO Tape Price {CURRENT_SHORT}: LTO-9 {short_rng(gens['LTO-9']['cartridge'])}"
+-    if len(hub_title) > 60:
+-        hub_title = f"LTO Tape Prices {CURRENT_SHORT}"
+-    desc = f"LTO tape price and cost in {CURRENT_LABEL}: LTO-9 {short_rng(gens['LTO-9']['cartridge'])} ({per_tb(gens['LTO-9']['cartridge']).replace(' to ', '-')}/TB), LTO-10 {short_rng(l10['cartridge'])}. LTO-6 to LTO-10 media and drives, with price history."
+-    if len(desc) > 160:
+-        desc = f"LTO tape price and cost in {CURRENT_LABEL}: LTO-9 {short_rng(gens['LTO-9']['cartridge'])}, LTO-10 {short_rng(l10['cartridge'])}. LTO-6 to LTO-10 media, drives and price history."
++    hub_title = f"LTO Tape Price Tracker {CURRENT_SHORT}: LTO-6 to LTO-10 Costs"
++    desc = f"LTO tape prices for {CURRENT_LABEL}: LTO-6 to LTO-10 cartridges, WORM media and drives from seller listings, with cost per TB and price history."
+     ld = [
+         {"@context": "https://schema.org", "@type": "Article", "headline": f"LTO Tape Prices: LTO-6 to LTO-10 ({CURRENT_LABEL})", "description": desc, "dateModified": CURRENT_ISO,
+          "datePublished": "2025-10-01", "author": {"@type": "Organization", "name": "TapeBackup.org"}, "publisher": {"@type": "Organization", "name": "TapeBackup.org", "url": "https://tapebackup.org"}, "mainEntityOfPage": "https://tapebackup.org" + path},
+@@ -762,12 +770,12 @@ def build_history(current, history):
+         f'<a href="/lto-tape-price-trend/{s["slug"]}">{esc(s["label"])}<span>{esc(s["summary"].split(". ")[0].rstrip(".") + ".")}</span></a>' for s in snaps
+     )
+     if MKT.is_us:
+-        intro = "Every LTO price snapshot TapeBackup.org has published since September 2025, side by side. Current prices live on the <a href=\"/lto-tape-price-trend\">LTO price tracker</a>; when a new edition goes out, the previous one is archived here."
++        intro = "Every LTO price snapshot TapeBackup.org has published since September 2025, side by side. For current LTO tape prices, see the <a href=\"/lto-tape-price-trend\">LTO tape price tracker</a>; when a new edition goes out, the previous one is archived here."
+         drive_head = ["Generation", f"Internal, {CURRENT_LABEL}", f"External, {CURRENT_LABEL}", "Internal, March 2026", "External, March 2026"]
+         drive_intro = f"Drive prices were first tracked in March 2026 as estimated street ranges. The {CURRENT_LABEL} figures are seller listings for new standalone SAS drives."
+         panel = f"{len(snaps) + 1} editions from September 2025 to {CURRENT_LABEL}. Older editions mixed individual listings and rounded guide ranges, so read the trend, not the cents."
+     else:
+-        intro = f"Every LTO price snapshot TapeBackup.org has published since September 2025, side by side. Prices in {MKT.country} start with the {EU_START_LABEL} edition; the older columns are US snapshots in US dollars before sales tax. Current prices live on the <a href=\"/lto-tape-price-trend\">LTO price tracker</a>."
++        intro = f"Every LTO price snapshot TapeBackup.org has published since September 2025, side by side. Prices in {MKT.country} start with the {EU_START_LABEL} edition; the older columns are US snapshots in US dollars before sales tax. For current LTO tape prices, see the <a href=\"/lto-tape-price-trend\">LTO tape price tracker</a>."
+         drive_head = ["Generation", f"Internal, {MKT.country_short}", f"External, {MKT.country_short}", f"Internal, US {CURRENT_LABEL}", f"External, US {CURRENT_LABEL}", "Internal, US March 2026", "External, US March 2026"]
+         drive_intro = f"US drive prices were first tracked in March 2026 as estimated street ranges. The {CURRENT_LABEL} figures are seller listings for new standalone SAS drives, in {MKT.country} including VAT and in the US before sales tax."
+         panel = f"{len(snaps) + 1} US editions from September 2025 to {CURRENT_LABEL}, plus the {MKT.country_short} editions since {EU_START_LABEL}. Older editions mixed individual listings and rounded guide ranges, so read the trend, not the cents."
+diff --git a/scripts/jsvideo.py b/scripts/jsvideo.py
+index cda4a01a..3ebf0444 100644
+--- a/scripts/jsvideo.py
++++ b/scripts/jsvideo.py
+@@ -1,4 +1,4 @@
+-"""Animated JS clips (autoplay, pausable, 12 seconds) at the top of five pages.
++"""Animated JS clips (autoplay, pausable, 12 seconds) near the top of five pages.
+ 
+     add_clips(root)   # root = the site folder or a staged market build, with build_prices' market selected
+ 
+@@ -24,6 +24,8 @@ PAGES = {
+     "/lto-tape-price-trend/lto10-price": "lto10",
+     "/backup-software-finder": "finder",
+ }
++# Pages where the clip goes before a named section instead of before the first one.
++BEFORE = {"/lto-tape-price-trend": '<section class="section-card" id="cost-per-tb"'}
+ 
+ 
+ def _mid(item):
+@@ -111,7 +113,7 @@ def add_clips(root):
+         if 'class="jsv"' in s:
+             continue
+         main = s.find('<main class="page">')
+-        first = s.find('<section class="section-card', main) if main >= 0 else -1
++        first = s.find(BEFORE.get(path, '<section class="section-card'), main) if main >= 0 else -1
+         if first < 0:
+             print(f"clip not placed (no anchor): {path}")
+             continue

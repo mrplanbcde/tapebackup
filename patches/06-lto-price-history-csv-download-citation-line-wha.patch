@@ -1,0 +1,391 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Dali <lida0407@gmail.com>
+Date: Thu, 24 Dec 2026 15:17:03 +0100
+Subject: [PATCH] LTO price history: CSV download, citation line, what moved
+
+Page: /lto-tape-price-trend/history (URL and title unchanged)
+
+- New section "Download and cite this data": CSV of every edition, how prices are collected, a suggested citation and Dataset structured data.
+- The CSV is assets/data/lto-tape-price-history.csv. The US build writes it from data/price-history.json plus the current month, and it is tracked in git because the deploy only publishes tracked files. Commit it again after each price refresh.
+- One paragraph on what moved between the first and the current edition, built from the data.
+- One note that the August 2026 column is rounded guide ranges, not listings. That explains its low LTO-7 figure.
+- Short cache for files under /assets/data/, because they keep their name when updated.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ assets/data/lto-tape-price-history.csv |  81 ++++++++++++++++++++
+ cloudflare/_headers                    |   5 ++
+ data/i18n/tm/de.q06.json               |   3 +
+ data/i18n/tm/es.q06.json               |   3 +
+ data/i18n/tm/fr.q06.json               |   3 +
+ data/i18n/tm/it.q06.json               |   3 +
+ data/i18n/tm/ja.q06.json               |  21 +++++
+ data/i18n/tm/nl.q06.json               |   3 +
+ data/i18n/tm/pl.q06.json               |   3 +
+ data/i18n/tm/zh.q06.json               |  21 +++++
+ scripts/build_prices.py                | 102 ++++++++++++++++++++++++-
+ 11 files changed, 244 insertions(+), 4 deletions(-)
+ create mode 100644 assets/data/lto-tape-price-history.csv
+ create mode 100644 data/i18n/tm/de.q06.json
+ create mode 100644 data/i18n/tm/es.q06.json
+ create mode 100644 data/i18n/tm/fr.q06.json
+ create mode 100644 data/i18n/tm/it.q06.json
+ create mode 100644 data/i18n/tm/ja.q06.json
+ create mode 100644 data/i18n/tm/nl.q06.json
+ create mode 100644 data/i18n/tm/pl.q06.json
+ create mode 100644 data/i18n/tm/zh.q06.json
+
+diff --git a/assets/data/lto-tape-price-history.csv b/assets/data/lto-tape-price-history.csv
+new file mode 100644
+index 00000000..09b5c8ac
+--- /dev/null
++++ b/assets/data/lto-tape-price-history.csv
+@@ -0,0 +1,81 @@
++edition,date,generation,native_tb,item,low_usd,high_usd,low_usd_per_tb,high_usd_per_tb,basis,source
++September to October 2025,2025-10-01,LTO-5,1.5,cartridge,18.00,31.00,12.00,20.67,"vendor listings, rounded",https://tapebackup.org/lto-tape-price-trend/sep-oct-2025
++September to October 2025,2025-10-01,LTO-6,2.5,cartridge,30.00,47.00,12.00,18.80,"vendor listings, rounded",https://tapebackup.org/lto-tape-price-trend/sep-oct-2025
++September to October 2025,2025-10-01,LTO-7,6,cartridge,59.00,62.00,9.83,10.33,"vendor listings, rounded",https://tapebackup.org/lto-tape-price-trend/sep-oct-2025
++September to October 2025,2025-10-01,LTO-8,12,cartridge,65.00,68.00,5.42,5.67,"vendor listings, rounded",https://tapebackup.org/lto-tape-price-trend/sep-oct-2025
++September to October 2025,2025-10-01,LTO-9,18,cartridge,85.00,102.00,4.72,5.67,"vendor listings, rounded",https://tapebackup.org/lto-tape-price-trend/sep-oct-2025
++September to October 2025,2025-10-01,LTO-10,30,cartridge,295.00,300.00,9.83,10.00,"vendor listings, rounded",https://tapebackup.org/lto-tape-price-trend/sep-oct-2025
++November to December 2025,2025-12-01,LTO-5,1.5,cartridge,18.00,31.00,12.00,20.67,"vendor listings, rounded",https://tapebackup.org/lto-tape-price-trend/nov-dec-2025
++November to December 2025,2025-12-01,LTO-6,2.5,cartridge,30.00,47.00,12.00,18.80,"vendor listings, rounded",https://tapebackup.org/lto-tape-price-trend/nov-dec-2025
++November to December 2025,2025-12-01,LTO-7,6,cartridge,59.00,62.00,9.83,10.33,"vendor listings, rounded",https://tapebackup.org/lto-tape-price-trend/nov-dec-2025
++November to December 2025,2025-12-01,LTO-8,12,cartridge,65.00,68.00,5.42,5.67,"vendor listings, rounded",https://tapebackup.org/lto-tape-price-trend/nov-dec-2025
++November to December 2025,2025-12-01,LTO-9,18,cartridge,85.00,102.00,4.72,5.67,"vendor listings, rounded",https://tapebackup.org/lto-tape-price-trend/nov-dec-2025
++November to December 2025,2025-12-01,LTO-10,30,cartridge,265.00,300.00,8.83,10.00,"vendor listings, rounded",https://tapebackup.org/lto-tape-price-trend/nov-dec-2025
++January 2026,2026-01-05,LTO-5,1.5,cartridge,18.00,31.00,12.00,20.67,"vendor listings, rounded",https://tapebackup.org/lto-tape-price-trend/jan-2026
++January 2026,2026-01-05,LTO-6,2.5,cartridge,30.00,47.00,12.00,18.80,"vendor listings, rounded",https://tapebackup.org/lto-tape-price-trend/jan-2026
++January 2026,2026-01-05,LTO-7,6,cartridge,58.00,62.00,9.67,10.33,"vendor listings, rounded",https://tapebackup.org/lto-tape-price-trend/jan-2026
++January 2026,2026-01-05,LTO-8,12,cartridge,65.00,68.00,5.42,5.67,"vendor listings, rounded",https://tapebackup.org/lto-tape-price-trend/jan-2026
++January 2026,2026-01-05,LTO-9,18,cartridge,85.00,102.00,4.72,5.67,"vendor listings, rounded",https://tapebackup.org/lto-tape-price-trend/jan-2026
++January 2026,2026-01-05,LTO-10,30,cartridge,265.00,300.00,8.83,10.00,"vendor listings, rounded",https://tapebackup.org/lto-tape-price-trend/jan-2026
++March 2026,2026-03-16,LTO-5,1.5,cartridge,25.00,35.00,16.67,23.33,rounded guide ranges,https://tapebackup.org/lto-tape-price-trend/mar-2026
++March 2026,2026-03-16,LTO-6,2.5,cartridge,30.00,45.00,12.00,18.00,rounded guide ranges,https://tapebackup.org/lto-tape-price-trend/mar-2026
++March 2026,2026-03-16,LTO-7,6,cartridge,55.00,65.00,9.17,10.83,rounded guide ranges,https://tapebackup.org/lto-tape-price-trend/mar-2026
++March 2026,2026-03-16,LTO-8,12,cartridge,60.00,70.00,5.00,5.83,rounded guide ranges,https://tapebackup.org/lto-tape-price-trend/mar-2026
++March 2026,2026-03-16,LTO-9,18,cartridge,85.00,100.00,4.72,5.56,rounded guide ranges,https://tapebackup.org/lto-tape-price-trend/mar-2026
++March 2026,2026-03-16,LTO-10,30,cartridge,260.00,300.00,8.67,10.00,rounded guide ranges,https://tapebackup.org/lto-tape-price-trend/mar-2026
++March 2026,2026-03-16,LTO-5,1.5,internal drive,500.00,1500.00,,,"estimate, refurbished",https://tapebackup.org/lto-tape-price-trend/mar-2026
++March 2026,2026-03-16,LTO-5,1.5,external drive,800.00,2500.00,,,"estimate, refurbished",https://tapebackup.org/lto-tape-price-trend/mar-2026
++March 2026,2026-03-16,LTO-6,2.5,internal drive,500.00,2000.00,,,"estimate, refurbished",https://tapebackup.org/lto-tape-price-trend/mar-2026
++March 2026,2026-03-16,LTO-6,2.5,external drive,700.00,2500.00,,,"estimate, refurbished",https://tapebackup.org/lto-tape-price-trend/mar-2026
++March 2026,2026-03-16,LTO-7,6,internal drive,2500.00,4500.00,,,estimate,https://tapebackup.org/lto-tape-price-trend/mar-2026
++March 2026,2026-03-16,LTO-7,6,external drive,3000.00,4000.00,,,estimate,https://tapebackup.org/lto-tape-price-trend/mar-2026
++March 2026,2026-03-16,LTO-8,12,internal drive,3500.00,5000.00,,,estimate,https://tapebackup.org/lto-tape-price-trend/mar-2026
++March 2026,2026-03-16,LTO-8,12,external drive,4000.00,5000.00,,,estimate,https://tapebackup.org/lto-tape-price-trend/mar-2026
++March 2026,2026-03-16,LTO-9,18,internal drive,4500.00,6500.00,,,estimate,https://tapebackup.org/lto-tape-price-trend/mar-2026
++March 2026,2026-03-16,LTO-9,18,external drive,5000.00,8000.00,,,estimate,https://tapebackup.org/lto-tape-price-trend/mar-2026
++March 2026,2026-03-16,LTO-10,30,internal drive,9000.00,12000.00,,,estimate,https://tapebackup.org/lto-tape-price-trend/mar-2026
++March 2026,2026-03-16,LTO-10,30,external drive,11000.00,16000.00,,,estimate,https://tapebackup.org/lto-tape-price-trend/mar-2026
++August 2026,2026-08-30,LTO-6,2.5,cartridge,10.00,30.00,4.00,12.00,rounded guide ranges,https://tapebackup.org/lto-tape-price-trend/aug-2026
++August 2026,2026-08-30,LTO-7,6,cartridge,20.00,45.00,3.33,7.50,rounded guide ranges,https://tapebackup.org/lto-tape-price-trend/aug-2026
++August 2026,2026-08-30,LTO-8,12,cartridge,40.00,70.00,3.33,5.83,rounded guide ranges,https://tapebackup.org/lto-tape-price-trend/aug-2026
++August 2026,2026-08-30,LTO-9,18,cartridge,80.00,120.00,4.44,6.67,rounded guide ranges,https://tapebackup.org/lto-tape-price-trend/aug-2026
++August 2026,2026-08-30,LTO-10,30,cartridge,265.00,295.00,8.83,9.83,rounded guide ranges,https://tapebackup.org/lto-tape-price-trend/aug-2026
++September 2026,2026-09-17,LTO-6,2.5,cartridge,38.00,56.45,15.20,22.58,seller listings,https://tapebackup.org/lto-tape-price-trend/sep-2026
++September 2026,2026-09-17,LTO-7,6,cartridge,59.99,79.99,10.00,13.33,seller listings,https://tapebackup.org/lto-tape-price-trend/sep-2026
++September 2026,2026-09-17,LTO-8,12,cartridge,69.95,80.00,5.83,6.67,seller listings,https://tapebackup.org/lto-tape-price-trend/sep-2026
++September 2026,2026-09-17,LTO-9,18,cartridge,92.45,111.55,5.14,6.20,seller listings,https://tapebackup.org/lto-tape-price-trend/sep-2026
++September 2026,2026-09-17,LTO-10,30,cartridge,256.00,299.99,8.53,10.00,seller listings,https://tapebackup.org/lto-tape-price-trend/sep-2026
++September 2026,2026-09-17,LTO-6,2.5,external drive,4937.00,4937.00,,,seller listings,https://tapebackup.org/lto-tape-price-trend/sep-2026
++September 2026,2026-09-17,LTO-7,6,internal drive,3419.00,4253.00,,,seller listings,https://tapebackup.org/lto-tape-price-trend/sep-2026
++September 2026,2026-09-17,LTO-7,6,external drive,3699.00,4999.00,,,seller listings,https://tapebackup.org/lto-tape-price-trend/sep-2026
++September 2026,2026-09-17,LTO-8,12,internal drive,4850.00,8099.00,,,seller listings,https://tapebackup.org/lto-tape-price-trend/sep-2026
++September 2026,2026-09-17,LTO-8,12,external drive,5309.00,8441.00,,,seller listings,https://tapebackup.org/lto-tape-price-trend/sep-2026
++September 2026,2026-09-17,LTO-9,18,internal drive,7699.00,13500.00,,,seller listings,https://tapebackup.org/lto-tape-price-trend/sep-2026
++September 2026,2026-09-17,LTO-9,18,external drive,8999.00,13385.00,,,seller listings,https://tapebackup.org/lto-tape-price-trend/sep-2026
++September 2026,2026-09-17,LTO-10,30,external drive,22165.00,24950.00,,,seller listings,https://tapebackup.org/lto-tape-price-trend/sep-2026
++October 2026,2026-10-23,LTO-6,2.5,cartridge,38.00,56.60,15.20,22.64,seller listings,https://tapebackup.org/lto-tape-price-trend/oct-2026
++October 2026,2026-10-23,LTO-7,6,cartridge,62.75,79.99,10.46,13.33,seller listings,https://tapebackup.org/lto-tape-price-trend/oct-2026
++October 2026,2026-10-23,LTO-8,12,cartridge,70.25,84.36,5.85,7.03,seller listings,https://tapebackup.org/lto-tape-price-trend/oct-2026
++October 2026,2026-10-23,LTO-9,18,cartridge,92.45,129.00,5.14,7.17,seller listings,https://tapebackup.org/lto-tape-price-trend/oct-2026
++October 2026,2026-10-23,LTO-10,30,cartridge,259.00,299.99,8.63,10.00,seller listings,https://tapebackup.org/lto-tape-price-trend/oct-2026
++October 2026,2026-10-23,LTO-6,2.5,external drive,4937.00,4937.00,,,seller listings,https://tapebackup.org/lto-tape-price-trend/oct-2026
++October 2026,2026-10-23,LTO-7,6,internal drive,3419.00,4253.00,,,seller listings,https://tapebackup.org/lto-tape-price-trend/oct-2026
++October 2026,2026-10-23,LTO-7,6,external drive,4999.00,5598.00,,,seller listings,https://tapebackup.org/lto-tape-price-trend/oct-2026
++October 2026,2026-10-23,LTO-8,12,internal drive,4850.00,8985.00,,,seller listings,https://tapebackup.org/lto-tape-price-trend/oct-2026
++October 2026,2026-10-23,LTO-8,12,external drive,7300.00,10433.00,,,seller listings,https://tapebackup.org/lto-tape-price-trend/oct-2026
++October 2026,2026-10-23,LTO-9,18,internal drive,8009.00,13329.00,,,seller listings,https://tapebackup.org/lto-tape-price-trend/oct-2026
++October 2026,2026-10-23,LTO-9,18,external drive,9199.00,15225.00,,,seller listings,https://tapebackup.org/lto-tape-price-trend/oct-2026
++October 2026,2026-10-23,LTO-10,30,external drive,23422.00,24950.00,,,seller listings,https://tapebackup.org/lto-tape-price-trend/oct-2026
++December 2026,2026-12-05,LTO-6,2.5,cartridge,26.95,60.00,10.78,24.00,seller listings,https://tapebackup.org/lto-tape-price-trend
++December 2026,2026-12-05,LTO-7,6,cartridge,62.75,79.99,10.46,13.33,seller listings,https://tapebackup.org/lto-tape-price-trend
++December 2026,2026-12-05,LTO-7,6,internal drive,3799.00,4899.00,,,seller listings,https://tapebackup.org/lto-tape-price-trend
++December 2026,2026-12-05,LTO-7,6,external drive,4999.00,5598.00,,,seller listings,https://tapebackup.org/lto-tape-price-trend
++December 2026,2026-12-05,LTO-8,12,cartridge,70.25,84.36,5.85,7.03,seller listings,https://tapebackup.org/lto-tape-price-trend
++December 2026,2026-12-05,LTO-8,12,internal drive,4849.95,8985.00,,,seller listings,https://tapebackup.org/lto-tape-price-trend
++December 2026,2026-12-05,LTO-8,12,external drive,6200.00,10433.00,,,seller listings,https://tapebackup.org/lto-tape-price-trend
++December 2026,2026-12-05,LTO-9,18,cartridge,91.89,129.00,5.11,7.17,seller listings,https://tapebackup.org/lto-tape-price-trend
++December 2026,2026-12-05,LTO-9,18,internal drive,10190.00,13329.00,,,seller listings,https://tapebackup.org/lto-tape-price-trend
++December 2026,2026-12-05,LTO-9,18,external drive,9199.00,17499.99,,,seller listings,https://tapebackup.org/lto-tape-price-trend
++December 2026,2026-12-05,LTO-10,30,cartridge,259.00,325.00,8.63,10.83,seller listings,https://tapebackup.org/lto-tape-price-trend
++December 2026,2026-12-05,LTO-10,30,internal drive,21949.99,21949.99,,,seller listings,https://tapebackup.org/lto-tape-price-trend
++December 2026,2026-12-05,LTO-10,30,external drive,22349.99,24950.00,,,seller listings,https://tapebackup.org/lto-tape-price-trend
+diff --git a/cloudflare/_headers b/cloudflare/_headers
+index 063adb04..53a0abd6 100644
+--- a/cloudflare/_headers
++++ b/cloudflare/_headers
+@@ -1,5 +1,10 @@
+ /assets/*
+   Cache-Control: public, max-age=31536000, immutable
+ 
++# Data files keep their name when they are updated each month, so they get a short cache.
++/assets/data/*
++  ! Cache-Control
++  Cache-Control: public, max-age=3600
++
+ /*
+   X-Content-Type-Options: nosniff
+diff --git a/data/i18n/tm/de.q06.json b/data/i18n/tm/de.q06.json
+new file mode 100644
+index 00000000..9329fde5
+--- /dev/null
++++ b/data/i18n/tm/de.q06.json
+@@ -0,0 +1,3 @@
++{
++ "The August {0} column holds rounded guide ranges published that month, not seller listings, so leave it out of any trend. That is why its {1} range is lower than in every other edition.": "Die Spalte für August {0} enthält gerundete Richtwertspannen, die in jenem Monat veröffentlicht wurden, keine Händlerangebote; lassen Sie sie daher bei Trends außen vor. Deshalb ist die {1}-Spanne dort niedriger als in jeder anderen Ausgabe."
++}
+\ No newline at end of file
+diff --git a/data/i18n/tm/es.q06.json b/data/i18n/tm/es.q06.json
+new file mode 100644
+index 00000000..e04b1a2d
+--- /dev/null
++++ b/data/i18n/tm/es.q06.json
+@@ -0,0 +1,3 @@
++{
++ "The August {0} column holds rounded guide ranges published that month, not seller listings, so leave it out of any trend. That is why its {1} range is lower than in every other edition.": "La columna de agosto de {0} contiene rangos orientativos redondeados publicados ese mes, no ofertas de vendedores, así que no la tenga en cuenta en ninguna tendencia. Por eso su rango de {1} es inferior al de todas las demás ediciones."
++}
+\ No newline at end of file
+diff --git a/data/i18n/tm/fr.q06.json b/data/i18n/tm/fr.q06.json
+new file mode 100644
+index 00000000..66d49480
+--- /dev/null
++++ b/data/i18n/tm/fr.q06.json
+@@ -0,0 +1,3 @@
++{
++ "The August {0} column holds rounded guide ranges published that month, not seller listings, so leave it out of any trend. That is why its {1} range is lower than in every other edition.": "La colonne d'août {0} contient des fourchettes indicatives arrondies publiées ce mois-là, et non des offres de vendeurs : ne la prenez donc en compte dans aucune tendance. C'est pourquoi sa fourchette {1} est plus basse que dans tous les autres relevés."
++}
+\ No newline at end of file
+diff --git a/data/i18n/tm/it.q06.json b/data/i18n/tm/it.q06.json
+new file mode 100644
+index 00000000..76cbe857
+--- /dev/null
++++ b/data/i18n/tm/it.q06.json
+@@ -0,0 +1,3 @@
++{
++ "The August {0} column holds rounded guide ranges published that month, not seller listings, so leave it out of any trend. That is why its {1} range is lower than in every other edition.": "La colonna di agosto {0} contiene fasce indicative arrotondate pubblicate quel mese, non offerte dei rivenditori, quindi va esclusa da qualsiasi analisi dell'andamento. Per questo la sua fascia {1} è più bassa che in tutte le altre edizioni."
++}
+\ No newline at end of file
+diff --git a/data/i18n/tm/ja.q06.json b/data/i18n/tm/ja.q06.json
+new file mode 100644
+index 00000000..f89096a9
+--- /dev/null
++++ b/data/i18n/tm/ja.q06.json
+@@ -0,0 +1,21 @@
++{
++ "<a1>Download the LTO price history as CSV</a1>: {0} rows with the lowest and highest price per edition, generation and item, plus cartridge cost per native terabyte.": "<a1>LTO価格履歴をCSVでダウンロード</a1>：版、世代、品目ごとの最安値と最高値に、ネイティブTBあたりのカートリッジ費用を加えた{0}行のデータです。",
++ "Download and cite this data": "このデータのダウンロードと引用",
++ "Free to quote and chart with a link to this page.": "このページへのリンクを付ければ、自由に引用やグラフ化ができます。",
++ "From the September to October {0} edition to December {1}, both the lowest and the highest price rose for {2}, {3} and {4} tapes. {5} was {6} to {7} and is now {8} to {9}. For {10} and {11} {12} TB tapes the range got wider in both directions, so the data shows no clear rise or fall. The {13} editions quoted about one price per brand. Editions since September {14} list every new cartridge we found, which widens a range by itself, so compare the low ends first.": "{0}年九月から十月の版と{1}年十二月の版を比べると、{2}、{3}、{4}テープは最安値と最高値がともに上がりました。{5}は{6}から{7}でしたが、現在は{8}から{9}です。{10}テープと{12} TBの{11}テープは価格帯が上下両方向に広がったため、データからは明確な上昇も下落も読み取れません。{13}年の版に載せた価格は、ブランドごとにおよそ一つでした。{14}年九月以降の版では、見つかった新品カートリッジをすべて掲載しており、それだけで価格帯が広がるため、まず下限同士を比べてください。",
++ "From the September to October {0} edition to February {1}, both the lowest and the highest price rose for {2}, {3} and {4} tapes. {5} was {6} to {7} and is now {8} to {9}. For {10} and {11} {12} TB tapes the range got wider in both directions, so the data shows no clear rise or fall. The {13} editions quoted about one price per brand. Editions since September {14} list every new cartridge we found, which widens a range by itself, so compare the low ends first.": "{0}年九月から十月の版と{1}年二月の版を比べると、{2}、{3}、{4}テープは最安値と最高値がともに上がりました。{5}は{6}から{7}でしたが、現在は{8}から{9}です。{10}テープと{12} TBの{11}テープは価格帯が上下両方向に広がったため、データからは明確な上昇も下落も読み取れません。{13}年の版に載せた価格は、ブランドごとにおよそ一つでした。{14}年九月以降の版では、見つかった新品カートリッジをすべて掲載しており、それだけで価格帯が広がるため、まず下限同士を比べてください。",
++ "From the September to October {0} edition to January {1}, both the lowest and the highest price rose for {2}, {3} and {4} tapes. {5} was {6} to {7} and is now {8} to {9}. For {10} and {11} {12} TB tapes the range got wider in both directions, so the data shows no clear rise or fall. The {13} editions quoted about one price per brand. Editions since September {14} list every new cartridge we found, which widens a range by itself, so compare the low ends first.": "{0}年九月から十月の版と{1}年一月の版を比べると、{2}、{3}、{4}テープは最安値と最高値がともに上がりました。{5}は{6}から{7}でしたが、現在は{8}から{9}です。{10}テープと{12} TBの{11}テープは価格帯が上下両方向に広がったため、データからは明確な上昇も下落も読み取れません。{13}年の版に載せた価格は、ブランドごとにおよそ一つでした。{14}年九月以降の版では、見つかった新品カートリッジをすべて掲載しており、それだけで価格帯が広がるため、まず下限同士を比べてください。",
++ "From the September to October {0} edition to March {1}, both the lowest and the highest price rose for {2}, {3} and {4} tapes. {5} was {6} to {7} and is now {8} to {9}. For {10} and {11} {12} TB tapes the range got wider in both directions, so the data shows no clear rise or fall. The {13} editions quoted about one price per brand. Editions since September {14} list every new cartridge we found, which widens a range by itself, so compare the low ends first.": "{0}年九月から十月の版と{1}年三月の版を比べると、{2}、{3}、{4}テープは最安値と最高値がともに上がりました。{5}は{6}から{7}でしたが、現在は{8}から{9}です。{10}テープと{12} TBの{11}テープは価格帯が上下両方向に広がったため、データからは明確な上昇も下落も読み取れません。{13}年の版に載せた価格は、ブランドごとにおよそ一つでした。{14}年九月以降の版では、見つかった新品カートリッジをすべて掲載しており、それだけで価格帯が広がるため、まず下限同士を比べてください。",
++ "LTO tape and drive price history": "LTOテープとドライブの価格履歴",
++ "LTO tape price history since September {0}: {1} to {2} cartridge and drive prices from every snapshot, with a CSV to download and cite.": "{0}年九月以降のLTOテープ価格履歴。全スナップショットの{1}〜{2}のカートリッジとドライブの価格を掲載。CSVはダウンロードして引用できます。",
++ "Lowest and highest US prices of new LTO cartridges and tape drives, by generation, in every TapeBackup.org edition from September {0} to December {1}, with cartridge cost per native terabyte.": "{0}年九月から{1}年十二月までのTapeBackup.orgの全版に基づく、新品のLTOカートリッジとテープドライブの世代別の米国最安値と最高値。ネイティブTBあたりのカートリッジ費用も収録。",
++ "Lowest and highest US prices of new LTO cartridges and tape drives, by generation, in every TapeBackup.org edition from September {0} to February {1}, with cartridge cost per native terabyte.": "{0}年九月から{1}年二月までのTapeBackup.orgの全版に基づく、新品のLTOカートリッジとテープドライブの世代別の米国最安値と最高値。ネイティブTBあたりのカートリッジ費用も収録。",
++ "Lowest and highest US prices of new LTO cartridges and tape drives, by generation, in every TapeBackup.org edition from September {0} to January {1}, with cartridge cost per native terabyte.": "{0}年九月から{1}年一月までのTapeBackup.orgの全版に基づく、新品のLTOカートリッジとテープドライブの世代別の米国最安値と最高値。ネイティブTBあたりのカートリッジ費用も収録。",
++ "Lowest and highest US prices of new LTO cartridges and tape drives, by generation, in every TapeBackup.org edition from September {0} to March {1}, with cartridge cost per native terabyte.": "{0}年九月から{1}年三月までのTapeBackup.orgの全版に基づく、新品のLTOカートリッジとテープドライブの世代別の米国最安値と最高値。ネイティブTBあたりのカートリッジ費用も収録。",
++ "Suggested citation: TapeBackup.org, LTO Tape Price History, December {0} edition, https://tapebackup.org/lto-tape-price-trend/history": "推奨する引用表記：TapeBackup.org「LTOテープ価格履歴」{0}年十二月版、https://tapebackup.org/lto-tape-price-trend/history",
++ "Suggested citation: TapeBackup.org, LTO Tape Price History, February {0} edition, https://tapebackup.org/lto-tape-price-trend/history": "推奨する引用表記：TapeBackup.org「LTOテープ価格履歴」{0}年二月版、https://tapebackup.org/lto-tape-price-trend/history",
++ "Suggested citation: TapeBackup.org, LTO Tape Price History, January {0} edition, https://tapebackup.org/lto-tape-price-trend/history": "推奨する引用表記：TapeBackup.org「LTOテープ価格履歴」{0}年一月版、https://tapebackup.org/lto-tape-price-trend/history",
++ "Suggested citation: TapeBackup.org, LTO Tape Price History, March {0} edition, https://tapebackup.org/lto-tape-price-trend/history": "推奨する引用表記：TapeBackup.org「LTOテープ価格履歴」{0}年三月版、https://tapebackup.org/lto-tape-price-trend/history",
++ "The August {0} column holds rounded guide ranges published that month, not seller listings, so leave it out of any trend. That is why its {1} range is lower than in every other edition.": "{0}年八月の列は、その月に公開した概算の目安価格帯で、販売店の掲載価格ではないため、傾向を見るときは除外してください。{1}の価格帯がほかのどの版よりも低いのはそのためです。",
++ "We open seller product pages, record the listed price of new single cartridges and standalone drives, and keep the lowest and highest price for each generation. Prices are in US dollars before tax and shipping, and {0} rows are the {1} TB cartridge. The basis column marks the editions that used rounded ranges or estimates.": "販売店の商品ページを開き、新品のカートリッジ単品とスタンドアロンドライブの掲載価格を記録し、世代ごとに最安値と最高値を残します。価格は税と送料を含まない米ドル建てで、{0}の行は{1} TBカートリッジのものです。basis列は、概算の価格帯や推定値を使った版を示します。"
++}
+\ No newline at end of file
+diff --git a/data/i18n/tm/nl.q06.json b/data/i18n/tm/nl.q06.json
+new file mode 100644
+index 00000000..7d3b06e2
+--- /dev/null
++++ b/data/i18n/tm/nl.q06.json
+@@ -0,0 +1,3 @@
++{
++ "The August {0} column holds rounded guide ranges published that month, not seller listings, so leave it out of any trend. That is why its {1} range is lower than in every other edition.": "De kolom augustus {0} bevat afgeronde richtprijzen die in die maand zijn gepubliceerd, geen aanbiedingen van verkopers. Laat die kolom dus buiten elke trend. Dat verklaart ook waarom het {1}-bereik er lager is dan in alle andere edities."
++}
+\ No newline at end of file
+diff --git a/data/i18n/tm/pl.q06.json b/data/i18n/tm/pl.q06.json
+new file mode 100644
+index 00000000..4c13d170
+--- /dev/null
++++ b/data/i18n/tm/pl.q06.json
+@@ -0,0 +1,3 @@
++{
++ "The August {0} column holds rounded guide ranges published that month, not seller listings, so leave it out of any trend. That is why its {1} range is lower than in every other edition.": "Kolumna z sierpnia {0} zawiera opublikowane w tamtym miesiącu zaokrąglone zakresy orientacyjne, a nie oferty sprzedawców, dlatego nie należy uwzględniać jej w analizie trendu. Z tego powodu jej zakres dla {1} jest niższy niż w każdym innym wydaniu."
++}
+\ No newline at end of file
+diff --git a/data/i18n/tm/zh.q06.json b/data/i18n/tm/zh.q06.json
+new file mode 100644
+index 00000000..5be99dbf
+--- /dev/null
++++ b/data/i18n/tm/zh.q06.json
+@@ -0,0 +1,21 @@
++{
++ "<a1>Download the LTO price history as CSV</a1>: {0} rows with the lowest and highest price per edition, generation and item, plus cartridge cost per native terabyte.": "<a1>下载 LTO 价格历史 CSV</a1>：共 {0} 行，按期次、世代和项目列出最低价和最高价，并附磁带盒的每原生 TB 成本。",
++ "Download and cite this data": "下载并引用这些数据",
++ "Free to quote and chart with a link to this page.": "可自由引用和制作图表，请附上本页链接。",
++ "From the September to October {0} edition to December {1}, both the lowest and the highest price rose for {2}, {3} and {4} tapes. {5} was {6} to {7} and is now {8} to {9}. For {10} and {11} {12} TB tapes the range got wider in both directions, so the data shows no clear rise or fall. The {13} editions quoted about one price per brand. Editions since September {14} list every new cartridge we found, which widens a range by itself, so compare the low ends first.": "从{0}年九月至十月那一期到{1}年十二月，{2}、{3} 和 {4} 磁带的最低价和最高价都上涨了。{5} 当时为 {6} 至 {7}，现在为 {8} 至 {9}。{10} 和 {11} {12} TB 磁带的价格区间则向两端扩大，因此数据没有显示明确的涨跌。{13}年的各期大致每个品牌只引用一个价格。自{14}年九月起，各期列出我们找到的每一款全新磁带盒，这本身就会扩大区间，所以请先比较最低价。",
++ "From the September to October {0} edition to February {1}, both the lowest and the highest price rose for {2}, {3} and {4} tapes. {5} was {6} to {7} and is now {8} to {9}. For {10} and {11} {12} TB tapes the range got wider in both directions, so the data shows no clear rise or fall. The {13} editions quoted about one price per brand. Editions since September {14} list every new cartridge we found, which widens a range by itself, so compare the low ends first.": "从{0}年九月至十月那一期到{1}年二月，{2}、{3} 和 {4} 磁带的最低价和最高价都上涨了。{5} 当时为 {6} 至 {7}，现在为 {8} 至 {9}。{10} 和 {11} {12} TB 磁带的价格区间则向两端扩大，因此数据没有显示明确的涨跌。{13}年的各期大致每个品牌只引用一个价格。自{14}年九月起，各期列出我们找到的每一款全新磁带盒，这本身就会扩大区间，所以请先比较最低价。",
++ "From the September to October {0} edition to January {1}, both the lowest and the highest price rose for {2}, {3} and {4} tapes. {5} was {6} to {7} and is now {8} to {9}. For {10} and {11} {12} TB tapes the range got wider in both directions, so the data shows no clear rise or fall. The {13} editions quoted about one price per brand. Editions since September {14} list every new cartridge we found, which widens a range by itself, so compare the low ends first.": "从{0}年九月至十月那一期到{1}年一月，{2}、{3} 和 {4} 磁带的最低价和最高价都上涨了。{5} 当时为 {6} 至 {7}，现在为 {8} 至 {9}。{10} 和 {11} {12} TB 磁带的价格区间则向两端扩大，因此数据没有显示明确的涨跌。{13}年的各期大致每个品牌只引用一个价格。自{14}年九月起，各期列出我们找到的每一款全新磁带盒，这本身就会扩大区间，所以请先比较最低价。",
++ "From the September to October {0} edition to March {1}, both the lowest and the highest price rose for {2}, {3} and {4} tapes. {5} was {6} to {7} and is now {8} to {9}. For {10} and {11} {12} TB tapes the range got wider in both directions, so the data shows no clear rise or fall. The {13} editions quoted about one price per brand. Editions since September {14} list every new cartridge we found, which widens a range by itself, so compare the low ends first.": "从{0}年九月至十月那一期到{1}年三月，{2}、{3} 和 {4} 磁带的最低价和最高价都上涨了。{5} 当时为 {6} 至 {7}，现在为 {8} 至 {9}。{10} 和 {11} {12} TB 磁带的价格区间则向两端扩大，因此数据没有显示明确的涨跌。{13}年的各期大致每个品牌只引用一个价格。自{14}年九月起，各期列出我们找到的每一款全新磁带盒，这本身就会扩大区间，所以请先比较最低价。",
++ "LTO tape and drive price history": "LTO 磁带和磁带机价格历史",
++ "LTO tape price history since September {0}: {1} to {2} cartridge and drive prices from every snapshot, with a CSV to download and cite.": "自{0}年九月以来的 LTO 磁带价格历史：历次快照中 {1} 至 {2} 磁带盒和磁带机的价格，附可下载和引用的 CSV。",
++ "Lowest and highest US prices of new LTO cartridges and tape drives, by generation, in every TapeBackup.org edition from September {0} to December {1}, with cartridge cost per native terabyte.": "从{0}年九月到{1}年十二月，TapeBackup.org 每一期中全新 LTO 磁带盒和磁带机的美国最低价与最高价，按世代列出，附磁带盒的每原生 TB 成本。",
++ "Lowest and highest US prices of new LTO cartridges and tape drives, by generation, in every TapeBackup.org edition from September {0} to February {1}, with cartridge cost per native terabyte.": "从{0}年九月到{1}年二月，TapeBackup.org 每一期中全新 LTO 磁带盒和磁带机的美国最低价与最高价，按世代列出，附磁带盒的每原生 TB 成本。",
++ "Lowest and highest US prices of new LTO cartridges and tape drives, by generation, in every TapeBackup.org edition from September {0} to January {1}, with cartridge cost per native terabyte.": "从{0}年九月到{1}年一月，TapeBackup.org 每一期中全新 LTO 磁带盒和磁带机的美国最低价与最高价，按世代列出，附磁带盒的每原生 TB 成本。",
++ "Lowest and highest US prices of new LTO cartridges and tape drives, by generation, in every TapeBackup.org edition from September {0} to March {1}, with cartridge cost per native terabyte.": "从{0}年九月到{1}年三月，TapeBackup.org 每一期中全新 LTO 磁带盒和磁带机的美国最低价与最高价，按世代列出，附磁带盒的每原生 TB 成本。",
++ "Suggested citation: TapeBackup.org, LTO Tape Price History, December {0} edition, https://tapebackup.org/lto-tape-price-trend/history": "建议引用格式：TapeBackup.org，LTO 磁带价格历史，{0}年十二月版，https://tapebackup.org/lto-tape-price-trend/history",
++ "Suggested citation: TapeBackup.org, LTO Tape Price History, February {0} edition, https://tapebackup.org/lto-tape-price-trend/history": "建议引用格式：TapeBackup.org，LTO 磁带价格历史，{0}年二月版，https://tapebackup.org/lto-tape-price-trend/history",
++ "Suggested citation: TapeBackup.org, LTO Tape Price History, January {0} edition, https://tapebackup.org/lto-tape-price-trend/history": "建议引用格式：TapeBackup.org，LTO 磁带价格历史，{0}年一月版，https://tapebackup.org/lto-tape-price-trend/history",
++ "Suggested citation: TapeBackup.org, LTO Tape Price History, March {0} edition, https://tapebackup.org/lto-tape-price-trend/history": "建议引用格式：TapeBackup.org，LTO 磁带价格历史，{0}年三月版，https://tapebackup.org/lto-tape-price-trend/history",
++ "The August {0} column holds rounded guide ranges published that month, not seller listings, so leave it out of any trend. That is why its {1} range is lower than in every other edition.": "{0}年八月一栏是当月发布的取整参考区间，不是卖家报价，请不要把它计入任何趋势。这也是该栏 {1} 区间低于其他各期的原因。",
++ "We open seller product pages, record the listed price of new single cartridges and standalone drives, and keep the lowest and highest price for each generation. Prices are in US dollars before tax and shipping, and {0} rows are the {1} TB cartridge. The basis column marks the editions that used rounded ranges or estimates.": "我们打开卖家的产品页面，记录全新单盒磁带和独立磁带机的标价，并保留每个世代的最低价和最高价。价格为美元，不含税费和运费；{0} 各行指 {1} TB 磁带盒。basis 列标出使用取整区间或估算值的各期。"
++}
+\ No newline at end of file
+diff --git a/scripts/build_prices.py b/scripts/build_prices.py
+index 60551167..d4e8c52a 100644
+--- a/scripts/build_prices.py
++++ b/scripts/build_prices.py
+@@ -14,6 +14,7 @@ summary into price-history.json as a new snapshot, bump PRICE_MONTH in
+ markets.py and the CURRENT_* labels below, and rerun scripts/build_site.py.
+ """
+ 
++import csv
+ import json
+ import math
+ import os
+@@ -798,6 +799,80 @@ def build_hub(current, history):
+ 
+ # ---------------------------------------------------------------- history + archives
+ 
++# The price history as one file, written by the US build. It must stay in git: the deploy only publishes tracked files.
++HISTORY_CSV = "/assets/data/lto-tape-price-history.csv"
++# How each edition's cartridge ranges were made. Editions not named here are seller listings.
++CSV_BASIS = {
++    "aug-2026": "rounded guide ranges",
++    "mar-2026": "rounded guide ranges",
++    "jan-2026": "vendor listings, rounded",
++    "nov-dec-2025": "vendor listings, rounded",
++    "sep-oct-2025": "vendor listings, rounded",
++}
++
++
++def range_bounds(text):
++    """('$59.99-$79.99') -> (59.99, 79.99); a single price counts as both ends; None without a price."""
++    nums = [float(x.replace(",", "")) for x in re.findall(r"\$([\d,]+(?:\.\d+)?)", text or "")]
++    return (nums[0], nums[min(1, len(nums) - 1)]) if nums else None
++
++
++def write_history_csv(current, history):
++    """One row per edition, generation and item, oldest first. Returns the number of rows."""
++    rows = []
++
++    def add(edition, date, gen, item, bounds, basis, url):
++        if not bounds:
++            return
++        low, high = bounds
++        tb = NATIVE[gen]
++        per = [f"{x / tb:.2f}" for x in bounds] if item == "cartridge" else ["", ""]
++        rows.append([edition, date, gen, f"{tb:g}", item, f"{low:.2f}", f"{high:.2f}", *per, basis, url])
++
++    for s in reversed(history["snapshots"]):
++        url = f"https://tapebackup.org/lto-tape-price-trend/{s['slug']}"
++        basis = CSV_BASIS.get(s["slug"], "seller listings")
++        for gen, c in s["cartridges"].items():
++            add(s["label"], s["published"], gen, "cartridge", range_bounds(c["range"]), basis, url)
++        for gen, d in (s.get("drives") or {}).items():
++            for kind in ("internal", "external"):
++                text = d.get(kind, "")
++                drive_basis = basis if basis == "seller listings" else "estimate, refurbished" if "refurb" in text else "estimate"
++                add(s["label"], s["published"], gen, f"{kind} drive", range_bounds(text), drive_basis, url)
++    for gen in GENS:
++        g = current["generations"][gen]
++        for key, item in (("cartridge", "cartridge"), ("driveInternal", "internal drive"), ("driveExternal", "external drive")):
++            x = g.get(key) or {}
++            add(CURRENT_LABEL, CURRENT_ISO, gen, item, (x["low"], x["high"]) if x.get("low") is not None else None, "seller listings", "https://tapebackup.org/lto-tape-price-trend")
++    path = ROOT + HISTORY_CSV
++    os.makedirs(os.path.dirname(path), exist_ok=True)
++    with open(path, "w", newline="", encoding="utf-8") as f:
++        w = csv.writer(f, lineterminator="\n")
++        w.writerow(["edition", "date", "generation", "native_tb", "item", "low_usd", "high_usd", "low_usd_per_tb", "high_usd_per_tb", "basis", "source"])
++        w.writerows(rows)
++    return len(rows)
++
++
++def history_trend(current, first):
++    """What moved between the first snapshot and the current edition, only where both ends of the range agree."""
++    rose, unclear = [], []
++    for gen in GENS:
++        old, now = range_bounds(first["cartridges"][gen]["range"]), current["generations"][gen]["cartridge"]
++        name = "LTO-10 30 TB" if gen == "LTO-10" else gen
++        if now["low"] > old[0] and now["high"] > old[1]:
++            rose.append((gen, name, first["cartridges"][gen]["range"], rng(now, True)))
++        elif now["low"] <= old[0] and now["high"] >= old[1]:
++            unclear.append(name)
++    out = []
++    if rose:
++        gen, _, old, new = next((r for r in rose if r[0] == "LTO-9"), rose[-1])
++        out.append(f"From the {first['label']} edition to {CURRENT_LABEL}, both the lowest and the highest price rose for {and_list([r[1] for r in rose])} tapes. {gen} was {old.replace('-', ' to ')} and is now {new}.")
++    if unclear:
++        out.append(f"For {and_list(unclear)} tapes the range got wider in both directions, so the data shows no clear rise or fall.")
++    out.append("The 2025 editions quoted about one price per brand. Editions since September 2026 list every new cartridge we found, which widens a range by itself, so compare the low ends first.")
++    return " ".join(out)
++
++
+ def build_history(current, history):
+     path = "/lto-tape-price-trend/history"
+     snaps = history["snapshots"]
+@@ -844,19 +919,38 @@ def build_history(current, history):
+         drive_head = ["Generation", f"Internal, {MKT.country_short}", f"External, {MKT.country_short}", f"Internal, US {CURRENT_LABEL}", f"External, US {CURRENT_LABEL}", "Internal, US March 2026", "External, US March 2026"]
+         drive_intro = f"US drive prices were first tracked in March 2026 as estimated street ranges. The {CURRENT_LABEL} figures are seller listings for new standalone SAS drives, in {MKT.country} including VAT and in the US before sales tax."
+         panel = f"{len(snaps) + 1} US editions from September 2025 to {CURRENT_LABEL}, plus the {MKT.country_short} editions since {EU_START_LABEL}. Older editions mixed individual listings and rounded guide ranges, so read the trend, not the cents."
++    trend = download = ""
++    desc = "LTO tape price history from September 2025 to 2026: LTO-5 to LTO-10 cartridge and drive prices from every archived TapeBackup.org snapshot."
++    ld = [breadcrumb_ld([("Home", "/"), ("LTO Prices", "/lto-tape-price-trend"), ("Price history", path)])]
++    if MKT.is_us:
++        n_rows = write_history_csv(current, history)
++        trend = f"\n<p>{esc(history_trend(current, snaps[-1]))}</p>"
++        cite = f"TapeBackup.org, LTO Tape Price History, {CURRENT_LABEL} edition, https://tapebackup.org{path}"
++        download = f"""
++<section class="section-card" id="data"><p class="eyebrow">Data</p><h2>Download and cite this data</h2>
++<p><a href="{HISTORY_CSV}" download>Download the LTO price history as CSV</a>: {n_rows} rows with the lowest and highest price per edition, generation and item, plus cartridge cost per native terabyte.</p>
++<p>We open seller product pages, record the listed price of new single cartridges and standalone drives, and keep the lowest and highest price for each generation. Prices are in US dollars before tax and shipping, and LTO-10 rows are the 30 TB cartridge. The basis column marks the editions that used rounded ranges or estimates.</p>
++<p>Suggested citation: {esc(cite)}</p>
++<p>Free to quote and chart with a link to this page.</p></section>"""
++        desc = "LTO tape price history since September 2025: LTO-5 to LTO-10 cartridge and drive prices from every snapshot, with a CSV to download and cite."
++        ld.append({"@context": "https://schema.org", "@type": "Dataset", "name": "LTO tape and drive price history",
++                   "description": f"Lowest and highest US prices of new LTO cartridges and tape drives, by generation, in every TapeBackup.org edition from September 2025 to {CURRENT_LABEL}, with cartridge cost per native terabyte.",
++                   "url": "https://tapebackup.org" + path, "dateModified": CURRENT_ISO, "temporalCoverage": f"2025-09/{CURRENT_ISO}", "isAccessibleForFree": True,
++                   "creator": {"@type": "Organization", "name": "TapeBackup.org", "url": "https://tapebackup.org"},
++                   "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://tapebackup.org" + HISTORY_CSV}]})
+     body = f"""<section class="hero"><div class="container hero-grid"><div class="hero-copy">
+ <p class="eyebrow">LTO price history</p><h1>LTO Tape Price History</h1>
+ <p>{intro}</p>
+ </div><aside class="hero-panel"><p class="panel-label">Snapshots</p><p class="panel-copy">{panel}</p></aside></div></section>
+ <main class="page"><div class="container"><div class="section-stack">
+-<section class="section-card" id="cartridges"><p class="eyebrow">Media</p><h2>LTO cartridge price history</h2>{table(head, rows, "LTO cartridge price history")}</section>
++<section class="section-card" id="cartridges"><p class="eyebrow">Media</p><h2>LTO cartridge price history</h2>{trend}
++<p>The August 2026 column holds rounded guide ranges published that month, not seller listings, so leave it out of any trend. That is why its LTO-7 range is lower than in every other edition.</p>
++{table(head, rows, "LTO cartridge price history")}</section>
+ <section class="section-card" id="drives"><p class="eyebrow">Hardware</p><h2>LTO drive price history</h2>
+ <p>{drive_intro}</p>
+-{table(drive_head, drive_rows, "LTO drive price history")}</section>
++{table(drive_head, drive_rows, "LTO drive price history")}</section>{download}
+ <section class="section-card" id="snapshots"><p class="eyebrow">Archive</p><h2>Archived snapshots</h2><div class="link-grid">{cards}</div></section>
+ </div></div></main>"""
+-    desc = "LTO tape price history from September 2025 to 2026: LTO-5 to LTO-10 cartridge and drive prices from every archived TapeBackup.org snapshot."
+-    ld = [breadcrumb_ld([("Home", "/"), ("LTO Prices", "/lto-tape-price-trend"), ("Price history", path)])]
+     write(path, page(path, "LTO Tape Price History: 2025 to 2026 | TapeBackup", desc, body, ld))
+     return path
+ 

@@ -3,7 +3,7 @@ name: Publish queue
 # Twice a week (Tuesday and Friday) this publishes the next prepared update from the
 # branch "publish-queue". The second run of the day only acts if the first one did not.
 # Pause: set "paused": true in queue.json on that branch, or disable this workflow in the Actions tab.
-# A push to the branch only checks that every waiting update still applies and builds.
+# A push to this branch or to main only checks that every waiting update still applies and builds.
 on:
   schedule:
     - cron: "17 7 * * 2,5"
@@ -19,7 +19,7 @@ on:
         type: boolean
         default: true
   push:
-    branches: [publish-queue]
+    branches: [publish-queue, main]
 
 permissions:
   contents: write
@@ -27,8 +27,8 @@ permissions:
   issues: write
 
 concurrency:
-  group: publish-queue
-  cancel-in-progress: false
+  group: publish-queue-${{ github.event_name == 'push' && 'check' || 'release' }}
+  cancel-in-progress: ${{ github.event_name == 'push' }}
 
 jobs:
   queue:
@@ -90,10 +90,10 @@ jobs:
         working-directory: site
         run: python3 ../queue/publish_queue.py live --id "${{ steps.release.outputs.released }}"
       - name: Report a problem
-        if: failure() && github.event_name == 'schedule'
+        if: failure() && (github.event_name == 'schedule' || github.ref == 'refs/heads/main' && github.event_name == 'push')
         working-directory: site
         run: |
           title="Publishing queue stopped"
-          { echo "The scheduled update was not completed."; echo; echo '```'; head -c 3000 "$QUEUE_ERROR_FILE" 2>/dev/null || echo "see the run log"; echo '```'; echo; echo "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"; } > body.md
+          { if [ "$GITHUB_EVENT_NAME" = push ]; then echo "After the latest change to main, a waiting update no longer passes its checks. Nothing was published by the queue."; else echo "The scheduled update was not completed."; fi; echo; echo '```'; head -c 3000 "$QUEUE_ERROR_FILE" 2>/dev/null || echo "see the run log"; echo '```'; echo; echo "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"; } > body.md
           n="$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number // empty')"
           if [ -n "$n" ]; then gh issue comment "$n" --body-file body.md; else gh issue create --title "$title" --body-file body.md; fi

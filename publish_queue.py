@@ -90,6 +90,22 @@ def pages():
     return len([f for f in sh("git", "ls-files", "-co", "--exclude-standard", "*index.html").splitlines() if os.path.exists(f)])
 
 
+def body_only(source):
+    """The page without its shared header and footer."""
+    source = re.sub(r"<header\b.*?</header>|<footer\b.*?</footer>", "", source, flags=re.S)
+    return re.sub(r"\s+", " ", source)
+
+
+def shell_only(files):
+    """Changed pages where only the shared header or footer is different. They get their own commit, so their date stays as it was."""
+    out = []
+    for f in files:
+        old = subprocess.run(["git", "show", f"HEAD~1:{f}"], text=True, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+        if old.returncode == 0 and os.path.exists(f) and body_only(old.stdout) == body_only(open(f, encoding="utf-8").read()):
+            out.append(f)
+    return out
+
+
 def fix_sitemap():
     """Dates in the sitemap come from the last commit of each page, so write it again after the commit."""
     sh(sys.executable, "-c", "import sys; sys.path.insert(0, 'scripts'); import build_site as b; b.build_sitemap(b.build_prices.CURRENT_ISO)")
@@ -129,11 +145,19 @@ def apply(item):
     message = re.sub(r"^\[queue \d+\]\s*", "", sh("git", "log", "-1", "--format=%B"))
     message = message.rstrip() + ("\n" if re.search(r"\n[\w-]+: .+$", message.rstrip()) else "\n\n") + f"Queue-Id: {item['id']}\n"
     sh("git", "add", "-A")
+    changed = [f for f in sh("git", "diff", "--cached", "--name-only", "HEAD~1").splitlines() if f.endswith("index.html")]
+    shell = shell_only(changed)
+    if shell:
+        for i in range(0, len(shell), 200):
+            sh("git", "reset", "-q", "HEAD~1", "--", *shell[i:i + 200])
     sh("git", "commit", "-q", "--amend", "-m", message)
+    if shell:
+        sh("git", "add", "-A")
+        sh("git", "commit", "-q", "-m", "[sitewide] Header and footer text")
     fix_sitemap()
     sh("git", "add", "sitemap.xml")
     sh("git", "commit", "-q", "--amend", "--no-edit", "--allow-empty")
-    return [f for f in sh("git", "show", "--name-only", "--format=", "HEAD").splitlines() if f.endswith("index.html")]
+    return [f for f in changed if f not in shell], len(shell)
 
 
 def pick(cfg, done, args):
@@ -164,8 +188,8 @@ def release(args):
     if not item:
         summary(why)
         return
-    changed = apply(item)
-    summary(f"**{item['id']} {item['title']}**: {len(changed)} pages rebuilt.")
+    changed, shell = apply(item)
+    summary(f"**{item['id']} {item['title']}**: {len(changed)} pages rebuilt" + (f", {shell} more with a new header or footer." if shell else "."))
     if args.dry_run:
         summary("Dry run: nothing was pushed.")
         return
@@ -180,9 +204,9 @@ def check_all(args):
             continue
         start = time.time()
         try:
-            changed = apply(item)
-            summary(f"- OK {item['id']} ({item['not_before']}) {item['title']}: {len(changed)} pages, {time.time() - start:.0f} s")
-            print("  " + " ".join(changed[:40]))
+            changed, shell = apply(item)
+            summary(f"- OK {item['id']} ({item['not_before']}) {item['title']}: {len(changed)} pages" + (f" and {shell} with a new header or footer" if shell else "") + f", {time.time() - start:.0f} s")
+            print("  " + " ".join(changed[:60]))
         except Stop as e:
             bad.append(item["id"])
             summary(f"- FAILED {item['id']} {item['title']}: {e}")

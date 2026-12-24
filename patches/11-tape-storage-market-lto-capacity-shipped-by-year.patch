@@ -1,0 +1,689 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Dali <lida0407@gmail.com>
+Date: Thu, 24 Dec 2026 15:17:14 +0100
+Subject: [PATCH] Tape storage market: LTO capacity shipped by year, 2014 to
+ 2025
+
+Page: /resources/tape-storage-market
+
+- Shipments table now covers 2014 to 2025 plus Q1 2026, with the LTO Program report or release linked for each year.
+- 2016 (calculated) and 2018 (read from the LTO Program chart) are marked as approximate.
+- New short sections: why the yearly totals moved, and how to cite the figures. The table is also a CSV file.
+- The shipments figure shows every year. It has a new file name because assets are cached for a year.
+- Cold storage demand section with an attributed IDC figure; FAQ on market size.
+- New title, description and H1 without the year. In-text link from /lto-tape-news.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+---
+ .../data/lto-capacity-shipped-2014-2025.csv   | 13 ++++
+ .../figures/lto-capacity-shipped-by-year.svg  |  1 +
+ data/i18n/tm/de.q11.json                      | 46 ++++++++++++++
+ data/i18n/tm/es.q11.json                      | 46 ++++++++++++++
+ data/i18n/tm/fr.q11.json                      | 46 ++++++++++++++
+ data/i18n/tm/it.q11.json                      | 46 ++++++++++++++
+ data/i18n/tm/ja.q11.json                      | 47 ++++++++++++++
+ data/i18n/tm/nl.q11.json                      | 46 ++++++++++++++
+ data/i18n/tm/pl.q11.json                      | 46 ++++++++++++++
+ data/i18n/tm/zh.q11.json                      | 47 ++++++++++++++
+ scripts/build_articles.py                     | 62 +++++++++++++++----
+ scripts/build_guides.py                       |  2 +-
+ scripts/figs_data.py                          | 41 ++++++------
+ 13 files changed, 458 insertions(+), 31 deletions(-)
+ create mode 100644 assets/data/lto-capacity-shipped-2014-2025.csv
+ create mode 100644 assets/figures/lto-capacity-shipped-by-year.svg
+ create mode 100644 data/i18n/tm/de.q11.json
+ create mode 100644 data/i18n/tm/es.q11.json
+ create mode 100644 data/i18n/tm/fr.q11.json
+ create mode 100644 data/i18n/tm/it.q11.json
+ create mode 100644 data/i18n/tm/ja.q11.json
+ create mode 100644 data/i18n/tm/nl.q11.json
+ create mode 100644 data/i18n/tm/pl.q11.json
+ create mode 100644 data/i18n/tm/zh.q11.json
+
+diff --git a/assets/data/lto-capacity-shipped-2014-2025.csv b/assets/data/lto-capacity-shipped-2014-2025.csv
+new file mode 100644
+index 00000000..6506d200
+--- /dev/null
++++ b/assets/data/lto-capacity-shipped-2014-2025.csv
+@@ -0,0 +1,13 @@
++year,capacity_eb_compressed,basis,change_percent,change_basis,source,source_url
++2014,64.671,published,,,"LTO Program, 2015 media shipment report",https://www.lto.org/wp-content/uploads/2016/03/LTO_Media-Shipment-Report_FINALFORAPPROVAL_3.22.16-1.pdf
++2015,76.19,published,17.8,published,"LTO Program, 2015 media shipment report",https://www.lto.org/wp-content/uploads/2016/03/LTO_Media-Shipment-Report_FINALFORAPPROVAL_3.22.16-1.pdf
++2016,96,calculated from the 12.9% rise reported for 2017,26,calculated,"LTO Program, March 2018 release",https://www.lto.org/2018/03/record-breaking-amount-in-total-tape-capacity-shipments-announced-by-the-lto-program/
++2017,108.457,published,12.9,published,"LTO Program, March 2018 release",https://www.lto.org/2018/03/record-breaking-amount-in-total-tape-capacity-shipments-announced-by-the-lto-program/
++2018,97,read from the chart,-11,calculated,"LTO Program, 2025 media shipment report",https://www.lto.org/wp-content/uploads/2026/09/LTOUltrium_2025_MediaShipmentReport.pdf
++2019,114.079,published,18,calculated,"LTO Program, July 2020 release",https://www.lto.org/2020/07/lto-tape-shipment-report-reveals-record-breaking-tape-capacity-shipments/
++2020,105.198,published,-8,calculated,"LTO Program, August 2021 release",https://www.lto.org/2021/08/lto-tape-capacity-shipments-continue-strong-performance-in-2020-despite-pandemic-headwinds/
++2021,148,published,40,published,"LTO Program, April 2022 release",https://www.lto.org/2022/04/lto-tape-capacity-shipments-reach-new-record-in-2021/
++2022,148.3,published,0.5,published,"LTO Program, May 2023 release",https://www.lto.org/2023/05/lto-tape-capacity-shipments-set-another-new-record/
++2023,152.9,published,3.1,published,"LTO Program, May 2024 release",https://www.lto.org/2024/05/lto-tape-capacity-shipments-achieve-significant-growth-amid-explosive-data-generation/
++2024,176.5,published,15.4,published,"LTO Program, July 2025 release",https://www.lto.org/2025/07/unstructured-data-growth-and-hybrid-cloud-adoption-drive-record-high-lto-tape-capacity-shipments-in-2024/
++2025,160.3,published,-9,published,"LTO Program, September 2026 release",https://www.lto.org/2026/09/lto-capacity-shipments-grow-57-yoy-in-q1-2026-as-ai-and-archive-demand-accelerates/
+diff --git a/assets/figures/lto-capacity-shipped-by-year.svg b/assets/figures/lto-capacity-shipped-by-year.svg
+new file mode 100644
+index 00000000..777fefb8
+--- /dev/null
++++ b/assets/figures/lto-capacity-shipped-by-year.svg
+@@ -0,0 +1 @@
++<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img"><title>LTO capacity shipped per year in compressed EB, 2014 to 2025, and a 57 percent rise in Q1 2026</title><rect width="960" height="400" rx="22" fill="#f5f8f9"/><text x="48" y="60" font-family="'Space Grotesk','Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif" font-size="24" font-weight="700" fill="#5f727a" text-anchor="start">EB</text><line x1="40" y1="340" x2="762" y2="340" stroke="#d7e1e5" stroke-width="3"/><rect x="48.0" y="249.5" width="46" height="90.5" rx="7" fill="#1d5f78"/><text x="71.0" y="238.5" font-family="'Space Grotesk','Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif" font-size="18" font-weight="700" fill="#13222a" text-anchor="middle">64.7</text><text x="71.0" y="372" font-family="'Space Grotesk','Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif" font-size="18" font-weight="600" fill="#33454e" text-anchor="middle">2014</text><rect x="107.5" y="233.3" width="46" height="106.7" rx="7" fill="#1d5f78"/><text x="130.5" y="222.3" font-family="'Space Grotesk','Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif" font-size="18" font-weight="700" fill="#13222a" text-anchor="middle">76.2</text><text x="130.5" y="372" font-family="'Space Grotesk','Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif" font-size="18" font-weight="600" fill="#33454e" text-anchor="middle">2015</text><rect x="167.0" y="205.6" width="46" height="134.4" rx="7" fill="#d6e8ee" stroke="#1d5f78" stroke-width="2" stroke-dasharray="6 5"/><text x="190.0" y="194.6" font-family="'Space Grotesk','Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif" font-size="18" font-weight="700" fill="#13222a" text-anchor="middle">~96</text><text x="190.0" y="372" font-family="'Space Grotesk','Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif" font-size="18" font-weight="600" fill="#33454e" text-anchor="middle">2016</text><rect x="226.5" y="188.2" width="46" height="151.8" rx="7" fill="#1d5f78"/><text x="249.5" y="177.2" font-family="'Space Grotesk','Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif" font-size="18" font-weight="700" fill="#13222a" text-anchor="middle">108.5</text><text x="249.5" y="372" font-family="'Space Grotesk','Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif" font-size="18" font-weight="600" fill="#33454e" text-anchor="middle">2017</text><rect x="286.0" y="204.2" width="46" height="135.8" rx="7" fill="#d6e8ee" stroke="#1d5f78" stroke-width="2" stroke-dasharray="6 5"/><text x="309.0" y="193.2" font-family="'Space Grotesk','Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif" font-size="18" font-weight="700" fill="#13222a" text-anchor="middle">~97</text><text x="309.0" y="372" font-family="'Space Grotesk','Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif" font-size="18" font-weight="600" fill="#33454e" text-anchor="middle">2018</text><rect x="345.5" y="180.3" width="46" height="159.7" rx="7" fill="#1d5f78"/><text x="368.5" y="169.3" font-family="'Space Grotesk','Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif" font-size="18" font-weight="700" fill="#13222a" text-anchor="middle">114.1</text><text x="368.5" y="372" font-family="'Space Grotesk','Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif" font-size="18" font-weight="600" fill="#33454e" text-anchor="middle">2019</text><rect x="405.0" y="192.7" width="46" height="147.3" rx="7" fill="#1d5f78"/><text x="428.0" y="181.7" font-family="'Space Grotesk','Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif" font-size="18" font-weight="700" fill="#13222a" text-anchor="middle">105.2</text><text x="428.0" y="372" font-family="'Space Grotesk','Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif" font-size="18" font-weight="600" fill="#33454e" text-anchor="middle">2020</text><rect x="464.5" y="132.8" width="46" height="207.2" rx="7" fill="#1d5f78"/><text x="487.5" y="121.8" font-family="'Space Grotesk','Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif" font-size="18" font-weight="700" fill="#13222a" text-anchor="middle">148</text><text x="487.5" y="372" font-family="'Space Grotesk','Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif" font-size="18" font-weight="600" fill="#33454e" text-anchor="middle">2021</text><rect x="524.0" y="132.4" width="46" height="207.6" rx="7" fill="#1d5f78"/><text x="547.0" y="121.4" font-family="'Space Grotesk','Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif" font-size="18" font-weight="700" fill="#13222a" text-anchor="middle">148.3</text><text x="547.0" y="372" font-family="'Space Grotesk','Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif" font-size="18" font-weight="600" fill="#33454e" text-anchor="middle">2022</text><rect x="583.5" y="125.9" width="46" height="214.1" rx="7" fill="#1d5f78"/><text x="606.5" y="114.9" font-family="'Space Grotesk','Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif" font-size="18" font-weight="700" fill="#13222a" text-anchor="middle">152.9</text><text x="606.5" y="372" font-family="'Space Grotesk','Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif" font-size="18" font-weight="600" fill="#33454e" text-anchor="middle">2023</text><rect x="643.0" y="92.9" width="46" height="247.1" rx="7" fill="#154a5e"/><text x="666.0" y="81.9" font-family="'Space Grotesk','Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif" font-size="18" font-weight="700" fill="#13222a" text-anchor="middle">176.5</text><text x="666.0" y="372" font-family="'Space Grotesk','Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif" font-size="18" font-weight="600" fill="#33454e" text-anchor="middle">2024</text><rect x="702.5" y="115.6" width="46" height="224.4" rx="7" fill="#1d5f78"/><text x="725.5" y="104.6" font-family="'Space Grotesk','Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif" font-size="18" font-weight="700" fill="#13222a" text-anchor="middle">160.3</text><text x="725.5" y="372" font-family="'Space Grotesk','Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif" font-size="18" font-weight="600" fill="#33454e" text-anchor="middle">2025</text><rect x="782" y="120" width="146" height="180" rx="18" fill="#ebf4f7" stroke="#1f9d6b" stroke-width="2"/><path d="M855 190 v-46 m-17 18 l17 -18 l17 18" stroke="#1f9d6b" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="855" y="238" font-family="'Space Grotesk','Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif" font-size="36" font-weight="700" fill="#1f9d6b" text-anchor="middle">+57%</text><text x="855" y="274" font-family="'Space Grotesk','Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif" font-size="20" font-weight="700" fill="#33454e" text-anchor="middle">Q1 2026</text></svg>
+diff --git a/data/i18n/tm/de.q11.json b/data/i18n/tm/de.q11.json
+new file mode 100644
+index 00000000..f4be2074
+--- /dev/null
++++ b/data/i18n/tm/de.q11.json
+@@ -0,0 +1,46 @@
++{
++ "<a1>April {0} release</a1>": "<a1>Mitteilung vom April {0}</a1>",
++ "<a1>August {0} release</a1>": "<a1>Mitteilung vom August {0}</a1>",
++ "<a1>July {0} release</a1>": "<a1>Mitteilung vom Juli {0}</a1>",
++ "<a1>March {0} release</a1>": "<a1>Mitteilung vom März {0}</a1>",
++ "<a1>May {0} release</a1>": "<a1>Mitteilung vom Mai {0}</a1>",
++ "<a1>September {0} release</a1>": "<a1>Mitteilung vom September {0}</a1>",
++ "<a1>{0} media shipment report</a1>": "<a1>Auslieferungsbericht {0}</a1>",
++ "<b1>Q{0} {1}, up.</b1> The LTO Program credits continued {2} shipments and the start of {3} (<a2>LTO Program</a2>).": "<b1>Q{0} {1}, Anstieg.</b1> Das LTO Program führt ihn auf anhaltende {2}-Auslieferungen und den Start von {3} zurück (<a2>LTO Program</a2>).",
++ "<b1>The LTO Program reported {0} exabytes of LTO tape capacity shipped in {1}. That is about {2}% below the {3} record of {4} exabytes and more than double the {5} exabytes shipped in {6}. In the first quarter of {7}, shipments rose {8}% year over year.</b1>": "<b1>Laut LTO Program wurden im Jahr {1} insgesamt {0} Exabyte LTO-Bandkapazität ausgeliefert. Das sind etwa {2} % weniger als beim Rekord von {4} Exabyte im Jahr {3} und mehr als doppelt so viel wie die {5} Exabyte im Jahr {6}. Im ersten Quartal {7} stiegen die Auslieferungen um {8} % gegenüber dem Vorjahr.</b1>",
++ "<b1>{0}, down.</b1> Buyers held back during the pandemic, after a record year in {1}.": "<b1>{0}, Rückgang.</b1> Nach dem Rekordjahr {1} hielten sich die Käufer während der Pandemie zurück.",
++ "<b1>{0}, down.</b1> The LTO Program put it down to a pause in manufacturing (<a2>{1} report release</a2>). <a3>Blocks &amp; Files</a3> ties it to a patent dispute between Fujifilm and Sony that limited {2} supply.": "<b1>{0}, Rückgang.</b1> Das LTO Program führte ihn auf eine Produktionspause zurück (<a2>Mitteilung zum Bericht {1}</a2>). <a3>Blocks &amp; Files</a3> bringt ihn mit einem Patentstreit zwischen Fujifilm und Sony in Verbindung, der das {2}-Angebot einschränkte.",
++ "<b1>{0}, up.</b1> The LTO Program called it the largest increase since {1}. {2} went on sale that year.": "<b1>{0}, Anstieg.</b1> In diesem Jahr kam {2} in den Verkauf. Das LTO Program sprach vom größten Zuwachs seit {1}.",
++ "About {0} EB": "Etwa {0} EB",
++ "Bars of LTO capacity shipped each year, from {0} EB in {1} to a record {2} EB in {3} and {4} EB in {5}, with an up arrow for plus {6} percent in Q{7} {8}.": "Balken der pro Jahr ausgelieferten LTO-Kapazität, von {0} EB im Jahr {1} bis zum Rekord von {2} EB im Jahr {3} und {4} EB im Jahr {5}, mit einem Aufwärtspfeil für plus {6} Prozent in Q{7} {8}.",
++ "By capacity, {0} EB of LTO tape shipped in {1}, compressed, or about {2} EB native. The LTO Program does not publish revenue. Dollar figures come from market report sellers, and we leave them out because we cannot check them.": "Gemessen an der Kapazität wurden im Jahr {1} insgesamt {0} EB LTO-Band ausgeliefert, komprimiert gerechnet, also etwa {2} EB nativ. Das LTO Program veröffentlicht keine Umsätze. Dollarbeträge stammen von Verkäufern von Marktberichten; wir lassen sie weg, weil wir sie nicht prüfen können.",
++ "Capacity shipped more than doubled in ten years, from {0} EB in {1} to {2} EB in {3}. The number of cartridges went the other way, because each generation holds more: the LTO Program chart falls from about {4} million cartridges in {5} to about {6} million in {7} (<a1>{8} media shipment report</a1>).": "Die ausgelieferte Kapazität hat sich in zehn Jahren mehr als verdoppelt, von {0} EB im Jahr {1} auf {2} EB im Jahr {3}. Die Zahl der Kassetten entwickelte sich umgekehrt, weil jede Generation mehr fasst: Im Diagramm des LTO Program sinkt sie von etwa {4} Millionen Kassetten im Jahr {5} auf etwa {6} Millionen im Jahr {7} (<a1>Auslieferungsbericht {8}</a1>).",
++ "Cite this data": "Daten zitieren",
++ "Down {0}%": "Minus {0} %",
++ "First year in this table": "Erstes Jahr in dieser Tabelle",
++ "For a single year, cite the LTO Program and link the release in the table. For the whole series, use: TapeBackup.org, LTO tape capacity shipped by year, {0} to {1}, https://tapebackup.org/resources/tape-storage-market. Always say that the totals are compressed capacity, and mark {2} and {3} as approximate.": "Für ein einzelnes Jahr nennen Sie das LTO Program als Quelle und verlinken die Mitteilung aus der Tabelle. Für die gesamte Reihe verwenden Sie: TapeBackup.org, Ausgelieferte LTO-Bandkapazität pro Jahr, {0} bis {1}, https://tapebackup.org/resources/tape-storage-market. Geben Sie immer an, dass die Summen komprimierte Kapazität sind, und kennzeichnen Sie {2} und {3} als Näherungswerte.",
++ "Growing over time, with dips. LTO capacity shipped rose from {0} EB in {1} to {2} EB in {3}. It fell about {4}% in {5} after a record {6} EB in {7}, and first-quarter {8} shipments were up {9}% year over year. The number of cartridges has fallen because each one holds more.": "Auf lange Sicht wächst er, mit Rückgängen zwischendurch. Die ausgelieferte LTO-Kapazität stieg von {0} EB im Jahr {1} auf {2} EB im Jahr {3}. Nach dem Rekord von {6} EB im Jahr {7} sank sie {5} um etwa {4} %, und im ersten Quartal {8} lagen die Auslieferungen {9} % über dem Vorjahr. Die Zahl der Kassetten ist gesunken, weil jede einzelne mehr fasst.",
++ "How big is the tape storage market?": "Wie groß ist der Markt für Bandspeicher?",
++ "How to cite these figures": "So zitieren Sie diese Zahlen",
++ "LTO capacity shipped by year": "Ausgelieferte LTO-Kapazität pro Jahr",
++ "LTO capacity shipped per year in compressed exabytes, as reported by the LTO Program. The lighter bars for {0} and {1} are approximate. No total was published for Q{2} {3}, so it is shown as a change.": "Pro Jahr ausgelieferte LTO-Kapazität in Exabyte, komprimiert, laut LTO Program. Die helleren Balken für {0} und {1} sind Näherungswerte. Für Q{2} {3} wurde keine Summe veröffentlicht, daher ist nur die Veränderung angegeben.",
++ "LTO tape capacity shipped by year, {0} to {1}": "Ausgelieferte LTO-Bandkapazität pro Jahr, {0} bis {1}",
++ "Tape Storage Market: LTO Capacity Shipped by Year": "Bandspeichermarkt: Ausgelieferte LTO-Kapazität pro Jahr",
++ "Tape Storage Market: LTO Capacity Shipped by Year FAQ": "FAQ zum Bandspeichermarkt: Ausgelieferte LTO-Kapazität pro Jahr",
++ "Tape Storage Market: LTO Shipments by Year, Prices": "Bandspeichermarkt: LTO-Auslieferungen pro Jahr, Preise",
++ "Tape is sold for cold data: files that must be kept but are rarely read. An IDC white paper from July {0}, sponsored by the LTO Consortium, put {1}% of corporate data in the cold group, {2}% in warm and {3}% in hot (<a1>LTO Program slides</a1>). Costs against cloud cold storage are in <a2>tape vs cloud over {4} years</a2>.": "Band wird für selten genutzte Daten (Cold Data) verkauft: Dateien, die aufbewahrt werden müssen, aber kaum gelesen werden. Ein IDC-Whitepaper vom Juli {0}, gesponsert vom LTO-Konsortium, stufte {1} % der Unternehmensdaten als kalt, {2} % als warm und {3} % als heiß ein (<a1>Folien des LTO Program</a1>). Die Kosten im Vergleich zu Cloud Cold Storage stehen unter <a2>Tape vs. Cloud über {4} Jahre</a2>.",
++ "Tape storage market data: LTO capacity shipped each year from {0} to {1} with sources, who makes the tape, media prices per TB and cold storage demand.": "Daten zum Bandspeichermarkt: ausgelieferte LTO-Kapazität pro Jahr, {0} bis {1}, mit Quellen, Bandhersteller, Medienpreise pro TB, Cold-Storage-Bedarf.",
++ "The LTO Program reports compressed capacity shipped each year. LTO is most of the tape market: <a1>The Register</a1> puts it at about {0}% of all tape sales.": "Das LTO Program meldet die pro Jahr ausgelieferte komprimierte Kapazität. LTO macht den größten Teil des Bandmarkts aus: <a1>The Register</a1> beziffert den Anteil auf etwa {0} % aller Bandverkäufe.",
++ "The cold storage tape market: who buys tape": "Cold Storage auf Band: Wer Band kauft",
++ "The {0} total is calculated from the {1}% growth reported for {2}. The {3} total is read from the chart in the {4} report, because we found no published figure. You can <a1>download the table as a CSV file</a1>.": "Die Summe für {0} ist aus dem für {2} gemeldeten Wachstum von {1} % berechnet. Die Summe für {3} ist aus dem Diagramm im Bericht für {4} abgelesen, weil wir keine veröffentlichte Zahl gefunden haben. Sie können <a1>die Tabelle als CSV-Datei herunterladen</a1>.",
++ "Totals are compressed capacity. The LTO Program assumes {0} compression from {1} onward, so {2} EB shipped in {3} is about {4} EB native. Totals from {5} leave out {6} Type M media.": "Die Summen sind komprimierte Kapazität. Das LTO Program setzt ab {1} eine Kompression von {0} an; {2} EB ausgelieferte Kapazität im Jahr {3} entsprechen also etwa {4} EB nativ. In den Summen ab {5} sind {6}-Type-M-Medien nicht enthalten.",
++ "Up about {0}%": "Plus etwa {0} %",
++ "Up {0}%": "Plus {0} %",
++ "Up {0}%, the record": "Plus {0} %, der Rekord",
++ "We do not quote a market size in dollars. The LTO Program reports capacity and not revenue, and the dollar figures in circulation come from market report sellers whose numbers we cannot check.": "Wir nennen keine Marktgröße in Dollar. Das LTO Program meldet Kapazität und keinen Umsatz, und die kursierenden Dollarbeträge stammen von Verkäufern von Marktberichten, deren Zahlen wir nicht prüfen können.",
++ "Why the yearly totals moved": "Warum sich die Jahressummen verändert haben",
++ "{0} cartridges cost {1} to {2} in Germany ({3} to {4} per TB) and {5} TB {6} cartridges {7} to {8}, checked on {9} December {10}. Media prices have been broadly flat through {11}, while hard drive prices rose sharply. Every listing is in the <a1>LTO price tracker</a1>, and earlier months in the <a2>price history</a2>. Capacity shipped each year since {12} is on the <a3>tape storage market</a3> page.": "{0}-Kassetten kosten in Deutschland {1} bis {2} ({3} bis {4} pro TB) und {6}-Kassetten mit {5} TB {7} bis {8}, geprüft am {9}. Dezember {10}. Die Medienpreise sind {11} insgesamt stabil geblieben, während die Festplattenpreise stark gestiegen sind. Alle Angebote stehen im <a1>LTO-Preis-Tracker</a1>, frühere Monate im <a2>Preisverlauf</a2>. Die seit {12} pro Jahr ausgelieferte Kapazität steht auf der Seite zum <a3>Bandspeichermarkt</a3>.",
++ "{0} cartridges cost {1} to {2} in Germany ({3} to {4} per TB) and {5} TB {6} cartridges {7} to {8}, checked on {9} February {10}. Media prices have been broadly flat through {11}, while hard drive prices rose sharply. Every listing is in the <a1>LTO price tracker</a1>, and earlier months in the <a2>price history</a2>. Capacity shipped each year since {12} is on the <a3>tape storage market</a3> page.": "{0}-Kassetten kosten in Deutschland {1} bis {2} ({3} bis {4} pro TB) und {6}-Kassetten mit {5} TB {7} bis {8}, geprüft am {9}. Februar {10}. Die Medienpreise sind {11} insgesamt stabil geblieben, während die Festplattenpreise stark gestiegen sind. Alle Angebote stehen im <a1>LTO-Preis-Tracker</a1>, frühere Monate im <a2>Preisverlauf</a2>. Die seit {12} pro Jahr ausgelieferte Kapazität steht auf der Seite zum <a3>Bandspeichermarkt</a3>.",
++ "{0} cartridges cost {1} to {2} in Germany ({3} to {4} per TB) and {5} TB {6} cartridges {7} to {8}, checked on {9} January {10}. Media prices have been broadly flat through {11}, while hard drive prices rose sharply. Every listing is in the <a1>LTO price tracker</a1>, and earlier months in the <a2>price history</a2>. Capacity shipped each year since {12} is on the <a3>tape storage market</a3> page.": "{0}-Kassetten kosten in Deutschland {1} bis {2} ({3} bis {4} pro TB) und {6}-Kassetten mit {5} TB {7} bis {8}, geprüft am {9}. Januar {10}. Die Medienpreise sind {11} insgesamt stabil geblieben, während die Festplattenpreise stark gestiegen sind. Alle Angebote stehen im <a1>LTO-Preis-Tracker</a1>, frühere Monate im <a2>Preisverlauf</a2>. Die seit {12} pro Jahr ausgelieferte Kapazität steht auf der Seite zum <a3>Bandspeichermarkt</a3>.",
++ "{0} cartridges cost {1} to {2} in Germany ({3} to {4} per TB) and {5} TB {6} cartridges {7} to {8}, checked on {9} March {10}. Media prices have been broadly flat through {11}, while hard drive prices rose sharply. Every listing is in the <a1>LTO price tracker</a1>, and earlier months in the <a2>price history</a2>. Capacity shipped each year since {12} is on the <a3>tape storage market</a3> page.": "{0}-Kassetten kosten in Deutschland {1} bis {2} ({3} bis {4} pro TB) und {6}-Kassetten mit {5} TB {7} bis {8}, geprüft am {9}. März {10}. Die Medienpreise sind {11} insgesamt stabil geblieben, während die Festplattenpreise stark gestiegen sind. Alle Angebote stehen im <a1>LTO-Preis-Tracker</a1>, frühere Monate im <a2>Preisverlauf</a2>. Die seit {12} pro Jahr ausgelieferte Kapazität steht auf der Seite zum <a3>Bandspeichermarkt</a3>."
++}
+\ No newline at end of file
+diff --git a/data/i18n/tm/es.q11.json b/data/i18n/tm/es.q11.json
+new file mode 100644
+index 00000000..ff0d5823
+--- /dev/null
++++ b/data/i18n/tm/es.q11.json
+@@ -0,0 +1,46 @@
++{
++ "<a1>April {0} release</a1>": "<a1>Comunicado de abril de {0}</a1>",
++ "<a1>August {0} release</a1>": "<a1>Comunicado de agosto de {0}</a1>",
++ "<a1>July {0} release</a1>": "<a1>Comunicado de julio de {0}</a1>",
++ "<a1>March {0} release</a1>": "<a1>Comunicado de marzo de {0}</a1>",
++ "<a1>May {0} release</a1>": "<a1>Comunicado de mayo de {0}</a1>",
++ "<a1>September {0} release</a1>": "<a1>Comunicado de septiembre de {0}</a1>",
++ "<a1>{0} media shipment report</a1>": "<a1>Informe de envíos de soportes de {0}</a1>",
++ "<b1>Q{0} {1}, up.</b1> The LTO Program credits continued {2} shipments and the start of {3} (<a2>LTO Program</a2>).": "<b1>T{0} de {1}, subida.</b1> El LTO Program la atribuye a la continuidad de los envíos de {2} y al inicio de {3} (<a2>LTO Program</a2>).",
++ "<b1>The LTO Program reported {0} exabytes of LTO tape capacity shipped in {1}. That is about {2}% below the {3} record of {4} exabytes and more than double the {5} exabytes shipped in {6}. In the first quarter of {7}, shipments rose {8}% year over year.</b1>": "<b1>El LTO Program comunicó {0} exabytes de capacidad en cinta LTO distribuidos en {1}. Es alrededor de un {2} % menos que el récord de {4} exabytes de {3} y más del doble de los {5} exabytes distribuidos en {6}. En el primer trimestre de {7}, los envíos crecieron un {8} % interanual.</b1>",
++ "<b1>{0}, down.</b1> Buyers held back during the pandemic, after a record year in {1}.": "<b1>{0}, bajada.</b1> Los compradores frenaron sus compras durante la pandemia, tras un año récord en {1}.",
++ "<b1>{0}, down.</b1> The LTO Program put it down to a pause in manufacturing (<a2>{1} report release</a2>). <a3>Blocks &amp; Files</a3> ties it to a patent dispute between Fujifilm and Sony that limited {2} supply.": "<b1>{0}, bajada.</b1> El LTO Program la atribuyó a una pausa en la fabricación (<a2>comunicado del informe de {1}</a2>). <a3>Blocks &amp; Files</a3> la relaciona con una disputa de patentes entre Fujifilm y Sony que limitó el suministro de {2}.",
++ "<b1>{0}, up.</b1> The LTO Program called it the largest increase since {1}. {2} went on sale that year.": "<b1>{0}, subida.</b1> El LTO Program la calificó como el mayor aumento desde {1}. {2} salió a la venta ese año.",
++ "About {0} EB": "Unos {0} EB",
++ "Bars of LTO capacity shipped each year, from {0} EB in {1} to a record {2} EB in {3} and {4} EB in {5}, with an up arrow for plus {6} percent in Q{7} {8}.": "Barras con la capacidad LTO distribuida cada año, desde {0} EB en {1} hasta un récord de {2} EB en {3} y {4} EB en {5}, con una flecha hacia arriba que indica un aumento del {6} por ciento en el T{7} de {8}.",
++ "By capacity, {0} EB of LTO tape shipped in {1}, compressed, or about {2} EB native. The LTO Program does not publish revenue. Dollar figures come from market report sellers, and we leave them out because we cannot check them.": "En capacidad, en {1} se distribuyeron {0} EB de cinta LTO, comprimidos, o unos {2} EB nativos. El LTO Program no publica ingresos. Las cifras en dólares proceden de vendedores de informes de mercado y las omitimos porque no podemos comprobarlas.",
++ "Capacity shipped more than doubled in ten years, from {0} EB in {1} to {2} EB in {3}. The number of cartridges went the other way, because each generation holds more: the LTO Program chart falls from about {4} million cartridges in {5} to about {6} million in {7} (<a1>{8} media shipment report</a1>).": "La capacidad distribuida aumentó a más del doble en diez años, de {0} EB en {1} a {2} EB en {3}. El número de cartuchos ha ido en sentido contrario, porque cada generación almacena más: el gráfico del LTO Program baja de unos {4} millones de cartuchos en {5} a unos {6} millones en {7} (<a1>informe de envíos de soportes de {8}</a1>).",
++ "Cite this data": "Cite estos datos",
++ "Down {0}%": "Bajada del {0} %",
++ "First year in this table": "Primer año de esta tabla",
++ "For a single year, cite the LTO Program and link the release in the table. For the whole series, use: TapeBackup.org, LTO tape capacity shipped by year, {0} to {1}, https://tapebackup.org/resources/tape-storage-market. Always say that the totals are compressed capacity, and mark {2} and {3} as approximate.": "Para un solo año, cite el LTO Program y enlace el comunicado de la tabla. Para toda la serie, use: TapeBackup.org, capacidad en cinta LTO distribuida por año, de {0} a {1}, https://tapebackup.org/resources/tape-storage-market. Indique siempre que los totales son de capacidad comprimida y marque {2} y {3} como aproximados.",
++ "Growing over time, with dips. LTO capacity shipped rose from {0} EB in {1} to {2} EB in {3}. It fell about {4}% in {5} after a record {6} EB in {7}, and first-quarter {8} shipments were up {9}% year over year. The number of cartridges has fallen because each one holds more.": "Crece con el tiempo, con bajadas puntuales. La capacidad LTO distribuida pasó de {0} EB en {1} a {2} EB en {3}. Bajó alrededor de un {4} % en {5}, tras un récord de {6} EB en {7}, y los envíos del primer trimestre de {8} crecieron un {9} % interanual. El número de cartuchos ha bajado porque cada uno almacena más.",
++ "How big is the tape storage market?": "¿Qué tamaño tiene el mercado del almacenamiento en cinta?",
++ "How to cite these figures": "Cómo citar estas cifras",
++ "LTO capacity shipped by year": "Capacidad LTO distribuida por año",
++ "LTO capacity shipped per year in compressed exabytes, as reported by the LTO Program. The lighter bars for {0} and {1} are approximate. No total was published for Q{2} {3}, so it is shown as a change.": "Capacidad LTO distribuida por año en exabytes comprimidos, según el LTO Program. Las barras más claras de {0} y {1} son aproximadas. No se publicó ningún total para el T{2} de {3}, por lo que se muestra como variación.",
++ "LTO tape capacity shipped by year, {0} to {1}": "Capacidad en cinta LTO distribuida por año, de {0} a {1}",
++ "Tape Storage Market: LTO Capacity Shipped by Year": "Mercado del almacenamiento en cinta: capacidad LTO distribuida por año",
++ "Tape Storage Market: LTO Capacity Shipped by Year FAQ": "Preguntas frecuentes sobre el mercado del almacenamiento en cinta: capacidad LTO distribuida por año",
++ "Tape Storage Market: LTO Shipments by Year, Prices": "Mercado de la cinta: envíos LTO por año y precios",
++ "Tape is sold for cold data: files that must be kept but are rarely read. An IDC white paper from July {0}, sponsored by the LTO Consortium, put {1}% of corporate data in the cold group, {2}% in warm and {3}% in hot (<a1>LTO Program slides</a1>). Costs against cloud cold storage are in <a2>tape vs cloud over {4} years</a2>.": "La cinta se vende para datos fríos: archivos que hay que conservar pero que rara vez se leen. Un informe técnico de IDC de julio de {0}, patrocinado por el LTO Consortium, situó el {1} % de los datos corporativos en el grupo frío, el {2} % en el templado y el {3} % en el caliente (<a1>diapositivas del LTO Program</a1>). Los costes frente al almacenamiento en frío en la nube están en <a2>cinta frente a nube a {4} años</a2>.",
++ "Tape storage market data: LTO capacity shipped each year from {0} to {1} with sources, who makes the tape, media prices per TB and cold storage demand.": "Datos del mercado de la cinta: capacidad LTO anual distribuida de {0} a {1} con fuentes, fabricantes, precios por TB y demanda de almacenamiento en frío.",
++ "The LTO Program reports compressed capacity shipped each year. LTO is most of the tape market: <a1>The Register</a1> puts it at about {0}% of all tape sales.": "El LTO Program publica la capacidad comprimida distribuida cada año. LTO supone la mayor parte del mercado de la cinta: <a1>The Register</a1> la sitúa en torno al {0} % de todas las ventas de cinta.",
++ "The cold storage tape market: who buys tape": "El mercado de la cinta para almacenamiento en frío: quién compra cinta",
++ "The {0} total is calculated from the {1}% growth reported for {2}. The {3} total is read from the chart in the {4} report, because we found no published figure. You can <a1>download the table as a CSV file</a1>.": "El total de {0} se calcula a partir del crecimiento del {1} % comunicado para {2}. El total de {3} se lee en el gráfico del informe de {4}, porque no encontramos ninguna cifra publicada. Puede <a1>descargar la tabla como archivo CSV</a1>.",
++ "Totals are compressed capacity. The LTO Program assumes {0} compression from {1} onward, so {2} EB shipped in {3} is about {4} EB native. Totals from {5} leave out {6} Type M media.": "Los totales son de capacidad comprimida. El LTO Program supone una compresión de {0} a partir de {1}, así que los {2} EB distribuidos en {3} equivalen a unos {4} EB nativos. Los totales desde {5} no incluyen los soportes {6} Type M.",
++ "Up about {0}%": "Subida de alrededor del {0} %",
++ "Up {0}%": "Subida del {0} %",
++ "Up {0}%, the record": "Subida del {0} %, el récord",
++ "We do not quote a market size in dollars. The LTO Program reports capacity and not revenue, and the dollar figures in circulation come from market report sellers whose numbers we cannot check.": "No damos un tamaño de mercado en dólares. El LTO Program comunica capacidad, no ingresos, y las cifras en dólares que circulan proceden de vendedores de informes de mercado cuyos números no podemos comprobar.",
++ "Why the yearly totals moved": "Por qué han variado los totales anuales",
++ "{0} cartridges cost {1} to {2} in Spain ({3} to {4} per TB) and {5} TB {6} cartridges {7} to {8}, checked on {9} December {10}. Media prices have been broadly flat through {11}, while hard drive prices rose sharply. Every listing is in the <a1>LTO price tracker</a1>, and earlier months in the <a2>price history</a2>. Capacity shipped each year since {12} is on the <a3>tape storage market</a3> page.": "Los cartuchos {0} cuestan de {1} a {2} en España (de {3} a {4} por TB) y los cartuchos {6} de {5} TB, de {7} a {8}, según la revisión del {9} de diciembre de {10}. Los precios de los soportes se han mantenido estables en general durante {11}, mientras que los de los discos duros subieron con fuerza. Todas las ofertas están en el <a1>seguimiento de precios LTO</a1>, y los meses anteriores, en el <a2>historial de precios</a2>. La capacidad distribuida cada año desde {12} está en la página del <a3>mercado del almacenamiento en cinta</a3>.",
++ "{0} cartridges cost {1} to {2} in Spain ({3} to {4} per TB) and {5} TB {6} cartridges {7} to {8}, checked on {9} February {10}. Media prices have been broadly flat through {11}, while hard drive prices rose sharply. Every listing is in the <a1>LTO price tracker</a1>, and earlier months in the <a2>price history</a2>. Capacity shipped each year since {12} is on the <a3>tape storage market</a3> page.": "Los cartuchos {0} cuestan de {1} a {2} en España (de {3} a {4} por TB) y los cartuchos {6} de {5} TB, de {7} a {8}, según la revisión del {9} de febrero de {10}. Los precios de los soportes se han mantenido estables en general durante {11}, mientras que los de los discos duros subieron con fuerza. Todas las ofertas están en el <a1>seguimiento de precios LTO</a1>, y los meses anteriores, en el <a2>historial de precios</a2>. La capacidad distribuida cada año desde {12} está en la página del <a3>mercado del almacenamiento en cinta</a3>.",
++ "{0} cartridges cost {1} to {2} in Spain ({3} to {4} per TB) and {5} TB {6} cartridges {7} to {8}, checked on {9} January {10}. Media prices have been broadly flat through {11}, while hard drive prices rose sharply. Every listing is in the <a1>LTO price tracker</a1>, and earlier months in the <a2>price history</a2>. Capacity shipped each year since {12} is on the <a3>tape storage market</a3> page.": "Los cartuchos {0} cuestan de {1} a {2} en España (de {3} a {4} por TB) y los cartuchos {6} de {5} TB, de {7} a {8}, según la revisión del {9} de enero de {10}. Los precios de los soportes se han mantenido estables en general durante {11}, mientras que los de los discos duros subieron con fuerza. Todas las ofertas están en el <a1>seguimiento de precios LTO</a1>, y los meses anteriores, en el <a2>historial de precios</a2>. La capacidad distribuida cada año desde {12} está en la página del <a3>mercado del almacenamiento en cinta</a3>.",
++ "{0} cartridges cost {1} to {2} in Spain ({3} to {4} per TB) and {5} TB {6} cartridges {7} to {8}, checked on {9} March {10}. Media prices have been broadly flat through {11}, while hard drive prices rose sharply. Every listing is in the <a1>LTO price tracker</a1>, and earlier months in the <a2>price history</a2>. Capacity shipped each year since {12} is on the <a3>tape storage market</a3> page.": "Los cartuchos {0} cuestan de {1} a {2} en España (de {3} a {4} por TB) y los cartuchos {6} de {5} TB, de {7} a {8}, según la revisión del {9} de marzo de {10}. Los precios de los soportes se han mantenido estables en general durante {11}, mientras que los de los discos duros subieron con fuerza. Todas las ofertas están en el <a1>seguimiento de precios LTO</a1>, y los meses anteriores, en el <a2>historial de precios</a2>. La capacidad distribuida cada año desde {12} está en la página del <a3>mercado del almacenamiento en cinta</a3>."
++}
+\ No newline at end of file
+diff --git a/data/i18n/tm/fr.q11.json b/data/i18n/tm/fr.q11.json
+new file mode 100644
+index 00000000..044efad7
+--- /dev/null
++++ b/data/i18n/tm/fr.q11.json
+@@ -0,0 +1,46 @@
++{
++ "<a1>April {0} release</a1>": "<a1>Communiqué d'avril {0}</a1>",
++ "<a1>August {0} release</a1>": "<a1>Communiqué d'août {0}</a1>",
++ "<a1>July {0} release</a1>": "<a1>Communiqué de juillet {0}</a1>",
++ "<a1>March {0} release</a1>": "<a1>Communiqué de mars {0}</a1>",
++ "<a1>May {0} release</a1>": "<a1>Communiqué de mai {0}</a1>",
++ "<a1>September {0} release</a1>": "<a1>Communiqué de septembre {0}</a1>",
++ "<a1>{0} media shipment report</a1>": "<a1>Rapport {0} sur les livraisons de supports</a1>",
++ "<b1>Q{0} {1}, up.</b1> The LTO Program credits continued {2} shipments and the start of {3} (<a2>LTO Program</a2>).": "<b1>T{0} {1}, en hausse.</b1> Le LTO Program l'attribue à la poursuite des livraisons de {2} et au démarrage du {3} (<a2>LTO Program</a2>).",
++ "<b1>The LTO Program reported {0} exabytes of LTO tape capacity shipped in {1}. That is about {2}% below the {3} record of {4} exabytes and more than double the {5} exabytes shipped in {6}. In the first quarter of {7}, shipments rose {8}% year over year.</b1>": "<b1>Le LTO Program a fait état de {0} exaoctets de capacité de bande LTO livrés en {1}. C'est environ {2} % de moins que le record de {3}, à {4} exaoctets, et plus du double des {5} exaoctets livrés en {6}. Au premier trimestre {7}, les livraisons ont augmenté de {8} % sur un an.</b1>",
++ "<b1>{0}, down.</b1> Buyers held back during the pandemic, after a record year in {1}.": "<b1>{0}, en baisse.</b1> Les acheteurs ont freiné leurs achats pendant la pandémie, après une année record en {1}.",
++ "<b1>{0}, down.</b1> The LTO Program put it down to a pause in manufacturing (<a2>{1} report release</a2>). <a3>Blocks &amp; Files</a3> ties it to a patent dispute between Fujifilm and Sony that limited {2} supply.": "<b1>{0}, en baisse.</b1> Le LTO Program l'a attribuée à une pause de la production (<a2>communiqué du rapport {1}</a2>). <a3>Blocks &amp; Files</a3> la relie à un litige de brevets entre Fujifilm et Sony qui a limité l'offre de {2}.",
++ "<b1>{0}, up.</b1> The LTO Program called it the largest increase since {1}. {2} went on sale that year.": "<b1>{0}, en hausse.</b1> Le LTO Program a parlé de la plus forte hausse depuis {1}. Le {2} a été mis en vente cette année-là.",
++ "About {0} EB": "Environ {0} Eo",
++ "Bars of LTO capacity shipped each year, from {0} EB in {1} to a record {2} EB in {3} and {4} EB in {5}, with an up arrow for plus {6} percent in Q{7} {8}.": "Barres montrant la capacité LTO livrée chaque année, de {0} Eo en {1} à un record de {2} Eo en {3}, puis {4} Eo en {5}, avec une flèche vers le haut pour plus {6} pour cent au T{7} {8}.",
++ "By capacity, {0} EB of LTO tape shipped in {1}, compressed, or about {2} EB native. The LTO Program does not publish revenue. Dollar figures come from market report sellers, and we leave them out because we cannot check them.": "En capacité compressée, {0} Eo de bandes LTO ont été livrés en {1}, soit environ {2} Eo natifs. Le LTO Program ne publie pas de chiffre d'affaires. Les montants en dollars viennent de vendeurs d'études de marché, et nous les laissons de côté car nous ne pouvons pas les vérifier.",
++ "Capacity shipped more than doubled in ten years, from {0} EB in {1} to {2} EB in {3}. The number of cartridges went the other way, because each generation holds more: the LTO Program chart falls from about {4} million cartridges in {5} to about {6} million in {7} (<a1>{8} media shipment report</a1>).": "La capacité livrée a plus que doublé en dix ans, de {0} Eo en {1} à {2} Eo en {3}. Le nombre de cartouches a suivi le chemin inverse, car chaque génération contient davantage : le graphique du LTO Program passe d'environ {4} millions de cartouches en {5} à environ {6} millions en {7} (<a1>rapport {8} sur les livraisons de supports</a1>).",
++ "Cite this data": "Citer ces données",
++ "Down {0}%": "En baisse de {0} %",
++ "First year in this table": "Première année du tableau",
++ "For a single year, cite the LTO Program and link the release in the table. For the whole series, use: TapeBackup.org, LTO tape capacity shipped by year, {0} to {1}, https://tapebackup.org/resources/tape-storage-market. Always say that the totals are compressed capacity, and mark {2} and {3} as approximate.": "Pour une seule année, citez le LTO Program et ajoutez un lien vers le communiqué indiqué dans le tableau. Pour toute la série, utilisez : TapeBackup.org, Capacité de bande LTO livrée par an, de {0} à {1}, https://tapebackup.org/resources/tape-storage-market. Précisez toujours que les totaux sont en capacité compressée et signalez {2} et {3} comme approximatifs.",
++ "Growing over time, with dips. LTO capacity shipped rose from {0} EB in {1} to {2} EB in {3}. It fell about {4}% in {5} after a record {6} EB in {7}, and first-quarter {8} shipments were up {9}% year over year. The number of cartridges has fallen because each one holds more.": "En croissance sur la durée, avec des creux. La capacité LTO livrée est passée de {0} Eo en {1} à {2} Eo en {3}. Elle a reculé d'environ {4} % en {5} après un record de {6} Eo en {7}, et les livraisons du premier trimestre {8} étaient en hausse de {9} % sur un an. Le nombre de cartouches a baissé, car chacune contient davantage.",
++ "How big is the tape storage market?": "Quelle est la taille du marché du stockage sur bande ?",
++ "How to cite these figures": "Comment citer ces chiffres",
++ "LTO capacity shipped by year": "Capacité LTO livrée par an",
++ "LTO capacity shipped per year in compressed exabytes, as reported by the LTO Program. The lighter bars for {0} and {1} are approximate. No total was published for Q{2} {3}, so it is shown as a change.": "Capacité LTO livrée par an en exaoctets compressés, selon le LTO Program. Les barres plus claires de {0} et {1} sont approximatives. Aucun total n'a été publié pour le T{2} {3} : il est donc présenté sous forme d'évolution.",
++ "LTO tape capacity shipped by year, {0} to {1}": "Capacité de bande LTO livrée par an, de {0} à {1}",
++ "Tape Storage Market: LTO Capacity Shipped by Year": "Marché du stockage sur bande : capacité LTO livrée par an",
++ "Tape Storage Market: LTO Capacity Shipped by Year FAQ": "FAQ sur le marché du stockage sur bande : capacité LTO livrée par an",
++ "Tape Storage Market: LTO Shipments by Year, Prices": "Marché du stockage sur bande : livraisons LTO par an, prix",
++ "Tape is sold for cold data: files that must be kept but are rarely read. An IDC white paper from July {0}, sponsored by the LTO Consortium, put {1}% of corporate data in the cold group, {2}% in warm and {3}% in hot (<a1>LTO Program slides</a1>). Costs against cloud cold storage are in <a2>tape vs cloud over {4} years</a2>.": "La bande se vend pour les données froides : des fichiers à conserver mais rarement lus. Un livre blanc d'IDC de juillet {0}, sponsorisé par le LTO Consortium, classait {1} % des données d'entreprise comme froides, {2} % comme tièdes et {3} % comme chaudes (<a1>présentation du LTO Program</a1>). Les coûts face au stockage cloud froid figurent dans <a2>bande ou cloud sur {4} ans</a2>.",
++ "Tape storage market data: LTO capacity shipped each year from {0} to {1} with sources, who makes the tape, media prices per TB and cold storage demand.": "Marché du stockage sur bande : capacité LTO livrée par an ({0} à {1}) avec sources, fabricants, prix des supports par To et demande de stockage froid.",
++ "The LTO Program reports compressed capacity shipped each year. LTO is most of the tape market: <a1>The Register</a1> puts it at about {0}% of all tape sales.": "Le LTO Program publie la capacité compressée livrée chaque année. Le LTO représente l'essentiel du marché de la bande : <a1>The Register</a1> l'estime à environ {0} % de toutes les ventes de bandes.",
++ "The cold storage tape market: who buys tape": "Le marché de la bande pour le stockage froid : qui achète",
++ "The {0} total is calculated from the {1}% growth reported for {2}. The {3} total is read from the chart in the {4} report, because we found no published figure. You can <a1>download the table as a CSV file</a1>.": "Le total de {0} est calculé à partir de la croissance de {1} % annoncée pour {2}. Le total de {3} est lu sur le graphique du rapport {4}, car nous n'avons trouvé aucun chiffre publié. Vous pouvez <a1>télécharger le tableau au format CSV</a1>.",
++ "Totals are compressed capacity. The LTO Program assumes {0} compression from {1} onward, so {2} EB shipped in {3} is about {4} EB native. Totals from {5} leave out {6} Type M media.": "Les totaux sont exprimés en capacité compressée. Le LTO Program suppose une compression de {0} à partir du {1} : {2} Eo livrés en {3} correspondent donc à environ {4} Eo natifs. À partir de {5}, les totaux excluent les supports {6} Type M.",
++ "Up about {0}%": "En hausse d'environ {0} %",
++ "Up {0}%": "En hausse de {0} %",
++ "Up {0}%, the record": "En hausse de {0} %, le record",
++ "We do not quote a market size in dollars. The LTO Program reports capacity and not revenue, and the dollar figures in circulation come from market report sellers whose numbers we cannot check.": "Nous ne donnons pas de taille de marché en dollars. Le LTO Program publie des capacités et non un chiffre d'affaires, et les montants en dollars qui circulent proviennent de vendeurs d'études de marché dont nous ne pouvons pas vérifier les chiffres.",
++ "Why the yearly totals moved": "Pourquoi les totaux annuels ont varié",
++ "{0} cartridges cost {1} to {2} in France ({3} to {4} per TB) and {5} TB {6} cartridges {7} to {8}, checked on {9} December {10}. Media prices have been broadly flat through {11}, while hard drive prices rose sharply. Every listing is in the <a1>LTO price tracker</a1>, and earlier months in the <a2>price history</a2>. Capacity shipped each year since {12} is on the <a3>tape storage market</a3> page.": "Les cartouches {0} coûtent de {1} à {2} en France ({3} à {4} par To) et les cartouches {6} de {5} To de {7} à {8}, prix vérifiés le {9} décembre {10}. Les prix des supports sont restés globalement stables tout au long de {11}, alors que ceux des disques durs ont fortement augmenté. Toutes les offres figurent dans le <a1>suivi des prix LTO</a1>, et les mois précédents dans l'<a2>historique des prix</a2>. La capacité livrée chaque année depuis {12} figure sur la page <a3>marché du stockage sur bande</a3>.",
++ "{0} cartridges cost {1} to {2} in France ({3} to {4} per TB) and {5} TB {6} cartridges {7} to {8}, checked on {9} February {10}. Media prices have been broadly flat through {11}, while hard drive prices rose sharply. Every listing is in the <a1>LTO price tracker</a1>, and earlier months in the <a2>price history</a2>. Capacity shipped each year since {12} is on the <a3>tape storage market</a3> page.": "Les cartouches {0} coûtent de {1} à {2} en France ({3} à {4} par To) et les cartouches {6} de {5} To de {7} à {8}, prix vérifiés le {9} février {10}. Les prix des supports sont restés globalement stables tout au long de {11}, alors que ceux des disques durs ont fortement augmenté. Toutes les offres figurent dans le <a1>suivi des prix LTO</a1>, et les mois précédents dans l'<a2>historique des prix</a2>. La capacité livrée chaque année depuis {12} figure sur la page <a3>marché du stockage sur bande</a3>.",
++ "{0} cartridges cost {1} to {2} in France ({3} to {4} per TB) and {5} TB {6} cartridges {7} to {8}, checked on {9} January {10}. Media prices have been broadly flat through {11}, while hard drive prices rose sharply. Every listing is in the <a1>LTO price tracker</a1>, and earlier months in the <a2>price history</a2>. Capacity shipped each year since {12} is on the <a3>tape storage market</a3> page.": "Les cartouches {0} coûtent de {1} à {2} en France ({3} à {4} par To) et les cartouches {6} de {5} To de {7} à {8}, prix vérifiés le {9} janvier {10}. Les prix des supports sont restés globalement stables tout au long de {11}, alors que ceux des disques durs ont fortement augmenté. Toutes les offres figurent dans le <a1>suivi des prix LTO</a1>, et les mois précédents dans l'<a2>historique des prix</a2>. La capacité livrée chaque année depuis {12} figure sur la page <a3>marché du stockage sur bande</a3>.",
++ "{0} cartridges cost {1} to {2} in France ({3} to {4} per TB) and {5} TB {6} cartridges {7} to {8}, checked on {9} March {10}. Media prices have been broadly flat through {11}, while hard drive prices rose sharply. Every listing is in the <a1>LTO price tracker</a1>, and earlier months in the <a2>price history</a2>. Capacity shipped each year since {12} is on the <a3>tape storage market</a3> page.": "Les cartouches {0} coûtent de {1} à {2} en France ({3} à {4} par To) et les cartouches {6} de {5} To de {7} à {8}, prix vérifiés le {9} mars {10}. Les prix des supports sont restés globalement stables tout au long de {11}, alors que ceux des disques durs ont fortement augmenté. Toutes les offres figurent dans le <a1>suivi des prix LTO</a1>, et les mois précédents dans l'<a2>historique des prix</a2>. La capacité livrée chaque année depuis {12} figure sur la page <a3>marché du stockage sur bande</a3>."
++}
+\ No newline at end of file
+diff --git a/data/i18n/tm/it.q11.json b/data/i18n/tm/it.q11.json
+new file mode 100644
+index 00000000..41d27b69
+--- /dev/null
++++ b/data/i18n/tm/it.q11.json
+@@ -0,0 +1,46 @@
++{
++ "<a1>April {0} release</a1>": "<a1>Comunicato di aprile {0}</a1>",
++ "<a1>August {0} release</a1>": "<a1>Comunicato di agosto {0}</a1>",
++ "<a1>July {0} release</a1>": "<a1>Comunicato di luglio {0}</a1>",
++ "<a1>March {0} release</a1>": "<a1>Comunicato di marzo {0}</a1>",
++ "<a1>May {0} release</a1>": "<a1>Comunicato di maggio {0}</a1>",
++ "<a1>September {0} release</a1>": "<a1>Comunicato di settembre {0}</a1>",
++ "<a1>{0} media shipment report</a1>": "<a1>Rapporto {0} sulle spedizioni di supporti</a1>",
++ "<b1>Q{0} {1}, up.</b1> The LTO Program credits continued {2} shipments and the start of {3} (<a2>LTO Program</a2>).": "<b1>Q{0} {1}, in aumento.</b1> L'LTO Program lo attribuisce al proseguimento delle spedizioni di {2} e all'avvio di {3} (<a2>LTO Program</a2>).",
++ "<b1>The LTO Program reported {0} exabytes of LTO tape capacity shipped in {1}. That is about {2}% below the {3} record of {4} exabytes and more than double the {5} exabytes shipped in {6}. In the first quarter of {7}, shipments rose {8}% year over year.</b1>": "<b1>L'LTO Program ha dichiarato {0} exabyte di capacità su nastro LTO spediti nel {1}. È circa il {2}% in meno rispetto al record del {3}, {4} exabyte, e più del doppio dei {5} exabyte spediti nel {6}. Nel primo trimestre del {7} le spedizioni sono cresciute del {8}% su base annua.</b1>",
++ "<b1>{0}, down.</b1> Buyers held back during the pandemic, after a record year in {1}.": "<b1>{0}, in calo.</b1> Durante la pandemia i clienti hanno rinviato gli acquisti, dopo un anno record nel {1}.",
++ "<b1>{0}, down.</b1> The LTO Program put it down to a pause in manufacturing (<a2>{1} report release</a2>). <a3>Blocks &amp; Files</a3> ties it to a patent dispute between Fujifilm and Sony that limited {2} supply.": "<b1>{0}, in calo.</b1> L'LTO Program lo ha attribuito a una pausa nella produzione (<a2>comunicato sul rapporto {1}</a2>). <a3>Blocks &amp; Files</a3> lo collega a una disputa sui brevetti tra Fujifilm e Sony che ha limitato la disponibilità di {2}.",
++ "<b1>{0}, up.</b1> The LTO Program called it the largest increase since {1}. {2} went on sale that year.": "<b1>{0}, in aumento.</b1> L'LTO Program lo ha definito l'aumento più forte dal {1}. Quell'anno è arrivato sul mercato {2}.",
++ "About {0} EB": "Circa {0} EB",
++ "Bars of LTO capacity shipped each year, from {0} EB in {1} to a record {2} EB in {3} and {4} EB in {5}, with an up arrow for plus {6} percent in Q{7} {8}.": "Barre della capacità LTO spedita ogni anno, da {0} EB nel {1} al record di {2} EB nel {3} e a {4} EB nel {5}, con una freccia verso l'alto per il più {6} per cento nel Q{7} {8}.",
++ "By capacity, {0} EB of LTO tape shipped in {1}, compressed, or about {2} EB native. The LTO Program does not publish revenue. Dollar figures come from market report sellers, and we leave them out because we cannot check them.": "In termini di capacità, sono stati spediti {0} EB di nastri LTO nel {1}, compressi, pari a circa {2} EB nativi. L'LTO Program non pubblica il fatturato. Le cifre in dollari provengono da venditori di ricerche di mercato, e le escludiamo perché non possiamo verificarle.",
++ "Capacity shipped more than doubled in ten years, from {0} EB in {1} to {2} EB in {3}. The number of cartridges went the other way, because each generation holds more: the LTO Program chart falls from about {4} million cartridges in {5} to about {6} million in {7} (<a1>{8} media shipment report</a1>).": "In dieci anni la capacità spedita è più che raddoppiata, da {0} EB nel {1} a {2} EB nel {3}. Il numero di cartucce è andato nella direzione opposta, perché ogni generazione contiene più dati: il grafico dell'LTO Program scende da circa {4} milioni di cartucce nel {5} a circa {6} milioni nel {7} (<a1>rapporto {8} sulle spedizioni di supporti</a1>).",
++ "Cite this data": "Citare questi dati",
++ "Down {0}%": "In calo del {0}%",
++ "First year in this table": "Primo anno della tabella",
++ "For a single year, cite the LTO Program and link the release in the table. For the whole series, use: TapeBackup.org, LTO tape capacity shipped by year, {0} to {1}, https://tapebackup.org/resources/tape-storage-market. Always say that the totals are compressed capacity, and mark {2} and {3} as approximate.": "Per un singolo anno, citate l'LTO Program e inserite il link al comunicato indicato nella tabella. Per l'intera serie usate: TapeBackup.org, Capacità su nastro LTO spedita per anno, dal {0} al {1}, https://tapebackup.org/resources/tape-storage-market. Precisate sempre che i totali indicano la capacità compressa e indicate come approssimativi i dati del {2} e del {3}.",
++ "Growing over time, with dips. LTO capacity shipped rose from {0} EB in {1} to {2} EB in {3}. It fell about {4}% in {5} after a record {6} EB in {7}, and first-quarter {8} shipments were up {9}% year over year. The number of cartridges has fallen because each one holds more.": "Cresce nel tempo, con qualche calo. La capacità LTO spedita è salita da {0} EB nel {1} a {2} EB nel {3}. È scesa di circa il {4}% nel {5} dopo il record di {6} EB nel {7}, e le spedizioni del primo trimestre {8} sono aumentate del {9}% su base annua. Il numero di cartucce è diminuito perché ciascuna contiene più dati.",
++ "How big is the tape storage market?": "Quanto è grande il mercato dello storage su nastro?",
++ "How to cite these figures": "Come citare queste cifre",
++ "LTO capacity shipped by year": "Capacità LTO spedita per anno",
++ "LTO capacity shipped per year in compressed exabytes, as reported by the LTO Program. The lighter bars for {0} and {1} are approximate. No total was published for Q{2} {3}, so it is shown as a change.": "Capacità LTO spedita per anno in exabyte compressi, secondo i dati dell'LTO Program. Le barre più chiare del {0} e del {1} sono approssimative. Per il Q{2} {3} non è stato pubblicato alcun totale, quindi è indicata la variazione.",
++ "LTO tape capacity shipped by year, {0} to {1}": "Capacità su nastro LTO spedita per anno, dal {0} al {1}",
++ "Tape Storage Market: LTO Capacity Shipped by Year": "Mercato dello storage su nastro: capacità LTO spedita per anno",
++ "Tape Storage Market: LTO Capacity Shipped by Year FAQ": "Mercato dello storage su nastro: capacità LTO spedita per anno, domande frequenti",
++ "Tape Storage Market: LTO Shipments by Year, Prices": "Mercato del nastro: capacità LTO spedita per anno, prezzi",
++ "Tape is sold for cold data: files that must be kept but are rarely read. An IDC white paper from July {0}, sponsored by the LTO Consortium, put {1}% of corporate data in the cold group, {2}% in warm and {3}% in hot (<a1>LTO Program slides</a1>). Costs against cloud cold storage are in <a2>tape vs cloud over {4} years</a2>.": "Il nastro si vende per i dati freddi: file che vanno conservati ma si leggono di rado. Un white paper IDC di luglio {0}, sponsorizzato dall'LTO Consortium, collocava il {1}% dei dati aziendali nel gruppo freddo, il {2}% in quello tiepido e il {3}% in quello caldo (<a1>slide dell'LTO Program</a1>). I costi rispetto al cold storage nel cloud sono in <a2>nastro vs cloud in {4} anni</a2>.",
++ "Tape storage market data: LTO capacity shipped each year from {0} to {1} with sources, who makes the tape, media prices per TB and cold storage demand.": "Dati sul mercato dello storage su nastro: capacità LTO spedita ogni anno dal {0} al {1} con fonti, produttori, prezzi per TB e domanda di cold storage.",
++ "The LTO Program reports compressed capacity shipped each year. LTO is most of the tape market: <a1>The Register</a1> puts it at about {0}% of all tape sales.": "L'LTO Program comunica ogni anno la capacità compressa spedita. LTO rappresenta la maggior parte del mercato del nastro: <a1>The Register</a1> stima la sua quota in circa l'{0}% di tutte le vendite di nastri.",
++ "The cold storage tape market: who buys tape": "Il mercato del nastro per il cold storage: chi compra i nastri",
++ "The {0} total is calculated from the {1}% growth reported for {2}. The {3} total is read from the chart in the {4} report, because we found no published figure. You can <a1>download the table as a CSV file</a1>.": "Il totale del {0} è calcolato in base alla crescita del {1}% dichiarata per il {2}. Il totale del {3} è letto dal grafico del rapporto {4}, perché non abbiamo trovato una cifra pubblicata. Potete <a1>scaricare la tabella come file CSV</a1>.",
++ "Totals are compressed capacity. The LTO Program assumes {0} compression from {1} onward, so {2} EB shipped in {3} is about {4} EB native. Totals from {5} leave out {6} Type M media.": "I totali indicano la capacità compressa. L'LTO Program presuppone una compressione {0} da {1} in poi, quindi i {2} EB spediti nel {3} corrispondono a circa {4} EB nativi. I totali dal {5} in poi escludono i supporti {6} Type M.",
++ "Up about {0}%": "In aumento di circa il {0}%",
++ "Up {0}%": "In aumento del {0}%",
++ "Up {0}%, the record": "In aumento del {0}%, il record",
++ "We do not quote a market size in dollars. The LTO Program reports capacity and not revenue, and the dollar figures in circulation come from market report sellers whose numbers we cannot check.": "Non indichiamo una dimensione del mercato in dollari. L'LTO Program comunica la capacità e non il fatturato, e le cifre in dollari in circolazione provengono da venditori di ricerche di mercato i cui numeri non possiamo verificare.",
++ "Why the yearly totals moved": "Perché i totali annuali sono variati",
++ "{0} cartridges cost {1} to {2} in Italy ({3} to {4} per TB) and {5} TB {6} cartridges {7} to {8}, checked on {9} December {10}. Media prices have been broadly flat through {11}, while hard drive prices rose sharply. Every listing is in the <a1>LTO price tracker</a1>, and earlier months in the <a2>price history</a2>. Capacity shipped each year since {12} is on the <a3>tape storage market</a3> page.": "Le cartucce {0} costano da {1} a {2} in Italia (da {3} a {4} per TB) e le cartucce {6} da {5} TB da {7} a {8}, verificate il {9} dicembre {10}. I prezzi dei supporti sono rimasti nel complesso stabili per tutto il {11}, mentre i prezzi dei dischi rigidi sono saliti in modo marcato. Ogni offerta è nel <a1>monitoraggio dei prezzi LTO</a1>, e i mesi precedenti nello <a2>storico dei prezzi</a2>. La capacità spedita ogni anno dal {12} è nella pagina sul <a3>mercato dello storage su nastro</a3>.",
++ "{0} cartridges cost {1} to {2} in Italy ({3} to {4} per TB) and {5} TB {6} cartridges {7} to {8}, checked on {9} February {10}. Media prices have been broadly flat through {11}, while hard drive prices rose sharply. Every listing is in the <a1>LTO price tracker</a1>, and earlier months in the <a2>price history</a2>. Capacity shipped each year since {12} is on the <a3>tape storage market</a3> page.": "Le cartucce {0} costano da {1} a {2} in Italia (da {3} a {4} per TB) e le cartucce {6} da {5} TB da {7} a {8}, verificate il {9} febbraio {10}. I prezzi dei supporti sono rimasti nel complesso stabili per tutto il {11}, mentre i prezzi dei dischi rigidi sono saliti in modo marcato. Ogni offerta è nel <a1>monitoraggio dei prezzi LTO</a1>, e i mesi precedenti nello <a2>storico dei prezzi</a2>. La capacità spedita ogni anno dal {12} è nella pagina sul <a3>mercato dello storage su nastro</a3>.",
++ "{0} cartridges cost {1} to {2} in Italy ({3} to {4} per TB) and {5} TB {6} cartridges {7} to {8}, checked on {9} January {10}. Media prices have been broadly flat through {11}, while hard drive prices rose sharply. Every listing is in the <a1>LTO price tracker</a1>, and earlier months in the <a2>price history</a2>. Capacity shipped each year since {12} is on the <a3>tape storage market</a3> page.": "Le cartucce {0} costano da {1} a {2} in Italia (da {3} a {4} per TB) e le cartucce {6} da {5} TB da {7} a {8}, verificate il {9} gennaio {10}. I prezzi dei supporti sono rimasti nel complesso stabili per tutto il {11}, mentre i prezzi dei dischi rigidi sono saliti in modo marcato. Ogni offerta è nel <a1>monitoraggio dei prezzi LTO</a1>, e i mesi precedenti nello <a2>storico dei prezzi</a2>. La capacità spedita ogni anno dal {12} è nella pagina sul <a3>mercato dello storage su nastro</a3>.",
++ "{0} cartridges cost {1} to {2} in Italy ({3} to {4} per TB) and {5} TB {6} cartridges {7} to {8}, checked on {9} March {10}. Media prices have been broadly flat through {11}, while hard drive prices rose sharply. Every listing is in the <a1>LTO price tracker</a1>, and earlier months in the <a2>price history</a2>. Capacity shipped each year since {12} is on the <a3>tape storage market</a3> page.": "Le cartucce {0} costano da {1} a {2} in Italia (da {3} a {4} per TB) e le cartucce {6} da {5} TB da {7} a {8}, verificate il {9} marzo {10}. I prezzi dei supporti sono rimasti nel complesso stabili per tutto il {11}, mentre i prezzi dei dischi rigidi sono saliti in modo marcato. Ogni offerta è nel <a1>monitoraggio dei prezzi LTO</a1>, e i mesi precedenti nello <a2>storico dei prezzi</a2>. La capacità spedita ogni anno dal {12} è nella pagina sul <a3>mercato dello storage su nastro</a3>."
++}
+\ No newline at end of file
+diff --git a/data/i18n/tm/ja.q11.json b/data/i18n/tm/ja.q11.json
+new file mode 100644
+index 00000000..59ed1542
+--- /dev/null
++++ b/data/i18n/tm/ja.q11.json
+@@ -0,0 +1,47 @@
++{
++ "<a1>April {0} release</a1>": "<a1>{0}年四月の発表</a1>",
++ "<a1>August {0} release</a1>": "<a1>{0}年八月の発表</a1>",
++ "<a1>July {0} release</a1>": "<a1>{0}年七月の発表</a1>",
++ "<a1>March {0} release</a1>": "<a1>{0}年三月の発表</a1>",
++ "<a1>May {0} release</a1>": "<a1>{0}年五月の発表</a1>",
++ "<a1>September {0} release</a1>": "<a1>{0}年九月の発表</a1>",
++ "<a1>{0} media shipment report</a1>": "<a1>{0}年メディア出荷レポート</a1>",
++ "<b1>Q{0} {1}, up.</b1> The LTO Program credits continued {2} shipments and the start of {3} (<a2>LTO Program</a2>).": "<b1>{1}年第{0}四半期、増加。</b1>LTO Programは、{2}の継続的な出荷と{3}の出荷開始を要因に挙げています（<a2>LTO Program</a2>）。",
++ "<b1>The LTO Program reported {0} exabytes of LTO tape capacity shipped in {1}. That is about {2}% below the {3} record of {4} exabytes and more than double the {5} exabytes shipped in {6}. In the first quarter of {7}, shipments rose {8}% year over year.</b1>": "<b1>LTO Programの発表によると、{1}年に出荷されたLTOテープの容量は{0}エクサバイトでした。これは過去最高だった{3}年の{4}エクサバイトを約{2}%下回りますが、{6}年の{5}エクサバイトの二倍を超えます。{7}年第一四半期の出荷容量は、前年同期比で{8}%増えました。</b1>",
++ "<b1>{0}, down.</b1> Buyers held back during the pandemic, after a record year in {1}.": "<b1>{0}年、減少。</b1>過去最高だった{1}年の翌年で、パンデミックの間は購入が控えられました。",
++ "<b1>{0}, down.</b1> The LTO Program put it down to a pause in manufacturing (<a2>{1} report release</a2>). <a3>Blocks &amp; Files</a3> ties it to a patent dispute between Fujifilm and Sony that limited {2} supply.": "<b1>{0}年、減少。</b1>LTO Programは製造の一時停止が原因だとしています（<a2>{1}年レポートの発表</a2>）。<a3>Blocks &amp; Files</a3>は、{2}の供給を制限したFujifilmとSonyの特許紛争と関連付けています。",
++ "<b1>{0}, up.</b1> The LTO Program called it the largest increase since {1}. {2} went on sale that year.": "<b1>{0}年、増加。</b1>LTO Programは、{1}年以来最大の増加だとしています。この年に{2}が発売されました。",
++ "About {0} EB": "約{0} EB",
++ "Bars of LTO capacity shipped each year, from {0} EB in {1} to a record {2} EB in {3} and {4} EB in {5}, with an up arrow for plus {6} percent in Q{7} {8}.": "LTOの年別出荷容量を示す棒グラフ。{1}年の{0} EBから、過去最高だった{3}年の{2} EB、{5}年の{4} EBまで。{8}年第{7}四半期のプラス{6}パーセントを示す上向き矢印付き。",
++ "By capacity, {0} EB of LTO tape shipped in {1}, compressed, or about {2} EB native. The LTO Program does not publish revenue. Dollar figures come from market report sellers, and we leave them out because we cannot check them.": "容量で見ると、{1}年に出荷されたLTOテープは圧縮時で{0} EB、ネイティブで約{2} EBです。LTO Programは売上を公表していません。ドル建ての数値は市場調査レポートの販売会社によるもので、検証できないため掲載していません。",
++ "Capacity shipped more than doubled in ten years, from {0} EB in {1} to {2} EB in {3}. The number of cartridges went the other way, because each generation holds more: the LTO Program chart falls from about {4} million cartridges in {5} to about {6} million in {7} (<a1>{8} media shipment report</a1>).": "出荷容量は、{1}年の{0} EBから{3}年の{2} EBへと、十年で二倍以上になりました。カートリッジの本数は逆に減っています。世代が進むごとに一本あたりの容量が増えるためです。LTO Programのグラフでは、{5}年の約{4}百万本から{7}年の約{6}百万本に減っています（<a1>{8}年メディア出荷レポート</a1>）。",
++ "Cite this data": "このデータの引用",
++ "Down {0}%": "{0}%減",
++ "First year in this table": "この表の最初の年",
++ "For a single year, cite the LTO Program and link the release in the table. For the whole series, use: TapeBackup.org, LTO tape capacity shipped by year, {0} to {1}, https://tapebackup.org/resources/tape-storage-market. Always say that the totals are compressed capacity, and mark {2} and {3} as approximate.": "一年分のデータを引用する場合は、LTO Programを出典とし、表にある発表資料へのリンクを付けてください。全期間のデータには次の表記をお使いください：TapeBackup.org「LTOテープの年別出荷容量（{0}年から{1}年）」、https://tapebackup.org/resources/tape-storage-market。合計が圧縮時の容量であることを必ず明記し、{2}年と{3}年は概算値と記してください。",
++ "Growing over time, with dips. LTO capacity shipped rose from {0} EB in {1} to {2} EB in {3}. It fell about {4}% in {5} after a record {6} EB in {7}, and first-quarter {8} shipments were up {9}% year over year. The number of cartridges has fallen because each one holds more.": "長期的には拡大していますが、落ち込む年もあります。LTOの出荷容量は、{1}年の{0} EBから{3}年の{2} EBに増えました。過去最高だった{7}年の{6} EBの後、{5}年は約{4}%減少しましたが、{8}年第一四半期の出荷容量は前年同期比で{9}%増えました。カートリッジの本数は、一本あたりの容量が増えたため減っています。",
++ "How big is the tape storage market?": "テープストレージの市場規模はどのくらいですか？",
++ "How to cite these figures": "数値の引用方法",
++ "LTO capacity shipped by year": "LTOの年別出荷容量",
++ "LTO capacity shipped per year in compressed exabytes, as reported by the LTO Program. The lighter bars for {0} and {1} are approximate. No total was published for Q{2} {3}, so it is shown as a change.": "LTO Programが発表したLTOの年別出荷容量（圧縮時、エクサバイト）。{0}年と{1}年の薄い色の棒は概算値です。{3}年第{2}四半期は合計が公表されていないため、増減率で示しています。",
++ "LTO tape capacity shipped by year, {0} to {1}": "LTOテープの年別出荷容量（{0}年から{1}年）",
++ "Tape Storage Market: LTO Capacity Shipped by Year": "テープストレージ市場：LTOの年別出荷容量",
++ "Tape Storage Market: LTO Capacity Shipped by Year FAQ": "テープストレージ市場：LTOの年別出荷容量に関するFAQ",
++ "Tape Storage Market: LTO Shipments by Year, Prices": "テープストレージ市場：LTOの年別出荷容量と価格",
++ "Tape is sold for cold data: files that must be kept but are rarely read. An IDC white paper from July {0}, sponsored by the LTO Consortium, put {1}% of corporate data in the cold group, {2}% in warm and {3}% in hot (<a1>LTO Program slides</a1>). Costs against cloud cold storage are in <a2>tape vs cloud over {4} years</a2>.": "テープは、保管は必要でもほとんど読み出さないファイル、つまりコールドデータ向けに販売されています。LTOコンソーシアムが後援した{0}年七月のIDCのホワイトペーパーは、企業データの{1}%をコールド、{2}%をウォーム、{3}%をホットに分類しています（<a1>LTO Programのスライド</a1>）。クラウドのコールドストレージとの費用比較は、<a2>テープとクラウドの{4}年間の比較</a2>をご覧ください。",
++ "Tape storage market data: LTO capacity shipped each year from {0} to {1} with sources, who makes the tape, media prices per TB and cold storage demand.": "テープストレージ市場のデータ。{0}年から{1}年までのLTOの年別出荷容量（出典付き）、テープの製造元、TBあたりのメディア価格、コールドストレージの需要を掲載。",
++ "The LTO Program reports compressed capacity shipped each year. LTO is most of the tape market: <a1>The Register</a1> puts it at about {0}% of all tape sales.": "LTO Programは、毎年の出荷容量を圧縮時の値で発表しています。LTOはテープ市場の大半を占め、<a1>The Register</a1>はテープ全体の売上の約{0}%としています。",
++ "The cold storage tape market: who buys tape": "コールドストレージ向けテープ市場：テープの購入者",
++ "The {0} total is calculated from the {1}% growth reported for {2}. The {3} total is read from the chart in the {4} report, because we found no published figure. You can <a1>download the table as a CSV file</a1>.": "{0}年の合計は、{2}年について発表された{1}%の伸び率から計算した値です。{3}年の合計は、公表された数値が見つからなかったため、{4}年のレポートのグラフから読み取りました。この表は<a1>CSVファイルとしてダウンロード</a1>できます。",
++ "Totals are compressed capacity. The LTO Program assumes {0} compression from {1} onward, so {2} EB shipped in {3} is about {4} EB native. Totals from {5} leave out {6} Type M media.": "合計は圧縮時の容量です。LTO Programは{1}以降について{0}の圧縮率を想定しているため、{3}年に出荷された{2} EBは、ネイティブでは約{4} EBになります。{5}年以降の合計には、{6} Type Mメディアが含まれていません。",
++ "Up about {0}%": "約{0}%増",
++ "Up {0}%": "{0}%増",
++ "Up {0}% year over year": "前年同期比{0}%増",
++ "Up {0}%, the record": "{0}%増、過去最高",
++ "We do not quote a market size in dollars. The LTO Program reports capacity and not revenue, and the dollar figures in circulation come from market report sellers whose numbers we cannot check.": "当サイトでは、ドル建ての市場規模は示していません。LTO Programが発表しているのは容量であり、売上ではありません。出回っているドル建ての数値は市場調査レポートの販売会社によるもので、当サイトでは検証できません。",
++ "Why the yearly totals moved": "年ごとの合計が変動した理由",
++ "{0} cartridges cost {1} to {2} ({3} to {4} per TB) and {5} TB {6} cartridges {7} to {8}, checked on {9} December {10}. Media prices have been broadly flat through {11}, while hard drive prices rose sharply. Every listing is in the <a1>LTO price tracker</a1>, and earlier months in the <a2>price history</a2>. Capacity shipped each year since {12} is on the <a3>tape storage market</a3> page.": "{0}カートリッジは{1}から{2}（TBあたり{3}から{4}）、{5} TBの{6}カートリッジは{7}から{8}で、{10}年十二月{9}日に確認しました。メディア価格は{11}年を通じておおむね横ばいでしたが、ハードディスクの価格は大きく上昇しました。すべての掲載は<a1>LTO価格トラッカー</a1>に、過去の月は<a2>価格履歴</a2>にあります。{12}年以降の年別出荷容量は<a3>テープストレージ市場</a3>のページに掲載しています。",
++ "{0} cartridges cost {1} to {2} ({3} to {4} per TB) and {5} TB {6} cartridges {7} to {8}, checked on {9} February {10}. Media prices have been broadly flat through {11}, while hard drive prices rose sharply. Every listing is in the <a1>LTO price tracker</a1>, and earlier months in the <a2>price history</a2>. Capacity shipped each year since {12} is on the <a3>tape storage market</a3> page.": "{0}カートリッジは{1}から{2}（TBあたり{3}から{4}）、{5} TBの{6}カートリッジは{7}から{8}で、{10}年二月{9}日に確認しました。メディア価格は{11}年を通じておおむね横ばいでしたが、ハードディスクの価格は大きく上昇しました。すべての掲載は<a1>LTO価格トラッカー</a1>に、過去の月は<a2>価格履歴</a2>にあります。{12}年以降の年別出荷容量は<a3>テープストレージ市場</a3>のページに掲載しています。",
++ "{0} cartridges cost {1} to {2} ({3} to {4} per TB) and {5} TB {6} cartridges {7} to {8}, checked on {9} January {10}. Media prices have been broadly flat through {11}, while hard drive prices rose sharply. Every listing is in the <a1>LTO price tracker</a1>, and earlier months in the <a2>price history</a2>. Capacity shipped each year since {12} is on the <a3>tape storage market</a3> page.": "{0}カートリッジは{1}から{2}（TBあたり{3}から{4}）、{5} TBの{6}カートリッジは{7}から{8}で、{10}年一月{9}日に確認しました。メディア価格は{11}年を通じておおむね横ばいでしたが、ハードディスクの価格は大きく上昇しました。すべての掲載は<a1>LTO価格トラッカー</a1>に、過去の月は<a2>価格履歴</a2>にあります。{12}年以降の年別出荷容量は<a3>テープストレージ市場</a3>のページに掲載しています。",
++ "{0} cartridges cost {1} to {2} ({3} to {4} per TB) and {5} TB {6} cartridges {7} to {8}, checked on {9} March {10}. Media prices have been broadly flat through {11}, while hard drive prices rose sharply. Every listing is in the <a1>LTO price tracker</a1>, and earlier months in the <a2>price history</a2>. Capacity shipped each year since {12} is on the <a3>tape storage market</a3> page.": "{0}カートリッジは{1}から{2}（TBあたり{3}から{4}）、{5} TBの{6}カートリッジは{7}から{8}で、{10}年三月{9}日に確認しました。メディア価格は{11}年を通じておおむね横ばいでしたが、ハードディスクの価格は大きく上昇しました。すべての掲載は<a1>LTO価格トラッカー</a1>に、過去の月は<a2>価格履歴</a2>にあります。{12}年以降の年別出荷容量は<a3>テープストレージ市場</a3>のページに掲載しています。"
++}
+\ No newline at end of file
+diff --git a/data/i18n/tm/nl.q11.json b/data/i18n/tm/nl.q11.json
+new file mode 100644
+index 00000000..fe498b73
+--- /dev/null
++++ b/data/i18n/tm/nl.q11.json
+@@ -0,0 +1,46 @@
++{
++ "<a1>April {0} release</a1>": "<a1>Persbericht april {0}</a1>",
++ "<a1>August {0} release</a1>": "<a1>Persbericht augustus {0}</a1>",
++ "<a1>July {0} release</a1>": "<a1>Persbericht juli {0}</a1>",
++ "<a1>March {0} release</a1>": "<a1>Persbericht maart {0}</a1>",
++ "<a1>May {0} release</a1>": "<a1>Persbericht mei {0}</a1>",
++ "<a1>September {0} release</a1>": "<a1>Persbericht september {0}</a1>",
++ "<a1>{0} media shipment report</a1>": "<a1>Rapport medialeveringen {0}</a1>",
++ "<b1>Q{0} {1}, up.</b1> The LTO Program credits continued {2} shipments and the start of {3} (<a2>LTO Program</a2>).": "<b1>Q{0} {1}, omhoog.</b1> Het LTO Program schrijft dit toe aan aanhoudende {2}-leveringen en de start van {3} (<a2>LTO Program</a2>).",
++ "<b1>The LTO Program reported {0} exabytes of LTO tape capacity shipped in {1}. That is about {2}% below the {3} record of {4} exabytes and more than double the {5} exabytes shipped in {6}. In the first quarter of {7}, shipments rose {8}% year over year.</b1>": "<b1>Volgens het LTO Program is er {0} exabyte aan LTO-tapecapaciteit geleverd in {1}. Dat is ongeveer {2}% onder het record van {4} exabyte uit {3} en meer dan het dubbele van de {5} exabyte uit {6}. In het eerste kwartaal van {7} lagen de leveringen {8}% hoger dan een jaar eerder.</b1>",
++ "<b1>{0}, down.</b1> Buyers held back during the pandemic, after a record year in {1}.": "<b1>{0}, omlaag.</b1> Kopers hielden zich in tijdens de pandemie, na een recordjaar in {1}.",
++ "<b1>{0}, down.</b1> The LTO Program put it down to a pause in manufacturing (<a2>{1} report release</a2>). <a3>Blocks &amp; Files</a3> ties it to a patent dispute between Fujifilm and Sony that limited {2} supply.": "<b1>{0}, omlaag.</b1> Het LTO Program schreef dit toe aan een productiepauze (<a2>persbericht bij het rapport van {1}</a2>). <a3>Blocks &amp; Files</a3> brengt het in verband met een patentgeschil tussen Fujifilm en Sony dat het aanbod van {2} beperkte.",
++ "<b1>{0}, up.</b1> The LTO Program called it the largest increase since {1}. {2} went on sale that year.": "<b1>{0}, omhoog.</b1> Het LTO Program noemde het de grootste stijging sinds {1}. {2} kwam dat jaar op de markt.",
++ "About {0} EB": "Ongeveer {0} EB",
++ "Bars of LTO capacity shipped each year, from {0} EB in {1} to a record {2} EB in {3} and {4} EB in {5}, with an up arrow for plus {6} percent in Q{7} {8}.": "Balken met de geleverde LTO-capaciteit per jaar, van {0} EB in {1} tot een record van {2} EB in {3} en {4} EB in {5}, met een pijl omhoog voor plus {6} procent in Q{7} {8}.",
++ "By capacity, {0} EB of LTO tape shipped in {1}, compressed, or about {2} EB native. The LTO Program does not publish revenue. Dollar figures come from market report sellers, and we leave them out because we cannot check them.": "Gemeten in capaciteit is er {0} EB aan LTO-tape geleverd in {1}, gecomprimeerd, oftewel ongeveer {2} EB native. Het LTO Program publiceert geen omzet. Dollarbedragen komen van verkopers van marktrapporten; we laten ze weg omdat we ze niet kunnen controleren.",
++ "Capacity shipped more than doubled in ten years, from {0} EB in {1} to {2} EB in {3}. The number of cartridges went the other way, because each generation holds more: the LTO Program chart falls from about {4} million cartridges in {5} to about {6} million in {7} (<a1>{8} media shipment report</a1>).": "De geleverde capaciteit is in tien jaar meer dan verdubbeld, van {0} EB in {1} naar {2} EB in {3}. Het aantal cartridges ging de andere kant op, omdat er op elke generatie meer past: de grafiek van het LTO Program daalt van ongeveer {4} miljoen cartridges in {5} naar ongeveer {6} miljoen in {7} (<a1>rapport medialeveringen {8}</a1>).",
++ "Cite this data": "Deze data citeren",
++ "Down {0}%": "{0}% lager",
++ "First year in this table": "Eerste jaar in deze tabel",
++ "For a single year, cite the LTO Program and link the release in the table. For the whole series, use: TapeBackup.org, LTO tape capacity shipped by year, {0} to {1}, https://tapebackup.org/resources/tape-storage-market. Always say that the totals are compressed capacity, and mark {2} and {3} as approximate.": "Citeer voor één jaar het LTO Program en link naar het persbericht in de tabel. Gebruik voor de hele reeks: TapeBackup.org, geleverde LTO-tapecapaciteit per jaar, {0} tot en met {1}, https://tapebackup.org/resources/tape-storage-market. Vermeld altijd dat de totalen gecomprimeerde capaciteit zijn, en markeer {2} en {3} als benadering.",
++ "Growing over time, with dips. LTO capacity shipped rose from {0} EB in {1} to {2} EB in {3}. It fell about {4}% in {5} after a record {6} EB in {7}, and first-quarter {8} shipments were up {9}% year over year. The number of cartridges has fallen because each one holds more.": "Op termijn groeiend, met dips. De geleverde LTO-capaciteit steeg van {0} EB in {1} naar {2} EB in {3}. In {5} daalde die ongeveer {4}% na een record van {6} EB in {7}, en in het eerste kwartaal van {8} lagen de leveringen {9}% hoger dan een jaar eerder. Het aantal cartridges is gedaald omdat er op elke cartridge meer past.",
++ "How big is the tape storage market?": "Hoe groot is de tapeopslagmarkt?",
++ "How to cite these figures": "Zo citeert u deze cijfers",
++ "LTO capacity shipped by year": "Geleverde LTO-capaciteit per jaar",
++ "LTO capacity shipped per year in compressed exabytes, as reported by the LTO Program. The lighter bars for {0} and {1} are approximate. No total was published for Q{2} {3}, so it is shown as a change.": "Geleverde LTO-capaciteit per jaar in gecomprimeerde exabytes, zoals gemeld door het LTO Program. De lichtere balken voor {0} en {1} zijn bij benadering. Voor Q{2} {3} is geen totaal gepubliceerd, dus dat kwartaal is als verandering weergegeven.",
++ "LTO tape capacity shipped by year, {0} to {1}": "Geleverde LTO-tapecapaciteit per jaar, {0} tot en met {1}",
++ "Tape Storage Market: LTO Capacity Shipped by Year": "Tapeopslagmarkt: geleverde LTO-capaciteit per jaar",
++ "Tape Storage Market: LTO Capacity Shipped by Year FAQ": "Tapeopslagmarkt: geleverde LTO-capaciteit per jaar, veelgestelde vragen",
++ "Tape Storage Market: LTO Shipments by Year, Prices": "Tapeopslagmarkt: LTO-leveringen per jaar en prijzen",
++ "Tape is sold for cold data: files that must be kept but are rarely read. An IDC white paper from July {0}, sponsored by the LTO Consortium, put {1}% of corporate data in the cold group, {2}% in warm and {3}% in hot (<a1>LTO Program slides</a1>). Costs against cloud cold storage are in <a2>tape vs cloud over {4} years</a2>.": "Tape wordt verkocht voor koude data: bestanden die bewaard moeten blijven maar zelden worden gelezen. Een whitepaper van IDC uit juli {0}, gesponsord door het LTO Consortium, rekende {1}% van de bedrijfsdata tot koude, {2}% tot warme en {3}% tot hete data (<a1>slides van het LTO Program</a1>). De kosten ten opzichte van koude cloudopslag staan in <a2>tape versus cloud over {4} jaar</a2>.",
++ "Tape storage market data: LTO capacity shipped each year from {0} to {1} with sources, who makes the tape, media prices per TB and cold storage demand.": "Tapeopslagmarkt in cijfers: geleverde LTO-capaciteit per jaar ({0}-{1}) met bronnen, tapefabrikanten, mediaprijzen per TB en vraag naar koude opslag.",
++ "The LTO Program reports compressed capacity shipped each year. LTO is most of the tape market: <a1>The Register</a1> puts it at about {0}% of all tape sales.": "Het LTO Program rapporteert elk jaar de geleverde gecomprimeerde capaciteit. LTO vormt het grootste deel van de tapemarkt: <a1>The Register</a1> schat het aandeel op ongeveer {0}% van alle tapeverkopen.",
++ "The cold storage tape market: who buys tape": "De tapemarkt voor koude opslag: wie koopt tape",
++ "The {0} total is calculated from the {1}% growth reported for {2}. The {3} total is read from the chart in the {4} report, because we found no published figure. You can <a1>download the table as a CSV file</a1>.": "Het totaal van {0} is berekend uit de groei van {1}% die voor {2} is gemeld. Het totaal van {3} is afgelezen uit de grafiek in het rapport van {4}, omdat we geen gepubliceerd cijfer hebben gevonden. U kunt <a1>de tabel als CSV-bestand downloaden</a1>.",
++ "Totals are compressed capacity. The LTO Program assumes {0} compression from {1} onward, so {2} EB shipped in {3} is about {4} EB native. Totals from {5} leave out {6} Type M media.": "De totalen zijn gecomprimeerde capaciteit. Het LTO Program gaat vanaf {1} uit van een compressie van {0}, dus {2} EB geleverd in {3} is ongeveer {4} EB native. In de totalen vanaf {5} zijn {6} Type M-media niet meegeteld.",
++ "Up about {0}%": "Ongeveer {0}% hoger",
++ "Up {0}%": "{0}% hoger",
++ "Up {0}%, the record": "{0}% hoger, het record",
++ "We do not quote a market size in dollars. The LTO Program reports capacity and not revenue, and the dollar figures in circulation come from market report sellers whose numbers we cannot check.": "We noemen geen marktomvang in dollars. Het LTO Program rapporteert capaciteit en geen omzet, en de dollarbedragen die in omloop zijn, komen van verkopers van marktrapporten waarvan we de cijfers niet kunnen controleren.",
++ "Why the yearly totals moved": "Waarom de jaartotalen schommelden",
++ "{0} cartridges cost {1} to {2} in the Netherlands ({3} to {4} per TB) and {5} TB {6} cartridges {7} to {8}, checked on {9} December {10}. Media prices have been broadly flat through {11}, while hard drive prices rose sharply. Every listing is in the <a1>LTO price tracker</a1>, and earlier months in the <a2>price history</a2>. Capacity shipped each year since {12} is on the <a3>tape storage market</a3> page.": "{0}-cartridges kosten in Nederland {1} tot {2} ({3} tot {4} per TB) en {6}-cartridges van {5} TB {7} tot {8}, gecontroleerd op {9} december {10}. De mediaprijzen zijn in {11} grotendeels gelijk gebleven, terwijl de prijzen van harde schijven sterk stegen. Alle aanbiedingen staan in de <a1>LTO-prijstracker</a1>, en eerdere maanden in de <a2>prijsgeschiedenis</a2>. De geleverde capaciteit per jaar sinds {12} staat op de pagina <a3>tapeopslagmarkt</a3>.",
++ "{0} cartridges cost {1} to {2} in the Netherlands ({3} to {4} per TB) and {5} TB {6} cartridges {7} to {8}, checked on {9} February {10}. Media prices have been broadly flat through {11}, while hard drive prices rose sharply. Every listing is in the <a1>LTO price tracker</a1>, and earlier months in the <a2>price history</a2>. Capacity shipped each year since {12} is on the <a3>tape storage market</a3> page.": "{0}-cartridges kosten in Nederland {1} tot {2} ({3} tot {4} per TB) en {6}-cartridges van {5} TB {7} tot {8}, gecontroleerd op {9} februari {10}. De mediaprijzen zijn in {11} grotendeels gelijk gebleven, terwijl de prijzen van harde schijven sterk stegen. Alle aanbiedingen staan in de <a1>LTO-prijstracker</a1>, en eerdere maanden in de <a2>prijsgeschiedenis</a2>. De geleverde capaciteit per jaar sinds {12} staat op de pagina <a3>tapeopslagmarkt</a3>.",
++ "{0} cartridges cost {1} to {2} in the Netherlands ({3} to {4} per TB) and {5} TB {6} cartridges {7} to {8}, checked on {9} January {10}. Media prices have been broadly flat through {11}, while hard drive prices rose sharply. Every listing is in the <a1>LTO price tracker</a1>, and earlier months in the <a2>price history</a2>. Capacity shipped each year since {12} is on the <a3>tape storage market</a3> page.": "{0}-cartridges kosten in Nederland {1} tot {2} ({3} tot {4} per TB) en {6}-cartridges van {5} TB {7} tot {8}, gecontroleerd op {9} januari {10}. De mediaprijzen zijn in {11} grotendeels gelijk gebleven, terwijl de prijzen van harde schijven sterk stegen. Alle aanbiedingen staan in de <a1>LTO-prijstracker</a1>, en eerdere maanden in de <a2>prijsgeschiedenis</a2>. De geleverde capaciteit per jaar sinds {12} staat op de pagina <a3>tapeopslagmarkt</a3>.",
++ "{0} cartridges cost {1} to {2} in the Netherlands ({3} to {4} per TB) and {5} TB {6} cartridges {7} to {8}, checked on {9} March {10}. Media prices have been broadly flat through {11}, while hard drive prices rose sharply. Every listing is in the <a1>LTO price tracker</a1>, and earlier months in the <a2>price history</a2>. Capacity shipped each year since {12} is on the <a3>tape storage market</a3> page.": "{0}-cartridges kosten in Nederland {1} tot {2} ({3} tot {4} per TB) en {6}-cartridges van {5} TB {7} tot {8}, gecontroleerd op {9} maart {10}. De mediaprijzen zijn in {11} grotendeels gelijk gebleven, terwijl de prijzen van harde schijven sterk stegen. Alle aanbiedingen staan in de <a1>LTO-prijstracker</a1>, en eerdere maanden in de <a2>prijsgeschiedenis</a2>. De geleverde capaciteit per jaar sinds {12} staat op de pagina <a3>tapeopslagmarkt</a3>."
++}
+\ No newline at end of file
+diff --git a/data/i18n/tm/pl.q11.json b/data/i18n/tm/pl.q11.json
+new file mode 100644
+index 00000000..347b7500
+--- /dev/null
++++ b/data/i18n/tm/pl.q11.json
+@@ -0,0 +1,46 @@
++{
++ "<a1>April {0} release</a1>": "<a1>Komunikat z kwietnia {0}</a1>",
++ "<a1>August {0} release</a1>": "<a1>Komunikat z sierpnia {0}</a1>",
++ "<a1>July {0} release</a1>": "<a1>Komunikat z lipca {0}</a1>",
++ "<a1>March {0} release</a1>": "<a1>Komunikat z marca {0}</a1>",
++ "<a1>May {0} release</a1>": "<a1>Komunikat z maja {0}</a1>",
++ "<a1>September {0} release</a1>": "<a1>Komunikat z września {0}</a1>",
++ "<a1>{0} media shipment report</a1>": "<a1>Raport o dostawach nośników {0}</a1>",
++ "<b1>Q{0} {1}, up.</b1> The LTO Program credits continued {2} shipments and the start of {3} (<a2>LTO Program</a2>).": "<b1>Q{0} {1}, wzrost.</b1> LTO Program tłumaczy go dalszymi dostawami {2} i startem {3} (<a2>LTO Program</a2>).",
++ "<b1>The LTO Program reported {0} exabytes of LTO tape capacity shipped in {1}. That is about {2}% below the {3} record of {4} exabytes and more than double the {5} exabytes shipped in {6}. In the first quarter of {7}, shipments rose {8}% year over year.</b1>": "<b1>LTO Program podał, że w {1} roku dostarczono taśmy LTO o łącznej pojemności {0} eksabajta. To o około {2}% mniej niż rekord z {3} roku, czyli {4} eksabajta, i ponad dwa razy więcej niż {5} eksabajta w {6} roku. W pierwszym kwartale {7} roku dostawy wzrosły o {8}% rok do roku.</b1>",
++ "<b1>{0}, down.</b1> Buyers held back during the pandemic, after a record year in {1}.": "<b1>{0}, spadek.</b1> Kupujący wstrzymywali się z zakupami w czasie pandemii, po rekordowym {1} roku.",
++ "<b1>{0}, down.</b1> The LTO Program put it down to a pause in manufacturing (<a2>{1} report release</a2>). <a3>Blocks &amp; Files</a3> ties it to a patent dispute between Fujifilm and Sony that limited {2} supply.": "<b1>{0}, spadek.</b1> LTO Program tłumaczył go przerwą w produkcji (<a2>komunikat o raporcie {1}</a2>). <a3>Blocks &amp; Files</a3> wiąże go ze sporem patentowym między Fujifilm a Sony, który ograniczył podaż {2}.",
++ "<b1>{0}, up.</b1> The LTO Program called it the largest increase since {1}. {2} went on sale that year.": "<b1>{0}, wzrost.</b1> LTO Program nazwał go największym wzrostem od {1} roku. W tym samym roku do sprzedaży weszła generacja {2}.",
++ "About {0} EB": "Około {0} EB",
++ "Bars of LTO capacity shipped each year, from {0} EB in {1} to a record {2} EB in {3} and {4} EB in {5}, with an up arrow for plus {6} percent in Q{7} {8}.": "Słupki z pojemnością LTO dostarczoną w każdym roku, od {0} EB w {1} roku do rekordowych {2} EB w {3} roku i {4} EB w {5} roku, ze strzałką w górę oznaczającą plus {6} procent w Q{7} {8}.",
++ "By capacity, {0} EB of LTO tape shipped in {1}, compressed, or about {2} EB native. The LTO Program does not publish revenue. Dollar figures come from market report sellers, and we leave them out because we cannot check them.": "Pod względem pojemności w {1} roku dostarczono {0} EB taśm LTO po kompresji, czyli około {2} EB natywnie. LTO Program nie publikuje przychodów. Kwoty w dolarach pochodzą od sprzedawców raportów rynkowych i pomijamy je, ponieważ nie możemy ich sprawdzić.",
++ "Capacity shipped more than doubled in ten years, from {0} EB in {1} to {2} EB in {3}. The number of cartridges went the other way, because each generation holds more: the LTO Program chart falls from about {4} million cartridges in {5} to about {6} million in {7} (<a1>{8} media shipment report</a1>).": "Dostarczona pojemność wzrosła w ciągu dziesięciu lat ponad dwukrotnie, z {0} EB w {1} roku do {2} EB w {3} roku. Liczba kaset zmieniała się w przeciwnym kierunku, ponieważ każda generacja mieści więcej: wykres LTO Program spada z około {4} milionów kaset w {5} roku do około {6} milionów w {7} roku (<a1>raport o dostawach nośników {8}</a1>).",
++ "Cite this data": "Cytowanie danych",
++ "Down {0}%": "Spadek o {0}%",
++ "First year in this table": "Pierwszy rok w tej tabeli",
++ "For a single year, cite the LTO Program and link the release in the table. For the whole series, use: TapeBackup.org, LTO tape capacity shipped by year, {0} to {1}, https://tapebackup.org/resources/tape-storage-market. Always say that the totals are compressed capacity, and mark {2} and {3} as approximate.": "Przy pojedynczym roku należy podać jako źródło LTO Program i dodać link do komunikatu z tabeli. Przy całej serii: TapeBackup.org, dostarczona pojemność taśm LTO według lat, od {0} do {1}, https://tapebackup.org/resources/tape-storage-market. Zawsze należy zaznaczyć, że sumy to pojemność skompresowana, a lata {2} i {3} oznaczyć jako przybliżone.",
++ "Growing over time, with dips. LTO capacity shipped rose from {0} EB in {1} to {2} EB in {3}. It fell about {4}% in {5} after a record {6} EB in {7}, and first-quarter {8} shipments were up {9}% year over year. The number of cartridges has fallen because each one holds more.": "Z czasem rośnie, choć zdarzają się spadki. Dostarczona pojemność LTO wzrosła z {0} EB w {1} roku do {2} EB w {3} roku. W {5} roku spadła o około {4}% po rekordowych {6} EB w {7} roku, a dostawy w pierwszym kwartale {8} roku wzrosły o {9}% rok do roku. Liczba kaset spadła, ponieważ każda mieści więcej.",
++ "How big is the tape storage market?": "Jak duży jest rynek pamięci taśmowych?",
++ "How to cite these figures": "Jak cytować te dane",
++ "LTO capacity shipped by year": "Dostarczona pojemność LTO według lat",
++ "LTO capacity shipped per year in compressed exabytes, as reported by the LTO Program. The lighter bars for {0} and {1} are approximate. No total was published for Q{2} {3}, so it is shown as a change.": "Pojemność LTO dostarczona w każdym roku, w skompresowanych eksabajtach, według danych LTO Program. Jaśniejsze słupki dla lat {0} i {1} są przybliżone. Dla Q{2} {3} nie opublikowano sumy, dlatego pokazano tylko zmianę.",
++ "LTO tape capacity shipped by year, {0} to {1}": "Dostarczona pojemność taśm LTO według lat, od {0} do {1}",
++ "Tape Storage Market: LTO Capacity Shipped by Year": "Rynek pamięci taśmowych: dostarczona pojemność LTO według lat",
++ "Tape Storage Market: LTO Capacity Shipped by Year FAQ": "Rynek pamięci taśmowych, dostarczona pojemność LTO według lat: FAQ",
++ "Tape Storage Market: LTO Shipments by Year, Prices": "Rynek pamięci taśmowych: dostawy LTO według lat i ceny",
++ "Tape is sold for cold data: files that must be kept but are rarely read. An IDC white paper from July {0}, sponsored by the LTO Consortium, put {1}% of corporate data in the cold group, {2}% in warm and {3}% in hot (<a1>LTO Program slides</a1>). Costs against cloud cold storage are in <a2>tape vs cloud over {4} years</a2>.": "Taśmę kupuje się do zimnych danych: plików, które trzeba zachować, ale rzadko się je odczytuje. Raport IDC z lipca {0}, sponsorowany przez konsorcjum LTO, zaliczył {1}% danych firmowych do zimnych, {2}% do ciepłych i {3}% do gorących (<a1>slajdy LTO Program</a1>). Koszty w porównaniu z zimnym archiwum w chmurze zawiera strona <a2>taśma a chmura: koszt po {4} latach</a2>.",
++ "Tape storage market data: LTO capacity shipped each year from {0} to {1} with sources, who makes the tape, media prices per TB and cold storage demand.": "Dane o rynku pamięci taśmowych: pojemność LTO dostarczona w latach {0}-{1} ze źródłami, producenci taśm, ceny nośników za TB i popyt na zimne archiwa.",
++ "The LTO Program reports compressed capacity shipped each year. LTO is most of the tape market: <a1>The Register</a1> puts it at about {0}% of all tape sales.": "LTO Program podaje skompresowaną pojemność dostarczoną w każdym roku. LTO stanowi większość rynku taśm: według <a1>The Register</a1> to około {0}% całej sprzedaży taśm.",
++ "The cold storage tape market: who buys tape": "Rynek taśm do zimnych danych: kto kupuje taśmę",
++ "The {0} total is calculated from the {1}% growth reported for {2}. The {3} total is read from the chart in the {4} report, because we found no published figure. You can <a1>download the table as a CSV file</a1>.": "Sumę za {0} rok obliczono na podstawie wzrostu o {1}% podanego za {2} rok. Sumę za {3} rok odczytano z wykresu w raporcie za {4} rok, ponieważ nie znaleźliśmy opublikowanej wartości. Tabelę można <a1>pobrać jako plik CSV</a1>.",
++ "Totals are compressed capacity. The LTO Program assumes {0} compression from {1} onward, so {2} EB shipped in {3} is about {4} EB native. Totals from {5} leave out {6} Type M media.": "Sumy to pojemność skompresowana. LTO Program zakłada kompresję {0} od {1} wzwyż, więc {2} EB dostarczone w {3} roku to około {4} EB natywnie. Sumy od {5} roku nie obejmują nośników {6} Type M.",
++ "Up about {0}%": "Wzrost o około {0}%",
++ "Up {0}%": "Wzrost o {0}%",
++ "Up {0}%, the record": "Wzrost o {0}%, rekord",
++ "We do not quote a market size in dollars. The LTO Program reports capacity and not revenue, and the dollar figures in circulation come from market report sellers whose numbers we cannot check.": "Nie podajemy wartości rynku w dolarach. LTO Program raportuje pojemność, a nie przychody, a krążące kwoty w dolarach pochodzą od sprzedawców raportów rynkowych, których danych nie możemy sprawdzić.",
++ "Why the yearly totals moved": "Skąd zmiany w sumach rocznych",
++ "{0} cartridges cost {1} to {2} in Poland ({3} to {4} per TB) and {5} TB {6} cartridges {7} to {8}, checked on {9} December {10}. Media prices have been broadly flat through {11}, while hard drive prices rose sharply. Every listing is in the <a1>LTO price tracker</a1>, and earlier months in the <a2>price history</a2>. Capacity shipped each year since {12} is on the <a3>tape storage market</a3> page.": "Kasety {0} kosztują w Polsce od {1} do {2} (od {3} do {4} za TB), a kasety {6} {5} TB od {7} do {8} (sprawdzone {9} grudnia {10}). Ceny nośników były w {11} roku w zasadzie stabilne, podczas gdy ceny dysków twardych gwałtownie wzrosły. Wszystkie oferty znajdują się w <a1>monitorze cen LTO</a1>, a wcześniejsze miesiące w <a2>historii cen</a2>. Pojemność dostarczaną co roku od {12} roku podaje strona <a3>rynek pamięci taśmowych</a3>.",
++ "{0} cartridges cost {1} to {2} in Poland ({3} to {4} per TB) and {5} TB {6} cartridges {7} to {8}, checked on {9} February {10}. Media prices have been broadly flat through {11}, while hard drive prices rose sharply. Every listing is in the <a1>LTO price tracker</a1>, and earlier months in the <a2>price history</a2>. Capacity shipped each year since {12} is on the <a3>tape storage market</a3> page.": "Kasety {0} kosztują w Polsce od {1} do {2} (od {3} do {4} za TB), a kasety {6} {5} TB od {7} do {8} (sprawdzone {9} lutego {10}). Ceny nośników były w {11} roku w zasadzie stabilne, podczas gdy ceny dysków twardych gwałtownie wzrosły. Wszystkie oferty znajdują się w <a1>monitorze cen LTO</a1>, a wcześniejsze miesiące w <a2>historii cen</a2>. Pojemność dostarczaną co roku od {12} roku podaje strona <a3>rynek pamięci taśmowych</a3>.",
++ "{0} cartridges cost {1} to {2} in Poland ({3} to {4} per TB) and {5} TB {6} cartridges {7} to {8}, checked on {9} January {10}. Media prices have been broadly flat through {11}, while hard drive prices rose sharply. Every listing is in the <a1>LTO price tracker</a1>, and earlier months in the <a2>price history</a2>. Capacity shipped each year since {12} is on the <a3>tape storage market</a3> page.": "Kasety {0} kosztują w Polsce od {1} do {2} (od {3} do {4} za TB), a kasety {6} {5} TB od {7} do {8} (sprawdzone {9} stycznia {10}). Ceny nośników były w {11} roku w zasadzie stabilne, podczas gdy ceny dysków twardych gwałtownie wzrosły. Wszystkie oferty znajdują się w <a1>monitorze cen LTO</a1>, a wcześniejsze miesiące w <a2>historii cen</a2>. Pojemność dostarczaną co roku od {12} roku podaje strona <a3>rynek pamięci taśmowych</a3>.",
++ "{0} cartridges cost {1} to {2} in Poland ({3} to {4} per TB) and {5} TB {6} cartridges {7} to {8}, checked on {9} March {10}. Media prices have been broadly flat through {11}, while hard drive prices rose sharply. Every listing is in the <a1>LTO price tracker</a1>, and earlier months in the <a2>price history</a2>. Capacity shipped each year since {12} is on the <a3>tape storage market</a3> page.": "Kasety {0} kosztują w Polsce od {1} do {2} (od {3} do {4} za TB), a kasety {6} {5} TB od {7} do {8} (sprawdzone {9} marca {10}). Ceny nośników były w {11} roku w zasadzie stabilne, podczas gdy ceny dysków twardych gwałtownie wzrosły. Wszystkie oferty znajdują się w <a1>monitorze cen LTO</a1>, a wcześniejsze miesiące w <a2>historii cen</a2>. Pojemność dostarczaną co roku od {12} roku podaje strona <a3>rynek pamięci taśmowych</a3>."
++}
+\ No newline at end of file
+diff --git a/data/i18n/tm/zh.q11.json b/data/i18n/tm/zh.q11.json
+new file mode 100644
+index 00000000..f8cbc945
+--- /dev/null
++++ b/data/i18n/tm/zh.q11.json
+@@ -0,0 +1,47 @@
++{
++ "<a1>April {0} release</a1>": "<a1>{0}年四月新闻稿</a1>",
++ "<a1>August {0} release</a1>": "<a1>{0}年八月新闻稿</a1>",
++ "<a1>July {0} release</a1>": "<a1>{0}年七月新闻稿</a1>",
++ "<a1>March {0} release</a1>": "<a1>{0}年三月新闻稿</a1>",
++ "<a1>May {0} release</a1>": "<a1>{0}年五月新闻稿</a1>",
++ "<a1>September {0} release</a1>": "<a1>{0}年九月新闻稿</a1>",
++ "<a1>{0} media shipment report</a1>": "<a1>{0}年介质出货报告</a1>",
++ "<b1>Q{0} {1}, up.</b1> The LTO Program credits continued {2} shipments and the start of {3} (<a2>LTO Program</a2>).": "<b1>{1}年第 {0} 季度，增长。</b1>LTO Program 将其归功于 {2} 的持续出货和 {3} 的开始出货（<a2>LTO Program</a2>）。",
++ "<b1>The LTO Program reported {0} exabytes of LTO tape capacity shipped in {1}. That is about {2}% below the {3} record of {4} exabytes and more than double the {5} exabytes shipped in {6}. In the first quarter of {7}, shipments rose {8}% year over year.</b1>": "<b1>LTO Program 报告称，{1}年 LTO 磁带出货容量为 {0} EB，比{3}年 {4} EB 的纪录低约 {2}%，是{6}年 {5} EB 的两倍多。{7}年第一季度出货量同比增长 {8}%。</b1>",
++ "<b1>{0}, down.</b1> Buyers held back during the pandemic, after a record year in {1}.": "<b1>{0}年，下降。</b1>继{1}年创下纪录之后，买家在疫情期间推迟了采购。",
++ "<b1>{0}, down.</b1> The LTO Program put it down to a pause in manufacturing (<a2>{1} report release</a2>). <a3>Blocks &amp; Files</a3> ties it to a patent dispute between Fujifilm and Sony that limited {2} supply.": "<b1>{0}年，下降。</b1>LTO Program 将其归因于生产暂停（<a2>{1}年报告新闻稿</a2>）。<a3>Blocks &amp; Files</a3> 则认为与 Fujifilm 和 Sony 之间的专利纠纷有关，该纠纷限制了 {2} 的供应。",
++ "<b1>{0}, up.</b1> The LTO Program called it the largest increase since {1}. {2} went on sale that year.": "<b1>{0}年，增长。</b1>LTO Program 称这是自{1}年以来的最大增幅。{2} 于当年上市。",
++ "About {0} EB": "约 {0} EB",
++ "Bars of LTO capacity shipped each year, from {0} EB in {1} to a record {2} EB in {3} and {4} EB in {5}, with an up arrow for plus {6} percent in Q{7} {8}.": "LTO 历年出货容量条形图，从{1}年的 {0} EB 到{3}年创纪录的 {2} EB，再到{5}年的 {4} EB，向上箭头表示{8}年第 {7} 季度增长 {6}%。",
++ "By capacity, {0} EB of LTO tape shipped in {1}, compressed, or about {2} EB native. The LTO Program does not publish revenue. Dollar figures come from market report sellers, and we leave them out because we cannot check them.": "按容量计算，{1}年 LTO 磁带出货量为 {0} EB（压缩后），约合原生 {2} EB。LTO Program 不公布收入。美元数字来自销售市场报告的公司，我们无法核实，因此不予引用。",
++ "Capacity shipped more than doubled in ten years, from {0} EB in {1} to {2} EB in {3}. The number of cartridges went the other way, because each generation holds more: the LTO Program chart falls from about {4} million cartridges in {5} to about {6} million in {7} (<a1>{8} media shipment report</a1>).": "十年间出货容量增长了一倍多，从{1}年的 {0} EB 增至{3}年的 {2} EB。磁带盒数量则走势相反，因为每一代的单盒容量都更大：LTO Program 的图表显示，磁带盒数量从{5}年的约 {4} 百万盒降至{7}年的约 {6} 百万盒（<a1>{8}年介质出货报告</a1>）。",
++ "Cite this data": "引用这些数据",
++ "Down {0}%": "下降 {0}%",
++ "First year in this table": "本表首个年份",
++ "For a single year, cite the LTO Program and link the release in the table. For the whole series, use: TapeBackup.org, LTO tape capacity shipped by year, {0} to {1}, https://tapebackup.org/resources/tape-storage-market. Always say that the totals are compressed capacity, and mark {2} and {3} as approximate.": "引用单一年份时，请注明 LTO Program，并链接表中的新闻稿。引用整个系列时，请使用：TapeBackup.org，{0}年至{1}年 LTO 磁带历年出货容量，https://tapebackup.org/resources/tape-storage-market。请务必说明总量为压缩后容量，并将{2}年和{3}年标为近似值。",
++ "Growing over time, with dips. LTO capacity shipped rose from {0} EB in {1} to {2} EB in {3}. It fell about {4}% in {5} after a record {6} EB in {7}, and first-quarter {8} shipments were up {9}% year over year. The number of cartridges has fallen because each one holds more.": "长期在增长，但有起伏。LTO 出货容量从{1}年的 {0} EB 增至{3}年的 {2} EB。{7}年创下 {6} EB 的纪录后，{5}年下降约 {4}%，{8}年第一季度出货量同比增长 {9}%。磁带盒数量有所减少，因为每盒的容量更大。",
++ "How big is the tape storage market?": "磁带存储市场有多大？",
++ "How to cite these figures": "如何引用这些数字",
++ "LTO capacity shipped by year": "LTO 历年出货容量",
++ "LTO capacity shipped per year in compressed exabytes, as reported by the LTO Program. The lighter bars for {0} and {1} are approximate. No total was published for Q{2} {3}, so it is shown as a change.": "LTO Program 公布的 LTO 历年出货容量，单位为 EB（压缩后）。{0}年和{1}年的浅色条形为近似值。{3}年第 {2} 季度未公布总量，因此以变化幅度表示。",
++ "LTO tape capacity shipped by year, {0} to {1}": "{0}年至{1}年 LTO 磁带历年出货容量",
++ "Tape Storage Market: LTO Capacity Shipped by Year": "磁带存储市场：LTO 历年出货容量",
++ "Tape Storage Market: LTO Capacity Shipped by Year FAQ": "磁带存储市场：LTO 历年出货容量常见问题",
++ "Tape Storage Market: LTO Shipments by Year, Prices": "磁带存储市场：LTO 历年出货量与价格",
++ "Tape is sold for cold data: files that must be kept but are rarely read. An IDC white paper from July {0}, sponsored by the LTO Consortium, put {1}% of corporate data in the cold group, {2}% in warm and {3}% in hot (<a1>LTO Program slides</a1>). Costs against cloud cold storage are in <a2>tape vs cloud over {4} years</a2>.": "磁带面向冷数据：必须保留但很少读取的文件。IDC 在{0}年七月发布、由 LTO 联盟赞助的白皮书将 {1}% 的企业数据归为冷数据，{2}% 为温数据，{3}% 为热数据（<a1>LTO Program 幻灯片</a1>）。与云冷存储的成本对比见<a2>磁带与云 {4} 年成本</a2>。",
++ "Tape storage market data: LTO capacity shipped each year from {0} to {1} with sources, who makes the tape, media prices per TB and cold storage demand.": "磁带存储市场数据：{0}年至{1}年 LTO 历年出货容量（附来源）、磁带由谁制造、每 TB 介质价格和冷存储需求。",
++ "The LTO Program reports compressed capacity shipped each year. LTO is most of the tape market: <a1>The Register</a1> puts it at about {0}% of all tape sales.": "LTO Program 公布的是每年的压缩后出货容量。LTO 占磁带市场的大部分：<a1>The Register</a1> 称其约占全部磁带销售的 {0}%。",
++ "The cold storage tape market: who buys tape": "冷存储磁带市场：谁在购买磁带",
++ "The {0} total is calculated from the {1}% growth reported for {2}. The {3} total is read from the chart in the {4} report, because we found no published figure. You can <a1>download the table as a CSV file</a1>.": "{0}年总量根据{2}年公布的 {1}% 增长率推算。{3}年总量读自{4}年报告中的图表，因为我们没有找到公布的数字。您可以<a1>下载该表的 CSV 文件</a1>。",
++ "Totals are compressed capacity. The LTO Program assumes {0} compression from {1} onward, so {2} EB shipped in {3} is about {4} EB native. Totals from {5} leave out {6} Type M media.": "总量均为压缩后容量。LTO Program 从 {1} 起按 {0} 压缩比计算，因此{3}年出货的 {2} EB 约合原生 {4} EB。{5}年起的总量不含 {6} Type M 介质。",
++ "Up about {0}%": "增长约 {0}%",
++ "Up {0}%": "增长 {0}%",
++ "Up {0}% year over year": "同比增长 {0}%",
++ "Up {0}%, the record": "增长 {0}%，创纪录",
++ "We do not quote a market size in dollars. The LTO Program reports capacity and not revenue, and the dollar figures in circulation come from market report sellers whose numbers we cannot check.": "我们不引用以美元计的市场规模。LTO Program 只公布容量，不公布收入；流传的美元数字来自销售市场报告的公司，其数据我们无法核实。",
++ "Why the yearly totals moved": "历年总量为何波动",
++ "{0} cartridges cost {1} to {2} ({3} to {4} per TB) and {5} TB {6} cartridges {7} to {8}, checked on {9} December {10}. Media prices have been broadly flat through {11}, while hard drive prices rose sharply. Every listing is in the <a1>LTO price tracker</a1>, and earlier months in the <a2>price history</a2>. Capacity shipped each year since {12} is on the <a3>tape storage market</a3> page.": "{10}年十二月{9}日核查：{0} 磁带盒售价 {1} 至 {2}（每 TB {3} 至 {4}），{5} TB {6} 磁带盒售价 {7} 至 {8}。{11}年以来介质价格基本持平，而硬盘价格大幅上涨。所有报价见 <a1>LTO 价格追踪</a1>，往月数据见<a2>价格历史</a2>。{12}年以来的历年出货容量见<a3>磁带存储市场</a3>页面。",
++ "{0} cartridges cost {1} to {2} ({3} to {4} per TB) and {5} TB {6} cartridges {7} to {8}, checked on {9} February {10}. Media prices have been broadly flat through {11}, while hard drive prices rose sharply. Every listing is in the <a1>LTO price tracker</a1>, and earlier months in the <a2>price history</a2>. Capacity shipped each year since {12} is on the <a3>tape storage market</a3> page.": "{10}年二月{9}日核查：{0} 磁带盒售价 {1} 至 {2}（每 TB {3} 至 {4}），{5} TB {6} 磁带盒售价 {7} 至 {8}。{11}年以来介质价格基本持平，而硬盘价格大幅上涨。所有报价见 <a1>LTO 价格追踪</a1>，往月数据见<a2>价格历史</a2>。{12}年以来的历年出货容量见<a3>磁带存储市场</a3>页面。",
++ "{0} cartridges cost {1} to {2} ({3} to {4} per TB) and {5} TB {6} cartridges {7} to {8}, checked on {9} January {10}. Media prices have been broadly flat through {11}, while hard drive prices rose sharply. Every listing is in the <a1>LTO price tracker</a1>, and earlier months in the <a2>price history</a2>. Capacity shipped each year since {12} is on the <a3>tape storage market</a3> page.": "{10}年一月{9}日核查：{0} 磁带盒售价 {1} 至 {2}（每 TB {3} 至 {4}），{5} TB {6} 磁带盒售价 {7} 至 {8}。{11}年以来介质价格基本持平，而硬盘价格大幅上涨。所有报价见 <a1>LTO 价格追踪</a1>，往月数据见<a2>价格历史</a2>。{12}年以来的历年出货容量见<a3>磁带存储市场</a3>页面。",
++ "{0} cartridges cost {1} to {2} ({3} to {4} per TB) and {5} TB {6} cartridges {7} to {8}, checked on {9} March {10}. Media prices have been broadly flat through {11}, while hard drive prices rose sharply. Every listing is in the <a1>LTO price tracker</a1>, and earlier months in the <a2>price history</a2>. Capacity shipped each year since {12} is on the <a3>tape storage market</a3> page.": "{10}年三月{9}日核查：{0} 磁带盒售价 {1} 至 {2}（每 TB {3} 至 {4}），{5} TB {6} 磁带盒售价 {7} 至 {8}。{11}年以来介质价格基本持平，而硬盘价格大幅上涨。所有报价见 <a1>LTO 价格追踪</a1>，往月数据见<a2>价格历史</a2>。{12}年以来的历年出货容量见<a3>磁带存储市场</a3>页面。"
++}
+\ No newline at end of file
+diff --git a/scripts/build_articles.py b/scripts/build_articles.py
+index 429ef170..1609ed64 100644
+--- a/scripts/build_articles.py
++++ b/scripts/build_articles.py
+@@ -5,6 +5,7 @@ Numbers come from data/prices-2026-09.json and data/price-history.json (via
+ build_prices) or from a cited source, so a price refresh updates them too.
+ """
+ 
++import csv
+ import json
+ import os
+ 
+@@ -127,6 +128,29 @@ def build_migration(current):
+ 
+ # ---------------------------------------------------------------- tape market
+ 
++SHIPPED_CSV = "lto-capacity-shipped-2014-2025.csv"
++
++
++def shipped_rows():
++    """One table row per year from the CSV that the page also offers as a download."""
++    with open(os.path.join(ROOT, "assets", "data", SHIPPED_CSV), encoding="utf-8") as f:
++        data = list(csv.DictReader(f))
++    rows = []
++    for d in data:
++        exact, eb = d["basis"] == "published", float(d["capacity_eb_compressed"])
++        change = float(d["change_percent"]) if d["change_percent"] else None
++        about = "" if d["change_basis"] == "published" else "about "
++        move = "" if change is None else f"{'Up' if change > 0 else 'Down'} {about}{abs(change):g}%"
++        if d["year"] == "2024":
++            move += ", the record"
++        label = d["source"].replace("LTO Program, ", "")
++        rows.append([d["year"], f"{eb:.1f}".replace(".0", "") + " EB" if exact else f"About {eb:.0f} EB", move or "First year in this table",
++                     f'<a href="{esc(d["source_url"])}" rel="noopener">{esc(label[0].upper() + label[1:])}</a>'])
++    last = data[-1]["source_url"]
++    rows.append(["Q1 2026", "No total published", "Up 57% year over year", f'<a href="{esc(last)}" rel="noopener">September 2026 release</a>'])
++    return rows
++
++
+ def build_market(current):
+     path = "/resources/tape-storage-market"
+     g = current["generations"]
+@@ -136,6 +160,8 @@ def build_market(current):
+     reg = src("only Sony and Fujifilm", "The Register")
+     bf = src("2025 dip may reflect", "Blocks & Files")
+     dd = src("largely stable at $4-$6/TB", "DatacenterDisk")
++    link = lambda url, text: f'<a href="{url}" rel="noopener">{text}</a>'
++    shipped = shipped_rows()
+ 
+     price_rows = [[gen, f"{g[gen]['nativeTB']:g} TB", esc(rng(g[gen]["cartridge"], True)), esc(per_tb(g[gen]["cartridge"]))] for gen in ["LTO-6", "LTO-7", "LTO-8", "LTO-9", "LTO-10"]]
+     cheap = cheapest_per_tb(g)
+@@ -143,10 +169,23 @@ def build_market(current):
+     where = "" if us else f" in {BP.MKT.country}"
+ 
+     sections = [
+-        sec("Shipments", "How much tape capacity ships each year", f"""
+-<p>The LTO Program reports compressed capacity shipped each year. 2024 set a record at 176.5 EB. 2025 came in at 160.3 EB, about 9% lower, and the first quarter of 2026 shipped 57% more capacity than the same quarter a year earlier ({ship}).</p>
+-{table(["Year", "LTO capacity shipped", "Change"], [["2024", "176.5 EB", "Record"], ["2025", "160.3 EB", "Down about 9%"], ["Q1 2026", "No total published", "Up 57% year over year, from LTO-9 volume and the LTO-10 ramp"]], "LTO capacity shipped")}
++        sec("Shipments", "LTO tape capacity shipped by year, 2014 to 2025", f"""
++<p>The LTO Program reports compressed capacity shipped each year. LTO is most of the tape market: {reg} puts it at about 85% of all tape sales.</p>
++{table(["Year", "LTO capacity shipped", "Change", "Source"], shipped, "LTO capacity shipped by year")}
++<p>Totals are compressed capacity. The LTO Program assumes 2.5:1 compression from LTO-6 onward, so 160.3 EB shipped in 2025 is about 64 EB native. Totals from 2018 leave out LTO-7 Type M media.</p>
++<p>The 2016 total is calculated from the 12.9% growth reported for 2017. The 2018 total is read from the chart in the 2025 report, because we found no published figure. You can <a href="/assets/data/{SHIPPED_CSV}" download>download the table as a CSV file</a>.</p>"""),
++        sec("What changed", "Why the yearly totals moved", f"""
++<p>Capacity shipped more than doubled in ten years, from 76.2 EB in 2015 to 160.3 EB in 2025. The number of cartridges went the other way, because each generation holds more: the LTO Program chart falls from about 25 million cartridges in 2011 to about 7 million in 2022 ({link("https://www.lto.org/wp-content/uploads/2023/04/LTO-Ultirum-2022-Media-Shipment-Report-Slides.pdf", "2022 media shipment report")}).</p>
++<ul>
++<li><strong>2018, down.</strong> The LTO Program put it down to a pause in manufacturing ({link("https://www.lto.org/wp-content/uploads/2020/07/2019-Tape-Shipment-Report-Release_FINAL-1.pdf", "2019 report release")}). {bf} ties it to a patent dispute between Fujifilm and Sony that limited LTO-8 supply.</li>
++<li><strong>2020, down.</strong> Buyers held back during the pandemic, after a record year in 2019.</li>
++<li><strong>2021, up.</strong> The LTO Program called it the largest increase since 2006. LTO-9 went on sale that year.</li>
++<li><strong>Q1 2026, up.</strong> The LTO Program credits continued LTO-9 shipments and the start of LTO-10 ({ship}).</li>
++</ul>
+ <p>Two readings of the 2025 dip circulate. One ties it to trade uncertainty making buyers cautious ({reg}); the other suggests buyers were waiting for LTO-10 before committing to a new generation ({bf}). The Q1 2026 rebound supports the second.</p>"""),
++        sec("Cite this data", "How to cite these figures", f"""
++<p>For a single year, cite the LTO Program and link the release in the table. For the whole series, use: TapeBackup.org, LTO tape capacity shipped by year, 2014 to 2025, {SITE}{path}. Always say that the totals are compressed capacity, and mark 2016 and 2018 as approximate.</p>
++<p>We do not quote a market size in dollars. The LTO Program reports capacity and not revenue, and the dollar figures in circulation come from market report sellers whose numbers we cannot check.</p>"""),
+         sec("Supply", "Only two companies make the tape", f"""
+ <p>Every LTO cartridge on the market contains tape made by Fujifilm or Sony ({reg}); HPE, IBM, Quantum and Dell put their names on media made by those two. That concentration is a risk when a plant or a material is disrupted, and it is also why tape pricing has not followed the hard drive market: {dd} reports tape holding at roughly $4 to $6 per TB{'' if us else ' at US prices'} through 2026 while hard drive prices rose sharply, because the tape supply chain sits outside the NAND shortage and hyperscale drive demand.</p>
+ <p>The 40 TB LTO-10 cartridge depends on an aramid base film, and its early price premium was blamed partly on tight supply of that film.</p>"""),
+@@ -156,22 +195,23 @@ def build_market(current):
+         sec("Generations", "Where the format is going", """
+ <p>LTO-10 shipped in 2025 at 30 TB native, and a 40 TB cartridge for the same drives arrived in 2026. Two things make LTO-10 a bigger step than usual for buyers: the drives are full height only so far, and they do not read earlier generations at all, which breaks the backward-read rule every earlier generation followed. The published roadmap continues past LTO-10, but roadmap capacities have historically been targets rather than dates.</p>
+ <p>For anyone planning an archive today, that makes LTO-9 the conservative choice and LTO-10 the density choice. See <a href="/resources/lto-tape-migration">LTO tape migration</a> for what the compatibility change means for old tapes.</p>"""),
+-        sec("Demand", "Who is actually buying tape", """
++        sec("Demand", "The cold storage tape market: who buys tape", f"""
++<p>Tape is sold for cold data: files that must be kept but are rarely read. An IDC white paper from July 2019, sponsored by the LTO Consortium, put 60% of corporate data in the cold group, 30% in warm and 10% in hot ({link("https://www.lto.org/wp-content/uploads/2020/09/TPC-Shipment-Report-2020-Final.pdf", "LTO Program slides")}). Costs against cloud cold storage are in <a href="/comparisons/tape-vs-cloud-5-year-cost">tape vs cloud over 5 years</a>.</p>
+ <p>The demand that shows up in shipment figures comes from a few places: hyperscale and cloud providers keeping cold data off spinning disk, AI teams retaining training corpora and checkpoints they cannot afford to keep on flash, media and entertainment archives, and regulated industries with retention mandates. What these have in common is data that must exist for years and is read rarely, which is the one workload where tape's economics and its offline nature both count.</p>"""),
+     ]
+     faqs = [
+-        ("Is the tape storage market growing or shrinking?", "Capacity shipped fell about 9% in 2025 to 160.3 EB after a record 176.5 EB in 2024, then rebounded with first-quarter 2026 shipments up 57% year over year. Measured in exabytes the market is growing over time, even though unit sales are concentrated in fewer, larger cartridges."),
++        ("Is the tape storage market growing or shrinking?", "Growing over time, with dips. LTO capacity shipped rose from 76.2 EB in 2015 to 160.3 EB in 2025. It fell about 9% in 2025 after a record 176.5 EB in 2024, and first-quarter 2026 shipments were up 57% year over year. The number of cartridges has fallen because each one holds more."),
++        ("How big is the tape storage market?", "By capacity, 160.3 EB of LTO tape shipped in 2025, compressed, or about 64 EB native. The LTO Program does not publish revenue. Dollar figures come from market report sellers, and we leave them out because we cannot check them."),
+         ("Who manufactures LTO tape?", "Only Fujifilm and Sony make the tape itself. HPE, IBM, Quantum and Dell sell cartridges containing media from those two manufacturers."),
+         ("Why is tape cheaper than hard drives in 2026?", ("Tape media held at roughly $4 to $6 per TB while hard drive prices rose sharply" if us else f"In the US, tape media held at roughly $4 to $6 per TB while hard drive prices rose sharply, and LTO-9 media costs {per_tb0(g['LTO-9']['cartridge'])} per TB{where}") + ", because tape production is not competing for the same supply chain as drives and flash. The trade-off is that tape needs a drive up front and gives sequential rather than random access."),
+         ("How big is an LTO-10 tape?", "30 TB native for the standard cartridge and 40 TB for the higher-capacity version introduced in 2026. Both work in the same LTO-10 drives, which do not read earlier generations."),
+     ]
+-    return article(path, "Tape Storage Market 2026: Shipments, Supply, Prices",
+-                   "LTO tape market data for 2026: capacity shipped in 2025 and Q1 2026, why only two companies make tape, current media prices per TB and where LTO-10 fits.",
+-                   "Tape Storage Market in 2026",
+-                   "LTO shipments fell about 9% in 2025 to 160.3 exabytes, then rebounded with first-quarter 2026 capacity up 57% year over year, while media stayed at roughly $5 to $6 per terabyte as hard drive prices climbed." if us else
+-                   f"LTO shipments fell about 9% in 2025 to 160.3 exabytes, then rebounded with first-quarter 2026 capacity up 57% year over year, while LTO-9 media costs {per_tb0(g['LTO-9']['cartridge'])} per terabyte{where} as hard drive prices climb.",
++    return article(path, "Tape Storage Market: LTO Shipments by Year, Prices",
++                   "Tape storage market data: LTO capacity shipped each year from 2014 to 2025 with sources, who makes the tape, media prices per TB and cold storage demand.",
++                   "Tape Storage Market: LTO Capacity Shipped by Year",
++                   "The LTO Program reported 160.3 exabytes of LTO tape capacity shipped in 2025. That is about 9% below the 2024 record of 176.5 exabytes and more than double the 76.2 exabytes shipped in 2015. In the first quarter of 2026, shipments rose 57% year over year.",
+                    "Market data", sections, faqs, "2026-09-20",
+-                   [("Home", "/"), ("Resources", "/resources"), ("Tape storage market", path)])
++                   [("Home", "/"), ("Resources", "/resources"), ("Tape storage market", path)], modified="2027-02-02")
+ 
+ 
+ 
+diff --git a/scripts/build_guides.py b/scripts/build_guides.py
+index edc779e1..b44065ba 100644
+--- a/scripts/build_guides.py
++++ b/scripts/build_guides.py
+@@ -649,7 +649,7 @@ def build_news(current):
+     items = "".join(f'<article class="faq-card"><h3>{esc(n["headline"])}</h3><p>{esc(n["summary"])}</p><p class="updated-note">{esc(n["source"])}, {esc(n["date"])}. <a href="{esc(n["url"])}" rel="nofollow noopener">Source</a></p></article>' for n in news["items"])
+     sections = [
+         sec("Prices", f"LTO prices in {CURRENT_LABEL}", f"""
+-<p>LTO-9 cartridges cost {rng(l9['cartridge'], True)}{where} ({per_tb(l9['cartridge'])} per TB) and 30 TB LTO-10 cartridges {rng(l10['cartridge'], True)}, checked on {date_text()}. Media prices have been broadly flat through 2026, while hard drive prices rose sharply. Every listing is in the <a href="/lto-tape-price-trend">LTO price tracker</a>, and earlier months in the <a href="/lto-tape-price-trend/history">price history</a>.</p>"""),
++<p>LTO-9 cartridges cost {rng(l9['cartridge'], True)}{where} ({per_tb(l9['cartridge'])} per TB) and 30 TB LTO-10 cartridges {rng(l10['cartridge'], True)}, checked on {date_text()}. Media prices have been broadly flat through 2026, while hard drive prices rose sharply. Every listing is in the <a href="/lto-tape-price-trend">LTO price tracker</a>, and earlier months in the <a href="/lto-tape-price-trend/history">price history</a>. Capacity shipped each year since 2014 is on the <a href="/resources/tape-storage-market">tape storage market</a> page.</p>"""),
+         f'<section class="section-card"><p class="eyebrow">News</p><h2>{esc(news["title"])}</h2></section><section class="faq-grid" aria-label="LTO tape news">{items}</section>',
+         more_guides(path),
+     ]
+diff --git a/scripts/figs_data.py b/scripts/figs_data.py
+index 077622ad..ec2655a2 100644
+--- a/scripts/figs_data.py
++++ b/scripts/figs_data.py
+@@ -1,5 +1,5 @@
+ from draw_figures import *
+-import json, math, re
++import csv, json, math, re
+ 
+ _DATA = os.path.join(ROOT, "data")
+ _HIST = json.load(open(os.path.join(_DATA, "price-history.json"), encoding="utf-8"))["snapshots"]
+@@ -171,20 +171,23 @@ def fig_capacity():
+ 
+ # ------------------------------------------------ shipped capacity
+ def fig_shipped():
+-    base, sc = 340, 1.3
+-    b = f'<line x1="60" y1="{base}" x2="900" y2="{base}" stroke="{LINE}" stroke-width="3"/>'
+-    for x, yr, v, col in ((130, "2024", 176.5, ACC_D), (330, "2025", 160.3, ACC)):
+-        b += f'<rect x="{x}" y="{base-v*sc:.1f}" width="120" height="{v*sc:.1f}" rx="12" fill="{col}"/>'
+-        b += text(x + 60, base - v * sc - 14, f"{v} EB", 26, INK, 700) + text(x + 60, base + 34, yr, 22, INK2, 700)
+-    # change 2024 -> 2025
+-    b += f'<rect x="256" y="150" width="68" height="34" rx="17" fill="#fff" stroke="{LINE}" stroke-width="2"/>'
+-    b += f'<path d="M268 160 l8 12 l8 -12 z" fill="{RED}"/>' + text(314, 174, "9%", 18, RED, 700, "end")
++    """One bar per year from the CSV behind the table on /resources/tape-storage-market."""
++    with open(os.path.join(ROOT, "assets", "data", "lto-capacity-shipped-2014-2025.csv"), encoding="utf-8") as f:
++        data = [(d["year"], float(d["capacity_eb_compressed"]), d["basis"] == "published") for d in csv.DictReader(f)]
++    base, sc = 340, 1.4
++    b = text(48, 60, "EB", 24, MUTED, 700, "start")
++    b += f'<line x1="40" y1="{base}" x2="762" y2="{base}" stroke="{LINE}" stroke-width="3"/>'
++    for i, (yr, v, exact) in enumerate(data):
++        x, h = 48 + i * 59.5, v * sc
++        label = f"{v:.1f}".replace(".0", "") if exact else f"~{v:.0f}"
++        look = f'fill="{ACC_D if yr == "2024" else ACC}"' if exact else f'fill="{ACC_100}" stroke="{ACC}" stroke-width="2" stroke-dasharray="6 5"'
++        b += f'<rect x="{x:.1f}" y="{base-h:.1f}" width="46" height="{h:.1f}" rx="7" {look}/>'
++        b += text(round(x + 23, 1), round(base - h - 11, 1), label, 18, INK, 700) + text(round(x + 23, 1), base + 32, yr, 18, INK2, 600)
+     # Q1 2026 chip
+-    b += card(560, 130, 280, 150, ACC_50).replace(f'stroke="{LINE}"', f'stroke="{GREEN}"')
+-    b += f'<path d="M610 245 v-80 m-24 26 l24 -26 l24 26" stroke="{GREEN}" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+-    b += text(790, 205, "+57%", 46, GREEN, 700, "end") + text(790, 248, "Q1 2026", 22, INK2, 700, "end")
+-    b += arrow(460, 255, 548, 220, GREEN, 4, "2 9")
+-    return svg(960, 420, b, "Capacity of LTO shipped: 176.5 EB in 2024, 160.3 EB in 2025, and a 57 percent rise in Q1 2026")
++    b += card(782, 120, 146, 180, ACC_50).replace(f'stroke="{LINE}"', f'stroke="{GREEN}"')
++    b += f'<path d="M855 190 v-46 m-17 18 l17 -18 l17 18" stroke="{GREEN}" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
++    b += text(855, 238, "+57%", 36, GREEN, 700) + text(855, 274, "Q1 2026", 20, INK2, 700)
++    return svg(960, 400, b, "LTO capacity shipped per year in compressed EB, 2014 to 2025, and a 57 percent rise in Q1 2026")
+ 
+ 
+ # ------------------------------------------------ LTO-10 30 vs 40 TB
+@@ -210,7 +213,7 @@ def fig_30_40():
+ FIGURES = {
+     "lto-price-history.svg": fig_history,
+     "lto-capacity-ladder.svg": fig_capacity,
+-    "lto-capacity-shipped.svg": fig_shipped,
++    "lto-capacity-shipped-by-year.svg": fig_shipped,
+     "lto-10-30-vs-40-tb.svg": fig_30_40,
+ }
+ for _g in _CAP:
+@@ -228,10 +231,10 @@ PLACEMENT = [_pb_placement(g) for g in _CAP] + [
+      "alt": "Bars of native LTO capacity rising from LTO-5 at 1.5 TB to LTO-10 at 30 TB, with dashed outlines showing compressed capacity and a lighter extension for the 40 TB LTO-10 cartridge.",
+      "caption": "Native capacity roughly doubles or triples each generation or two, from 1.5 TB on LTO-5 to 30 TB on LTO-10, with a 40 TB LTO-10 cartridge also available. The dashed outline shows the compressed figure at 2:1 for LTO-5 and 2.5:1 for LTO-6 and newer, which depends on how well your data compresses.",
+      "w": 960, "h": 440},
+-    {"path": "/resources/tape-storage-market", "file": "lto-capacity-shipped.svg",
+-     "alt": "Two bars showing LTO capacity shipped, 176.5 EB in 2024 and 160.3 EB in 2025, with an up arrow chip for plus 57 percent in Q1 2026.",
+-     "caption": "The LTO Program reported 2024 as a record at 176.5 EB, 2025 about 9% lower at 160.3 EB, and Q1 2026 up 57% year on year. No total was published for Q1 2026, so it is shown as a change rather than a bar.",
+-     "w": 960, "h": 420},
++    {"path": "/resources/tape-storage-market", "file": "lto-capacity-shipped-by-year.svg",
++     "alt": "Bars of LTO capacity shipped each year, from 65 EB in 2014 to a record 176.5 EB in 2024 and 160.3 EB in 2025, with an up arrow for plus 57 percent in Q1 2026.",
++     "caption": "LTO capacity shipped per year in compressed exabytes, as reported by the LTO Program. The lighter bars for 2016 and 2018 are approximate. No total was published for Q1 2026, so it is shown as a change.",
++     "w": 960, "h": 400},
+     {"path": "/lto-tape-news", "file": "lto-10-30-vs-40-tb.svg",
+      "alt": "Two LTO-10 cartridges side by side, the 30 TB one smaller and the 40 TB one larger with a film reel symbol.",
+      "caption": "The 40 TB LTO-10 cartridge uses an aramid base film and works in existing LTO-10 drives; LTO-10 drives are full height.",
