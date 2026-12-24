@@ -130,7 +130,7 @@ def rng0(item, sym=None):
     if lo is None:
         return "not listed"
     sym = sym or MKT.sym
-    a, b = f"{sym}{math.floor(lo):,}", f"{sym}{math.ceil(hi):,}"
+    a, b = (f"{sym}{(r if x < 1000 else round)(x):,}" for r, x in ((math.floor, lo), (math.ceil, hi)))
     return a if a == b else f"{a} to {b}"
 
 

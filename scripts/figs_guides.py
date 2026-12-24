@@ -306,14 +306,14 @@ def fig_vendors():
 # ------------------------------------------------------------ 10 LTO vs HDD
 def fig_vs():
     b = card(40, 40, 420, 340) + card(500, 40, 420, 340, ACC_50)
-    b += hdd(90, 90, 1.0) + bolt(210, 130, 1.4, AMBER) + calendar(250, 100, 56, INK2) + text(278, 185, "3–7", 26, INK2, 700)
+    b += hdd(90, 90, 1.0) + bolt(210, 130, 1.4, AMBER) + calendar(250, 100, 56, INK2) + text(278, 185, "5", 26, INK2, 700)
     b += f'<rect x="90" y="262" width="340" height="2" fill="{LINE}"/>'
-    b += cartridge(550, 100, 1.1, "", ACC) + f'<rect x="530" y="200" width="160" height="10" rx="4" fill="{INK2}"/>' + plug_off(730, 130, 1.1) + calendar(785, 100, 56, ACC) + text(813, 185, "20–30+", 26, ACC_D, 700)
+    b += cartridge(550, 100, 1.1, "", ACC) + f'<rect x="530" y="200" width="160" height="10" rx="4" fill="{INK2}"/>' + plug_off(730, 130, 1.1) + calendar(785, 100, 56, ACC) + text(813, 185, "30", 26, ACC_D, 700)
     b += f'<rect x="550" y="262" width="340" height="2" fill="{LINE}"/>'
-    # bottom: who suits
-    b += bolt(170, 322, .9, AMBER) + text(280, 332, "&lt; 20 TB", 30, INK2, 700)
-    b += shield(590, 290, .75) + text(730, 332, "50 TB +", 30, ACC_D, 700)
-    return svg(960, 420, b, "A powered hard drive with a 3 to 7 year life next to an unpowered LTO cartridge rated 20 to 30 years or more")
+    # bottom: sustained transfer rate
+    b += bolt(150, 322, .9, AMBER) + text(275, 332, "298 MB/s", 30, INK2, 700)
+    b += bolt(610, 322, .9, ACC) + text(735, 332, "400 MB/s", 30, ACC_D, 700)
+    return svg(960, 420, b, "A powered hard drive with a 5 year warranty next to an unpowered LTO cartridge rated for up to 30 years")
 
 
 # ------------------------------------------------------------ 11 generations
@@ -387,8 +387,8 @@ PLACEMENT = [
      "alt": "Two groups of backup software vendors, agile challengers and established incumbents, all connected to one LTO cartridge and drive.",
      "caption": "The report groups Catalogic DPX and Information2 as agile challengers and Veritas, Commvault, Veeam and the other incumbents separately, but all of them write to the same LTO cartridges."},
     {"path": "/why-tape/lto-vs-hdd", "file": "lto-vs-hdd-shelf.svg", "w": 960, "h": 420,
-     "alt": "A powered hard drive rated for 3 to 7 years beside an unpowered LTO cartridge on a shelf rated for 20 to 30 years or more.",
-     "caption": "A hard drive needs power and is typically used for 3 to 7 years, while an LTO cartridge sits offline and is rated for 20 to 30 years or more. Tape tends to win on cost once an archive passes about 50 TB, and a disk suits under 20 TB or fast restores."},
+     "alt": "A powered hard drive marked 5 years and 298 MB/s beside an unpowered LTO cartridge on a shelf marked 30 years and 400 MB/s.",
+     "caption": "A current enterprise hard drive has a 5-year warranty and sustains up to 298 MB/s. An LTO-9 cartridge is rated for up to 30 years on a shelf without power, and its drive streams at 400 MB/s."},
     {"path": "/about", "file": "lto-generations-lineup.svg", "w": 960, "h": 420,
      "alt": "LTO-5 to LTO-10 cartridges in a row, each larger than the last, labelled with native capacity.",
      "caption": "Native capacity per cartridge, from LTO-5 to the 30 TB LTO-10. The price tracker covers LTO-6 to LTO-10."},

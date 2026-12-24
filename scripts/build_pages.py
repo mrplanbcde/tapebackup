@@ -24,7 +24,7 @@ ALLOWED_ATTRS = {"a": {"href"}, "td": {"colspan", "rowspan"}, "th": {"colspan", 
 
 LEGACY = {
     "/why-tape": ("why-tape", "Tape Backup: How It Works and Why LTO Still Wins", "What tape backup is, how it works, what a tape backup system needs, and why LTO still wins for archives: low cost per TB, offline copies and long life."),
-    "/why-tape/lto-vs-hdd": ("why-tape__lto-vs-hdd", "LTO Tape vs Hard Drive: Backup Costs and Restores", "Compare LTO tape vs hard drive for a 100 TB backup: media cost, drive costs, shelf life, power and restores. Use disk for recent backups and tape offline."),
+    "/why-tape/lto-vs-hdd": ("why-tape__lto-vs-hdd", "Tape vs HDD: LTO Tape vs Hard Drive for Backup", "Tape vs HDD for backup: the cost of a 100 TB copy, where LTO tape starts to cost less than hard drives, and how speed, lifespan and failures compare."),
     "/resources": ("resources", "Tape Backup Resources and LTO Guides | TapeBackup", "LTO tape backup resources: price guides, buying advice for used tapes, backup software reviews, vendor links and official LTO references in one place."),
     "/resources/cheap-lto-tapes": ("resources__cheap-lto-tapes", "Cheap LTO Tapes: How to Buy Used Tape Safely", "How to buy cheap or used LTO tapes without losing data: what to check, which sellers and generations to avoid, and when new media is worth paying for."),
     "/resources/tape-backup-software/catalogicdpx": ("resources__tape-backup-software__catalogicdpx", "Catalogic DPX Review: Tape Backup and LTO Support", "Catalogic DPX reviewed as tape backup software: LTO drive and library support, NDMP, disk to tape workflows, encryption and where it fits."),
@@ -39,7 +39,7 @@ MODIFIED = {
     "/about": "2027-01-01",
     "/comparisons": "2027-01-19",
     "/why-tape": "2027-01-19",
-    "/why-tape/lto-vs-hdd": "2026-12-01",
+    "/why-tape/lto-vs-hdd": "2027-01-26",
     "/best-tape-backup-software": "2026-12-01",
 }
 
@@ -87,6 +87,15 @@ def five_year_facts(g):
     return out
 
 
+def tape_break_even(g, hdd):
+    """TB kept (one copy) at which a new tape drive plus cartridges matches bare hard drives, rounded to 10 TB."""
+    def span(gen):
+        t, d = g[gen]["cartridge"], g[gen]["driveInternal"]
+        return (round(d["low"] / (hdd[1] - t["perTBLow"]), -1), round(d["high"] / (hdd[0] - t["perTBHigh"]), -1))
+    lto8, lto9 = span("LTO-8"), span("LTO-9")
+    return {"tape_wins_from": f"{lto8[0]:.0f}", "tape9_wins": f"{lto9[0]:.0f} to {lto9[1]:.0f}"}
+
+
 def price_facts():
     """Figures the guides quote, computed from the current market's listings."""
     g = BP.MKT.generations
@@ -107,6 +116,7 @@ def price_facts():
         "drive_lo8": BP.money0(drive("LTO-8").get("low")) if drive("LTO-8").get("low") else "n/a",
         "drive_hi9": BP.money0(drive("LTO-9").get("high")) if drive("LTO-9").get("high") else "n/a",
         "drive8_rng0": BP.rng0(drive("LTO-8")), "drive9_rng0": BP.rng0(drive("LTO-9")),
+        **tape_break_even(g, hdd),
         "hdd_pertb": " to ".join(f"{sym}{v:,}" for v in hdd), "hdd_pertb_low": hdd[0], "hdd_pertb_high": hdd[1],
         **five_year_facts(g),
         "cloud_pertb_year": f"{fxm(20, 5)} to {fxm(50, 5)}+",
@@ -264,16 +274,6 @@ def lists_to_tables(path, flow):
         m = re.search(r"<p>1</p><h3>(.*?)</h3><p>(.*?)</p><p>2</p><h3>(.*?)</h3><p>(.*?)</p><p>3</p><h3>(.*?)</h3><p>(.*?)</p>", flow)
         g = m.groups()
         flow = flow[:m.start()] + _table(["Tier", "Storage", "Role"], [["1", g[0], g[1]], ["2", g[2], g[3]], ["3", g[4], g[5]]]) + flow[m.end():]
-    if path == "/why-tape/lto-vs-hdd":
-        heads = ["When LTO Is the Better Choice", "When HDD Is the Better Choice"]
-        cols = []
-        for h in heads:
-            m = re.search(r"<h3>" + re.escape(h) + r"</h3>\s*(<ul>.*?</ul>)", flow, re.S)
-            cols.append(_items(m.group(1)))
-            flow = flow[:m.start()] + ("\x00" if not cols[1:] else "") + flow[m.end():]
-        n = max(len(c) for c in cols)
-        rows = [[c[i] if i < len(c) else "" for c in cols] for i in range(n)]
-        flow = flow.replace("\x00", _table(heads, rows), 1)
     return flow
 
 # SEO fixes from the October 2026 Search Console review (pages ranking 9 to 100).
@@ -307,7 +307,7 @@ LEGACY_FIGURES = {
 ANSWERS = {
     "/why-tape": "Tape is used for archives because it has the lowest cost per terabyte for data you rarely read (about {lto9_pertb0} per TB on LTO-9 in {month}), a cartridge on a shelf is offline and out of reach of ransomware, and it draws no power when idle.",
     "/why-tape/lto-tape-drive": "An LTO tape drive reads and writes Linear Tape-Open cartridges. Each generation roughly doubles capacity (LTO-9 holds 18 TB native, LTO-10 holds 30 TB or 40 TB), and drives up to LTO-9 read and write the previous generation, while LTO-10 drives only use LTO-10 media.",
-    "/why-tape/lto-vs-hdd": "For long-term archives LTO tape usually beats hard drives: cartridges are rated for decades on a shelf, cost less per terabyte and sit offline. Hard drives win when you need fast random access or only store a few terabytes. For backup, most teams keep recent copies on disk and an offline copy on tape.",
+    "/why-tape/lto-vs-hdd": "For backup, use a hard drive for recent copies and quick file restores, and LTO tape for large copies kept offline for years. Tape costs less per terabyte, but the tape drive costs thousands, so for a single copy hard drives cost less below about {tape_wins_from} TB.",
     "/comparisons": "Cloud backup costs less to start and puts a copy offsite with no hardware. Tape backup costs less at large sizes or once you restore a full archive, and an ejected cartridge is offline. Disk is the fastest to restore from, so it suits recent backups.",
     "/best-tape-backup-software": "The best tape backup software depends on how central tape is: Catalogic DPX is strongest when tape is the main archive target, Veeam and Commvault suit virtualized or large mixed estates that use tape as a secondary copy, and Nakivo is a lower-cost option for small environments.",
     "/resources": "Start with the LTO price tracker for current tape and drive prices, the buying guide for used tapes, the backup software comparison, and the official LTO Program site for specifications.",
@@ -370,15 +370,15 @@ GUIDE_FAQS = {
     "/why-tape/lto-vs-hdd": [
         [
             "Is tape cheaper than hard drives?",
-            "For capacity you keep and rarely read, yes, once you pass the cost of the drive. LTO-9 media costs about {lto9_pertb0} per TB against roughly {hdd_pertb} per TB for enterprise hard drives, but a tape drive costs thousands up front, so small archives stay cheaper on disk."
+            "Per terabyte, yes. LTO-9 media costs about {lto9_pertb0} per TB against {hdd_pertb} for new enterprise hard drives. An LTO-9 tape drive adds {drive9_rng0}, so for a single copy hard drives cost less until you keep roughly {tape9_wins} TB. A lower-priced LTO-8 drive brings that down to about {tape_wins_from} TB."
         ],
         [
             "Which lasts longer, tape or a hard drive?",
-            "Tape. Cartridges are rated for about 30 years in storage, while hard drives are typically replaced every three to seven years and degrade when left unpowered for long periods."
+            "Tape. HPE rates LTO cartridges for up to 30 years of archival life in recommended storage conditions. The data sheet for WD Gold enterprise hard drives gives a 5-year warranty and no shelf life."
         ],
         [
             "Is tape slower than disk?",
-            "For a single file, yes: a tape has to load and wind to the right spot, which takes tens of seconds to minutes. For large sequential reads and writes an LTO-9 drive at 400 MB/s keeps up with most disk arrays."
+            "For a single file, yes: a tape has to load and wind to the right spot, which takes tens of seconds to minutes. For large sequential reads, one LTO-9 drive streams up to 400 MB/s, more than the 298 MB/s maximum of the fastest WD Gold hard drive."
         ],
         ("Is a tape drive or hard drive better for backup?", "Use a hard drive for recent backups and frequent file restores. Use tape for a separate offline copy with long retention. Keep the software catalog and encryption keys available so the offline copy can be restored."),
         ("Can an external hard drive provide an air gap too?", "Yes, when it is physically disconnected. A mounted backup disk remains reachable by its host. Eject tape or disconnect the disk after the backup, and check that another usable copy remains available."),
@@ -463,7 +463,7 @@ GUIDE_FAQS = {
         ],
         [
             "When is tape cheaper than disk or cloud?",
-            "From roughly 15 TB upwards, once the cost of the drive is spread across enough cartridges. Below that, a NAS plus a cloud cold tier is usually cheaper and simpler."
+            "For one copy, hard drives cost less below about {tape_wins_from} TB, because the tape drive costs thousands. A second tape copy needs no second drive, so with two copies the break-even falls to about half the data. Below that, tape is worth it mainly for the offline copy."
         ],
         [
             "Does compression change the number of tapes?",
@@ -598,32 +598,51 @@ def split_sections(flow_html):
 
 
 def backup_comparison_sections():
+    """/why-tape/lto-vs-hdd: one 100 TB copy on each, the break-even, speed and failures, and which to use.
+    HPE, WD, Fujifilm and Backblaze pages opened 24 December 2026."""
     native_tb = float(BP.SPECS["LTO-9"]["native"].split()[0])
-    payload_tb, disk_tb = 100, 20  # The site's existing disk energy model uses 20 TB drives.
-    tapes = int(-(-payload_tb // native_tb))
-    disks = payload_tb // disk_tb + 1  # Leave room for formatting instead of filling raw capacity.
-    media = BP.MKT.generations["LTO-9"]["cartridge"]
+    payload_tb, disk_tb = 100, 20
+    F = price_facts()
+    media, drive = BP.MKT.generations["LTO-9"]["cartridge"], BP.MKT.generations["LTO-9"]["driveInternal"]
+    link = lambda url, text: f'<a href="{url}" rel="noopener" target="_blank">{text}</a>'
+
+    def plan(tb):
+        tapes, disks = int(-(-tb // native_tb)), tb // disk_tb + 1  # one extra disk leaves room for formatting
+        tape = {k: tapes * media[k] + drive[k] for k in ("low", "high")}
+        disk = {k: F[f"hdd_pertb_{k}"] * disks * disk_tb for k in ("low", "high")}
+        return tapes, disks, tape, disk
+    tapes, disks, tape_total, disk_total = plan(payload_tb)
     total = {k: tapes * media[k] for k in ("low", "high")}
-    facts = price_facts()
-    disk_cost = BP.rng({k: facts[f"hdd_pertb_{k}"] * disks * disk_tb for k in ("low", "high")}, False)
     rows = [
-        ["Data retained", f"{payload_tb} TB, one copy", f"{payload_tb} TB, one copy"],
         ["Media required", f"{tapes} cartridges at {BP.SPECS['LTO-9']['native']} native each", f"{disks} drives at {disk_tb} TB each, allowing room for formatting"],
-        ["Raw capacity purchased", f"{tapes * native_tb:g} TB", f"{disks * disk_tb} TB"],
-        ["Media cost", f"{BP.rng(total, True)} for the cartridges, from the tracker", f"{disk_cost} for the disks, using {facts['hdd_pertb']} per raw TB"],
-        ["Hardware to add", f"LTO-9 internal drive: {BP.rng(BP.MKT.generations['LTO-9']['driveInternal'], False)}", "Enclosure or server as required"],
-        ["Power while idle", "Shelved cartridges need no power; a powered drive or library still does", "Online drives draw power; disconnected drives do not"],
-        ["Shelf life", "Up to 30 years under recommended storage conditions; plan drive migration", "No universal archival shelf life; plan readability checks and replacement"],
-        ["Restore speed", f"Up to {BP.SPECS['LTO-9']['speed']} MB/s native streaming after loading and positioning", "Depends on the disk and enclosure; file access does not require winding tape"],
-        ["Random access", "Sequential access; batch restores where practical", "Direct access suits frequent individual file restores"],
-        ["Offline copy / air gap", "Eject and store the cartridge away from the connected system", "Physically disconnect the drive; an online array is still reachable"],
+        ["Media cost", f"{BP.rng(total, True)}", f"{BP.rng(disk_total, False)}, at {F['hdd_pertb']} per TB"],
+        ["Hardware to add", f"LTO-9 internal drive: {BP.rng(drive, False)}", "Enclosure or server as required"],
+        ["Total to start", f"{BP.rng(tape_total, False)}", f"{BP.rng(disk_total, False)} plus the enclosure"],
+        ["Lifespan", "Up to 30 years on a shelf in recommended conditions", "5-year warranty. No shelf life is given"],
+        ["Power while idle", "None on a shelf. A powered drive or library still uses some", "About 5.6 W for each spinning 24 TB drive, none when disconnected"],
+        ["Restoring one file", "Load the cartridge, then wind to the file", "Immediate, with direct access"],
+        ["Offline copy / air gap", "Eject the cartridge and store it away from the system", "Physically disconnect the drive. An online array is still reachable"],
     ]
-    return sec("Same backup size", "LTO tape vs HDD: a 100 TB copy", f"""
-<p>This is a capacity plan for the same uncompressed data, with no RAID or extra backup copies. The disk example uses the site's existing {disk_tb} TB drive assumption and adds a drive for filesystem overhead. Check actual usable space and software metadata before buying.</p>
+    even = [[f"<strong>{tb} TB</strong>", BP.rng(plan(tb)[2], False), BP.rng(plan(tb)[3], False)] for tb in (50, 100, 200, 400)]
+    vat = "" if BP.MKT.is_us else " Tape prices include VAT and disk prices do not."
+    return sec("Same backup size", "Tape vs HDD: cost of one 100 TB copy", f"""
+<p>Both columns hold the same 100 TB of uncompressed data once, with no RAID and no second copy.</p>
 {table(["Backup requirement", "LTO-9 tape", "Hard drives"], rows, "LTO tape vs hard drive for a 100 TB backup")}
-<p>The tape price is media only, checked {BP.date_text()}. {hdd_note()} Add the tape drive and any required controller or software to the tape budget. Neither column includes a second copy.</p>""") + sec("Backup choice", "Which to use for backup", """
-<p><strong>Keep recent backups on disk for quick restores. Keep the offline, long-retention copy on tape.</strong> If you only need a small backup, compare a removable disk with the full cost of a tape system before buying a drive.</p>
-<p>For tape, budget for an <a href="/why-tape/lto-tape-drive">LTO tape drive</a> and <a href="/best-tape-backup-software">tape backup software</a>. A <a href="/lto-tape-library">LTO tape library</a> is worth considering when manual cartridge changes become the constraint. Test a restore from the offline copy before relying on it.</p>
+<p>Tape prices are from the <a href="/lto-tape-price-trend">LTO price tracker</a>, checked on {BP.date_text()}. {hdd_note()}{vat} Lifespan and power figures are from {link(HPE_LTO9, "HPE")} and the {link(WD_GOLD, "WD Gold data sheet")}. Add backup software to both.</p>""") + sec("Break-even", "When tape costs less than hard drives", f"""
+{table(["Data kept, one copy", "LTO-9 cartridges and one drive", "Hard drives only"], even, "Cost of tape and hard drives by data size")}
+<p>The tape drive is most of the tape cost, and you buy it once. With an LTO-9 drive, tape starts to cost less than bare hard drives at about {F['tape9_wins']} TB for one copy. New internal LTO-8 drives list from {F['drive_lo8']}, which brings the lowest break-even down to about {F['tape_wins_from']} TB.</p>
+<p>A second copy needs more cartridges but no second drive, so with two copies the break-even falls to about half the data.</p>""") + sec("Speed and reliability", "Tape drive vs hard drive: speed, failures and read errors", f"""
+<ul>
+<li><strong>Speed.</strong> An LTO-9 drive streams up to {BP.SPECS['LTO-9']['speed']} MB/s of uncompressed data ({link(FUJIFILM_LTO9, "Fujifilm")}). The fastest WD Gold hard drive sustains up to 298 MB/s. Tape suits long sequential jobs, and disk suits many small files.</li>
+<li><strong>Drive failures.</strong> Backblaze measured a 1.30% annualized failure rate across 369,682 hard drives in the {link(BACKBLAZE_Q3, "third quarter of 2026")}. When a tape drive fails, the cartridges can be read in another compatible drive. When a hard drive fails, its data goes with it unless there is another copy.</li>
+<li><strong>Read errors.</strong> HPE quotes one uncorrectable bit in 10<sup>20</sup> for LTO-9 against one in 10<sup>15</sup> for SATA hard drives. HPE sells LTO media, so treat it as a vendor figure.</li>
+<li><strong>Compatibility.</strong> An LTO-9 drive reads LTO-8 and LTO-9 cartridges only, so an archive has to move to newer tape before the old drives run out. See <a href="/resources/lto-tape-migration">LTO tape migration</a>.</li>
+</ul>""") + sec("Backup choice", "Which to use for backup", table(["Use tape when", "Use hard drives when"], [
+        ["You keep a large amount of data for years and rarely read it", "You restore single files often"],
+        ["You need an offline copy that ransomware cannot reach", "The data changes every day"],
+        ["You keep two or more copies of the same archive", "You keep one small backup and the tape drive would be most of the cost"],
+    ], "When to use tape or hard drives for backup") + """
+<p><strong>Many setups need both: recent backups on disk for quick restores, and the offline, long-retention copy on tape.</strong> For the tape copy, budget for an <a href="/why-tape/lto-tape-drive">LTO tape drive</a> and <a href="/best-tape-backup-software">tape backup software</a>. An <a href="/lto-tape-library">LTO tape library</a> is worth considering when changing cartridges by hand takes too long. Test a restore from the offline copy before relying on it.</p>
 <p>For what counts as an offline copy, read <a href="https://backupcentral.com/what-air-gap-backup-really-means-and-why-most-arent/" rel="noopener" target="_blank">what air gap backup really means</a> by W. Curtis Preston at Backup Central. He separates a tape taken out of the drive from copies that are only protected by access rules.</p>""")
 
 
@@ -685,6 +704,8 @@ def about_sections():
 
 HPE_LTO9 = "https://buy.hpe.com/us/en/storage/storage-media/tape-media/hpe-lto-9-ultrium-45tb-rw-data-cartridge/p/q2079a"
 WD_GOLD = "https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/internal-drives/wd-gold/product-brief-wd-gold-hdd.pdf"
+FUJIFILM_LTO9 = "https://asset.fujifilm.com/www/us/files/2024-01/ce72cf783970aa0d05d4463e4febcb62/FB_LTO9_SellSheet_V1.pdf"
+BACKBLAZE_Q3 = "https://www.backblaze.com/blog/backblaze-drive-stats-for-q3-2026/"
 AWS_RETRIEVAL = "https://docs.aws.amazon.com/AmazonS3/latest/userguide/restoring-objects-retrieval-options.html"
 
 
@@ -824,10 +845,7 @@ def build_legacy(path, key, title, desc):
         at = cards[min(after, len(cards) - 1)].end()
         body_sections = body_sections[:at] + f'<section class="section-card">{figure(name, alt, cap)}</section>' + body_sections[at:]
     if path == "/why-tape/lto-vs-hdd":
-        # Replace the old summary table with the equal-payload comparison.
-        body_sections = re.sub(r'<section[^>]*><h2>LTO vs HDD: Core Differences</h2>.*?</section>', '', body_sections, flags=re.S)
         body_sections = backup_comparison_sections() + body_sections
-        body_sections = body_sections.replace("\u2014", ", ").replace("\u2013", " to ")
     if path == "/why-tape":
         body_sections = tape_backup_sections() + body_sections
     if path == "/about":
@@ -935,7 +953,7 @@ def build_calculator(current):
     }
     body = f"""<section class="hero"><div class="container hero-grid"><div class="hero-copy">
 <p class="eyebrow">Tool</p><h1>LTO Tape Backup Calculator</h1>
-<p><strong>Tape pays off from roughly 15 TB of data: below that, disk plus cloud is cheaper; above it, LTO-8 or LTO-9 media at about {facts['media_pertb_89']} per TB beats keeping long-term copies on disk.</strong></p>
+<p><strong>For one copy, hard drives cost less below about {facts['tape_wins_from']} TB, because the tape drive costs thousands. Above that, LTO-8 or LTO-9 media at about {facts['media_pertb_89']} per TB costs less, and with two copies the break-even is about half that size.</strong></p>
 <p>Enter how much data you protect, how many copies you keep and how fast you need it back. The calculator recommends tape, disk, cloud or a mix, and estimates cartridges and media cost from {BP.CURRENT_LABEL} LTO prices{'' if BP.MKT.is_us else ' in ' + BP.MKT.country}.</p></div>
 <aside class="hero-panel"><p class="panel-label">Prices used</p><p class="panel-copy">Midpoints of seller listings from the <a href="/lto-tape-price-trend">LTO price tracker</a>: LTO-8 tapes {BP.money0(model['LTO-8']['tape'])}, LTO-9 tapes {BP.money0(model['LTO-9']['tape'])}, LTO-10 30 TB tapes {BP.money0(model['LTO-10']['tape'])}.</p></aside></div></section>
 <main class="page"><div class="container"><div class="section-stack">
@@ -951,7 +969,7 @@ def build_calculator(current):
 {figure("lto-cartridges-per-100tb.svg", "Cartridges needed for 100 TB: 9 LTO-8, 6 LTO-9 or 4 LTO-10", "One copy of 100 TB needs 9 LTO-8, 6 LTO-9 or 4 LTO-10 cartridges at native capacity, before compression.", 960, 440)}
 </section>
 <section class="section-card"><p class="eyebrow">How it works</p><h2>How the calculator decides</h2>
-<ul><li>Under 15 TB, a tape drive rarely pays for itself, so disk plus cloud is recommended.</li><li>If you need recovery in minutes, the first copy has to live on disk or flash, with tape for long-term and offline copies.</li><li>Otherwise LTO-8 is suggested under 50 TB, LTO-9 up to 500 TB, and LTO-9 or LTO-10 above that.</li><li>Cartridge counts use native capacity with no compression, and costs use the midpoint of current seller listings. Drive cost is one new internal drive where one is listed.</li></ul>
+<ul><li>Under 15 TB the calculator recommends disk plus cloud, because the tape drive would be nearly all of the cost.</li><li>If you need recovery in minutes, the first copy has to live on disk or flash, with tape for long-term and offline copies.</li><li>Otherwise LTO-8 is suggested under 50 TB, LTO-9 up to 500 TB, and LTO-9 or LTO-10 above that.</li><li>Cartridge counts use native capacity with no compression, and costs use the midpoint of current seller listings. Drive cost is one new internal drive where one is listed.</li></ul>
 <p>Estimates exclude software, HBAs, libraries, {'tax' if BP.MKT.is_us else 'delivery'} and shipping. See the <a href="/lto-tape-price-trend">LTO price tracker</a> for the listings behind these numbers.</p></section>
 {faq_html([(q, a.format(**facts)) for q, a in GUIDE_FAQS["/backup-calculator"]], "Backup calculator FAQ")}
 </div></div></main>

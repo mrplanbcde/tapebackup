@@ -66,6 +66,7 @@ def drive_matrix():
 
 
 def build_pillar(current):
+    from build_pages import price_facts
     path = "/lto-tape"
     g = current["generations"]
     l9, l10 = g["LTO-9"], g["LTO-10"]
@@ -97,7 +98,7 @@ def build_pillar(current):
 <p>This is the rule that decides when an archive has to be migrated: once no drive you own can read a generation, its tapes become a recovery job. See <a href="/resources/lto-tape-migration">LTO tape migration</a>.</p>"""),
         sec("Cost", "What LTO tape costs", f"""
 <p>As of {date_text()}, an 18 TB LTO-9 cartridge costs {rng(l9['cartridge'], True)}{where}, or {per_tb(l9['cartridge'])} per TB, which makes it the cheapest LTO media per terabyte. A 30 TB LTO-10 cartridge costs {rng(l10['cartridge'], True)}. The drive is the larger cost: a new internal LTO-9 drive is listed at {drive_rng(l9.get('driveInternal'))}.</p>
-<p>Because the drive is a fixed cost and media is cheap, tape gets cheaper per terabyte the more you store. Below about 15 TB, disk or cloud is usually cheaper; for large archives, tape wins. See the <a href="/lto-tape-price-trend">LTO tape price tracker</a> and the <a href="/comparisons/tape-vs-cloud-5-year-cost">tape vs cloud cost comparison</a>.</p>
+<p>Because the drive is a fixed cost and media is cheap, tape gets cheaper per terabyte the more you store. For one copy, hard drives cost less below roughly {price_facts()['tape_wins_from']} TB, and cloud archive can cost less at 100 TB. For large archives tape costs less. See the <a href="/lto-tape-price-trend">LTO tape price tracker</a> and the <a href="/comparisons/tape-vs-cloud-5-year-cost">tape vs cloud cost comparison</a>.</p>
 <p>Price by generation: <a href="/lto-tape-price-trend/lto9-price">LTO-9 price</a> and <a href="/lto-tape-price-trend/lto10-price">LTO-10 price</a>. Ready to buy hardware? See the <a href="/why-tape/lto-tape-drive">LTO tape drive buying guide</a> and the <a href="/lto-tape-capacity">LTO capacity chart</a>.</p>"""),
         sec("Why use it", "What LTO tape is good at", """
 <ul>
