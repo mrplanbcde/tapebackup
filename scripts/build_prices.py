@@ -50,9 +50,12 @@ READ_BY = {
     "LTO-10": "LTO-10 cartridges need an LTO-10 drive, and LTO-10 drives read no older generation.",
 }
 # Generation pages that open with the specification table and name the lowest-price sellers.
-SPECS_FIRST = ("LTO-9",)
+SPECS_FIRST = ("LTO-8", "LTO-9")
+# Pages where the drive section opens with a direct price answer and comes right after the cartridge listings.
+DRIVE_ANSWER = ("LTO-8",)
 # Extra compatibility or handling facts under the specification table, each with its source.
 SPEC_NOTES = {
+    "LTO-8": 'LTO-7 Type M (also called M8) is a new LTO-7 cartridge initialized to hold 9 TB instead of 6 TB. LTO-8 drives read and write it (<a href="https://www.lto.org/lto-generation-compatibility/">LTO Program compatibility</a>). LTO-7 drives cannot read it (<a href="https://www.ibm.com/docs/en/ts4300-tape-library?topic=cartridges-lto-type-m-cartridge-m8">IBM documentation</a>), and neither can LTO-9 drives, so keep an LTO-8 drive for any Type M tapes you have.',
     "LTO-9": 'A brand-new LTO-9 cartridge runs a one-time media optimization the first time it is loaded. The LTO Program says this takes 20 minutes on average and can take up to 2 hours (<a href="https://www.lto.org/faqs-about-lto/">LTO FAQ</a>), so load new tapes before the backup window.',
 }
 # November 2025 LTO Program roadmap (native and 2.5:1 compressed), not yet products.
@@ -398,6 +401,21 @@ def lowest_sellers(gen, item, n=3):
     return s
 
 
+def drive_answer(gen, g):
+    """Direct answer to 'how much is a <gen> tape drive': both ranges, then the lowest listing. '' without listings."""
+    wi, de = g.get("driveInternal") or {}, g.get("driveExternal") or {}
+    where = "" if MKT.is_us else f" in {MKT.country}"
+    kinds = [f"{rng(item, False)} for an {kind} model{fallback_note(item)}" for kind, item in (("internal", wi), ("external desktop", de)) if item.get("low") is not None]
+    if not kinds:
+        return ""
+    where = "" if fallback_note(wi) or fallback_note(de) else where
+    s = f"As of {date_text()}, a new {gen} tape drive costs {' and '.join(kinds)}{where}."
+    low = min((d for d in (cheapest_listing(wi), cheapest_listing(de)) if d), key=lambda d: d["price"], default=None)
+    if low:
+        s += f" The lowest {gen} tape drive price we found was {money(low['price'], False)}" + (f" for {part_label(low['sku'])}" if low.get("sku") else "") + f" at {low['seller']}."
+    return s
+
+
 def drive_cell(wi, de, sym=None):
     """History-table text for internal and external drive prices."""
     a, b = rng(wi, False, sym), rng(de, False, sym)
@@ -573,7 +591,8 @@ def build_gen_page(gen, g, history, current):
             drive_note = "<p>No half-height LTO-10 drive was listed at the sellers checked. LTO-10 drives so far ship as full-height units.</p>"
         else:
             drive_note = "<p>No half-height LTO-10 drive and no bare internal LTO-10 drive was listed at the sellers checked. LTO-10 drives so far ship as full-height units, in desktop enclosures or as library modules.</p>"
-    parts.append(f"""<section class="section-card" id="drive-prices"><p class="eyebrow">Hardware</p><h2>{gen} tape drive prices</h2>
+    answer = f"<p><strong>{esc(drive_answer(gen, g))}</strong></p>" if gen in DRIVE_ANSWER and drive_answer(gen, g) else ""
+    parts.insert(1 if gen in DRIVE_ANSWER else len(parts), f"""<section class="section-card" id="drive-prices"><p class="eyebrow">Hardware</p><h2>{gen} tape drive prices</h2>{answer}
 <p>New standalone SAS drives. You also need a SAS HBA in the host, and backup software that supports the drive.</p>{drive_note}{''.join(drive_parts) or '<p>No new standalone drive listings were found.</p>'}</section>""")
 
     if MKT.is_us:
@@ -593,7 +612,7 @@ def build_gen_page(gen, g, history, current):
 {table(["Snapshot", "Cartridge price", "Drive price"], hist_rows, f"{gen} price history")}
 <p><a href="/lto-tape-price-trend/history">See the price history for every generation</a></p></section>""")
 
-    tracker_line = '<p>Prices for every generation are in the <a href="/lto-tape-price-trend">LTO tape price tracker</a>.</p>' if gen in ("LTO-6", "LTO-7", "LTO-9", "LTO-10") else ""
+    tracker_line = '<p>Prices for every generation are in the <a href="/lto-tape-price-trend">LTO tape price tracker</a>.</p>'
     comp_rows = []
     for n in neighbours(gen):
         ng = current["generations"][n]
