@@ -1,0 +1,13 @@
+year,capacity_eb_compressed,basis,change_percent,change_basis,source,source_url
+2014,64.671,published,,,"LTO Program, 2015 media shipment report",https://www.lto.org/wp-content/uploads/2016/03/LTO_Media-Shipment-Report_FINALFORAPPROVAL_3.22.16-1.pdf
+2015,76.19,published,17.8,published,"LTO Program, 2015 media shipment report",https://www.lto.org/wp-content/uploads/2016/03/LTO_Media-Shipment-Report_FINALFORAPPROVAL_3.22.16-1.pdf
+2016,96,calculated from the 12.9% rise reported for 2017,26,calculated,"LTO Program, March 2018 release",https://www.lto.org/2018/03/record-breaking-amount-in-total-tape-capacity-shipments-announced-by-the-lto-program/
+2017,108.457,published,12.9,published,"LTO Program, March 2018 release",https://www.lto.org/2018/03/record-breaking-amount-in-total-tape-capacity-shipments-announced-by-the-lto-program/
+2018,97,read from the chart,-11,calculated,"LTO Program, 2025 media shipment report",https://www.lto.org/wp-content/uploads/2026/09/LTOUltrium_2025_MediaShipmentReport.pdf
+2019,114.079,published,18,calculated,"LTO Program, July 2020 release",https://www.lto.org/2020/07/lto-tape-shipment-report-reveals-record-breaking-tape-capacity-shipments/
+2020,105.198,published,-8,calculated,"LTO Program, August 2021 release",https://www.lto.org/2021/08/lto-tape-capacity-shipments-continue-strong-performance-in-2020-despite-pandemic-headwinds/
+2021,148,published,40,published,"LTO Program, April 2022 release",https://www.lto.org/2022/04/lto-tape-capacity-shipments-reach-new-record-in-2021/
+2022,148.3,published,0.5,published,"LTO Program, May 2023 release",https://www.lto.org/2023/05/lto-tape-capacity-shipments-set-another-new-record/
+2023,152.9,published,3.1,published,"LTO Program, May 2024 release",https://www.lto.org/2024/05/lto-tape-capacity-shipments-achieve-significant-growth-amid-explosive-data-generation/
+2024,176.5,published,15.4,published,"LTO Program, July 2025 release",https://www.lto.org/2025/07/unstructured-data-growth-and-hybrid-cloud-adoption-drive-record-high-lto-tape-capacity-shipments-in-2024/
+2025,160.3,published,-9,published,"LTO Program, September 2026 release",https://www.lto.org/2026/09/lto-capacity-shipments-grow-57-yoy-in-q1-2026-as-ai-and-archive-demand-accelerates/

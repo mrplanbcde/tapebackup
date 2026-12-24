@@ -5,6 +5,7 @@ Numbers come from data/prices-2026-09.json and data/price-history.json (via
 build_prices) or from a cited source, so a price refresh updates them too.
 """
 
+import csv
 import json
 import os
 
@@ -127,6 +128,29 @@ def build_migration(current):
 
 # ---------------------------------------------------------------- tape market
 
+SHIPPED_CSV = "lto-capacity-shipped-2014-2025.csv"
+
+
+def shipped_rows():
+    """One table row per year from the CSV that the page also offers as a download."""
+    with open(os.path.join(ROOT, "assets", "data", SHIPPED_CSV), encoding="utf-8") as f:
+        data = list(csv.DictReader(f))
+    rows = []
+    for d in data:
+        exact, eb = d["basis"] == "published", float(d["capacity_eb_compressed"])
+        change = float(d["change_percent"]) if d["change_percent"] else None
+        about = "" if d["change_basis"] == "published" else "about "
+        move = "" if change is None else f"{'Up' if change > 0 else 'Down'} {about}{abs(change):g}%"
+        if d["year"] == "2024":
+            move += ", the record"
+        label = d["source"].replace("LTO Program, ", "")
+        rows.append([d["year"], f"{eb:.1f}".replace(".0", "") + " EB" if exact else f"About {eb:.0f} EB", move or "First year in this table",
+                     f'<a href="{esc(d["source_url"])}" rel="noopener">{esc(label[0].upper() + label[1:])}</a>'])
+    last = data[-1]["source_url"]
+    rows.append(["Q1 2026", "No total published", "Up 57% year over year", f'<a href="{esc(last)}" rel="noopener">September 2026 release</a>'])
+    return rows
+
+
 def build_market(current):
     path = "/resources/tape-storage-market"
     g = current["generations"]
@@ -136,6 +160,8 @@ def build_market(current):
     reg = src("only Sony and Fujifilm", "The Register")
     bf = src("2025 dip may reflect", "Blocks & Files")
     dd = src("largely stable at $4-$6/TB", "DatacenterDisk")
+    link = lambda url, text: f'<a href="{url}" rel="noopener">{text}</a>'
+    shipped = shipped_rows()
 
     price_rows = [[gen, f"{g[gen]['nativeTB']:g} TB", esc(rng(g[gen]["cartridge"], True)), esc(per_tb(g[gen]["cartridge"]))] for gen in ["LTO-6", "LTO-7", "LTO-8", "LTO-9", "LTO-10"]]
     cheap = cheapest_per_tb(g)
@@ -143,10 +169,23 @@ def build_market(current):
     where = "" if us else f" in {BP.MKT.country}"
 
     sections = [
-        sec("Shipments", "How much tape capacity ships each year", f"""
-<p>The LTO Program reports compressed capacity shipped each year. 2024 set a record at 176.5 EB. 2025 came in at 160.3 EB, about 9% lower, and the first quarter of 2026 shipped 57% more capacity than the same quarter a year earlier ({ship}).</p>
-{table(["Year", "LTO capacity shipped", "Change"], [["2024", "176.5 EB", "Record"], ["2025", "160.3 EB", "Down about 9%"], ["Q1 2026", "No total published", "Up 57% year over year, from LTO-9 volume and the LTO-10 ramp"]], "LTO capacity shipped")}
+        sec("Shipments", "LTO tape capacity shipped by year, 2014 to 2025", f"""
+<p>The LTO Program reports compressed capacity shipped each year. LTO is most of the tape market: {reg} puts it at about 85% of all tape sales.</p>
+{table(["Year", "LTO capacity shipped", "Change", "Source"], shipped, "LTO capacity shipped by year")}
+<p>Totals are compressed capacity. The LTO Program assumes 2.5:1 compression from LTO-6 onward, so 160.3 EB shipped in 2025 is about 64 EB native. Totals from 2018 leave out LTO-7 Type M media.</p>
+<p>The 2016 total is calculated from the 12.9% growth reported for 2017. The 2018 total is read from the chart in the 2025 report, because we found no published figure. You can <a href="/assets/data/{SHIPPED_CSV}" download>download the table as a CSV file</a>.</p>"""),
+        sec("What changed", "Why the yearly totals moved", f"""
+<p>Capacity shipped more than doubled in ten years, from 76.2 EB in 2015 to 160.3 EB in 2025. The number of cartridges went the other way, because each generation holds more: the LTO Program chart falls from about 25 million cartridges in 2011 to about 7 million in 2022 ({link("https://www.lto.org/wp-content/uploads/2023/04/LTO-Ultirum-2022-Media-Shipment-Report-Slides.pdf", "2022 media shipment report")}).</p>
+<ul>
+<li><strong>2018, down.</strong> The LTO Program put it down to a pause in manufacturing ({link("https://www.lto.org/wp-content/uploads/2020/07/2019-Tape-Shipment-Report-Release_FINAL-1.pdf", "2019 report release")}). {bf} ties it to a patent dispute between Fujifilm and Sony that limited LTO-8 supply.</li>
+<li><strong>2020, down.</strong> Buyers held back during the pandemic, after a record year in 2019.</li>
+<li><strong>2021, up.</strong> The LTO Program called it the largest increase since 2006. LTO-9 went on sale that year.</li>
+<li><strong>Q1 2026, up.</strong> The LTO Program credits continued LTO-9 shipments and the start of LTO-10 ({ship}).</li>
+</ul>
 <p>Two readings of the 2025 dip circulate. One ties it to trade uncertainty making buyers cautious ({reg}); the other suggests buyers were waiting for LTO-10 before committing to a new generation ({bf}). The Q1 2026 rebound supports the second.</p>"""),
+        sec("Cite this data", "How to cite these figures", f"""
+<p>For a single year, cite the LTO Program and link the release in the table. For the whole series, use: TapeBackup.org, LTO tape capacity shipped by year, 2014 to 2025, {SITE}{path}. Always say that the totals are compressed capacity, and mark 2016 and 2018 as approximate.</p>
+<p>We do not quote a market size in dollars. The LTO Program reports capacity and not revenue, and the dollar figures in circulation come from market report sellers whose numbers we cannot check.</p>"""),
         sec("Supply", "Only two companies make the tape", f"""
 <p>Every LTO cartridge on the market contains tape made by Fujifilm or Sony ({reg}); HPE, IBM, Quantum and Dell put their names on media made by those two. That concentration is a risk when a plant or a material is disrupted, and it is also why tape pricing has not followed the hard drive market: {dd} reports tape holding at roughly $4 to $6 per TB{'' if us else ' at US prices'} through 2026 while hard drive prices rose sharply, because the tape supply chain sits outside the NAND shortage and hyperscale drive demand.</p>
 <p>The 40 TB LTO-10 cartridge depends on an aramid base film, and its early price premium was blamed partly on tight supply of that film.</p>"""),
@@ -156,22 +195,23 @@ def build_market(current):
         sec("Generations", "Where the format is going", """
 <p>LTO-10 shipped in 2025 at 30 TB native, and a 40 TB cartridge for the same drives arrived in 2026. Two things make LTO-10 a bigger step than usual for buyers: the drives are full height only so far, and they do not read earlier generations at all, which breaks the backward-read rule every earlier generation followed. The published roadmap continues past LTO-10, but roadmap capacities have historically been targets rather than dates.</p>
 <p>For anyone planning an archive today, that makes LTO-9 the conservative choice and LTO-10 the density choice. See <a href="/resources/lto-tape-migration">LTO tape migration</a> for what the compatibility change means for old tapes.</p>"""),
-        sec("Demand", "Who is actually buying tape", """
+        sec("Demand", "The cold storage tape market: who buys tape", f"""
+<p>Tape is sold for cold data: files that must be kept but are rarely read. An IDC white paper from July 2019, sponsored by the LTO Consortium, put 60% of corporate data in the cold group, 30% in warm and 10% in hot ({link("https://www.lto.org/wp-content/uploads/2020/09/TPC-Shipment-Report-2020-Final.pdf", "LTO Program slides")}). Costs against cloud cold storage are in <a href="/comparisons/tape-vs-cloud-5-year-cost">tape vs cloud over 5 years</a>.</p>
 <p>The demand that shows up in shipment figures comes from a few places: hyperscale and cloud providers keeping cold data off spinning disk, AI teams retaining training corpora and checkpoints they cannot afford to keep on flash, media and entertainment archives, and regulated industries with retention mandates. What these have in common is data that must exist for years and is read rarely, which is the one workload where tape's economics and its offline nature both count.</p>"""),
     ]
     faqs = [
-        ("Is the tape storage market growing or shrinking?", "Capacity shipped fell about 9% in 2025 to 160.3 EB after a record 176.5 EB in 2024, then rebounded with first-quarter 2026 shipments up 57% year over year. Measured in exabytes the market is growing over time, even though unit sales are concentrated in fewer, larger cartridges."),
+        ("Is the tape storage market growing or shrinking?", "Growing over time, with dips. LTO capacity shipped rose from 76.2 EB in 2015 to 160.3 EB in 2025. It fell about 9% in 2025 after a record 176.5 EB in 2024, and first-quarter 2026 shipments were up 57% year over year. The number of cartridges has fallen because each one holds more."),
+        ("How big is the tape storage market?", "By capacity, 160.3 EB of LTO tape shipped in 2025, compressed, or about 64 EB native. The LTO Program does not publish revenue. Dollar figures come from market report sellers, and we leave them out because we cannot check them."),
         ("Who manufactures LTO tape?", "Only Fujifilm and Sony make the tape itself. HPE, IBM, Quantum and Dell sell cartridges containing media from those two manufacturers."),
         ("Why is tape cheaper than hard drives in 2026?", ("Tape media held at roughly $4 to $6 per TB while hard drive prices rose sharply" if us else f"In the US, tape media held at roughly $4 to $6 per TB while hard drive prices rose sharply, and LTO-9 media costs {per_tb0(g['LTO-9']['cartridge'])} per TB{where}") + ", because tape production is not competing for the same supply chain as drives and flash. The trade-off is that tape needs a drive up front and gives sequential rather than random access."),
         ("How big is an LTO-10 tape?", "30 TB native for the standard cartridge and 40 TB for the higher-capacity version introduced in 2026. Both work in the same LTO-10 drives, which do not read earlier generations."),
     ]
-    return article(path, "Tape Storage Market 2026: Shipments, Supply, Prices",
-                   "LTO tape market data for 2026: capacity shipped in 2025 and Q1 2026, why only two companies make tape, current media prices per TB and where LTO-10 fits.",
-                   "Tape Storage Market in 2026",
-                   "LTO shipments fell about 9% in 2025 to 160.3 exabytes, then rebounded with first-quarter 2026 capacity up 57% year over year, while media stayed at roughly $5 to $6 per terabyte as hard drive prices climbed." if us else
-                   f"LTO shipments fell about 9% in 2025 to 160.3 exabytes, then rebounded with first-quarter 2026 capacity up 57% year over year, while LTO-9 media costs {per_tb0(g['LTO-9']['cartridge'])} per terabyte{where} as hard drive prices climb.",
+    return article(path, "Tape Storage Market: LTO Shipments by Year, Prices",
+                   "Tape storage market data: LTO capacity shipped each year from 2014 to 2025 with sources, who makes the tape, media prices per TB and cold storage demand.",
+                   "Tape Storage Market: LTO Capacity Shipped by Year",
+                   "The LTO Program reported 160.3 exabytes of LTO tape capacity shipped in 2025. That is about 9% below the 2024 record of 176.5 exabytes and more than double the 76.2 exabytes shipped in 2015. In the first quarter of 2026, shipments rose 57% year over year.",
                    "Market data", sections, faqs, "2026-09-20",
-                   [("Home", "/"), ("Resources", "/resources"), ("Tape storage market", path)])
+                   [("Home", "/"), ("Resources", "/resources"), ("Tape storage market", path)], modified="2027-02-02")
 
 
 

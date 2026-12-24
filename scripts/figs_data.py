@@ -1,5 +1,5 @@
 from draw_figures import *
-import json, math, re
+import csv, json, math, re
 
 _DATA = os.path.join(ROOT, "data")
 _HIST = json.load(open(os.path.join(_DATA, "price-history.json"), encoding="utf-8"))["snapshots"]
@@ -171,20 +171,23 @@ def fig_capacity():
 
 # ------------------------------------------------ shipped capacity
 def fig_shipped():
-    base, sc = 340, 1.3
-    b = f'<line x1="60" y1="{base}" x2="900" y2="{base}" stroke="{LINE}" stroke-width="3"/>'
-    for x, yr, v, col in ((130, "2024", 176.5, ACC_D), (330, "2025", 160.3, ACC)):
-        b += f'<rect x="{x}" y="{base-v*sc:.1f}" width="120" height="{v*sc:.1f}" rx="12" fill="{col}"/>'
-        b += text(x + 60, base - v * sc - 14, f"{v} EB", 26, INK, 700) + text(x + 60, base + 34, yr, 22, INK2, 700)
-    # change 2024 -> 2025
-    b += f'<rect x="256" y="150" width="68" height="34" rx="17" fill="#fff" stroke="{LINE}" stroke-width="2"/>'
-    b += f'<path d="M268 160 l8 12 l8 -12 z" fill="{RED}"/>' + text(314, 174, "9%", 18, RED, 700, "end")
+    """One bar per year from the CSV behind the table on /resources/tape-storage-market."""
+    with open(os.path.join(ROOT, "assets", "data", "lto-capacity-shipped-2014-2025.csv"), encoding="utf-8") as f:
+        data = [(d["year"], float(d["capacity_eb_compressed"]), d["basis"] == "published") for d in csv.DictReader(f)]
+    base, sc = 340, 1.4
+    b = text(48, 60, "EB", 24, MUTED, 700, "start")
+    b += f'<line x1="40" y1="{base}" x2="762" y2="{base}" stroke="{LINE}" stroke-width="3"/>'
+    for i, (yr, v, exact) in enumerate(data):
+        x, h = 48 + i * 59.5, v * sc
+        label = f"{v:.1f}".replace(".0", "") if exact else f"~{v:.0f}"
+        look = f'fill="{ACC_D if yr == "2024" else ACC}"' if exact else f'fill="{ACC_100}" stroke="{ACC}" stroke-width="2" stroke-dasharray="6 5"'
+        b += f'<rect x="{x:.1f}" y="{base-h:.1f}" width="46" height="{h:.1f}" rx="7" {look}/>'
+        b += text(round(x + 23, 1), round(base - h - 11, 1), label, 18, INK, 700) + text(round(x + 23, 1), base + 32, yr, 18, INK2, 600)
     # Q1 2026 chip
-    b += card(560, 130, 280, 150, ACC_50).replace(f'stroke="{LINE}"', f'stroke="{GREEN}"')
-    b += f'<path d="M610 245 v-80 m-24 26 l24 -26 l24 26" stroke="{GREEN}" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
-    b += text(790, 205, "+57%", 46, GREEN, 700, "end") + text(790, 248, "Q1 2026", 22, INK2, 700, "end")
-    b += arrow(460, 255, 548, 220, GREEN, 4, "2 9")
-    return svg(960, 420, b, "Capacity of LTO shipped: 176.5 EB in 2024, 160.3 EB in 2025, and a 57 percent rise in Q1 2026")
+    b += card(782, 120, 146, 180, ACC_50).replace(f'stroke="{LINE}"', f'stroke="{GREEN}"')
+    b += f'<path d="M855 190 v-46 m-17 18 l17 -18 l17 18" stroke="{GREEN}" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+    b += text(855, 238, "+57%", 36, GREEN, 700) + text(855, 274, "Q1 2026", 20, INK2, 700)
+    return svg(960, 400, b, "LTO capacity shipped per year in compressed EB, 2014 to 2025, and a 57 percent rise in Q1 2026")
 
 
 # ------------------------------------------------ LTO-10 30 vs 40 TB
@@ -210,7 +213,7 @@ def fig_30_40():
 FIGURES = {
     "lto-price-history.svg": fig_history,
     "lto-capacity-ladder.svg": fig_capacity,
-    "lto-capacity-shipped.svg": fig_shipped,
+    "lto-capacity-shipped-by-year.svg": fig_shipped,
     "lto-10-30-vs-40-tb.svg": fig_30_40,
 }
 for _g in _CAP:
@@ -228,10 +231,10 @@ PLACEMENT = [_pb_placement(g) for g in _CAP] + [
      "alt": "Bars of native LTO capacity rising from LTO-5 at 1.5 TB to LTO-10 at 30 TB, with dashed outlines showing compressed capacity and a lighter extension for the 40 TB LTO-10 cartridge.",
      "caption": "Native capacity roughly doubles or triples each generation or two, from 1.5 TB on LTO-5 to 30 TB on LTO-10, with a 40 TB LTO-10 cartridge also available. The dashed outline shows the compressed figure at 2:1 for LTO-5 and 2.5:1 for LTO-6 and newer, which depends on how well your data compresses.",
      "w": 960, "h": 440},
-    {"path": "/resources/tape-storage-market", "file": "lto-capacity-shipped.svg",
-     "alt": "Two bars showing LTO capacity shipped, 176.5 EB in 2024 and 160.3 EB in 2025, with an up arrow chip for plus 57 percent in Q1 2026.",
-     "caption": "The LTO Program reported 2024 as a record at 176.5 EB, 2025 about 9% lower at 160.3 EB, and Q1 2026 up 57% year on year. No total was published for Q1 2026, so it is shown as a change rather than a bar.",
-     "w": 960, "h": 420},
+    {"path": "/resources/tape-storage-market", "file": "lto-capacity-shipped-by-year.svg",
+     "alt": "Bars of LTO capacity shipped each year, from 65 EB in 2014 to a record 176.5 EB in 2024 and 160.3 EB in 2025, with an up arrow for plus 57 percent in Q1 2026.",
+     "caption": "LTO capacity shipped per year in compressed exabytes, as reported by the LTO Program. The lighter bars for 2016 and 2018 are approximate. No total was published for Q1 2026, so it is shown as a change.",
+     "w": 960, "h": 400},
     {"path": "/lto-tape-news", "file": "lto-10-30-vs-40-tb.svg",
      "alt": "Two LTO-10 cartridges side by side, the 30 TB one smaller and the 40 TB one larger with a film reel symbol.",
      "caption": "The 40 TB LTO-10 cartridge uses an aramid base film and works in existing LTO-10 drives; LTO-10 drives are full height.",

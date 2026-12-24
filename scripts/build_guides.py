@@ -649,7 +649,7 @@ def build_news(current):
     items = "".join(f'<article class="faq-card"><h3>{esc(n["headline"])}</h3><p>{esc(n["summary"])}</p><p class="updated-note">{esc(n["source"])}, {esc(n["date"])}. <a href="{esc(n["url"])}" rel="nofollow noopener">Source</a></p></article>' for n in news["items"])
     sections = [
         sec("Prices", f"LTO prices in {CURRENT_LABEL}", f"""
-<p>LTO-9 cartridges cost {rng(l9['cartridge'], True)}{where} ({per_tb(l9['cartridge'])} per TB) and 30 TB LTO-10 cartridges {rng(l10['cartridge'], True)}, checked on {date_text()}. Media prices have been broadly flat through 2026, while hard drive prices rose sharply. Every listing is in the <a href="/lto-tape-price-trend">LTO price tracker</a>, and earlier months in the <a href="/lto-tape-price-trend/history">price history</a>.</p>"""),
+<p>LTO-9 cartridges cost {rng(l9['cartridge'], True)}{where} ({per_tb(l9['cartridge'])} per TB) and 30 TB LTO-10 cartridges {rng(l10['cartridge'], True)}, checked on {date_text()}. Media prices have been broadly flat through 2026, while hard drive prices rose sharply. Every listing is in the <a href="/lto-tape-price-trend">LTO price tracker</a>, and earlier months in the <a href="/lto-tape-price-trend/history">price history</a>. Capacity shipped each year since 2014 is on the <a href="/resources/tape-storage-market">tape storage market</a> page.</p>"""),
         f'<section class="section-card"><p class="eyebrow">News</p><h2>{esc(news["title"])}</h2></section><section class="faq-grid" aria-label="LTO tape news">{items}</section>',
         more_guides(path),
     ]
