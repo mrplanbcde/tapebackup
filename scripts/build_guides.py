@@ -344,6 +344,9 @@ def build_library(current):
     per_copy = int(-(-keep_tb // native_tb))
     tb_per_hour = SPECS["LTO-9"]["speed"] * 3600 / 1e6
     drive_hours = keep_tb / tb_per_hour
+    quantum = '<a href="https://www.quantum.com/en/products/tape-storage/">model comparison</a>'
+    spectra = '<a href="https://spectralogic.com/wp-content/uploads/Datasheet-Spectra-Tape-Library.pdf">Spectra</a>'
+    qualstar = '<a href="https://www.qualstar.com/products">Qualstar</a>'
     sections = [
         sec("Compare equipment", "Standalone drive vs autoloader vs tape library", table(
             ["Equipment", "Cartridge slots", "Drives", "Automation", "Typical use", "LTO-9 native capacity"], [
@@ -366,23 +369,56 @@ def build_library(current):
 <p>A single drive is enough while each backup fits on one cartridge and someone changes tapes. Once a job spans several cartridges, runs overnight, or you rotate tapes offsite every week, an automated changer pays for itself in staff time and missed backups.</p>
 <ul>
 <li><strong>Autoloader:</strong> one drive and a magazine of about 8 to 16 slots in 1U or 2U. Good for a small office or a single server.</li>
-<li><strong>Small library:</strong> one or more drives and 25 to 50 slots per module, expandable by stacking modules. Good for a mid-size estate or several backup streams.</li>
+<li><strong>Small library:</strong> one or more drives and about 24 to 50 slots per module. Most models expand by stacking modules. Good for a mid-size estate or several backup streams.</li>
 <li><strong>Enterprise library:</strong> hundreds to thousands of slots and dozens of drives, partitioned between applications.</li>
 </ul>
-<p>Any of these is an LTO tape storage library: the cartridges stay in their slots, offline and powered down, until the robot loads one. How a library fits into a complete tape storage system is in <a href="/lto-storage">LTO storage explained</a>.</p>"""),
+<p>Any of these is an LTO tape storage library: the cartridges stay in their slots and use no power until the robot loads one. How a library fits into a complete tape storage system is in <a href="/lto-storage">LTO storage explained</a>.</p>"""),
         sec("Models", "Tape library solutions: common autoloaders and libraries", f"""
-{table(["Model", "Type", "Slots (base unit)", "Notes"], [
-            ["HPE StoreEver 1/8 G2", "Autoloader", "8", "1U, one drive"],
-            ["Dell PowerVault TL1000 / IBM TS2900", "Autoloader", "9", "1U, one half-height drive"],
-            ["Quantum SuperLoader 3", "Autoloader", "16", "2U, two 8-slot magazines"],
-            ["Quantum Scalar i3", "Library", "25", "3U modules, scales up"],
-            ["IBM TS4300 / Dell PowerVault ML3", "Library", "40", "3U modules, scales up"],
-            ["HPE StoreEver MSL3040", "Library", "40", "3U modules, scales up"],
-            ["Qualstar Q-Series, Spectra Stack", "Library", "Varies", "Modular, LTO-9 and LTO-10 drives"],
+{table(["Model", "Type", "Slots (base unit)", "Newest LTO drive", "Notes"], [
+            ["HPE MSL 1/8 G3", "Autoloader", "8", "LTO-9", "1U, one half-height drive"],
+            ["IBM TS2900", "Autoloader", "9", "LTO-9", "1U, one half-height drive"],
+            ["Quantum SuperLoader 3", "Autoloader", "16", "LTO-9", "2U, two 8-slot magazines"],
+            ["HPE MSL2024 G4", "Library", "24", "LTO-9", "2U, two half-height drives, cannot be expanded"],
+            ["Quantum Scalar i3", "Library", "25", "LTO-9", "3U modules, scales up"],
+            ["IBM TS4300", "Library", "40", "LTO-10 in machine type 5544", "3U modules, scales up. Lenovo also sells it, and Dell sells a version as the PowerVault ML3"],
+            ["HPE MSL3040", "Library", "40", "LTO-9", "3U modules, scales up"],
+            ["HPE MSL6480", "Library", "80", "LTO-9", "6U modules, scales up"],
         ], "LTO autoloaders and libraries")}
-<p>Slot counts are for the base unit with its standard configuration; check the data sheet for the drive generations each model supports. Library drives are sold as modules for that library.</p>
-<p>Most tape library solutions come from HPE, IBM, Dell, Quantum, Spectra and Qualstar, in three classes: autoloaders with one drive and about 8 to 16 slots, modular libraries that start at 25 to 40 slots per 3U module and grow by stacking modules, and enterprise libraries with hundreds or thousands of slots shared between applications. When you compare quotes, check how many slots are licensed in the base unit, whether the drives are SAS or Fibre Channel, and whether your backup software lists the exact library and firmware.</p>
-<p>Model guides with specs, part numbers and end-of-sale status: <a href="/lto-tape-library/hpe-msl2024">HPE MSL2024</a>, <a href="/lto-tape-library/hpe-msl3040">HPE MSL3040</a>, <a href="/lto-tape-library/hpe-msl4048">HPE MSL4048</a>, <a href="/lto-tape-library/hpe-msl6480">HPE MSL6480</a>, <a href="/lto-tape-library/ibm-ts2900">IBM TS2900</a> and <a href="/lto-tape-library/ibm-ts4300">IBM TS4300</a>. Every cartridge, drive and library part number is in the <a href="/lto-part-numbers">LTO part number lookup</a>.</p>"""),
+<p>Slot counts are for the base unit with its standard configuration. Library drives are sold as modules for that library.</p>
+<p>Most tape library solutions come from HPE, IBM, Dell, Quantum, Spectra and Qualstar. When you compare quotes, check how many slots are licensed in the base unit, whether the drives are SAS or Fibre Channel, and whether your backup software lists the exact library and firmware.</p>
+<p>Open a model guide for part numbers and end-of-sale status:</p>
+<ul>
+<li><a href="/lto-tape-library/hpe-msl2024">HPE MSL2024</a>: which drive kits fit the 24-slot G4, and what to check on older used units.</li>
+<li><a href="/lto-tape-library/hpe-msl3040">HPE MSL3040</a>: how the 40-slot base grows to 640 slots, and which base part numbers stop earlier.</li>
+<li><a href="/lto-tape-library/hpe-msl4048">HPE MSL4048</a>: end of sale. Read it before you buy a used one or spare parts.</li>
+<li><a href="/lto-tape-library/hpe-msl6480">HPE MSL6480</a>: the denser 6U option with 80 slots per module, compared with the MSL3040.</li>
+<li><a href="/lto-tape-library/ibm-ts2900">IBM TS2900</a>: what each 3572 model number means and which models are withdrawn.</li>
+<li><a href="/lto-tape-library/ibm-ts4300">IBM TS4300</a>: machine type 3555 or 5544, and the LTO-10 drive part number.</li>
+</ul>
+<p>Every cartridge, drive and library part number is in the <a href="/lto-part-numbers">LTO part number lookup</a>.</p>"""),
+        sec("LTO-10", "LTO-10 tape libraries: which models take LTO-10 drives", table(["Library", "Cartridge slots", "LTO-10 drives", "Source"], [
+            ['<a href="/lto-tape-library/ibm-ts4300">IBM TS4300</a>, machine type 5544', "40 per module, up to 640", "Full height, Fibre Channel, one per 3U module", '<a href="https://www.ibm.com/docs/en/ts4300-tape-library?topic=overview-tape-drives">IBM</a>, <a href="https://lenovopress.lenovo.com/lp2318-ibm-ts4300-tape-library-lto10">Lenovo</a>'],
+            ["IBM Diamondback", "1,548 data cartridges in one rack", "Up to 14 drives, Fibre Channel or SAS", '<a href="https://www.ibm.com/downloads/documents/us-en/107a02e95b48f65f">IBM</a>'],
+            ["IBM TS4500", "Up to 23,170 LTO cartridges", "Up to 128 drives of all types", '<a href="https://www.ibm.com/docs/en/ts4500-tape-library/1.12.2?topic=overview-introduction-ts4500-tape-library">IBM</a>'],
+            ["Quantum Scalar i6", "Up to 800", "Full height, Fibre Channel or SAS", '<a href="https://qsupport.quantum.com/kb/flare/content/Scalar_i6/downloads/RNs/6-68531-46_RevB_Scalar_i3_i6_i6H_350G.GS131_Release_Notes.pdf">Quantum release notes</a>, ' + quantum],
+            ["Quantum Scalar i7 RAPTOR", "Up to 2,016", "Up to 20 full-height drives", '<a href="https://www.quantum.com/en/products/tape-storage/scalar-i7/">Quantum i7</a>, ' + quantum],
+            ["Quantum Scalar i6000", "Up to 14,100", "Up to 192 full-height drives", '<a href="https://investors.quantum.com/news-events/press-releases/detail/222/quantum-announces-lto-10-support-for-scalar-tape">Quantum announcement</a>, ' + quantum],
+            ["Spectra Stack", "Up to 560", "Up to 21 full-height drives", spectra],
+            ["Spectra Cube", "Up to 1,670", "Up to 16 full-height drives", spectra],
+            ["Spectra T950", "Up to 10,020 in 8 frames", "Up to 120 drives", spectra],
+            ["Spectra TFinity Plus", "Up to 56,400 in 45 frames", "Up to 168 drives", spectra],
+            ["Overland NEOxl 40 and NEOxl 80", "Confirm with the seller", "Full-height drives sold by MagStor since April 2026", '<a href="https://magstor.com/blogs/press-room/magstor-announces-lto-10-general-availability-for-overland-neoxl-tape-libraries">MagStor</a>'],
+            ["Qualstar Q40", "40 to 640", "Up to 16 full-height drives, SAS or Fibre Channel", qualstar],
+            ["Qualstar Q80", "80 to 560", "Up to 21 full-height drives, SAS or Fibre Channel", qualstar],
+            ["Qualstar Q1000+", "Up to 1,115 in a 48U rack", "Up to 24 full-height drives, SAS or Fibre Channel", qualstar],
+        ], "Tape libraries that support LTO-10") + """
+<p>HPE's current MSL libraries stop at LTO-9. HPE removed the LTO-10 rows from the MSL3040 and MSL6480 <a href="https://www.hpe.com/psnow/doc/a00026511enw">QuickSpecs</a> in September 2026. The IBM TS2900, Quantum Scalar i3 and Qualstar Q24 also stop at LTO-9.</p>
+<p>Three things to check before you order:</p>
+<ul>
+<li><strong>Drive bays.</strong> The LTO-10 library drives these vendors list are full height. A TS4300 module takes up to three half-height LTO-9 drives but only one LTO-10 drive.</li>
+<li><strong>Library version.</strong> An older library with the same name may not qualify. IBM lists LTO-10 for TS4300 machine type 5544 and not for type 3555. The exception is a 3555 bought in 2024 or 2025, which can get a full-height LTO-10 drive <a href="https://community.ibm.com/community/user/discussion/lto-10-drives-available-for-ts4300-libraries-purchased-in-2024-and-2025">by special request to IBM</a>.</li>
+<li><strong>Old tapes.</strong> LTO-10 drives read only LTO-10 cartridges. Keep an LTO-9 drive in the library if you still need LTO-8 or LTO-9 tapes. See <a href="/lto-tape">which drive reads which tape</a>.</li>
+</ul>"""),
         sec("Choose hardware", "How to choose an LTO tape library", """
 <ul>
 <li><strong>Slot count and growth.</strong> Divide retained data by native cartridge capacity, then allow room for rotation and cleaning media. Check the slots enabled in the quoted configuration and how expansion works. The MSL3040 grows by adding modules; do not assume every library uses the same licensing scheme.</li>
@@ -409,7 +445,8 @@ def build_library(current):
     faqs = [
         ("What is an LTO tape library?", "A cabinet that holds many LTO cartridges in slots, one or more drives and a robot that moves cartridges between them, so backups and restores run without anyone changing tapes. Small ones are called autoloaders."),
         ("What is the difference between an autoloader and a tape library?", "An autoloader has one drive and a single magazine of about 8 to 16 slots. A library has one or more drives, more slots, and can usually be expanded with extra modules."),
-        ("How many tapes does a small LTO library hold?", "Base modules typically hold 25 to 50 cartridges, which is 450 to 900 TB on LTO-9, and most can be expanded by stacking modules."),
+        ("How many tapes does a small LTO library hold?", "Base modules typically hold 24 to 50 cartridges, which is 432 to 900 TB on LTO-9, and most can be expanded by stacking modules."),
+        ("Which tape libraries support LTO-10?", "IBM TS4300 (machine type 5544), TS4500 and Diamondback; Quantum Scalar i6, i7 RAPTOR and i6000; Spectra Stack, Cube, T950 and TFinity; Qualstar Q40, Q80 and Q1000+; and Overland NEOxl 40 and 80 with MagStor drives. HPE's current MSL libraries support LTO-8 and LTO-9 only."),
         ("Do tape libraries need barcode labels?", "Yes. The library identifies each cartridge by its barcode label, so every data and cleaning cartridge needs one in the format the library expects."),
         ("Can I mix LTO generations in one library?", "Usually yes, with drives of each generation, as long as the library and your backup software support both. Each drive still only reads its supported generations."),
         ("Does adding drives increase library capacity?", "Adding drives lets more tape jobs run at once. Cartridge slots and cartridge capacity determine how much data the library holds."),
@@ -419,11 +456,11 @@ def build_library(current):
         ("How many tape drives does a library need?", f"Enough to finish the writes in your backup window. One LTO-9 drive writes about {tb_per_hour:.2f} TB an hour native, so {keep_tb} TB takes about {drive_hours:.0f} drive-hours. Adding drives does not add capacity; it lets jobs run in parallel."),
         ("Do tape libraries protect against ransomware?", "Only the cartridges that leave the library. Tapes in its slots can be loaded and overwritten by compromised backup software. Exported cartridges stored on a shelf or offsite are offline, and WORM cartridges cannot be overwritten at all."),
     ]
-    return article(path, "Tape Library Guide: LTO Autoloaders and Libraries Compared",
-                   "Compare an LTO tape library with a standalone drive and an autoloader: slots, drives, capacity, interfaces, common models and what to check.",
+    return article(path, "LTO Tape Libraries Compared: Models, Slots, LTO-10 Support",
+                   "Compare LTO tape libraries and autoloaders by slots and drives, see which models take LTO-10, and work out how many slots and drives you need.",
                    "LTO Tape Library: Equipment and Buying Guide",
-                   "An LTO tape library stores cartridges in slots and loads them into its drives with a robot. An autoloader has one drive and about 8 to 16 slots; a library has one or more drives and 25 or more slots per module. Move to one when a backup spans several cartridges or nobody is there to change tapes.",
-                   "Library guide", sections, faqs, PUBLISHED, [("Home", "/"), ("LTO tape", "/lto-tape"), ("LTO tape library", path)], modified="2026-12-19")
+                   "An LTO tape library stores cartridges in slots and loads them into its drives with a robot. An autoloader has one drive and about 8 to 16 slots; a library has one or more drives and about 24 or more slots. IBM, Quantum, Spectra and Qualstar sell libraries that take LTO-10 drives, while HPE's current MSL libraries stop at LTO-9.",
+                   "Library guide", sections, faqs, PUBLISHED, [("Home", "/"), ("LTO tape", "/lto-tape"), ("LTO tape library", path)], modified="2027-02-12")
 
 
 # ---------------------------------------------------------------- LTFS
