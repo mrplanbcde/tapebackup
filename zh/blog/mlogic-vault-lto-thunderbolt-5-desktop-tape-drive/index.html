@@ -40,9 +40,9 @@
 <section class="hero">
 <div class="container hero-grid">
 <div class="hero-copy">
-<p class="eyebrow">桌面磁带连接的问题</p>
+<p class="eyebrow">硬件发布</p>
 <h1>mLogic Vault LTO：首款 Thunderbolt 5 桌面磁带机</h1>
-<p>据我们的 LTO 磁带库指南，自动换带机由一台磁带机和一个约 10 至 2026 个槽位的磁带仓组成，高度为 LTO-7U 或 LTO-8U。磁带库容纳一台或多台磁带机，每个模块起步为 LTO-9 至 5 个槽位，并可通过堆叠模块或增加企业级机框来扩展。</p>
+<p>mLogic 在2026年十一月10日发布了 Vault LTO，推出首款原生支持 Thunderbolt 5 连接的桌面 LTO-7、LTO-8 和 LTO-9 磁带机。它会给视频制作和工作室归档带来哪些改变。</p>
 <div class="signal-row"><span class="signal-chip">硬件</span> <span class="signal-chip">阅读 4 分钟</span> <span class="signal-chip">2026年十一月11日</span></div>
 </div>
 <aside class="hero-panel">
@@ -58,13 +58,13 @@
 <header class="article-header">
 <div class="detail-meta"><span class="pill">硬件</span> <span class="pill alt">阅读 4 分钟</span> <span class="pill alt">2026年十一月11日</span></div>
 <h2 class="detail-title">mLogic Vault LTO：首款 Thunderbolt 5 桌面磁带机</h2>
-<p class="lead">据我们的 LTO 磁带库指南，自动换带机由一台磁带机和一个约 10 至 2026 个槽位的磁带仓组成，高度为 LTO-7U 或 LTO-8U。磁带库容纳一台或多台磁带机，每个模块起步为 LTO-9 至 5 个槽位，并可通过堆叠模块或增加企业级机框来扩展。</p>
+<p class="lead">mLogic 在2026年十一月10日发布了 Vault LTO，推出首款原生支持 Thunderbolt 5 连接的桌面 LTO-7、LTO-8 和 LTO-9 磁带机。它会给视频制作和工作室归档带来哪些改变。</p>
 </header>
 <section class="article-body"><p><strong>mLogic 在2026年十一月10日发布了 Vault LTO，推出全球首款由 Thunderbolt 5 驱动的桌面 LTO 磁带归档方案。该设备支持 IBM LTO-7、LTO-8 和 LTO-9 磁带机，省去了过去把磁带机接到 Apple Mac Studio 和 Windows 移动剪辑工作站等现代工作站所必需的笨重外置 SAS 转换盒。</strong></p>
-<h2>可以。借助随附的 LTFS 挂载软件，LTO 磁带直接挂载到桌面文件系统，无需专有备份软件即可用标准拖放方式复制文件。</h2>
+<h2>桌面磁带连接的问题</h2>
 <p>对创意机构、数字影像技师（DIT）和后期制作公司来说，LTO 磁带仍是交付最终项目母版和满足保险合规要求的行业标准。然而，磁带机原生通过企业级 Serial Attached SCSI（SAS）接口通信。</p>
-<p>过去，把 SAS 磁带机接到现代紧凑型工作站上，需要一整串别扭的硬件：外置 PCIe 扩展箱、专用的 12 Gb/s SAS 主机总线适配器（HBA）、外置 SAS 线缆，以及经常与 macOS 安全权限冲突的专有驱动包。如果适配器在长达 15 小时的卸载过程中出故障，整个磁带归档任务就会失败。</p>
-<h2>mLogic Vault LTO：Thunderbolt 5 磁带机 | TapeBackup.org</h2>
+<p>过去，把 SAS 磁带机接到现代紧凑型工作站上，需要一整串别扭的硬件：外置 PCIe 扩展箱、专用的 12 Gb/s SAS 主机总线适配器（HBA）、外置 SAS 线缆，以及经常与 macOS 安全权限冲突的专有驱动包。如果适配器在长达 15 小时的数据转存过程中出故障，整个磁带归档任务就会失败。</p>
+<h2>Thunderbolt 5 为桌面归档带来了什么</h2>
 <p>Vault LTO 把 SAS 桥接器直接集成在一体式铝制桌面机箱内，用一根 Thunderbolt 5 线缆连接到主机。相比较早的 Thunderbolt 3 和 4 扩展坞，它的技术优势包括：</p>
 <ul>
 <li><strong>带宽余量：</strong>Thunderbolt 5 提供 80 Gbps 的双向带宽和最高 120 Gbps 的非对称吞吐。LTO-9 磁带机未压缩时最大持续写入速率为 300 MB/s（2.5:1 硬件压缩下最高 750 MB/s），而充裕的总线余量，保证了并发的 NVMe 暂存盘和高分辨率显示器共用同一个 Thunderbolt 控制器时，PCIe 通道不会发生争用。</li>
@@ -72,26 +72,26 @@
 <li><strong>通用免驱动运行：</strong>内部桥接器把 SAS 命令转换为标准的 USB4/PCIe 事务，使其在 Apple Silicon（M 系列）Mac 和现代 Windows 工作站上即插即用。</li>
 </ul>
 <h2>LTFS 拖放工作流</h2>
-<p>需要桌面 LTO 方案吗？</p>
+<p>每套 Vault LTO 都附带线性磁带文件系统（LTFS）工具软件。LTFS 把磁带格式化为两个分区：一个保存元数据和文件索引，另一个保存原始文件数据。</p>
 <p>挂载之后，LTO-9 磁带盒在 macOS Finder 或 Windows 文件资源管理器中的表现，和普通可移动闪存盘或外置 SSD 完全一样。剪辑师和档案管理员可以把摄影机原始素材、声音分轨和项目文件直接拖到磁带上，而不会被锁进专有备份软件的数据库。</p>
-<h2>LTFS 拖放工作流</h2>
+<h2>磁带机选项与容量</h2>
 <p>mLogic 提供三种磁带机配置的 Vault LTO：</p>
 <ul>
 <li><strong>Vault LTO-7：</strong>6 TB 原生容量（压缩后最高 15 TB），传输速率最高 300 MB/s。</li>
 <li><strong>Vault LTO-8：</strong>12 TB 原生容量（压缩后最高 30 TB），传输速率最高 300 MB/s。</li>
 <li><strong>Vault LTO-9：</strong>18 TB 原生容量（压缩后最高 45 TB），传输速率最高 400 MB/s。</li>
 </ul>
-<p>Vault LTO 需要外置 SAS 适配器吗？</p>
+<p>所有型号均采用坚固的阳极氧化铝机身、内置通用电源，以及为安静的音频工作室和桌面剪辑环境设计的超静音散热风扇。</p>
 <h2>常见问题解答</h2>
 <h3>什么是 mLogic Vault LTO？</h3>
 <p>mLogic Vault LTO 是一款一体式桌面磁带归档机箱，集成 Thunderbolt 5 连接，并配备 IBM LTO-7、LTO-8 或 LTO-9 半高磁带机。</p>
 <h3>Vault LTO 能用于 Thunderbolt 3 和 4 端口吗？</h3>
 <p>可以。Thunderbolt 5 向后兼容 Thunderbolt 4、Thunderbolt 3 和 USB4 端口，在 macOS 和 Windows 上均以主机端口支持的最高速度运行。</p>
-<h3>磁带机选项与容量</h3>
+<h3>使用 Vault LTO，能像外置硬盘那样写入磁带吗？</h3>
 <p>可以。借助随附的 LTFS 挂载软件，LTO 磁带直接挂载到桌面文件系统，无需专有备份软件即可用标准拖放方式复制文件。</p>
-<h3>对创意机构、数字影像技师（DIT）和后期制作公司来说，LTO 磁带仍是交付最终项目母版和满足保险合规要求的行业标准。然而，磁带机原生通过企业级 Serial Attached SCSI（SAS）接口通信。</h3>
+<h3>Vault LTO 需要外置 SAS 适配器吗？</h3>
 <p>不需要。SAS 控制器直接内置在 Vault LTO 机箱里。设备通过随附的一根 Thunderbolt 5 线缆连接到你的电脑。</p>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "什么是 mLogic Vault LTO？", "acceptedAnswer": {"@type": "Answer", "text": "mLogic Vault LTO 是一款一体式桌面磁带归档机箱，集成 Thunderbolt 5 连接，并配备 IBM LTO-7、LTO-8 或 LTO-9 半高磁带机。"}}, {"@type": "Question", "name": "Vault LTO 能用于 Thunderbolt 3 和 4 端口吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以。Thunderbolt 5 向后兼容 Thunderbolt 4、Thunderbolt 3 和 USB4 端口，在 macOS 和 Windows 上均以主机端口支持的最高速度运行。"}}, {"@type": "Question", "name": "磁带机选项与容量", "acceptedAnswer": {"@type": "Answer", "text": "可以。借助随附的 LTFS 挂载软件，LTO 磁带直接挂载到桌面文件系统，无需专有备份软件即可用标准拖放方式复制文件。"}}, {"@type": "Question", "name": "对创意机构、数字影像技师（DIT）和后期制作公司来说，LTO 磁带仍是交付最终项目母版和满足保险合规要求的行业标准。然而，磁带机原生通过企业级 Serial Attached SCSI（SAS）接口通信。", "acceptedAnswer": {"@type": "Answer", "text": "不需要。SAS 控制器直接内置在 Vault LTO 机箱里。设备通过随附的一根 Thunderbolt 5 线缆连接到你的电脑。"}}], "inLanguage": "zh"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "什么是 mLogic Vault LTO？", "acceptedAnswer": {"@type": "Answer", "text": "mLogic Vault LTO 是一款一体式桌面磁带归档机箱，集成 Thunderbolt 5 连接，并配备 IBM LTO-7、LTO-8 或 LTO-9 半高磁带机。"}}, {"@type": "Question", "name": "Vault LTO 能用于 Thunderbolt 3 和 4 端口吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以。Thunderbolt 5 向后兼容 Thunderbolt 4、Thunderbolt 3 和 USB4 端口，在 macOS 和 Windows 上均以主机端口支持的最高速度运行。"}}, {"@type": "Question", "name": "使用 Vault LTO，能像外置硬盘那样写入磁带吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以。借助随附的 LTFS 挂载软件，LTO 磁带直接挂载到桌面文件系统，无需专有备份软件即可用标准拖放方式复制文件。"}}, {"@type": "Question", "name": "Vault LTO 需要外置 SAS 适配器吗？", "acceptedAnswer": {"@type": "Answer", "text": "不需要。SAS 控制器直接内置在 Vault LTO 机箱里。设备通过随附的一根 Thunderbolt 5 线缆连接到你的电脑。"}}], "inLanguage": "zh"}</script>
 <p>在我们的 <a href="/zh/why-tape/lto-tape-drive">LTO 磁带机指南</a>中查看最新磁带机价格，在 <a href="/zh/lto-tape-price-trend">LTO 价格追踪</a>上跟踪磁带盒介质价格，或用<a href="/zh/backup-calculator">磁带备份计算器</a>估算介质需求。</p>
 </section>
 <a class="back-link" href="/zh/blog">返回博客</a>
@@ -99,7 +99,7 @@
 <aside class="sidebar">
 <section class="sidebar-card">
 <h2>文章摘要</h2>
-<p>不需要。SAS 控制器直接内置在 Vault LTO 机箱里。设备通过随附的一根 Thunderbolt 5 线缆连接到你的电脑。</p>
+<p>首款 Thunderbolt 5 LTO 磁带机的硬件发布要点，为媒体专业人士、DIT 和工作室归档操作人员整理。</p>
 </section>
 <section class="sidebar-card">
 <h2>需要桌面 LTO 方案吗？</h2>

@@ -47,7 +47,7 @@
 </div></header>
 <section class="hero"><div class="container"><div class="hero-copy" style="max-width:900px">
 <p class="eyebrow">恢复指南</p><h1 style="max-width:none">LTO磁带数据恢复</h1>
-<p><strong>要从老旧LTO磁带恢复数据，请找到能读取该世代的磁带机（LTO-8及更新世代仅能向后读取一代），然后使用原先写入该磁带的备份软件或LTFS工具进行读取；加密磁带需要对应的密钥，而物理损坏的磁带则应交由专业数据恢复实验室处理。</strong></p></div></div></section>
+<p><strong>要从老旧LTO磁带恢复数据，请找到能读取该世代的磁带机（LTO-8和LTO-9可向后读取一代，LTO-10只能读取LTO-10），然后使用原先写入该磁带的备份软件或LTFS工具进行读取；加密磁带需要对应的密钥，而物理损坏的磁带则应交由专业数据恢复实验室处理。</strong></p></div></div></section>
 <main class="page"><div class="container"><div class="section-stack">
 <section class="section-card"><p class="eyebrow">开始之前</p><h2>LTO 磁带数据恢复排查清单</h2>
 <p>在将磁带盒靠近磁带机之前，先记录六项基本信息。它们决定了您是需要磁带机、原始软件还是专业实验室。</p>
@@ -66,11 +66,11 @@
 <ul>
 <li><strong>LTFS：</strong>使用任意LTFS工具挂载并复制文件。参见<a href="/zh/resources/ltfs">LTFS原理解析</a>。</li>
 <li><strong>tar或其他Unix工具：</strong>在Linux上使用相同工具回读数据。</li>
-<li><strong>备份软件</strong>（Backup Exec、NetBackup、Veeam、Commvault、ARCserve、Bacula、Amanda）：在受支持的驱动器上读回该软件的目录中。</li>
+<li><strong>备份软件</strong>（Backup Exec、NetBackup、Commvault、ArcServe、Retrospect、Veeam、Spectrum Protect 等）：您需要该软件，最好是相同或更新的版本。如果目录已丢失，大多数产品可以通过读取磁带来重建目录，这一操作通常称为清点与编目，或导入。</li>
 </ul>
 <p>磁带的前几个数据块通常标明了格式；数据恢复实验室或软件厂商可以告知是由何种软件写入的。</p></section><section class="section-card"><p class="eyebrow">加密</p><h2>加密磁带</h2>
 <p>从 LTO-4 开始的驱动器支持使用 AES-256 加密。如果磁带被驱动器或备份软件加密，没有密钥就无法读取，任何实验室在缺少密钥的情况下也无法恢复。在采取其他措施前，请首先在备份软件、磁带库密钥管理器或您的密钥管理服务器中查找密钥。</p></section><section class="section-card"><p class="eyebrow">受损磁带</p><h2>何时应停止操作并寻求专业实验室帮助</h2>
-<p>如果磁带断裂、起皱、受潮、引带销脱落、磁带盒发出异响或曾经跌落，请立即停止重试并将磁带盒送交无尘室数据恢复专业机构。强行将受损磁带插入驱动器可能会损毁驱动器磁头。</p></section><section class="section-card"><p class="eyebrow">物理或逻辑</p><h2>物理故障与逻辑故障对比</h2><div class="table-wrap"><table aria-label="LTO 磁带的物理故障与逻辑故障" class="price-table"><thead><tr><th>问题</th><th>类型</th><th>处理方法</th></tr></thead><tbody><tr><td>磁带断裂或折痕</td><td>物理故障</td><td>不要再次加载。实验室可以接驳磁带并读取数据。</td></tr><tr><td>导带销脱落</td><td>物理故障</td><td>切勿强行塞入磁带机或自行装回导带销，请送往专业实验室。</td></tr><tr><td>水损或热损</td><td>物理故障</td><td>保持干燥且不要加载，联系实验室进行评估。</td></tr><tr><td>磁带或外壳发霉</td><td>物理故障</td><td>不要放入正常工作的磁带机，请送往实验室处理。</td></tr><tr><td>目录缺失</td><td>逻辑故障</td><td>安装相同或更高版本的备份软件，对磁带执行清点、编目或导入任务。</td></tr><tr><td>未知格式</td><td>逻辑故障</td><td>最初的数据块通常会标明格式；在写入任何内容前，请联系软件厂商或实验室进行识别。</td></tr><tr><td>LTFS 磁带无法挂载</td><td>逻辑故障</td><td>尝试其他 <a href="/zh/resources/ltfs">LTFS</a> 工具；如果仍然失败，请停止操作并联系实验室。</td></tr><tr><td>数据被覆盖</td><td>逻辑故障</td><td>立即停止向该磁带盒写入。备份软件和 LTFS 工具无法读取被覆盖的数据。</td></tr></tbody></table></div>
+<p>如果磁带断裂、起皱或受潮，引带销脱落，磁带盒有异响或曾经跌落，或者磁带机反复报告介质错误，请停止重试，把磁带盒送交数据恢复实验室。每多试一次，都可能拉伸磁带或损坏磁头。实验室可以拼接磁带、更换磁带盒外壳，并跳过损坏区段继续读取，费用按磁带盒数量和工作量计算，因此请索取报价，并询问是否采用“恢复不成功不收费”的政策。</p></section><section class="section-card"><p class="eyebrow">物理或逻辑</p><h2>物理故障与逻辑故障对比</h2><div class="table-wrap"><table aria-label="LTO 磁带的物理故障与逻辑故障" class="price-table"><thead><tr><th>问题</th><th>类型</th><th>处理方法</th></tr></thead><tbody><tr><td>磁带断裂或折痕</td><td>物理故障</td><td>不要再次加载。实验室可以接驳磁带并读取数据。</td></tr><tr><td>导带销脱落</td><td>物理故障</td><td>切勿强行塞入磁带机或自行装回导带销，请送往专业实验室。</td></tr><tr><td>水损或热损</td><td>物理故障</td><td>保持干燥且不要加载，联系实验室进行评估。</td></tr><tr><td>磁带或外壳发霉</td><td>物理故障</td><td>不要放入正常工作的磁带机，请送往实验室处理。</td></tr><tr><td>目录缺失</td><td>逻辑故障</td><td>安装相同或更高版本的备份软件，对磁带执行清点、编目或导入任务。</td></tr><tr><td>未知格式</td><td>逻辑故障</td><td>最初的数据块通常会标明格式；在写入任何内容前，请联系软件厂商或实验室进行识别。</td></tr><tr><td>LTFS 磁带无法挂载</td><td>逻辑故障</td><td>尝试其他 <a href="/zh/resources/ltfs">LTFS</a> 工具；如果仍然失败，请停止操作并联系实验室。</td></tr><tr><td>数据被覆盖</td><td>逻辑故障</td><td>立即停止向该磁带盒写入。备份软件和 LTFS 工具无法读取被覆盖的数据。</td></tr></tbody></table></div>
 <p>物理故障在磁带机中每次重试都会恶化。逻辑故障通常在具备正常磁带机和对应软件的情况下即可解决。</p></section><section class="section-card"><p class="eyebrow">验证</p><h2>检查已恢复的数据</h2>
 <ul>
 <li><strong>保持原始磁带不动。</strong>打开写保护开关，在恢复的数据经过验证并复制两份之前保留原磁带盒。</li>
