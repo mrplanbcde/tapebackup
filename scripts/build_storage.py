@@ -76,7 +76,7 @@ def build_pillar(current):
     ["Drive", "Reads and writes cartridges; internal, external or in a library", '<a href="/why-tape/lto-tape-drive">Drive buying guide</a>'],
     ["Library or autoloader", "Holds many cartridges and loads them with a robot", '<a href="/lto-tape-library">LTO tape libraries</a>'],
     ["Server and connection", "SAS or Fibre Channel, or Thunderbolt for desktop drives", '<a href="/why-tape/lto-tape-drive">Interfaces</a>'],
-    ["Software", "Backup or archive software, or LTFS to use tape like a disk", '<a href="/backup-software-finder">Software finder</a>'],
+    ["Software", "Backup or archive software, or LTFS to use tape like a disk", '<a href="/best-tape-backup-software">Tape backup software</a>'],
     ["A place for the second copy", "Offsite storage protects against fire, flood and theft", '<a href="/resources/how-to-store-lto-tapes">How to store LTO tapes</a>'],
 ], "Parts of an LTO storage system")}"""),
         sec("Capacity", "How much an LTO cartridge stores", f"""
@@ -99,7 +99,7 @@ def build_pillar(current):
 <li>Migrate every two or three generations, before the last drive that reads your tapes is retired. See <a href="/resources/lto-tape-migration">LTO tape migration</a>.</li>
 </ol>"""),
         sec("Choosing software", "Which software writes to LTO storage", """
-<p>Backup software such as Veeam or Commvault treats tape as a target for backup copies. Archive software moves files to tape and keeps a catalogue, and LTFS lets a single cartridge be mounted like a disk. To compare backup products, use the <a href="/backup-software-finder">tape backup software finder</a>; for archive products, try the <a href="/tape-archive-advisor">tape archive advisor</a>.</p>"""),
+<p>Backup software such as Veeam or Commvault treats tape as a target for backup copies. Archive software moves files to tape and keeps a catalogue, and LTFS lets a single cartridge be mounted like a disk. To choose a backup product, compare <a href="/best-tape-backup-software">tape backup software</a>; for archive products, try the <a href="/tape-archive-advisor">tape archive advisor</a>.</p>"""),
         more_guides(path),
     ]
     faqs = [

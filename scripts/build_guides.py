@@ -110,7 +110,7 @@ def build_pillar(current):
 </ul>
 <p>The trade-offs: access is sequential, so finding one file takes tens of seconds to minutes, you need a drive and backup software or LTFS, and old generations must be migrated before their drives disappear.</p>"""),
         sec("How it is used", "How people use LTO tape", """
-<p><strong>Backup software</strong> such as Veeam, Commvault or Bacula writes backup copies to tape and keeps the catalogue. See <a href="/best-tape-backup-software">best tape backup software</a>.</p>
+<p><strong>Backup software</strong> such as Veeam, Commvault or Bacula writes backup copies to tape and keeps the catalogue. Compare <a href="/best-tape-backup-software">tape backup software</a>.</p>
 <p><strong>LTFS</strong> formats a tape so it mounts like a disk, with files you can drag and drop; it is common in film and video work. See <a href="/resources/ltfs">LTFS explained</a>.</p>
 <p><strong>Libraries and autoloaders</strong> hold many cartridges and change them automatically. See <a href="/lto-tape-library">LTO tape library</a>.</p>"""),
         more_guides(path),

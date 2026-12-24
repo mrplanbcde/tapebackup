@@ -75,7 +75,7 @@ def _body(pg, cfg):
 <div class="table-wrap"><table class="price-table"><thead><tr><th>What it checks</th><th>Meaning</th></tr></thead><tbody>{crit_rows}</tbody></table></div>
 </section>
 <section class="adv-card how"><h2>The {len(cands)} products it ranks</h2>
-<p class="note">Products the Ledger could not rank fairly (no recent release, an unclear product line, or tools that reach tape only through other products) are left out. For backup software that writes to tape, use the <a href="/backup-software-finder">tape backup software finder</a> or the <a href="/best-tape-backup-software">best tape backup software</a> comparison.</p>
+<p class="note">Products the Ledger could not rank fairly (no recent release, an unclear product line, or tools that reach tape only through other products) are left out. For backup software that writes to tape, use the <a href="/backup-software-finder">tape backup software finder</a> or the <a href="/best-tape-backup-software">tape backup software</a> comparison.</p>
 <div class="table-wrap"><table class="price-table"><thead><tr><th>Product</th><th>Type</th></tr></thead><tbody>{cand_rows}</tbody></table></div>
 </section>
 {extra}

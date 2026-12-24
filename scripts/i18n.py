@@ -212,6 +212,7 @@ FMT = {
 }
 NBSP = " "
 UNIT_AFTER = re.compile(r"\s+(?:[KMGTPE]i?B|[KMGTP]o|[KMG]B/s|[MG]o/s)\b")
+VERSION_NEAR = re.compile(r"\bDPX\b|Red Hat|\bRHEL\b|\bLinux\b|\bmacOS\b|\bWindows\b")
 ISO_DATE = re.compile(r"(?<![\w/.:-])((?:19|20)\d\d)-(\d\d)-(\d\d)(?![\w/:-]|\.\d)")
 DATE_FMT = {
     "de": "{d}.{m}.{y}", "fr": "{d}/{m}/{y}", "it": "{d}/{m}/{y}", "es": "{d}/{m}/{y}", "nl": "{d}-{m}-{y}", "pl": "{d}.{m}.{y}",
@@ -252,6 +253,9 @@ def localize_numbers(text, lang):
     f = FMT[lang]
 
     def rep(m):
+        if (m.group("num") and re.fullmatch(r"\d{1,2}\.\d{1,2}", m.group("num")) and VERSION_NEAR.search(text)
+                and not UNIT_AFTER.match(text[m.end():]) and not re.match(r"\s?[%x€$]", text[m.end():])):
+            return m.group(0)  # a software version such as "Linux 8.10"
         if (m.group("num") and re.fullmatch(r"\d{1,2}\.\d{1,2}", m.group("num")) and not text[:m.start()].strip()
                 and re.match(r"\s+[A-ZÄÖÜÉÈÀÁÍÓÚŁŚŻŹĆŃ]", text[m.end():]) and not UNIT_AFTER.match(text[m.end():])):
             return m.group(0)  # a section number such as "2.1 Criterion"

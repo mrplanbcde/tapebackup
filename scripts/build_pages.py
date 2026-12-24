@@ -31,7 +31,7 @@ LEGACY = {
     "/about": ("about", "About TapeBackup.org: How We Check LTO Prices", "Who TapeBackup.org is for, how we collect LTO tape and drive prices and how often, how to report an error, and our disclosure of paid work."),
     "/comparisons": ("comparisons", "Tape Backup vs Cloud Backup vs Disk: Cost and Restores", "Tape backup vs cloud backup vs disk: restore time, offline protection, lifespan and cost from 100 TB to 1 PB, with a source for each price."),
     "/lto-tape-brand": ("lto-tape-brand", "LTO Tape Brands: Who Really Makes Your Cartridges", "Only Fujifilm and Sony make LTO tape. See how HPE, IBM, Quantum and Dell cartridges compare, and whether the brand on the label matters."),
-    "/best-tape-backup-software": ("best-tape-backup-software", "Tape Backup Software 2026: Best LTO Options Compared", "Tape backup software for LTO drives and libraries compared: Catalogic DPX, Veeam, Commvault, and Bacula, Bareos or Proxmox Backup Server for small setups."),
+    "/best-tape-backup-software": ("best-tape-backup-software", "Best Tape Backup Software: LTO Options Compared", "Tape backup software compared on the same points: standalone drives, tape libraries and LTO generations, plus free and Linux options for a single drive."),
 }
 
 # Date of the last real content change; other pages keep the date they were restored.
@@ -40,7 +40,7 @@ MODIFIED = {
     "/comparisons": "2027-01-19",
     "/why-tape": "2027-01-19",
     "/why-tape/lto-vs-hdd": "2027-01-26",
-    "/best-tape-backup-software": "2026-12-01",
+    "/best-tape-backup-software": "2027-01-29",
 }
 
 
@@ -235,25 +235,6 @@ def _replace_ul(flow, marker, build):
 
 
 def lists_to_tables(path, flow):
-    if path == "/best-tape-backup-software":
-        flow = _replace_ul(flow, "2.3 Criterion 3", lambda it: _table(["Requirement", "Why it matters"], [_split(x) for x in it]))
-        # DPX: the block-level mechanism and the tape features become one feature table
-        m1 = _ul_after(flow, "Technical Deep Dive: The Block-Level Advantage")
-        m2 = _ul_after(flow, "Enterprise Tape Features:")
-        feats = [_split(x) for x in _items(m1.group(0)) + _items(m2.group(0))]
-        flow = flow[:m2.start()] + flow[m2.end():]
-        flow = flow.replace("<h4>Enterprise Tape Features:</h4>", "", 1)
-        flow = flow[:m1.start()] + _table(["Catalogic DPX feature", "How it works"], feats) + flow[m1.end():]
-        flow = _replace_ul(flow, "Technical Deep Dive: Byte-Level Replication", lambda it: _table(["i2Backup feature", "How it works"], [_split(x) for x in it]))
-        # ICBC: challenges and outcomes pair up row by row
-        before = _ul_after(flow, "4.1 The Challenge")
-        after = _ul_after(flow, "4.3 The Outcome")
-        b_items, a_items = [_split(x) for x in _items(before.group(0))], [_split(x) for x in _items(after.group(0))]
-        pair = {"Cost": "Cost Reduction", "Complexity": "Simplified Operations", "Agility": "Efficiency Gains"}
-        a_by = {re.sub("<[^>]+>", "", a[0]): a for a in a_items}
-        rows = [[b[0], b[1], a_by[pair[re.sub("<[^>]+>", "", b[0])]][0] + "<br>" + a_by[pair[re.sub("<[^>]+>", "", b[0])]][1]] for b in b_items]
-        flow = flow[:after.start()] + flow[after.end():]
-        flow = flow[:before.start()] + _table(["Problem with NBU", "Detail", "Result after i2Backup"], rows) + flow[before.end():]
     if path == "/why-tape":
         # cost, energy and tier cards
         m = re.search(r"<h3>LTO Tape</h3><p>(.*?)</p><p>(.*?)</p><p>(.*?)</p><h3>Disk Storage</h3><p>(.*?)</p><p>(.*?)</p><p>(.*?)</p><h3>Cloud Storage</h3><p>(.*?)</p><p>(.*?)</p><p>(.*?)</p>", flow)
@@ -284,7 +265,6 @@ H1_FIX = {
 }
 LEAD_FIX = {
     "/why-tape": "Tape storage keeps a copy of your data offline, on media that costs little per terabyte and lasts decades on a shelf. Here is where it beats disk and cloud, and where it does not.",
-    "/best-tape-backup-software": "Start with the tables: what each product documents for tape, and what suits a small setup. Longer notes on the main vendors follow.",
     "/resources": "Guides, charts and references for buying and running LTO tape: prices, capacity, drives, software, migration and data recovery.",
 }
 # (insert after section card n, figure file, alt text, caption)
@@ -309,7 +289,7 @@ ANSWERS = {
     "/why-tape/lto-tape-drive": "An LTO tape drive reads and writes Linear Tape-Open cartridges. Each generation roughly doubles capacity (LTO-9 holds 18 TB native, LTO-10 holds 30 TB or 40 TB), and drives up to LTO-9 read and write the previous generation, while LTO-10 drives only use LTO-10 media.",
     "/why-tape/lto-vs-hdd": "For backup, use a hard drive for recent copies and quick file restores, and LTO tape for large copies kept offline for years. Tape costs less per terabyte, but the tape drive costs thousands, so for a single copy hard drives cost less below about {tape_wins_from} TB.",
     "/comparisons": "Cloud backup costs less to start and puts a copy offsite with no hardware. Tape backup costs less at large sizes or once you restore a full archive, and an ejected cartridge is offline. Disk is the fastest to restore from, so it suits recent backups.",
-    "/best-tape-backup-software": "The best tape backup software depends on how central tape is: Catalogic DPX is strongest when tape is the main archive target, Veeam and Commvault suit virtualized or large mixed estates that use tape as a secondary copy, and Nakivo is a lower-cost option for small environments.",
+    "/best-tape-backup-software": "The best tape backup software is the one whose vendor documents support for your drive or library and for your tape server. Catalogic DPX, Commvault, Data Protector, i2Backup, NAKIVO, NetBackup, NetWorker and Veeam all document both standalone drives and tape libraries. For one drive on Linux, Bareos, Bacula Community and Proxmox Backup Server are open source.",
     "/resources": "Start with the LTO price tracker for current tape and drive prices, the buying guide for used tapes, the backup software comparison, and the official LTO Program site for specifications.",
     "/resources/cheap-lto-tapes": "Used LTO tapes are safe to buy if you verify them before trusting data to them: buy from sellers who state load counts and offer returns, avoid unknown-history bulk lots, and run a full write and read-back test on every cartridge.",
     "/resources/tape-backup-software/catalogicdpx": "Catalogic DPX is enterprise backup software with strong native tape support: it drives most LTO drives and libraries, handles NDMP, supports disk-to-tape and direct-to-tape jobs, and encrypts tape copies for air-gapped retention.",
@@ -440,7 +420,7 @@ GUIDE_FAQS = {
     "/best-tape-backup-software": [
         [
             "What is the best tape backup software for a small business or homelab?",
-            "For one drive on Linux, Bareos, Bacula Community and Proxmox Backup Server are open source and support LTO drives and libraries. On Windows, Uranium Backup Pro and Iperius Backup are low-cost perpetual licences, and Veeam Community Edition is free for up to 10 workloads but only runs File to Tape jobs. On a Mac, LTFS tools such as Hedge Canister or YoYotta suit file archives."
+            "For one drive on Linux, Bareos, Bacula Community and Proxmox Backup Server are open source and support LTO drives and libraries. On Windows, Uranium Backup Pro and Iperius Backup are sold as perpetual licences, and Veeam Community Edition is free for up to 10 workloads but only runs File to Tape jobs. On a Mac, LTFS tools such as Hedge Canister or YoYotta suit file archives."
         ],
         [
             "What software do I need for an LTO tape drive?",
@@ -451,8 +431,8 @@ GUIDE_FAQS = {
             "For a small media archive, often yes. It breaks down when you need a searchable catalogue across many cartridges, automated rotation, verification records or multi-copy retention policies."
         ],
         [
-            "Which backup software is cheapest for tape?",
-            "Catalogic DPX is usually the lowest total cost when tape is the main target, and Nakivo is the cheaper option for small environments. Veeam and Commvault cost more but cover large virtual estates more thoroughly."
+            "What is the lowest-cost tape backup software?",
+            "For one drive, Bareos, Bacula Community and Proxmox Backup Server are open source, and tar or LTFS cost nothing. Veeam Community Edition is free for up to 10 workloads but only runs File to Tape jobs. For the larger suites, the price depends on the edition, the workloads and the tape options, so ask for quotes on the same setup."
         ],
         ("What should tape library backup software support?", "Check the library and its drives against the vendor's current compatibility list. Confirm media changer control and offsite media tracking. Before purchase, run a backup and restore with your intended software release."),
     ],
@@ -788,21 +768,21 @@ def cloud_tape_sections():
 def tape_software_sections():
     nd = "Not documented"
     rows = [
-        ["Catalogic DPX", "Yes", "Yes", nd, "LTO-3 to LTO-10", "https://docs.catalogicsoftware.com/dpx/installation-and-configuration/tape-libraries/"],
-        ["Information2 (Info2soft) i2Backup", "Yes", "Yes", nd, nd, "https://www.info2soft.com/blogs/windows-server-backup-to-tape.html"],
-        ["Veritas NetBackup", "Yes", "Yes", nd, nd, "https://www.veritas.com/support/en_US/doc/150157642-171921002-0/v41399626-171921002"],
-        ["Commvault", "Yes", "Yes", nd, nd, "https://documentation.commvault.com/11.40/software/media_recovery_tape_media.html"],
-        ["Veeam Backup &amp; Replication", "Yes", "Yes", nd, "LTO-3 to LTO-10, Veeam 13", "https://helpcenter.veeam.com/docs/vbr/userguide/system_requirements_tape.html?ver=13"],
         ["Arcserve UDP", nd, "Via Arcserve Backup", nd, nd, "https://documentation.arcserve.com/Arcserve-UDP/Available/V6/ENU/Bookshelf_Files/HTML/Solutions%20Guide/udp_add_arch_2_tape_task.htm"],
-        ["Dell NetWorker / Avamar", "NetWorker: Yes; Avamar: Not documented", "NetWorker: Yes; Avamar: Not documented", nd, nd, "https://www.dell.com/support/manuals/en-us/networker/nw_p_nwadmin_19.9/overview-of-tape-device-storage?guid=guid-45ea2d3f-3956-4890-aa44-db554f1db3da&lang=en-us"],
+        ["Catalogic DPX", "Yes", "Yes", nd, "LTO-3 to LTO-10", "https://docs.catalogicsoftware.com/dpx/installation-and-configuration/tape-libraries/"],
         ["Cohesity", nd, "Via QStar Archive Manager", nd, nd, "https://www.cohesity.com/blogs/archiving-data-tape/"],
-        ["Rubrik", nd, "Via QStar Archive Manager", nd, nd, "https://www.rubrik.com/blog/products-solutions/18/1/rubrik-qstar-tape-integration"],
-        ["OpenText Data Protector", "Yes", "Yes", nd, nd, "https://www.opentext.com/en/media/product-overview/opentext-data-protector-license-and-upgrade-overview-po-en.pdf"],
+        ["Commvault", "Yes", "Yes", nd, nd, "https://documentation.commvault.com/11.40/software/media_recovery_tape_media.html"],
+        ["Dell NetWorker / Avamar", "NetWorker: Yes; Avamar: Not documented", "NetWorker: Yes; Avamar: Not documented", nd, nd, "https://www.dell.com/support/manuals/en-us/networker/nw_p_nwadmin_19.9/overview-of-tape-device-storage?guid=guid-45ea2d3f-3956-4890-aa44-db554f1db3da&lang=en-us"],
+        ["Info2soft i2Backup", "Yes", "Yes", nd, nd, "https://www.info2soft.com/blogs/windows-server-backup-to-tape.html"],
         ["NAKIVO Backup &amp; Replication", "Yes", "Yes", nd, "LTO-3 to LTO-8 in overview; confirm newer devices", "https://helpcenter.nakivo.com/User-Guide/Content/Overview/Backup-to-Tape.htm"],
+        ["OpenText Data Protector", "Yes", "Yes", nd, nd, "https://www.opentext.com/en/media/product-overview/opentext-data-protector-license-and-upgrade-overview-po-en.pdf"],
+        ["Rubrik", nd, "Via QStar Archive Manager", nd, nd, "https://www.rubrik.com/blog/products-solutions/18/1/rubrik-qstar-tape-integration"],
+        ["Veeam Backup &amp; Replication", "Yes", "Yes", nd, "LTO-3 to LTO-10, Veeam 13", "https://helpcenter.veeam.com/docs/vbr/userguide/system_requirements_tape.html?ver=13"],
+        ["Veritas NetBackup", "Yes", "Yes", nd, nd, "https://www.veritas.com/support/en_US/doc/150157642-171921002-0/v41399626-171921002"],
     ]
     matrix = [[f'<a href="{esc(r[-1])}">{r[0]}</a>'] + r[1:3] + r[4:-1] for r in rows]
-    return sec("Compatibility", "Tape support at a glance", """
-<p>Each product name links to the vendor source used for its row. Not documented means that source does not establish the capability. It does not mean the vendor rules it out. Confirm your exact drive and software release before purchase.</p>""" + table(["Software / vendor source", "Standalone drives", "Tape libraries / autoloaders", "Documented LTO generations"], matrix, "Tape backup software support matrix")) + sec("Small setups", "Tape backup software for a small business or homelab", """
+    return sec("Comparison", "Tape backup software compared", """
+<p>Each product name links to the vendor source used for its row. Not documented means that source does not establish the capability. It does not mean the vendor rules it out. Confirm your exact drive and software release before purchase.</p>""" + table(["Software / vendor source", "Standalone drives", "Tape libraries / autoloaders", "Documented LTO generations"], matrix, "Tape backup software support matrix")) + sec("Small setups", "LTO backup software for a small business or homelab", """
 <p>With one LTO drive and a few servers, enterprise suites are often more than you need. These options were checked on the vendors' own pages on 5 December 2026:</p>""" + table(["Software", "Runs on", "Tape support", "Price"], [
         ['<a href="https://docs.bareos.org/TasksAndConcepts/AutochangerSupport.html">Bareos</a>', "Linux storage daemon; Linux and Windows clients", "Drives and autochangers, including multi-drive libraries", "Open source (AGPLv3)"],
         ['<a href="https://www.bacula.org/free-tape-backup-software/">Bacula Community</a>', "Linux and Unix storage daemon; Windows clients", "Most tape drives and listed autochangers; no LTFS", "Open source (AGPLv3)"],
@@ -810,10 +790,17 @@ def tape_software_sections():
         ['<a href="https://helpcenter.veeam.com/docs/vdp/features/native-tape-support.html">Veeam Community Edition</a>', "Windows", "File to Tape jobs only", "Free, up to 10 workloads"],
         ['<a href="https://www.uranium-backup.com/tape-backup/">Uranium Backup Pro</a>', "Windows", "Single drives, with an LTFS mode; no libraries or autoloaders", "From 150 EUR, perpetual"],
         ['<a href="https://www.iperiusbackup.com/tape-backup-software.aspx">Iperius Backup</a>', "Windows", "LTO drives in the Advanced and FULL editions", "From 199 EUR, perpetual"],
-        ['<a href="https://hedge.co/store">Hedge Canister</a>', "macOS", "LTFS archiving, with a library tier", "399 USD per activation"],
+        ['<a href="https://hedge.co/store">Hedge Canister</a>', "macOS and Windows", "LTFS archiving, with a library tier", "From $399, one-time licence" if BP.MKT.is_us else "One-time licence, 10-day trial"],
         ['<a href="https://www.yoyotta.com/">YoYotta</a>', "macOS", "LTFS on LTO-5 to LTO-10, drives and libraries", "12-month licences"],
-    ], "Tape backup software for small setups") + """
-<p>Linux users can also write archives with tar or mount tapes with LTFS at no cost. Step-by-step commands are in <a href="/resources/how-to-back-up-to-tape">how to back up a server to LTO tape</a>.</p>""") + sec("Choose a workflow", "Backup tape software or LTFS?", """
+    ], "Tape backup software for small setups")) + sec("Linux", "Linux tape backup software", """
+<p>Bareos, Bacula Community and Proxmox Backup Server all write to tape from a Linux server. Linux can also write archives with tar or mount tapes with LTFS at no cost. Step-by-step commands are in <a href="/resources/how-to-back-up-to-tape">how to back up a server to LTO tape</a>.</p>
+<p>Three of the larger suites document the drive or library on a Linux machine:</p>
+<ul>
+<li><strong>Catalogic DPX.</strong> The <a href="https://docs.catalogicsoftware.com/dpx-compatibility/4.15/compatibility-guide/operating-system-support/red-hat-enterprise-linux-rhel/">DPX 4.15 compatibility guide</a> lists Red Hat Enterprise Linux 8.1 to 10.1 as a device server, the machine that connects to tape.</li>
+<li><strong>Commvault.</strong> Its <a href="https://documentation.commvault.com/11.40/software/tape_library_support_01.html">HyperScale X documentation</a> supports tape libraries through the standard Red Hat Enterprise Linux tape drivers.</li>
+<li><strong>Veeam.</strong> The <a href="https://helpcenter.veeam.com/docs/vbr/userguide/system_requirements_tape_server.html">tape server requirements</a> list Debian, Oracle Linux, RHEL, Rocky Linux, SLES and Ubuntu. The Veeam Software Appliance cannot be the tape server.</li>
+</ul>
+<p>We have not confirmed a Linux tape server for the other products in the first table. Ask the vendor which operating systems it supports on the server that holds the drive.</p>""") + sec("Choose a workflow", "Backup to tape software or LTFS?", """
 <p>For scheduled backups, start with the products above that document your drive or library. Ask for a demonstration of a restore from an exported cartridge, including recovery of the catalog.</p>
 <p>Catalogic DPX documents copying between tape generations. Commvault documents a Tape to Tape Copy operation. For a refresh of an old archive, see the <a href="/resources/lto-tape-migration">tape migration tools and workflow</a>.</p>
 <p>For a file archive, consider <a href="/resources/ltfs">LTFS software</a>. The right download depends on your drive brand and operating system, and the LTFS guide lists them.</p>""") + sec("Before purchase", "Check server support and the tape licence", """
@@ -853,11 +840,7 @@ def build_legacy(path, key, title, desc):
     if path == "/comparisons":
         body_sections = body_sections + cloud_tape_sections()
     if path == "/best-tape-backup-software":
-        # Sourced support matrix first, then the existing vendor report.
-        # Generic report chapters with unsourced claims are left out (Dec 2026); vendor notes stay, without report numbering.
-        body_sections = re.sub(r'<section[^>]*><h2>(?:Executive Summary|1\. The Strategic|2\. Methodology)(?:(?!</section>).)*</section>', '', body_sections, flags=re.S)
-        body_sections = re.sub(r"<(h[23])>\d+(?:\.\d+)*\.? ", r"<\1>", body_sections)
-        body_sections = tape_software_sections() + body_sections.replace("\u2014", ", ").replace("\u2013", " to ")
+        body_sections = tape_software_sections() + body_sections
     related = ""
     if path == "/resources":
         related = """<section class="section-card"><p class="eyebrow">Price guides and tools</p><h2>LTO price guides and buying tools</h2><div class="link-grid">
@@ -1025,7 +1008,7 @@ def build_finder():
     L = {
         "match": "Your match: {v}",
         "compare": '<a href="/best-tape-backup-software">Compare all tape backup software</a> or <a href="/contact">contact us to know more vendors</a>.',
-        "r_saas": "For SaaS data, Veeam for Microsoft 365 is the market leader. If you also run Kubernetes, look at CloudCasa.",
+        "r_saas": "Veeam for Microsoft 365 backs up Microsoft 365 data. If you also run Kubernetes, look at CloudCasa by Catalogic.",
         "r_virtual": "For a virtual, disk-based estate Veeam is the standard choice. It works well with disk and cloud targets, and it can copy backups to tape when you want an offline copy.",
         "v_mixed_notape": "Acronis or Commvault",
         "r_mixed_notape": "For mixed environments without tape, Acronis has strong security features and Commvault has deep cloud integration.",
@@ -1040,10 +1023,10 @@ def build_finder():
         ("Commvault", "Large mixed physical, virtual and cloud estates", "Supports tape libraries and a very wide range of workloads; more to license and manage."),
         ("Nakivo", "Small and mid-size environments on a budget", "Supports tape libraries and autoloaders at a lower price than the large suites."),
         ("Veeam for Microsoft 365", "Microsoft 365 data", "Not written to tape directly: back up first, then copy the repository to tape."),
-        ("CloudCasa", "Kubernetes workloads", "Cloud-native backup for Kubernetes clusters."),
+        ("CloudCasa by Catalogic", "Kubernetes workloads", "Cloud-native backup for Kubernetes clusters."),
         ("More vendors", "Not sure which one fits?", 'Contact us to know more vendors: <a href="/contact">ask about your estate</a>.'),
     ]
-    cmp_table = ('<div class="table-wrap"><table class="price-table" aria-label="Tape backup software compared"><thead><tr><th>Software</th><th>Best for</th><th>Tape support</th></tr></thead><tbody>'
+    cmp_table = ('<div class="table-wrap"><table class="price-table" aria-label="Products the finder chooses from"><thead><tr><th>Software</th><th>Best for</th><th>Tape support</th></tr></thead><tbody>'
                  + "".join(f"<tr><td><strong>{n}</strong></td><td>{f}</td><td>{t}</td></tr>" for n, f, t in cmp_rows) + "</tbody></table></div>")
     check_rows = [
         ("LTO generation and interface", "Confirm the software supports your LTO generation and your drive or library connection (SAS or Fibre Channel). An unsupported drive can block the purchase."),
@@ -1058,17 +1041,17 @@ def build_finder():
     fig1 = figure("finder-decision-map.svg", "Four questions about environment, tape use, size and budget lead to Veeam, Commvault, Nakivo or Veeam for Microsoft 365", "A mostly virtual estate points to Veeam, a large mixed estate to Commvault, a small budget to Nakivo and Microsoft 365 data to Veeam for Microsoft 365. Answer the four questions above for your own match.", 960, 420)
     fig2 = figure("tape-software-job.svg", "Backup software sits between your servers and the LTO library and should be checked against six tape features", "Backup software connects servers and virtual machines to the LTO library with a catalogue, a schedule and encryption. Check LTO and LTFS support, drive interface, WORM, AES-256 encryption and NDMP before you choose.", 960, 420)
     body = f"""<section class="hero"><div class="container hero-grid"><div class="hero-copy">
-<p class="eyebrow">Tool</p><h1>Tape Backup Software: Find the Right One for LTO</h1>
-<p>For documented LTO drive and library support, read <a href="/best-tape-backup-software">tape backup software compared</a>.</p>
-<p><strong>The best tape backup software depends on how you use tape: Veeam suits mostly virtual estates that keep tape as a second copy, Commvault suits large mixed estates, Nakivo suits smaller budgets, and LTFS is free for simple archives.</strong></p>
-<p>Hardware is half the job. Answer four questions to get a shortlist of backup software for your LTO drives or library, based on your environment, how you use tape, the size of your estate and your budget.</p>{disclosure(path)}</div>
-<aside class="hero-panel"><p class="panel-label">Want the detail?</p><p class="panel-copy">Read the <a href="/best-tape-backup-software">best tape backup software comparison</a>, the <a href="/resources/ltfs">LTFS guide</a> for the free route, or the <a href="/why-tape/lto-tape-drive">LTO drive buyer's guide</a>.</p><p class="panel-copy">Choosing archive software rather than backup software? The <a href="/tape-archive-advisor">tape archive advisor</a> ranks 14 tape archive products for your data, drives and budget.</p></aside></div></section>
+<p class="eyebrow">Tool</p><h1>Tape Backup Software Finder for LTO</h1>
+<p><strong>Answer four questions and the finder names a product to look at first: Veeam for mostly virtual estates that keep tape as a second copy, Commvault for large mixed estates, or Nakivo for smaller budgets. LTFS is free for simple archives.</strong></p>
+<p>To see drive, library and LTO support side by side, read our comparison of <a href="/best-tape-backup-software">tape backup software</a>.</p>
+{disclosure(path)}</div>
+<aside class="hero-panel"><p class="panel-label">Want the detail?</p><p class="panel-copy">Read the <a href="/best-tape-backup-software">tape backup software</a> comparison, the <a href="/resources/ltfs">LTFS guide</a> for the free route, or the <a href="/why-tape/lto-tape-drive">LTO drive buyer's guide</a>.</p><p class="panel-copy">Choosing archive software rather than backup software? The <a href="/tape-archive-advisor">tape archive advisor</a> ranks 14 tape archive products for your data, drives and budget.</p></aside></div></section>
 <main class="page"><div class="container"><div class="section-stack">
 <section class="section-card"><h2>Find your tape backup software</h2>
 <form class="tool-form" id="finder">{fields}<button class="tool-submit" type="submit">Show my match</button></form>
 <div class="tool-result" id="finder-result" hidden aria-live="polite"></div>
 {fig1}</section>
-<section class="section-card"><p class="eyebrow">Shortlist</p><h2>Tape backup software compared</h2>
+<section class="section-card"><p class="eyebrow">Shortlist</p><h2>What the finder chooses from</h2>
 <p>These are the products this finder recommends from. All of them write to the same LTO cartridges, so the choice is about your estate and your budget rather than the tape.</p>
 {cmp_table}</section>
 <section class="section-card"><p class="eyebrow">Checklist</p><h2>What to check before you choose tape backup software</h2>
@@ -1095,15 +1078,15 @@ out.innerHTML='<h3>'+L.match.replace('{{v}}',v)+'</h3><p>'+r+'</p><p>'+L.compare
 }});
 }})();
 </script>"""
-    desc = "Find tape backup software for LTO: answer four questions and compare Veeam, Commvault and Nakivo, with a checklist and FAQ for tape libraries and drives."
+    desc = "Tape backup software finder: answer four questions about your servers, tape use, size and budget, get a match, then check it against a six-point list."
     names = ["Veeam Backup & Replication", "Commvault", "Nakivo", "Veeam for Microsoft 365", "CloudCasa"]
     ld = [faq_ld([tuple(x) for x in GUIDE_FAQS["/backup-software-finder"]]), breadcrumb_ld([("Home", "/"), ("Software finder", path)]),
           {"@context": "https://schema.org", "@type": "WebApplication", "name": "Tape backup software finder", "url": SITE + path,
-           "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "description": desc, "dateModified": "2026-12-01",
+           "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "description": desc, "dateModified": "2027-01-29",
            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "TapeBackup.org", "url": SITE}},
-          {"@context": "https://schema.org", "@type": "ItemList", "name": "Tape backup software compared",
+          {"@context": "https://schema.org", "@type": "ItemList", "name": "Products the tape backup software finder chooses from",
            "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n} for i, n in enumerate(names)]}]
-    write(path, page(path, "Tape Backup Software Finder: Best LTO Software", desc, body, ld))
+    write(path, page(path, "Tape Backup Software Finder: Four Quick Questions", desc, body, ld))
     return path
 
 

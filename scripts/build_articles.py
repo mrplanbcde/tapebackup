@@ -418,7 +418,7 @@ def build_howto(current):
             ["Backup software", "Scheduled backups of servers and virtual machines, retention and rotation.", "Kept by the software. Back up the catalogue too."],
             ["LTFS", "File archives you want to open later on any machine with LTFS.", "On the tape itself; it mounts like a disk."],
             ["tar on Linux", "Simple scripted copies from one Linux server.", "None. Label cartridges and keep your own list."],
-        ], "Tape backup methods") + '<p>Compare products in <a href="/best-tape-backup-software">best tape backup software</a>, including free options for small setups.</p>', anchor="method"),
+        ], "Tape backup methods") + '<p>Compare <a href="/best-tape-backup-software">tape backup software</a>, including free options for small setups.</p>', anchor="method"),
         sec("Linux with tar", "Linux: write a backup with tar and mt", f"""
 <p>Linux names the first tape drive <code>/dev/st0</code>, which rewinds when it is closed, and <code>/dev/nst0</code>, which does not ({src("https://man7.org/linux/man-pages/man4/st.4.html", "st man page")}). Use <code>/dev/nst0</code> so one command does not undo the position the last one set.</p>
 <pre><code>mt -f /dev/nst0 status          # check the drive sees a cartridge

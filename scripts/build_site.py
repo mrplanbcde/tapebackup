@@ -188,7 +188,7 @@ PANEL_RE = re.compile(r'<p class="panel-label">(?:Reader note|Why this page exis
 
 GUIDE_LINKS = [
     (("price", "cheap", "cost", "buy", "dollar", "500", "000"), "/lto-tape-price-trend", "Current LTO tape prices"),
-    (("software", "script", "linux", "built"), "/best-tape-backup-software", "Best tape backup software in 2026"),
+    (("software", "script", "linux", "built"), "/best-tape-backup-software", "Tape backup software compared"),
     (("drive", "sas", "rogue", "lto-6", "lto-8", "paperweight"), "/why-tape/lto-tape-drive", "How LTO tape drives work"),
     (("offsite", "archive", "strategy", "disks", "hard"), "/why-tape/lto-vs-hdd", "LTO tape vs HDD for long-term storage"),
     (("home", "libraries", "used"), "/resources/cheap-lto-tapes", "How to buy used LTO tapes safely"),
@@ -407,7 +407,7 @@ def build_llms(current):
         f"- [LTO price tracker]({SITE}/lto-tape-price-trend): all generations side by side with method and market notes.",
         f"- [LTO price history]({SITE}/lto-tape-price-trend/history): archived snapshots from September 2025 onward.",
         f"- [Backup calculator]({SITE}/backup-calculator): tape, disk or cloud recommendation with cartridge count and media cost.",
-        f"- [Tape backup software finder]({SITE}/backup-software-finder) and [best tape backup software 2026]({SITE}/best-tape-backup-software).",
+        f"- [Tape backup software finder]({SITE}/backup-software-finder) and [tape backup software compared]({SITE}/best-tape-backup-software).",
         f"- [LTO storage explained]({SITE}/lto-storage): how LTO tape storage works, the parts of a tape storage system, capacity and cost per TB; [how to store LTO tapes]({SITE}/resources/how-to-store-lto-tapes): temperature, humidity, cases, cabinets, racks and offsite rotation.",
         f"- [OWC LTO tape drives]({SITE}/resources/owc-lto-tape-drives): OWC Mercury Pro and Archive Pro; [LTO vs object storage]({SITE}/comparisons/lto-vs-object-storage): tape against S3, Wasabi and Glacier, plus S3-to-tape gateways.",
         f"- [Tape archive advisor]({SITE}/tape-archive-advisor): describe your LTO archive and get a ranked shortlist of 14 tape archive products (HSM, S3 to tape gateways, media archives) scored by the Tape Archive Software Ledger 2026, with a suggested setup and steps.",

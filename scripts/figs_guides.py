@@ -289,18 +289,17 @@ def fig_dpx():
 
 # ------------------------------------------------------------ 9 vendors
 def fig_vendors():
-    b = card(40, 30, 330, 250, ACC_50) + card(400, 30, 520, 250)
-    b += bolt(80, 72, .9, ACC) + f'<g transform="translate(442,52)"><rect x="0" y="12" width="14" height="24" fill="{INK2}"/><rect x="18" y="0" width="14" height="36" fill="{INK2}"/><rect x="36" y="8" width="14" height="28" fill="{INK2}"/></g>'
-    for i, n in enumerate(("Catalogic DPX", "Information2")):
-        b += chip(205, 130 + i * 70, n, 250, "#fff", ACC_D, 20, ACC_100)
-    big = (("Veritas NetBackup", "Commvault"), ("Veeam", "Arcserve"), ("Dell", "Cohesity"), ("Rubrik", "Data Protector"))
-    for r, row in enumerate(big):
+    """Left: suites that document standalone drives and libraries. Right: suites that reach tape through a second product."""
+    b = card(40, 30, 560, 250, ACC_50) + card(640, 30, 280, 250)
+    direct = (("Catalogic DPX", "Commvault"), ("Data Protector", "i2Backup"), ("NAKIVO", "NetBackup"), ("NetWorker", "Veeam"))
+    for r, row in enumerate(direct):
         for c, n in enumerate(row):
-            b += chip(535 + c * 240, 122 + r * 44, n, 220, "#f7f6fa", INK, 18)
-    b += cartridge(430, 320, .8, "LTO", ACC) * 0
+            b += chip(190 + c * 260, 70 + r * 56, n, 236, "#fff", ACC_D, 20, ACC_100)
+    for i, n in enumerate(("Arcserve UDP", "Cohesity", "Rubrik")):
+        b += chip(780, 82 + i * 72, n, 220, "#f7f6fa", INK, 20)
     b += cartridge(430, 312, .9, "LTO", ACC) + drv(535, 330, 110, 52, INK2)
-    b += arrow(205, 286, 440, 318, ACC, 4) + arrow(660, 286, 500, 318, ACC, 4)
-    return svg(960, 420, b, "Agile challengers and big incumbents all write to the same LTO cartridge")
+    b += arrow(320, 286, 422, 314, ACC, 4) + arrow(780, 286, 660, 340, INK2, 4)
+    return svg(960, 420, b, "Backup suites that write to LTO drives and libraries directly, and three that use a second product")
 
 
 # ------------------------------------------------------------ 10 LTO vs HDD
@@ -383,9 +382,9 @@ PLACEMENT = [
     {"path": "/resources/tape-backup-software/catalogicdpx", "file": "dpx-to-tape.svg", "w": 960, "h": 420,
      "alt": "Servers and a database send data to Catalogic DPX, which writes it with AES-256 encryption to a tape drive and cartridges, with a copy going offsite under a shield.",
      "caption": "DPX copies backups from servers and databases to tape with AES-256 encryption, and the cartridges can leave the building as an air-gapped copy."},
-    {"path": "/best-tape-backup-software", "file": "tape-software-vendors.svg", "w": 960, "h": 440,
-     "alt": "Two groups of backup software vendors, agile challengers and established incumbents, all connected to one LTO cartridge and drive.",
-     "caption": "The report groups Catalogic DPX and Information2 as agile challengers and Veritas, Commvault, Veeam and the other incumbents separately, but all of them write to the same LTO cartridges."},
+    {"path": "/best-tape-backup-software", "file": "tape-software-vendors.svg", "w": 960, "h": 420,
+     "alt": "Eight backup products connected directly to an LTO cartridge and drive, and three more, Arcserve UDP, Cohesity and Rubrik, in a separate group.",
+     "caption": "Eight of the eleven suites document both standalone drives and tape libraries. Arcserve UDP, Cohesity and Rubrik reach tape through a second product."},
     {"path": "/why-tape/lto-vs-hdd", "file": "lto-vs-hdd-shelf.svg", "w": 960, "h": 420,
      "alt": "A powered hard drive marked 5 years and 298 MB/s beside an unpowered LTO cartridge on a shelf marked 30 years and 400 MB/s.",
      "caption": "A current enterprise hard drive has a 5-year warranty and sustains up to 298 MB/s. An LTO-9 cartridge is rated for up to 30 years on a shelf without power, and its drive streams at 400 MB/s."},
