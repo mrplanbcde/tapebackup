@@ -124,7 +124,7 @@ def build_pillar(current):
         ("Is LTO tape still used?", "Yes. LTO shipped 160.3 exabytes of capacity in 2025, and shipments in the first quarter of 2026 were up 57% on a year earlier."),
         ("How long does LTO tape last?", "Manufacturers rate LTO cartridges for 30 years of archival storage at 16 to 25 °C and 20 to 50% humidity. In practice the limit is usually drive availability, so plan to migrate every two or three generations."),
         ("How much does LTO tape cost?", f"An 18 TB LTO-9 cartridge costs {rng(l9['cartridge'], True)}{where} as of {date_text()}, about {per_tb(l9['cartridge'])} per TB. A new LTO-9 drive costs {drive_rng(l9.get('driveInternal'))}."),
-        ("Do I need special software for LTO tape?", "Yes, either backup software that supports tape drives or LTFS, which lets the operating system mount a tape like a disk. Windows, macOS and Linux all have free LTFS tools."),
+        ("Do I need special software for LTO tape?", "Yes, either backup software that supports tape drives or LTFS, which lets the operating system mount a tape like a disk. LTFS software is free on Linux. On Windows and macOS it depends on the drive brand."),
     ]
     return article(path, "What Is LTO? LTO Tape Meaning, Drives and Compatibility",
                    "LTO stands for Linear Tape-Open, the tape format for backups and archives. How it works, which drive reads which tape, and capacity up to 40 TB.",
@@ -430,18 +430,34 @@ def build_library(current):
 
 def build_ltfs(current):
     path = "/resources/ltfs"
+    ibm = '<a href="https://www.ibm.com/docs/en/storage-archive-sde/2.4.8?topic=planning-system-requirements">IBM Storage Archive Single Drive Edition</a>'
+    quantum = '<a href="https://www.quantum.com/en/service-support/downloads-and-firmware/ltfs/">Quantum LTFS</a>'
+    ref = '<a href="https://github.com/LinearTapeFileSystem/ltfs">LTFS reference implementation</a>'
+    canister = '<a href="https://hedge.co/products/canister">Canister</a>'
+    yoyotta = '<a href="https://www.yoyotta.com/">YoYotta</a>'
     sections = [
         sec("What it is", "What LTFS does", """
 <p>LTFS (Linear Tape File System) formats an LTO cartridge from LTO-5 onward into two partitions: one holds the file index and the other holds file data. Mount the tape and it appears as a drive or folder. Files can be exchanged between compatible LTFS systems without the original backup application's catalogue.</p>
 <p>That self-describing format is why LTFS is the standard for exchanging tapes between companies, especially in film, TV and post-production.</p>
 <p>The file system does not remove hardware compatibility limits. Your drive must still read the cartridge generation. See the <a href="/why-tape/lto-tape-drive">LTO tape drive guide</a>.</p>"""),
-        sec("Software", "LTFS software by operating system", table(["Operating system", "Free vendor tools", "Open source or paid option"], [
-            ["Windows", '<a href="https://www.ibm.com/docs/en/storage-archive-sde/2.4.8?topic=planning-system-requirements">IBM Storage Archive Single Drive Edition</a>. Quantum Windows LTFS is no longer supported.', '<a href="https://hedge.co/products/canister/downloads">Canister</a>: paid software with a trial.'],
-            ["macOS", '<a href="https://qsupport.quantum.com/kb/flare/content/LTFS/DocCenter/IndexLTFS.htm">Quantum LTFS for macOS</a>.', '<a href="https://github.com/LinearTapeFileSystem/ltfs">LTFS reference implementation</a>; <a href="https://hedge.co/products/canister/downloads">Canister</a> is a paid option.'],
-            ["Linux", '<a href="https://www.ibm.com/docs/en/storage-archive-sde/2.4.8?topic=planning-system-requirements">IBM Storage Archive Single Drive Edition</a>; <a href="https://qsupport.quantum.com/kb/flare/content/LTFS/DocCenter/IndexLTFS.htm">Quantum LTFS</a>.', '<a href="https://github.com/LinearTapeFileSystem/ltfs">Open-source LTFS reference implementation</a>.'],
-        ], "LTFS software by OS") + """
-<p>HPE discontinued its free StoreOpen tools on 31 July 2026 and no longer offers the download (<a href="https://support.hpe.com/hpesc/public/docDisplay?docId=sd00001247en_us&amp;page=GUID-D7147C7F-2016-0901-084D-0000000005B5.html&amp;docLocale=en_US">HPE support</a>).</p>
-<p>Check the exact OS release, drive model and interface in the selected tool's support list. An OS family in this table does not mean every release is supported. IBM's current requirements list Windows and Linux; for macOS, use a tool whose release notes cover your system. <a href="https://qsupport.quantum.com/kb/flare/content/LTFS/DocCenter/IndexLTFS.htm">Quantum confirms that its Windows LTFS support has ended</a>.</p>"""),
+        sec("Software", "Which LTFS software to download", f"""
+<p>Start with the brand of your drive, then look up your operating system. The brand decides more than the system does, because each vendor supports its own drives.</p>
+{table(["Drive brand", "Windows", "macOS", "Linux"], [
+            ["IBM", f"{ibm}, free", f"IBM's requirements do not list macOS. {canister} or {yoyotta}, both paid", f"{ibm}, free"],
+            ["HPE", "No current download that lists HPE drives. Use a Linux or macOS machine", f"{canister} or {yoyotta}, both paid", f"{ref}, free, for LTO-5 to LTO-9"],
+            ["Quantum", f"Quantum support has ended. {canister}, paid, lists Model C drives from LTO-7 to LTO-9", f"{quantum}, free", f"{quantum}, free"],
+        ], "LTFS software by drive brand and operating system")}
+<p><strong>HPE StoreOpen is gone.</strong> HPE <a href="https://support.hpe.com/hpesc/public/docDisplay?docId=sd00001247en_us&amp;page=GUID-D7147C7F-2016-0901-084D-0000000005B5.html&amp;docLocale=en_US">discontinued it on 31 July 2026</a> and removed the download. Tapes written with StoreOpen are LTFS tapes, so another LTFS tool that supports your drive can mount them.</p>"""),
+        sec("Versions and cost", "Current versions, supported systems and cost", table(["Software", "Latest version", "Drives and systems listed", "Cost and licence"], [
+            [ibm, '<a href="https://github.com/LinearTapeFileSystem/ltfs/releases">2.4.9.1</a>, November 2026', "IBM LTO-5 to LTO-10. Windows 11, Windows Server 2022 and 2025, Red Hat Enterprise Linux 8.10, 9.4, 9.6 and 9.7", "No charge. Download from IBM Fix Central with an IBM account"],
+            [quantum, "2.4.6.1, June 2024", "Quantum LTO-6 Model C and later, IBM LTO-6 to LTO-9. Red Hat 7, 8 and 9, SUSE 12, macOS", "Free download"],
+            [ref, '<a href="https://github.com/LinearTapeFileSystem/ltfs/releases">2.4.9.1</a>, November 2026', "IBM and HP LTO-5 to LTO-9, Quantum half-height LTO-5 to LTO-9. Linux, macOS, FreeBSD and NetBSD", "Free, open source under a BSD licence. Source code only, so you compile it"],
+            [canister, '<a href="https://docs.hedge.video/canister/releases">26.3 for macOS</a>, October 2026; 26.2 for Windows, November 2026', 'macOS: IBM LTO-5 to LTO-10, HP and Quantum LTO-5 to LTO-9. Windows: IBM LTO-5 to LTO-10, Quantum Model C LTO-7 to LTO-9. <a href="https://docs.hedge.video/canister/requirements">Requirements</a>', ("From $399. " if BP.MKT.is_us else "") + "One-time licence with a year of updates, 10-day trial"],
+            [yoyotta, "Version 4", "LTO-5 to LTO-10. macOS only", "12-month licences"],
+        ], "LTFS software versions, drives and cost") + """
+<p>IBM's system list comes from its requirements page for version 2.4.8. Check the exact drive model, interface and system release on the vendor page before you install.</p>
+<p>Avoid open-source builds older than 2.4.9.0. That release <a href="https://github.com/LinearTapeFileSystem/ltfs/releases">fixed data loss on Linux</a> for writes larger than the tape block size.</p>
+<p>On a Mac, check macFUSE before you upgrade macOS. YoYotta <a href="https://yoyotta.com/v3.html">warns</a> that the vendor LTFS packages may not install with recent macFUSE versions, and that older macFUSE versions do not install on macOS 26 or 27.</p>"""),
         sec("Setup", "How to set up LTFS", """
 <ol>
 <li><strong>Install the supported software.</strong> Connect a compatible drive. Install the vendor's required driver, LTFS package and file-system dependencies for your OS.</li>
@@ -456,28 +472,30 @@ def build_ltfs(current):
 <ul>
 <li><strong>Sequential access.</strong> The drive must wind to the file's location. Frequent seeks interrupt streaming.</li>
 <li><strong>No in-place file edits.</strong> Changed file data is appended rather than overwriting the old blocks. Deleting a file removes its entry but does not reclaim the tape space.</li>
-<li><strong>Small files.</strong> Large collections of small files can read slowly. Group related small files into archives when that fits the restore workflow.</li>
+<li><strong>Small files.</strong> Large collections of small files can read slowly. Group related small files into archives when that fits the restore workflow. IBM asks for <a href="https://www.ibm.com/docs/en/storage-archive-sde/2.4.8?topic=planning-system-requirements">1 GB of free memory per million files</a> on the tape.</li>
+<li><strong>WORM cartridges.</strong> IBM's LTFS software does not support them.</li>
 <li><strong>Index updates.</strong> Unmount writes the current metadata. Interrupting the drive before unmount completes risks an incomplete or inconsistent view of the tape.</li>
 <li><strong>Backup jobs.</strong> LTFS alone does not provide a backup schedule or retention policy. Use <a href="/best-tape-backup-software">tape backup software</a> if those are requirements.</li>
 </ul>
 <p>The <a href="https://msstconference.org/MSST-history/2010/Papers/MSST/Pease.pdf">IBM LTFS design paper</a> explains appended data, and <a href="https://www.overlandtandberg.com/products/neo-tape/lto-software/ltfs-archive/">Overland-Tandberg's LTFS guidance</a> discusses small-file workloads.</p>"""),
         sec("Compatibility", "LTFS versions and drives", """
-<p>LTFS works on LTO-5 and every later generation. Newer LTFS versions read tapes written by older ones, but an old tool may refuse a tape formatted with a newer index version, so use the same or a newer version when exchanging tapes. The drive must still read the cartridge generation; see the <a href="/lto-tape-capacity">LTO capacity chart</a> for compatibility.</p>"""),
+<p>LTFS works on LTO-5 and every later generation, as long as the software lists your drive. IBM Storage Archive, Canister and YoYotta list LTO-10; Quantum LTFS and the open-source driver list stop at LTO-9. Newer LTFS versions read tapes written by older ones, but an old tool may refuse a tape formatted with a newer index version, so use the same or a newer version when exchanging tapes. The drive must still read the cartridge generation; see the <a href="/lto-tape-capacity">LTO capacity chart</a> for compatibility.</p>"""),
         more_guides(path),
     ]
     faqs = [
         ("What is LTFS?", "LTFS means Linear Tape File System. It stores a file index on the cartridge so compatible software can mount the tape and access named files."),
-        ("Is LTFS software free?", "Free vendor tools and an open-source reference implementation are available. Paid tools such as Canister add a separate application workflow. Check OS and drive support before installing."),
-        ("Which LTFS software works on Windows?", "Check IBM Storage Archive Single Drive Edition for your exact Windows release and drive. Canister is a paid option. HPE discontinued StoreOpen on 31 July 2026. Quantum's Windows LTFS is no longer supported."),
+        ("Is LTFS software free?", "Often, yes. IBM and Quantum offer free LTFS downloads for the drives they support, and the LTFS reference implementation is open source. Canister and YoYotta are paid applications."),
+        ("Which LTFS software works on Windows?", "IBM Storage Archive Single Drive Edition is free and supports IBM LTO-5 to LTO-10 drives on Windows 11 and Windows Server 2022 and 2025. Canister is a paid option for IBM drives and newer Quantum drives. HPE and Quantum no longer offer supported LTFS software for Windows."),
+        ("Can I still download HPE StoreOpen?", "No. HPE discontinued StoreOpen on 31 July 2026 and it is no longer available for download. On Linux, the open-source LTFS reference implementation lists HP LTO-5 to LTO-9 drives. On a Mac, Canister and YoYotta are paid options."),
         ("Do I need to format an LTFS tape each time?", "No. Format a cartridge when preparing it for LTFS. Mount an existing compatible LTFS tape to read it. Reformatting is not a step in normal file recovery."),
         ("Can I edit files on an LTFS tape?", "Changed data is appended rather than edited in place. Deleted files disappear from the directory, but their old blocks still occupy tape space until the cartridge is reformatted."),
         ("Can LTFS read a tape made by backup software?", "Only if it was written in LTFS format. A tape in a backup application's own format needs software that understands that format."),
     ]
-    return article(path, "LTFS Software: Windows, macOS, Linux and Setup Guide",
-                   "LTFS software for Windows, macOS and Linux, free vendor tools and paid options, format and mount steps, and file-access limits.",
+    return article(path, "LTFS Software: Downloads for Windows, macOS and Linux",
+                   "Which LTFS software to download for IBM, HPE and Quantum drives on Windows, macOS and Linux, with current versions, cost and setup steps.",
                    "LTFS Software and Setup Guide",
-                   "LTFS is the Linear Tape File System. It lets a compatible LTO tape mount as a file volume so you can copy files by name. Choose LTFS software for your OS and drive, format a cartridge, mount it, then unmount it before ejecting.",
-                   "LTFS guide", sections, faqs, PUBLISHED, [("Home", "/"), ("Resources", "/resources"), ("LTFS", path)], modified="2026-12-01")
+                   "LTFS, the Linear Tape File System, lets an LTO tape mount like a disk so you can copy files by name. Choose LTFS software by drive brand first: IBM and Quantum offer free downloads for their drives, HPE discontinued StoreOpen in July 2026, and an open-source version runs on Linux.",
+                   "LTFS guide", sections, faqs, PUBLISHED, [("Home", "/"), ("Resources", "/resources"), ("LTFS", path)], modified="2027-02-09")
 
 
 # ---------------------------------------------------------------- data recovery

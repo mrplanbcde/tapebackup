@@ -457,7 +457,7 @@ GUIDE_FAQS = {
         ],
         [
             "Do I need backup software to write to LTO tape?",
-            "Not for a simple archive. LTFS lets you copy files to an LTO-5 or newer cartridge like a drive, using free tools from the drive vendors. Backup software adds what LTFS lacks: scheduling, a searchable catalogue across many cartridges, verification, retention rules and library control."
+            "Not for a simple archive. LTFS lets you copy files to an LTO-5 or newer cartridge like a drive, with free software for many drives. Backup software adds what LTFS lacks: scheduling, a searchable catalogue across many cartridges, verification, retention rules and library control."
         ],
         [
             "Does Veeam back up to tape?",
