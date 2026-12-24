@@ -52,8 +52,9 @@ READ_BY = {
 }
 # Generation pages that open with the specification table and name the lowest-price sellers.
 SPECS_FIRST = ("LTO-8", "LTO-9")
-# Pages where the drive section opens with a direct price answer and comes right after the cartridge listings.
-DRIVE_ANSWER = ("LTO-8",)
+# Pages where the drive section opens with a direct price answer, and those where it comes right after the cartridge listings.
+DRIVE_ANSWER = ("LTO-6", "LTO-8", "LTO-10")
+DRIVES_EARLY = ("LTO-8",)
 # Extra compatibility or handling facts under the specification table, each with its source.
 SPEC_NOTES = {
     "LTO-8": 'LTO-7 Type M (also called M8) is a new LTO-7 cartridge initialized to hold 9 TB instead of 6 TB. LTO-8 drives read and write it (<a href="https://www.lto.org/lto-generation-compatibility/">LTO Program compatibility</a>). LTO-7 drives cannot read it (<a href="https://www.ibm.com/docs/en/ts4300-tape-library?topic=cartridges-lto-type-m-cartridge-m8">IBM documentation</a>), and neither can LTO-9 drives, so keep an LTO-8 drive for any Type M tapes you have.',
@@ -417,6 +418,15 @@ def drive_answer(gen, g):
     return s
 
 
+def lto6_drive_answer(g, lto7):
+    """What is still sold new for LTO-6, and which drives read LTO-6 tapes today."""
+    s = drive_answer("LTO-6", g) or f"LTO-6 cartridges are still sold new, but no new LTO-6 tape drive was listed at the sellers we checked on {date_text()}."
+    s += " LTO-6 and LTO-7 drives read and write LTO-6 tapes; LTO-8 and newer drives do not read them."
+    wi, de = lto7.get("driveInternal") or {}, lto7.get("driveExternal") or {}
+    kinds = [f"{rng(item, False)} for an {kind} model{fallback_note(item)}" for kind, item in (("internal", wi), ("external desktop", de)) if item.get("low") is not None]
+    return s + (f" A new LTO-7 drive costs {' and '.join(kinds)}." if kinds else "")
+
+
 def drive_cell(wi, de, sym=None):
     """History-table text for internal and external drive prices."""
     a, b = rng(wi, False, sym), rng(de, False, sym)
@@ -531,9 +541,9 @@ def build_gen_page(gen, g, history, current):
     if len(title) > 60:
         title = f"{gen} Price {CURRENT_SHORT}: Tape {short_rng(c)} ({per_tb(c).replace(' to ', '-')}/TB)"
     desc = f"{gen} price in {CURRENT_LABEL}: tapes {short_rng(c)} ({per_tb(c).replace(' to ', '-')}/TB)" + (f", drives {drv}" if drv else "") + f". Checked at {sellers_phrase()} on {date_text()}, with WORM media and price history."
-    if len(desc) > 160:
+    if len(desc) > 155:
         desc = f"{gen} price in {CURRENT_LABEL}: tapes {short_rng(c)}" + (f", drives {drv}" if drv else "") + f". Checked at {sellers_phrase()}, with WORM media, cost per TB and price history."
-    if len(desc) > 160:
+    if len(desc) > 155:
         desc = f"{gen} price in {CURRENT_LABEL}: tapes {short_rng(c)}" + (f", drives {drv}" if drv else "") + ". WORM media, cost per TB and price history."
     h1 = f"{gen} Tape: Price, Specs and Compatibility"
     if gen in SPECS_FIRST:
@@ -586,15 +596,18 @@ def build_gen_page(gen, g, history, current):
             drive_parts.append(f"<h3>{label}: {rng(item, False)}</h3>" + table(["Part number", "Seller", "Price", "Note"], listing_rows(item["datapoints"]), f"{gen} {label}", num_cols=(2,)))
     drive_note = ""
     if gen == "LTO-6" and not (wi or {}).get("datapoints"):
-        drive_note = "<p>No new internal LTO-6 drive was listed. Refurbished drives are mostly sold by quote, so check warranty terms and head hours before buying used.</p>"
+        drive_note = ("<p>" + ("No new internal LTO-6 drive was listed. " if (de or {}).get("datapoints") else "") + "Refurbished drives are mostly sold by quote, so check warranty terms and head hours before buying used.</p>")
     if gen == "LTO-10":
         if (wi or {}).get("datapoints"):
             drive_note = "<p>No half-height LTO-10 drive was listed at the sellers checked. LTO-10 drives so far ship as full-height units.</p>"
         else:
-            drive_note = "<p>No half-height LTO-10 drive and no bare internal LTO-10 drive was listed at the sellers checked. LTO-10 drives so far ship as full-height units, in desktop enclosures or as library modules.</p>"
-    answer = f"<p><strong>{esc(drive_answer(gen, g))}</strong></p>" if gen in DRIVE_ANSWER and drive_answer(gen, g) else ""
-    parts.insert(1 if gen in DRIVE_ANSWER else len(parts), f"""<section class="section-card" id="drive-prices"><p class="eyebrow">Hardware</p><h2>{gen} tape drive prices</h2>{answer}
-<p>New standalone SAS drives. You also need a SAS HBA in the host, and backup software that supports the drive.</p>{drive_note}{''.join(drive_parts) or '<p>No new standalone drive listings were found.</p>'}</section>""")
+            drive_note = "<p>No half-height LTO-10 drive and no bare internal LTO-10 drive was listed at the sellers checked. LTO-10 drives so far ship as full-height units, mostly in desktop enclosures or as library modules.</p>"
+    answer = ""
+    if gen in DRIVE_ANSWER:
+        answer = lto6_drive_answer(g, current["generations"]["LTO-7"]) if gen == "LTO-6" else drive_answer(gen, g)
+        answer = answer and f"<p><strong>{esc(answer)}</strong></p>"
+    parts.insert(1 if gen in DRIVES_EARLY else len(parts), f"""<section class="section-card" id="drive-prices"><p class="eyebrow">Hardware</p><h2>{gen} tape drive {'price' if gen == 'LTO-10' else 'prices'}</h2>{answer}
+<p>New standalone SAS drives. You also need a SAS HBA in the host, and backup software that supports the drive.</p>{drive_note}{''.join(drive_parts) or ('' if answer else '<p>No new standalone drive listings were found.</p>')}</section>""")
 
     if MKT.is_us:
         hist_rows = [[f"<strong>{CURRENT_LABEL} (current)</strong>", esc(rng(c, True)), esc(drive_cell(wi, de))]]

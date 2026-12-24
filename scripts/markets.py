@@ -119,6 +119,9 @@ def _summarise(dps, native_tb):
         if not d["in_range"] and "not counted in the range" not in d["note"]:
             d["note"] = (d["note"] + "; " if d["note"] else "") + "not counted in the range"
     counted = [d["price"] for d in singles if d["in_range"]] or prices
+    if not any(d["in_range"] for d in singles):  # nothing else to show, so these prices are the range
+        for d in singles:
+            d["note"] = re.sub(r"(?:; )?not counted in the range", "", d["note"])
     lo, hi = min(counted), max(counted)
     return {"low": lo, "high": hi, "perTBLow": round(lo / native_tb, 2) if native_tb else None,
             "perTBHigh": round(hi / native_tb, 2) if native_tb else None, "datapoints": dps}
