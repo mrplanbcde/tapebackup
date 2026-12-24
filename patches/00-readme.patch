@@ -1,0 +1,22 @@
+From e5c8e52f8406d09189e2ed6703ed328dc96398b5 Mon Sep 17 00:00:00 2001
+From: Dali <lida0407@gmail.com>
+Date: Thu, 24 Dec 2026 14:01:47 +0100
+Subject: [PATCH] [queue 00] README: mention the publishing queue
+
+---
+ README.md | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/README.md b/README.md
+index 58c0c7f3..85b4a338 100644
+--- a/README.md
++++ b/README.md
+@@ -19,3 +19,5 @@ npx vercel deploy -y
+ 
+ - DNS currently points `tapebackup.org` and `www.tapebackup.org` at Vercel.
+ - The Q&A section is implemented as static HTML for predictable routing and easy publishing.
++
++Updates prepared in advance are published from the branch publish-queue.
+-- 
+2.54.0 (Apple Git-157)
+

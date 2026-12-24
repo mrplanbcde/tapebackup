@@ -1,0 +1,99 @@
+name: Publish queue
+
+# Twice a week (Tuesday and Friday) this publishes the next prepared update from the
+# branch "publish-queue". The second run of the day only acts if the first one did not.
+# Pause: set "paused": true in queue.json on that branch, or disable this workflow in the Actions tab.
+# A push to the branch only checks that every waiting update still applies and builds.
+on:
+  schedule:
+    - cron: "17 7 * * 2,5"
+    - cron: "17 13 * * 2,5"
+  workflow_dispatch:
+    inputs:
+      id:
+        description: "Item number to publish now (empty = next one that is due)"
+        required: false
+        default: ""
+      dry_run:
+        description: "Test only, publish nothing"
+        type: boolean
+        default: true
+  push:
+    branches: [publish-queue]
+
+permissions:
+  contents: write
+  actions: write
+  issues: write
+
+concurrency:
+  group: publish-queue
+  cancel-in-progress: false
+
+jobs:
+  queue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+      QUEUE_ERROR_FILE: ${{ github.workspace }}/queue-error.txt
+      ITEM: ${{ inputs.id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          path: site
+      - uses: actions/checkout@v4
+        with:
+          ref: publish-queue
+          path: queue
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.9"
+      - name: Prepare
+        run: |
+          pip install --quiet -r queue/requirements.txt
+          git config --global user.name "tapebackup-queue"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Check every waiting update
+        if: github.event_name == 'push'
+        working-directory: site
+        run: python3 ../queue/publish_queue.py check-all
+      - name: Publish the next update
+        id: release
+        if: github.event_name != 'push'
+        working-directory: site
+        run: |
+          args=(release)
+          if [ -n "$ITEM" ]; then args+=(--id "$ITEM"); fi
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then args+=(--dry-run --force); fi
+          python3 ../queue/publish_queue.py "${args[@]}"
+      - name: Deploy
+        if: steps.release.outputs.released != ''
+        working-directory: site
+        run: |
+          sha="$(git rev-parse HEAD)"
+          gh workflow run deploy-cloudflare.yml --ref main
+          for i in $(seq 1 60); do
+            sleep 10
+            state="$(gh run list --workflow deploy-cloudflare.yml --commit "$sha" --event workflow_dispatch --limit 1 --json status,conclusion --jq '.[0] | "\(.status) \(.conclusion)"')"
+            echo "$state"
+            case "$state" in
+              "completed success") exit 0 ;;
+              completed*) echo "the deploy run ended with: $state" > "$QUEUE_ERROR_FILE"; exit 1 ;;
+            esac
+          done
+          echo "the deploy did not finish in 10 minutes" > "$QUEUE_ERROR_FILE"; exit 1
+      - name: Check the live pages
+        if: steps.release.outputs.released != ''
+        working-directory: site
+        run: python3 ../queue/publish_queue.py live --id "${{ steps.release.outputs.released }}"
+      - name: Report a problem
+        if: failure() && github.event_name == 'schedule'
+        working-directory: site
+        run: |
+          title="Publishing queue stopped"
+          { echo "The scheduled update was not completed."; echo; echo '```'; head -c 3000 "$QUEUE_ERROR_FILE" 2>/dev/null || echo "see the run log"; echo '```'; echo; echo "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"; } > body.md
+          n="$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number // empty')"
+          if [ -n "$n" ]; then gh issue comment "$n" --body-file body.md; else gh issue create --title "$title" --body-file body.md; fi

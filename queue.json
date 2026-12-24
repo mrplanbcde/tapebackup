@@ -1,0 +1,3 @@
+{"paused": true, "min_days_between": 2, "items": [
+ {"id": "00", "title": "README note (pipeline test)", "not_before": "2026-12-29", "patch": "patches/00-readme.patch", "urls": ["https://tapebackup.org/"], "proof": [{"url": "https://tapebackup.org/lto-tape", "text": "LTO (Linear Tape-Open) is an open standard"}]}
+]}
