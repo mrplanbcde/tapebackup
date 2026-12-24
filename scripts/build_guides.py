@@ -619,22 +619,29 @@ def build_lifespan(current):
     path = "/why-tape/lto-tape-lifespan"
     sections = [
         sec("The 30-year figure", "Where the 30 years comes from", """
-<p>Fujifilm, Sony and the drive vendors rate LTO cartridges for 30 years of archival storage. The figure comes from accelerated ageing tests of the magnetic coating and base film, and it assumes the cartridge is stored in controlled conditions and handled correctly. A cartridge kept in a hot car or a damp basement will not last that long.</p>"""),
-        sec("Storage conditions", "How to store LTO tapes", """
+<p>The 30 years is a storage rating for a cartridge kept cool, dry and unused on a shelf. IBM's LTO-8 announcement defines it as <a href="https://www.ibm.com/docs/en/announcement_archive/ENUS117-098/ENUS117-098.PDF">at least 30 years with less than 5% loss in demagnetization</a>, at 16 to 25 °C and 20 to 50% relative humidity. Quantum's <a href="https://www.quantum.com/hubfs/Website%20Files/Product%20Detail/lto-media/quantum-media_care_guide.pdf">media care guide</a> says up to 30 years under similar conditions.</p>
+<p>It is a rating, so it does not promise that a tape will still work in year 30 or that a drive will exist to read it. A cartridge kept in a hot car or a damp basement will not last that long.</p>"""),
+        sec("Storage conditions", "How to store LTO tapes", table(["Cartridge", "Recommended storage temperature", "Relative humidity"], [
+            ["LTO-5 to LTO-8", "16 to 25 °C", "20 to 50%"],
+            ["LTO-9 and LTO-10 (30 TB)", "15 to 25 °C", "20 to 50%"],
+            ["LTO-10 (40 TB)", "15 to 35 °C", "20 to 80%, with the upper limit only at 15 to 25 °C"],
+        ], "Recommended storage conditions for LTO cartridges") + """
+<p>These are Fujifilm's <a href="https://www.fujifilm.com/ie/en/business/data-management/datastorage/ltotape/specifications">cartridge specifications</a> and its <a href="https://asset.fujifilm.com/www/us/files/2026-04/f504b921d82ca915758da2ea1b660c81/FNAC-DSS_LTO-10_40_TB_Tape_Spec_Sheet-02.2026.pdf">40 TB data sheet</a>. The LTO-5 to LTO-8 figures are for long-term storage. Warmer or damper rooms are for short periods: Quantum allows LTO-9 tapes at 15 to 35 °C and 20 to 80% humidity for <a href="https://qsupport.quantum.com/kb/flare/Content/lto/PDF/6-68132-04_RevA_Quantum%20LTO9_User_Guide.pdf">less than six months</a>.</p>
 <ul>
-<li><strong>Temperature and humidity:</strong> 16 to 25 °C and 20 to 50% relative humidity for long-term storage, kept stable.</li>
-<li><strong>Acclimatise before use:</strong> give cartridges about a day in the room with the drive if they come from a colder or warmer place.</li>
+<li><strong>Acclimatise before use:</strong> IBM asks for <a href="https://www.ibm.com/docs/en/storage-deep-archive/1.2.0?topic=media-environmental-shipping-specifications-lto-tape-cartridges">24 hours</a> in the room with the drive if cartridges come from a colder or warmer place.</li>
 <li><strong>Keep them in their cases,</strong> upright, away from dust, direct sunlight and strong magnetic fields.</li>
+<li><strong>Keep them out of the heat.</strong> IBM warns that a tape exposed to more than 52 °C <a href="https://www.ibm.com/support/pages/system/files/inline-files/ibm_lto_drives.pdf">may be permanently damaged</a>.</li>
 <li><strong>Do not drop them.</strong> A dropped cartridge can lose its leader pin or shift the reel; test it before trusting it.</li>
 </ul>
 <p>Cases, cabinets, racks and offsite rotation are covered in <a href="/resources/how-to-store-lto-tapes">how to store LTO tapes</a>.</p>"""),
-        sec("Wear", "Loads and full-file passes", table(["Use rating", "What it counts", "IBM media specification"], [
-            ["Load/unload cycles", "Each time a cartridge is loaded into a drive and unloaded again", "20,000"],
-            ["Full-file passes", "Reading or writing the whole length of the tape", "300"],
+        sec("Wear", "Loads and full-file passes", table(["Use rating", "What it counts", "IBM", "Quantum"], [
+            ["Load/unload cycles", "Each time a cartridge is loaded into a drive and unloaded again", "20,000", "20,000 for LTO-8 and LTO-9"],
+            ["Full-file passes", "Reading or writing the whole length of the tape", "300", "200 to 364"],
         ], "LTO cartridge use ratings") + """
-<p>These are two separate wear limits, and neither is the same as the 30-year shelf rating. The figures are from IBM's <a href="https://asset.fujifilm.com/master/americas/files/2020-03/98c5c729dab34b0bb1fc6a2fa149c74b/IBM_Defining_the_Future_of_Tape.pdf">media quality specification</a> for LTO generation 3 and later; check the datasheet of the cartridge you buy. An archive tape that is written once and read occasionally will never get near them. Tapes used for daily backups wear faster, which is one reason to rotate them and replace them on a schedule.</p>"""),
+<p>These are two separate wear limits, and neither is the same as the 30-year shelf rating. IBM's figures are from its <a href="https://asset.fujifilm.com/master/americas/files/2020-03/98c5c729dab34b0bb1fc6a2fa149c74b/IBM_Defining_the_Future_of_Tape.pdf">media quality specification</a> for LTO generation 3 and later. Quantum's are from its <a href="https://qsupport.quantum.com/kb/flare/Content/lto/PDF/6-68132-04_RevA_Quantum%20LTO9_User_Guide.pdf">LTO-9 user guide</a> and media care guide, which says the number of passes depends on the drive's condition, the room and handling.</p>
+<p>An archive tape that is written once and read occasionally will never get near these limits. A tape rewritten in full every week reaches 300 passes in under six years, so replace tapes in heavy rotation on a schedule.</p>"""),
         sec("The real limit", "Drives run out before tapes do", f"""
-<p>The tape usually outlives the drives that can read it. LTO-8 and newer drives read only one generation back, and new drives for older generations disappear within a few years. A perfectly preserved LTO-5 tape is useless without a working LTO-5, LTO-6 or LTO-7 drive.</p>
+<p>The tape usually outlives the drives that can read it. LTO-8 and LTO-9 drives read only one generation back, LTO-10 drives read only LTO-10, and new drives for older generations disappear within a few years. A perfectly preserved LTO-5 tape is useless without a working LTO-5, LTO-6 or LTO-7 drive.</p>
 <p>So the practical lifespan of an archive is set by your migration plan: copy to current media every two or three generations, and keep at least one working drive for every generation still on your shelves. See <a href="/resources/lto-tape-migration">LTO tape migration</a>.</p>"""),
         sec("Compared", "Tape vs hard drive lifespan", """
 <p>Hard drives are usually replaced after 4 to 6 years in service, and a drive left unpowered on a shelf for years is not designed for archival storage. Tape is designed to sit unpowered. See <a href="/why-tape/lto-vs-hdd">LTO vs HDD</a>.</p>"""),
@@ -648,18 +655,18 @@ def build_lifespan(current):
         more_guides(path),
     ]
     faqs = [
-        ("How long do LTO tapes last?", "Manufacturers rate them for 30 years of archival storage at 16 to 25 °C and 20 to 50% relative humidity. Drive availability usually ends earlier, so migrate every two or three generations."),
-        ("What is the shelf life of LTO-9 tape?", "30 years in archival conditions, and the cartridge is rated for 20,000 load and unload cycles."),
+        ("How long do LTO tapes last?", "Up to 30 years on a shelf, at 16 to 25 °C and 20 to 50% relative humidity. Drives that can read the tape usually disappear sooner, so migrate every two or three generations."),
+        ("What is the shelf life of LTO-9 tape?", "30 years in archival conditions, which Quantum gives as 15 to 25 °C and 20 to 50% relative humidity. The cartridge is rated for 20,000 load and unload cycles."),
         ("Does LTO tape degrade if not used?", "Slowly, and much more slowly than a hard drive left unpowered, as long as it is stored cool, dry and stable. Read samples back periodically to check."),
         ("Should I rewind or re-tension LTO tapes?", "No routine re-tensioning is needed for LTO. Store cartridges properly and let the drive handle tension when it reads them."),
-        ("Does a 30-year shelf life mean 30 years of daily backups?", "No. The 30-year figure is for storage. Use wears a cartridge separately: IBM's media specification lists 20,000 load and unload cycles and 300 full-file passes."),
+        ("Does a 30-year shelf life mean 30 years of daily backups?", "No. The 30-year figure is for storage. Use wears a cartridge separately: IBM's media specification lists 20,000 load and unload cycles and 300 full-file passes, and Quantum gives 200 to 364 passes."),
         ("How often should I check stored LTO tapes?", "Read back every tape after writing it, read a rotating sample each year, and test a restore whenever you change drives or software."),
     ]
-    return article(path, "How Long Do LTO Tapes Last? Lifespan and Storage",
-                   "LTO tape lifespan: the 30-year archival rating, storage conditions, load cycles and full-file passes, drive compatibility and a check schedule.",
+    return article(path, "LTO Tape Lifespan: How Long Do LTO Tapes Last?",
+                   "LTO tape lifespan is up to 30 years in cool, dry storage. See storage limits by generation, load and pass ratings, and why drives run out first.",
                    "How Long Do LTO Tapes Last?",
-                   "LTO cartridges are rated for 30 years of archival storage at 16 to 25 °C and 20 to 50% humidity, but the practical limit is usually the drives: LTO-8 and newer read only one generation back, so plan to migrate every two or three generations.",
-                   "Lifespan guide", sections, faqs, PUBLISHED, [("Home", "/"), ("Why tape", "/why-tape"), ("LTO tape lifespan", path)], modified="2026-12-01")
+                   "LTO tapes last up to 30 years in storage at 16 to 25 °C and 20 to 50% humidity. In use, a cartridge is rated for 20,000 loads and roughly 200 to 364 full passes. The drives usually run out first, so plan to copy an archive to newer tape every two or three generations.",
+                   "Lifespan guide", sections, faqs, PUBLISHED, [("Home", "/"), ("Why tape", "/why-tape"), ("LTO tape lifespan", path)], modified="2027-02-19")
 
 
 # ---------------------------------------------------------------- cleaning and labels
