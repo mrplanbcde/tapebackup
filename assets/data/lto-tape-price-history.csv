@@ -1,0 +1,81 @@
+edition,date,generation,native_tb,item,low_usd,high_usd,low_usd_per_tb,high_usd_per_tb,basis,source
+September to October 2025,2025-10-01,LTO-5,1.5,cartridge,18.00,31.00,12.00,20.67,"vendor listings, rounded",https://tapebackup.org/lto-tape-price-trend/sep-oct-2025
+September to October 2025,2025-10-01,LTO-6,2.5,cartridge,30.00,47.00,12.00,18.80,"vendor listings, rounded",https://tapebackup.org/lto-tape-price-trend/sep-oct-2025
+September to October 2025,2025-10-01,LTO-7,6,cartridge,59.00,62.00,9.83,10.33,"vendor listings, rounded",https://tapebackup.org/lto-tape-price-trend/sep-oct-2025
+September to October 2025,2025-10-01,LTO-8,12,cartridge,65.00,68.00,5.42,5.67,"vendor listings, rounded",https://tapebackup.org/lto-tape-price-trend/sep-oct-2025
+September to October 2025,2025-10-01,LTO-9,18,cartridge,85.00,102.00,4.72,5.67,"vendor listings, rounded",https://tapebackup.org/lto-tape-price-trend/sep-oct-2025
+September to October 2025,2025-10-01,LTO-10,30,cartridge,295.00,300.00,9.83,10.00,"vendor listings, rounded",https://tapebackup.org/lto-tape-price-trend/sep-oct-2025
+November to December 2025,2025-12-01,LTO-5,1.5,cartridge,18.00,31.00,12.00,20.67,"vendor listings, rounded",https://tapebackup.org/lto-tape-price-trend/nov-dec-2025
+November to December 2025,2025-12-01,LTO-6,2.5,cartridge,30.00,47.00,12.00,18.80,"vendor listings, rounded",https://tapebackup.org/lto-tape-price-trend/nov-dec-2025
+November to December 2025,2025-12-01,LTO-7,6,cartridge,59.00,62.00,9.83,10.33,"vendor listings, rounded",https://tapebackup.org/lto-tape-price-trend/nov-dec-2025
+November to December 2025,2025-12-01,LTO-8,12,cartridge,65.00,68.00,5.42,5.67,"vendor listings, rounded",https://tapebackup.org/lto-tape-price-trend/nov-dec-2025
+November to December 2025,2025-12-01,LTO-9,18,cartridge,85.00,102.00,4.72,5.67,"vendor listings, rounded",https://tapebackup.org/lto-tape-price-trend/nov-dec-2025
+November to December 2025,2025-12-01,LTO-10,30,cartridge,265.00,300.00,8.83,10.00,"vendor listings, rounded",https://tapebackup.org/lto-tape-price-trend/nov-dec-2025
+January 2026,2026-01-05,LTO-5,1.5,cartridge,18.00,31.00,12.00,20.67,"vendor listings, rounded",https://tapebackup.org/lto-tape-price-trend/jan-2026
+January 2026,2026-01-05,LTO-6,2.5,cartridge,30.00,47.00,12.00,18.80,"vendor listings, rounded",https://tapebackup.org/lto-tape-price-trend/jan-2026
+January 2026,2026-01-05,LTO-7,6,cartridge,58.00,62.00,9.67,10.33,"vendor listings, rounded",https://tapebackup.org/lto-tape-price-trend/jan-2026
+January 2026,2026-01-05,LTO-8,12,cartridge,65.00,68.00,5.42,5.67,"vendor listings, rounded",https://tapebackup.org/lto-tape-price-trend/jan-2026
+January 2026,2026-01-05,LTO-9,18,cartridge,85.00,102.00,4.72,5.67,"vendor listings, rounded",https://tapebackup.org/lto-tape-price-trend/jan-2026
+January 2026,2026-01-05,LTO-10,30,cartridge,265.00,300.00,8.83,10.00,"vendor listings, rounded",https://tapebackup.org/lto-tape-price-trend/jan-2026
+March 2026,2026-03-16,LTO-5,1.5,cartridge,25.00,35.00,16.67,23.33,rounded guide ranges,https://tapebackup.org/lto-tape-price-trend/mar-2026
+March 2026,2026-03-16,LTO-6,2.5,cartridge,30.00,45.00,12.00,18.00,rounded guide ranges,https://tapebackup.org/lto-tape-price-trend/mar-2026
+March 2026,2026-03-16,LTO-7,6,cartridge,55.00,65.00,9.17,10.83,rounded guide ranges,https://tapebackup.org/lto-tape-price-trend/mar-2026
+March 2026,2026-03-16,LTO-8,12,cartridge,60.00,70.00,5.00,5.83,rounded guide ranges,https://tapebackup.org/lto-tape-price-trend/mar-2026
+March 2026,2026-03-16,LTO-9,18,cartridge,85.00,100.00,4.72,5.56,rounded guide ranges,https://tapebackup.org/lto-tape-price-trend/mar-2026
+March 2026,2026-03-16,LTO-10,30,cartridge,260.00,300.00,8.67,10.00,rounded guide ranges,https://tapebackup.org/lto-tape-price-trend/mar-2026
+March 2026,2026-03-16,LTO-5,1.5,internal drive,500.00,1500.00,,,"estimate, refurbished",https://tapebackup.org/lto-tape-price-trend/mar-2026
+March 2026,2026-03-16,LTO-5,1.5,external drive,800.00,2500.00,,,"estimate, refurbished",https://tapebackup.org/lto-tape-price-trend/mar-2026
+March 2026,2026-03-16,LTO-6,2.5,internal drive,500.00,2000.00,,,"estimate, refurbished",https://tapebackup.org/lto-tape-price-trend/mar-2026
+March 2026,2026-03-16,LTO-6,2.5,external drive,700.00,2500.00,,,"estimate, refurbished",https://tapebackup.org/lto-tape-price-trend/mar-2026
+March 2026,2026-03-16,LTO-7,6,internal drive,2500.00,4500.00,,,estimate,https://tapebackup.org/lto-tape-price-trend/mar-2026
+March 2026,2026-03-16,LTO-7,6,external drive,3000.00,4000.00,,,estimate,https://tapebackup.org/lto-tape-price-trend/mar-2026
+March 2026,2026-03-16,LTO-8,12,internal drive,3500.00,5000.00,,,estimate,https://tapebackup.org/lto-tape-price-trend/mar-2026
+March 2026,2026-03-16,LTO-8,12,external drive,4000.00,5000.00,,,estimate,https://tapebackup.org/lto-tape-price-trend/mar-2026
+March 2026,2026-03-16,LTO-9,18,internal drive,4500.00,6500.00,,,estimate,https://tapebackup.org/lto-tape-price-trend/mar-2026
+March 2026,2026-03-16,LTO-9,18,external drive,5000.00,8000.00,,,estimate,https://tapebackup.org/lto-tape-price-trend/mar-2026
+March 2026,2026-03-16,LTO-10,30,internal drive,9000.00,12000.00,,,estimate,https://tapebackup.org/lto-tape-price-trend/mar-2026
+March 2026,2026-03-16,LTO-10,30,external drive,11000.00,16000.00,,,estimate,https://tapebackup.org/lto-tape-price-trend/mar-2026
+August 2026,2026-08-30,LTO-6,2.5,cartridge,10.00,30.00,4.00,12.00,rounded guide ranges,https://tapebackup.org/lto-tape-price-trend/aug-2026
+August 2026,2026-08-30,LTO-7,6,cartridge,20.00,45.00,3.33,7.50,rounded guide ranges,https://tapebackup.org/lto-tape-price-trend/aug-2026
+August 2026,2026-08-30,LTO-8,12,cartridge,40.00,70.00,3.33,5.83,rounded guide ranges,https://tapebackup.org/lto-tape-price-trend/aug-2026
+August 2026,2026-08-30,LTO-9,18,cartridge,80.00,120.00,4.44,6.67,rounded guide ranges,https://tapebackup.org/lto-tape-price-trend/aug-2026
+August 2026,2026-08-30,LTO-10,30,cartridge,265.00,295.00,8.83,9.83,rounded guide ranges,https://tapebackup.org/lto-tape-price-trend/aug-2026
+September 2026,2026-09-17,LTO-6,2.5,cartridge,38.00,56.45,15.20,22.58,seller listings,https://tapebackup.org/lto-tape-price-trend/sep-2026
+September 2026,2026-09-17,LTO-7,6,cartridge,59.99,79.99,10.00,13.33,seller listings,https://tapebackup.org/lto-tape-price-trend/sep-2026
+September 2026,2026-09-17,LTO-8,12,cartridge,69.95,80.00,5.83,6.67,seller listings,https://tapebackup.org/lto-tape-price-trend/sep-2026
+September 2026,2026-09-17,LTO-9,18,cartridge,92.45,111.55,5.14,6.20,seller listings,https://tapebackup.org/lto-tape-price-trend/sep-2026
+September 2026,2026-09-17,LTO-10,30,cartridge,256.00,299.99,8.53,10.00,seller listings,https://tapebackup.org/lto-tape-price-trend/sep-2026
+September 2026,2026-09-17,LTO-6,2.5,external drive,4937.00,4937.00,,,seller listings,https://tapebackup.org/lto-tape-price-trend/sep-2026
+September 2026,2026-09-17,LTO-7,6,internal drive,3419.00,4253.00,,,seller listings,https://tapebackup.org/lto-tape-price-trend/sep-2026
+September 2026,2026-09-17,LTO-7,6,external drive,3699.00,4999.00,,,seller listings,https://tapebackup.org/lto-tape-price-trend/sep-2026
+September 2026,2026-09-17,LTO-8,12,internal drive,4850.00,8099.00,,,seller listings,https://tapebackup.org/lto-tape-price-trend/sep-2026
+September 2026,2026-09-17,LTO-8,12,external drive,5309.00,8441.00,,,seller listings,https://tapebackup.org/lto-tape-price-trend/sep-2026
+September 2026,2026-09-17,LTO-9,18,internal drive,7699.00,13500.00,,,seller listings,https://tapebackup.org/lto-tape-price-trend/sep-2026
+September 2026,2026-09-17,LTO-9,18,external drive,8999.00,13385.00,,,seller listings,https://tapebackup.org/lto-tape-price-trend/sep-2026
+September 2026,2026-09-17,LTO-10,30,external drive,22165.00,24950.00,,,seller listings,https://tapebackup.org/lto-tape-price-trend/sep-2026
+October 2026,2026-10-23,LTO-6,2.5,cartridge,38.00,56.60,15.20,22.64,seller listings,https://tapebackup.org/lto-tape-price-trend/oct-2026
+October 2026,2026-10-23,LTO-7,6,cartridge,62.75,79.99,10.46,13.33,seller listings,https://tapebackup.org/lto-tape-price-trend/oct-2026
+October 2026,2026-10-23,LTO-8,12,cartridge,70.25,84.36,5.85,7.03,seller listings,https://tapebackup.org/lto-tape-price-trend/oct-2026
+October 2026,2026-10-23,LTO-9,18,cartridge,92.45,129.00,5.14,7.17,seller listings,https://tapebackup.org/lto-tape-price-trend/oct-2026
+October 2026,2026-10-23,LTO-10,30,cartridge,259.00,299.99,8.63,10.00,seller listings,https://tapebackup.org/lto-tape-price-trend/oct-2026
+October 2026,2026-10-23,LTO-6,2.5,external drive,4937.00,4937.00,,,seller listings,https://tapebackup.org/lto-tape-price-trend/oct-2026
+October 2026,2026-10-23,LTO-7,6,internal drive,3419.00,4253.00,,,seller listings,https://tapebackup.org/lto-tape-price-trend/oct-2026
+October 2026,2026-10-23,LTO-7,6,external drive,4999.00,5598.00,,,seller listings,https://tapebackup.org/lto-tape-price-trend/oct-2026
+October 2026,2026-10-23,LTO-8,12,internal drive,4850.00,8985.00,,,seller listings,https://tapebackup.org/lto-tape-price-trend/oct-2026
+October 2026,2026-10-23,LTO-8,12,external drive,7300.00,10433.00,,,seller listings,https://tapebackup.org/lto-tape-price-trend/oct-2026
+October 2026,2026-10-23,LTO-9,18,internal drive,8009.00,13329.00,,,seller listings,https://tapebackup.org/lto-tape-price-trend/oct-2026
+October 2026,2026-10-23,LTO-9,18,external drive,9199.00,15225.00,,,seller listings,https://tapebackup.org/lto-tape-price-trend/oct-2026
+October 2026,2026-10-23,LTO-10,30,external drive,23422.00,24950.00,,,seller listings,https://tapebackup.org/lto-tape-price-trend/oct-2026
+December 2026,2026-12-05,LTO-6,2.5,cartridge,26.95,60.00,10.78,24.00,seller listings,https://tapebackup.org/lto-tape-price-trend
+December 2026,2026-12-05,LTO-7,6,cartridge,62.75,79.99,10.46,13.33,seller listings,https://tapebackup.org/lto-tape-price-trend
+December 2026,2026-12-05,LTO-7,6,internal drive,3799.00,4899.00,,,seller listings,https://tapebackup.org/lto-tape-price-trend
+December 2026,2026-12-05,LTO-7,6,external drive,4999.00,5598.00,,,seller listings,https://tapebackup.org/lto-tape-price-trend
+December 2026,2026-12-05,LTO-8,12,cartridge,70.25,84.36,5.85,7.03,seller listings,https://tapebackup.org/lto-tape-price-trend
+December 2026,2026-12-05,LTO-8,12,internal drive,4849.95,8985.00,,,seller listings,https://tapebackup.org/lto-tape-price-trend
+December 2026,2026-12-05,LTO-8,12,external drive,6200.00,10433.00,,,seller listings,https://tapebackup.org/lto-tape-price-trend
+December 2026,2026-12-05,LTO-9,18,cartridge,91.89,129.00,5.11,7.17,seller listings,https://tapebackup.org/lto-tape-price-trend
+December 2026,2026-12-05,LTO-9,18,internal drive,10190.00,13329.00,,,seller listings,https://tapebackup.org/lto-tape-price-trend
+December 2026,2026-12-05,LTO-9,18,external drive,9199.00,17499.99,,,seller listings,https://tapebackup.org/lto-tape-price-trend
+December 2026,2026-12-05,LTO-10,30,cartridge,259.00,325.00,8.63,10.83,seller listings,https://tapebackup.org/lto-tape-price-trend
+December 2026,2026-12-05,LTO-10,30,internal drive,21949.99,21949.99,,,seller listings,https://tapebackup.org/lto-tape-price-trend
+December 2026,2026-12-05,LTO-10,30,external drive,22349.99,24950.00,,,seller listings,https://tapebackup.org/lto-tape-price-trend

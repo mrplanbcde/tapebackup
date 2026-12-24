@@ -14,6 +14,7 @@ summary into price-history.json as a new snapshot, bump PRICE_MONTH in
 markets.py and the CURRENT_* labels below, and rerun scripts/build_site.py.
 """
 
+import csv
 import json
 import math
 import os
@@ -798,6 +799,80 @@ def build_hub(current, history):
 
 # ---------------------------------------------------------------- history + archives
 
+# The price history as one file, written by the US build. It must stay in git: the deploy only publishes tracked files.
+HISTORY_CSV = "/assets/data/lto-tape-price-history.csv"
+# How each edition's cartridge ranges were made. Editions not named here are seller listings.
+CSV_BASIS = {
+    "aug-2026": "rounded guide ranges",
+    "mar-2026": "rounded guide ranges",
+    "jan-2026": "vendor listings, rounded",
+    "nov-dec-2025": "vendor listings, rounded",
+    "sep-oct-2025": "vendor listings, rounded",
+}
+
+
+def range_bounds(text):
+    """('$59.99-$79.99') -> (59.99, 79.99); a single price counts as both ends; None without a price."""
+    nums = [float(x.replace(",", "")) for x in re.findall(r"\$([\d,]+(?:\.\d+)?)", text or "")]
+    return (nums[0], nums[min(1, len(nums) - 1)]) if nums else None
+
+
+def write_history_csv(current, history):
+    """One row per edition, generation and item, oldest first. Returns the number of rows."""
+    rows = []
+
+    def add(edition, date, gen, item, bounds, basis, url):
+        if not bounds:
+            return
+        low, high = bounds
+        tb = NATIVE[gen]
+        per = [f"{x / tb:.2f}" for x in bounds] if item == "cartridge" else ["", ""]
+        rows.append([edition, date, gen, f"{tb:g}", item, f"{low:.2f}", f"{high:.2f}", *per, basis, url])
+
+    for s in reversed(history["snapshots"]):
+        url = f"https://tapebackup.org/lto-tape-price-trend/{s['slug']}"
+        basis = CSV_BASIS.get(s["slug"], "seller listings")
+        for gen, c in s["cartridges"].items():
+            add(s["label"], s["published"], gen, "cartridge", range_bounds(c["range"]), basis, url)
+        for gen, d in (s.get("drives") or {}).items():
+            for kind in ("internal", "external"):
+                text = d.get(kind, "")
+                drive_basis = basis if basis == "seller listings" else "estimate, refurbished" if "refurb" in text else "estimate"
+                add(s["label"], s["published"], gen, f"{kind} drive", range_bounds(text), drive_basis, url)
+    for gen in GENS:
+        g = current["generations"][gen]
+        for key, item in (("cartridge", "cartridge"), ("driveInternal", "internal drive"), ("driveExternal", "external drive")):
+            x = g.get(key) or {}
+            add(CURRENT_LABEL, CURRENT_ISO, gen, item, (x["low"], x["high"]) if x.get("low") is not None else None, "seller listings", "https://tapebackup.org/lto-tape-price-trend")
+    path = ROOT + HISTORY_CSV
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["edition", "date", "generation", "native_tb", "item", "low_usd", "high_usd", "low_usd_per_tb", "high_usd_per_tb", "basis", "source"])
+        w.writerows(rows)
+    return len(rows)
+
+
+def history_trend(current, first):
+    """What moved between the first snapshot and the current edition, only where both ends of the range agree."""
+    rose, unclear = [], []
+    for gen in GENS:
+        old, now = range_bounds(first["cartridges"][gen]["range"]), current["generations"][gen]["cartridge"]
+        name = "LTO-10 30 TB" if gen == "LTO-10" else gen
+        if now["low"] > old[0] and now["high"] > old[1]:
+            rose.append((gen, name, first["cartridges"][gen]["range"], rng(now, True)))
+        elif now["low"] <= old[0] and now["high"] >= old[1]:
+            unclear.append(name)
+    out = []
+    if rose:
+        gen, _, old, new = next((r for r in rose if r[0] == "LTO-9"), rose[-1])
+        out.append(f"From the {first['label']} edition to {CURRENT_LABEL}, both the lowest and the highest price rose for {and_list([r[1] for r in rose])} tapes. {gen} was {old.replace('-', ' to ')} and is now {new}.")
+    if unclear:
+        out.append(f"For {and_list(unclear)} tapes the range got wider in both directions, so the data shows no clear rise or fall.")
+    out.append("The 2025 editions quoted about one price per brand. Editions since September 2026 list every new cartridge we found, which widens a range by itself, so compare the low ends first.")
+    return " ".join(out)
+
+
 def build_history(current, history):
     path = "/lto-tape-price-trend/history"
     snaps = history["snapshots"]
@@ -840,23 +915,42 @@ def build_history(current, history):
         drive_intro = f"Drive prices were first tracked in March 2026 as estimated street ranges. The {CURRENT_LABEL} figures are seller listings for new standalone SAS drives."
         panel = f"{len(snaps) + 1} editions from September 2025 to {CURRENT_LABEL}. Older editions mixed individual listings and rounded guide ranges, so read the trend, not the cents."
     else:
-        intro = f"Every LTO price snapshot TapeBackup.org has published since September 2025, side by side. Prices in {MKT.country} start with the {EU_START_LABEL} edition; the older columns are US snapshots in US dollars before sales tax. For current LTO tape prices, see the <a href=\"/lto-tape-price-trend\">LTO tape price tracker</a>."
+        intro = f"Every LTO price snapshot TapeBackup.org has published since September 2025, side by side. Columns marked {MKT.country_short} are prices from sellers there; the others are US snapshots in US dollars before sales tax. For current LTO tape prices, see the <a href=\"/lto-tape-price-trend\">LTO tape price tracker</a>."
         drive_head = ["Generation", f"Internal, {MKT.country_short}", f"External, {MKT.country_short}", f"Internal, US {CURRENT_LABEL}", f"External, US {CURRENT_LABEL}", "Internal, US March 2026", "External, US March 2026"]
         drive_intro = f"US drive prices were first tracked in March 2026 as estimated street ranges. The {CURRENT_LABEL} figures are seller listings for new standalone SAS drives, in {MKT.country} including VAT and in the US before sales tax."
         panel = f"{len(snaps) + 1} US editions from September 2025 to {CURRENT_LABEL}, plus the {MKT.country_short} editions since {EU_START_LABEL}. Older editions mixed individual listings and rounded guide ranges, so read the trend, not the cents."
+    trend = download = ""
+    desc = "LTO tape price history from September 2025 to 2026: LTO-5 to LTO-10 cartridge and drive prices from every archived TapeBackup.org snapshot."
+    ld = [breadcrumb_ld([("Home", "/"), ("LTO Prices", "/lto-tape-price-trend"), ("Price history", path)])]
+    if MKT.is_us:
+        n_rows = write_history_csv(current, history)
+        trend = f"\n<p>{esc(history_trend(current, snaps[-1]))}</p>"
+        cite = f"TapeBackup.org, LTO Tape Price History, {CURRENT_LABEL} edition, https://tapebackup.org{path}"
+        download = f"""
+<section class="section-card" id="data"><p class="eyebrow">Data</p><h2>Download and cite this data</h2>
+<p><a href="{HISTORY_CSV}" download>Download the LTO price history as CSV</a>: {n_rows} rows with the lowest and highest price per edition, generation and item, plus cartridge cost per native terabyte.</p>
+<p>We open seller product pages, record the listed price of new single cartridges and standalone drives, and keep the lowest and highest price for each generation. Prices are in US dollars before tax and shipping, and LTO-10 rows are the 30 TB cartridge. The basis column marks the editions that used rounded ranges or estimates.</p>
+<p>Suggested citation: {esc(cite)}</p>
+<p>Free to quote and chart with a link to this page.</p></section>"""
+        desc = "LTO tape price history since September 2025: LTO-5 to LTO-10 cartridge and drive prices from every snapshot, with a CSV to download and cite."
+        ld.append({"@context": "https://schema.org", "@type": "Dataset", "name": "LTO tape and drive price history",
+                   "description": f"Lowest and highest US prices of new LTO cartridges and tape drives, by generation, in every TapeBackup.org edition from September 2025 to {CURRENT_LABEL}, with cartridge cost per native terabyte.",
+                   "url": "https://tapebackup.org" + path, "dateModified": CURRENT_ISO, "temporalCoverage": f"2025-09/{CURRENT_ISO}", "isAccessibleForFree": True,
+                   "creator": {"@type": "Organization", "name": "TapeBackup.org", "url": "https://tapebackup.org"},
+                   "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://tapebackup.org" + HISTORY_CSV}]})
     body = f"""<section class="hero"><div class="container hero-grid"><div class="hero-copy">
 <p class="eyebrow">LTO price history</p><h1>LTO Tape Price History</h1>
 <p>{intro}</p>
 </div><aside class="hero-panel"><p class="panel-label">Snapshots</p><p class="panel-copy">{panel}</p></aside></div></section>
 <main class="page"><div class="container"><div class="section-stack">
-<section class="section-card" id="cartridges"><p class="eyebrow">Media</p><h2>LTO cartridge price history</h2>{table(head, rows, "LTO cartridge price history")}</section>
+<section class="section-card" id="cartridges"><p class="eyebrow">Media</p><h2>LTO cartridge price history</h2>{trend}
+<p>The August 2026 column holds rounded guide ranges published that month, not seller listings, so leave it out of any trend. That is why its LTO-7 range is lower than in every other edition.</p>
+{table(head, rows, "LTO cartridge price history")}</section>
 <section class="section-card" id="drives"><p class="eyebrow">Hardware</p><h2>LTO drive price history</h2>
 <p>{drive_intro}</p>
-{table(drive_head, drive_rows, "LTO drive price history")}</section>
+{table(drive_head, drive_rows, "LTO drive price history")}</section>{download}
 <section class="section-card" id="snapshots"><p class="eyebrow">Archive</p><h2>Archived snapshots</h2><div class="link-grid">{cards}</div></section>
 </div></div></main>"""
-    desc = "LTO tape price history from September 2025 to 2026: LTO-5 to LTO-10 cartridge and drive prices from every archived TapeBackup.org snapshot."
-    ld = [breadcrumb_ld([("Home", "/"), ("LTO Prices", "/lto-tape-price-trend"), ("Price history", path)])]
     write(path, page(path, "LTO Tape Price History: 2025 to 2026 | TapeBackup", desc, body, ld))
     return path
 

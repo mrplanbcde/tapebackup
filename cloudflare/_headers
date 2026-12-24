@@ -1,5 +1,10 @@
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 
+# Data files keep their name when they are updated each month, so they get a short cache.
+/assets/data/*
+  ! Cache-Control
+  Cache-Control: public, max-age=3600
+
 /*
   X-Content-Type-Options: nosniff
