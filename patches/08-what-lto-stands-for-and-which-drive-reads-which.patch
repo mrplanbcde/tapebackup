@@ -1,6 +1,6 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Dali <lida0407@gmail.com>
-Date: Thu, 24 Dec 2026 16:02:00 +0100
+Date: Thu, 24 Dec 2026 16:11:38 +0100
 Subject: [PATCH] What LTO stands for, and which drive reads which tape
 
 Page: /lto-tape
@@ -225,7 +225,7 @@ index 00000000..78e6b468
 +}
 \ No newline at end of file
 diff --git a/scripts/build_guides.py b/scripts/build_guides.py
-index efdaf2b4..55168977 100644
+index 4277e7b9..89bd18b7 100644
 --- a/scripts/build_guides.py
 +++ b/scripts/build_guides.py
 @@ -49,14 +49,30 @@ def more_guides(skip):

@@ -1,6 +1,6 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Dali <lida0407@gmail.com>
-Date: Thu, 24 Dec 2026 16:01:50 +0100
+Date: Thu, 24 Dec 2026 16:11:20 +0100
 Subject: [PATCH] How to back up a server to LTO tape: six steps first, restore
  test added
 
@@ -480,7 +480,7 @@ index 5aca603a..04a56f1b 100644
  
  def build_all(current):
 diff --git a/scripts/build_guides.py b/scripts/build_guides.py
-index f63ba13b..efdaf2b4 100644
+index 5d01c7ce..4277e7b9 100644
 --- a/scripts/build_guides.py
 +++ b/scripts/build_guides.py
 @@ -432,7 +432,7 @@ def build_ltfs(current):

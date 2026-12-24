@@ -1,6 +1,6 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Dali <lida0407@gmail.com>
-Date: Thu, 24 Dec 2026 16:02:08 +0100
+Date: Thu, 24 Dec 2026 16:11:46 +0100
 Subject: [PATCH] Tape backup software comparison and a separate finder
 
 Pages: /best-tape-backup-software and /backup-software-finder.
@@ -430,7 +430,7 @@ index 9a00e19c..429ef170 100644
  <p>Linux names the first tape drive <code>/dev/st0</code>, which rewinds when it is closed, and <code>/dev/nst0</code>, which does not ({src("https://man7.org/linux/man-pages/man4/st.4.html", "st man page")}). Use <code>/dev/nst0</code> so one command does not undo the position the last one set.</p>
  <pre><code>mt -f /dev/nst0 status          # check the drive sees a cartridge
 diff --git a/scripts/build_guides.py b/scripts/build_guides.py
-index ff0818c1..fc5db1d1 100644
+index 73ab9288..b8643155 100644
 --- a/scripts/build_guides.py
 +++ b/scripts/build_guides.py
 @@ -110,7 +110,7 @@ def build_pillar(current):

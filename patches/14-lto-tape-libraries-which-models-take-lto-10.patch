@@ -1,6 +1,6 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Dali <lida0407@gmail.com>
-Date: Thu, 24 Dec 2026 16:02:24 +0100
+Date: Thu, 24 Dec 2026 16:12:35 +0100
 Subject: [PATCH] LTO tape libraries: which models take LTO-10
 
 Page: /lto-tape-library
@@ -602,7 +602,7 @@ index 00000000..e018a797
 +}
 \ No newline at end of file
 diff --git a/scripts/build_guides.py b/scripts/build_guides.py
-index f6108e58..7403c1cc 100644
+index 427f16f5..5e02bc9a 100644
 --- a/scripts/build_guides.py
 +++ b/scripts/build_guides.py
 @@ -344,6 +344,9 @@ def build_library(current):

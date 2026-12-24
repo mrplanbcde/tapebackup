@@ -1,6 +1,6 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Dali <lida0407@gmail.com>
-Date: Thu, 24 Dec 2026 16:01:45 +0100
+Date: Thu, 24 Dec 2026 16:11:09 +0100
 Subject: [PATCH] About page, disclosure, redirects and HPE StoreOpen
  corrections
 
@@ -673,7 +673,7 @@ index aad7fb55..5aca603a 100644
  </ul>
  <p>Compare <a href="/best-tape-backup-software">tape backup software</a> for catalog-based backups, or read the <a href="/resources/ltfs">LTFS software guide</a> for file-based tapes.</p>"""),
 diff --git a/scripts/build_guides.py b/scripts/build_guides.py
-index f60b7f76..f63ba13b 100644
+index 16428312..5d01c7ce 100644
 --- a/scripts/build_guides.py
 +++ b/scripts/build_guides.py
 @@ -91,7 +91,7 @@ def build_pillar(current):

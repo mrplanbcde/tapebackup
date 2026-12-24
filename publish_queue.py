@@ -7,7 +7,7 @@ Usage (run inside a checkout of main, full history):
     python3 <queue>/publish_queue.py live --id NN   # check the live pages, then tell IndexNow
 
 queue.json lists the items in order. An item is released when main has a commit with its
-"Queue-Id:" line, so nothing else has to be stored. "paused": true stops all releases.
+"Queue-Id:" line, so nothing else has to be stored. "paused": true stops the scheduled releases.
 """
 import argparse, datetime, glob, html, json, os, re, subprocess, sys, time, urllib.error, urllib.request
 
@@ -93,7 +93,7 @@ def pages():
 
 def body_only(source):
     """The page without its shared header and footer."""
-    source = re.sub(r"<header\b.*?</header>|<footer\b.*?</footer>", "", source, flags=re.S)
+    source = re.sub(r'<header class="(?:site-header|topbar)".*?</header>|<footer\b.*?</footer>', "", source, flags=re.S)
     return re.sub(r"\s+", " ", source)
 
 
@@ -190,8 +190,14 @@ def pick(cfg, done, args):
 
 def release(args):
     cfg = config()
-    item, why = pick(cfg, released(), args)
+    done = released()
+    item, why = pick(cfg, done, args)
     if not item:
+        today = [i for i in cfg["items"] if done.get(i["id"]) == datetime.date.today().isoformat()]
+        if today and not cfg.get("paused") and not args.dry_run and not on_live(today[-1]):
+            summary(f"{why} Item {today[-1]['id']} is on main but not on the live site: deploying again.")
+            output("released", today[-1]["id"])
+            return
         summary(why)
         return
     changed, shell, _ = apply(item)
@@ -228,6 +234,22 @@ def fetch(url):
     req = urllib.request.Request(url + ("&" if "?" in url else "?") + f"q={int(time.time())}", headers={"User-Agent": UA})
     with urllib.request.urlopen(req, timeout=30) as r:
         return r.read().decode("utf-8", "replace")
+
+
+def on_live(item):
+    """False only if a page could be read and does not show the item yet."""
+    for pr in item["proof"]:
+        if local_file(pr["url"]).startswith("cloudflare/"):
+            continue
+        try:
+            if not has(fetch(pr["url"]), pr["text"]):
+                return False
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return False
+        except OSError:
+            pass
+    return True
 
 
 def live(args):

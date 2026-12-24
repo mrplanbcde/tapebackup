@@ -38,6 +38,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       QUEUE_ERROR_FILE: ${{ github.workspace }}/queue-error.txt
       ITEM: ${{ inputs.id }}
+      PYTHONDONTWRITEBYTECODE: "1"
     steps:
       - uses: actions/checkout@v4
         with:
@@ -77,10 +78,11 @@ jobs:
           gh workflow run deploy-cloudflare.yml --ref main
           for i in $(seq 1 60); do
             sleep 10
-            state="$(gh run list --workflow deploy-cloudflare.yml --commit "$sha" --event workflow_dispatch --limit 1 --json status,conclusion --jq '.[0] | "\(.status) \(.conclusion)"')"
+            state="$(gh run list --workflow deploy-cloudflare.yml --commit "$sha" --event workflow_dispatch --limit 1 --json status,conclusion --jq '.[0] | "\(.status) \(.conclusion)"')" || true
             echo "$state"
             case "$state" in
               "completed success") exit 0 ;;
+              "completed cancelled") echo "replaced by a newer deploy"; sleep 120; exit 0 ;;
               completed*) echo "the deploy run ended with: $state" > "$QUEUE_ERROR_FILE"; exit 1 ;;
             esac
           done

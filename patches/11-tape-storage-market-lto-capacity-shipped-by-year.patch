@@ -1,6 +1,6 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Dali <lida0407@gmail.com>
-Date: Thu, 24 Dec 2026 16:02:11 +0100
+Date: Thu, 24 Dec 2026 16:11:54 +0100
 Subject: [PATCH] Tape storage market: LTO capacity shipped by year, 2014 to
  2025
 
@@ -603,7 +603,7 @@ index 429ef170..1609ed64 100644
  
  
 diff --git a/scripts/build_guides.py b/scripts/build_guides.py
-index fc5db1d1..44120a03 100644
+index b8643155..3d16dfdd 100644
 --- a/scripts/build_guides.py
 +++ b/scripts/build_guides.py
 @@ -649,7 +649,7 @@ def build_news(current):

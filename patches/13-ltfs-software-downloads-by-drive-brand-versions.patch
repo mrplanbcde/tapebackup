@@ -1,6 +1,6 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Dali <lida0407@gmail.com>
-Date: Thu, 24 Dec 2026 16:02:20 +0100
+Date: Thu, 24 Dec 2026 16:12:20 +0100
 Subject: [PATCH] LTFS software: downloads by drive brand, versions and cost
 
 Page: /resources/ltfs
@@ -491,7 +491,7 @@ index 00000000..bc3f5aed
 +}
 \ No newline at end of file
 diff --git a/scripts/build_guides.py b/scripts/build_guides.py
-index 44120a03..f6108e58 100644
+index 3d16dfdd..427f16f5 100644
 --- a/scripts/build_guides.py
 +++ b/scripts/build_guides.py
 @@ -124,7 +124,7 @@ def build_pillar(current):

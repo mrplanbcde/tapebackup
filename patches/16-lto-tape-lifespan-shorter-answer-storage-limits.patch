@@ -1,6 +1,6 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Dali <lida0407@gmail.com>
-Date: Thu, 24 Dec 2026 16:02:36 +0100
+Date: Thu, 24 Dec 2026 16:13:05 +0100
 Subject: [PATCH] LTO tape lifespan: shorter answer, storage limits by
  generation
 
@@ -267,7 +267,7 @@ index 00000000..4058d1c7
 +}
 \ No newline at end of file
 diff --git a/scripts/build_guides.py b/scripts/build_guides.py
-index 7403c1cc..f8d5ac90 100644
+index 5e02bc9a..12c4c5ee 100644
 --- a/scripts/build_guides.py
 +++ b/scripts/build_guides.py
 @@ -619,22 +619,29 @@ def build_lifespan(current):
