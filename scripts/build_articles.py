@@ -63,10 +63,51 @@ def build_migration(current):
         hours = tb * 1e6 / (read_mbs * 3600) + tb * 1e6 / (400 * 3600)  # read at source speed, write at LTO-9 speed
         ex.append([src, f"{tapes_src} cartridges", f"{n9} LTO-9 cartridges", cost, f"{hours / 24:.0f} days on one drive pair"])
 
+    link = lambda url, text: f'<a href="{url}" rel="noopener">{text}</a>'
+    n9, n10 = -(-500 // 18), -(-500 // 30)
+    media = lambda gen, n: f"{money0(round(n * gen['cartridge']['low'], -2))} to {money0(round(n * gen['cartridge']['high'], -2))}" if gen["cartridge"].get("low") else "No current price"
     sections = [
+        sec("Migration software", "Tape data migration tools compared", f"""
+<p>Start with the software that wrote the tapes. A backup or archive tool copies the tapes in its own catalogue, while LTFS tapes can be copied as files. The table is in alphabetical order.</p>
+{table(["Tool", "What it copies", "Licence", "Official page"], [
+    ["Archiware P5 Archive DLM", "P5 archives between LTO tape, disk and cloud", "Commercial", link("https://www.archiware.com/products/p5-archive-dlm/", "Product page")],
+    ["Bacula Community", "Bacula jobs from one tape pool to another", "Open source (AGPLv3)", link("https://www.bacula.org/15.0.x-manuals/en/main/Migration_Copy.html", "Migration and Copy")],
+    ["Bareos", "Bareos jobs from one tape pool to another", "Open source (AGPLv3)", link("https://docs.bareos.org/TasksAndConcepts/MigrationAndCopy.html", "Migration and Copy")],
+    ["Catalogic DPX", "DPX tapes to a different media type, with the Migrate function", "Commercial", link("https://docs.catalogicsoftware.com/dpx/4.9/reference-guide/chapter-26-manage-tapes/the-migrate-function/", "Migrate function")],
+    ["Commvault", "Commvault tapes within one library, or between two libraries on the same MediaAgent", "Commercial", link("https://documentation.commvault.com/11.46/commcell-console/move_contents_of_media_from_one_tape_to_another.html", "Tape to Tape Copy") + ", " + link("https://documentation.commvault.com/11.46/commcell-console/media_refresh.html", "Media Refresh")],
+    ["IBM Storage Protect", "Tape volumes to another storage pool, with the MOVE DATA command", "Commercial", link("https://www.ibm.com/docs/en/storage-protect/8.1.25?topic=commands-move-data-move-files-storage-pool-volume", "MOVE DATA")],
+    ["LTFS reference implementation", "Files between two mounted LTFS tapes, with normal copy commands", "Open source (BSD)", link("https://github.com/LinearTapeFileSystem/ltfs", "GitHub")],
+    ["NetBackup", "NetBackup images to another storage unit, with the bpduplicate command", "Commercial", link("https://docs.cohesity.com/docs/netbackup/11.2/15263389-172138819-0/v14661169-172138819", "bpduplicate")],
+    ["QStar Technology Migration Tool", "QStar Archive Manager tapes to newer media, with several jobs in parallel", "Commercial", link("https://www.qstar.com/downloads/qstar-technology-migration-tool-datasheet.pdf", "Datasheet")],
+    ["Veeam Backup &amp; Replication", "Veeam tapes from an older generation to a newer one, with the Copy Tapes wizard", "Commercial", link("https://helpcenter.veeam.com/docs/vbr/userguide/copying_tapes.html", "Copying Tapes")],
+    ["YoYotta", "LTFS tapes on a Mac, from LTO-5 to LTO-10, with checksum verification", "Commercial, 12-month licence", link("https://yoyotta.com/yoyotta/ltfs.html", "Product page")],
+], "LTO tape data migration tools")}
+<p>Check these limits before you start:</p>
+<ul>
+<li><strong>Commvault</strong> marks the source tape as scratch after a Tape to Tape Copy. Verify the new tape before the old one can be overwritten.</li>
+<li><strong>Veeam</strong> needs the tapes in its catalogue and cannot copy encrypted tapes. Both tapes are loaded at once, so it needs two free drives in one library or one in each of two libraries.</li>
+<li><strong>Bacula and Bareos</strong> keep the original with a Copy job. A Migration job removes the original from the catalogue. Use one media type per pool.</li>
+</ul>
+<p>Compare <a href="/best-tape-backup-software">tape backup software</a> for catalog-based backups, or read the <a href="/resources/ltfs">LTFS software guide</a> for file-based tapes.</p>""", anchor="tools"),
+        sec("Tool selection", "Which tool fits which archive", table(
+            ["Archive you have", "Start with", "Confirm before copying"], [
+                ["Backup catalogs", "The originating backup application's tape copy or media migration job", "Catalog access, encryption keys and a restore from the new media"],
+                ["LTFS tapes", "Compatible LTFS software plus a scheduled file copy workflow", "A file manifest and read-back checksum comparison"],
+                ["HSM / archive systems", "The archive manager's migration tooling, such as QStar TMT", "Updated file references and a verified destination copy"],
+                ["Unknown tapes", "Identify the format and locate the original software; consider a migration service", "Readable source media before committing to a target workflow"],
+            ], "Tape migration tool selection")),
+        sec("LTO-10 migration", "Moving old tapes to LTO-10 takes two kinds of drive", f"""
+<p>LTO-10 drives read and write LTO-10 cartridges only ({link("https://www.lto.org/lto-generation-compatibility/", "LTO Program compatibility table")}). To migrate to LTO-10, keep a drive that reads the old tapes and add an LTO-10 drive to write the new ones. An LTO-9 drive can read LTO-8 tapes, so moving from LTO-8 to LTO-9 needs only LTO-9 drives.</p>
+{table(["For a 500 TB archive", "Move to LTO-9", "Move to LTO-10"], [
+    ["New cartridges", f"{n9} of 18 TB", f"{n10} of 30 TB, or 13 of 40 TB"],
+    ["Media cost", media(l9, n9), f"{media(l10, n10)} with 30 TB cartridges"],
+    ["Older tapes the drive reads", "LTO-8", "None"],
+    ["First use of a new cartridge", f"Media optimization, 20 minutes on average and up to 2 hours each ({link('https://www.lto.org/faqs-about-lto/', 'LTO Program')})", f"No optimization needed ({link('https://www.lto.org/lto-10/', 'LTO Program')})"],
+], "LTO-9 and LTO-10 as migration targets")}
+<p>Media prices are for {CURRENT_LABEL}. LTO-10 saves cartridges and library slots, and LTO-9 costs less per terabyte. Compare the drives in the <a href="/why-tape/lto-tape-drive">LTO drive guide</a>.</p>""", anchor="lto-10"),
         sec("When to migrate", "Signs it is time to move an archive to newer media", """
 <ul>
-<li><strong>Your drive generation is going out of the market.</strong> New LTO-6 drives are effectively gone and several LTO-7 models now show call for availability. When a drive dies and cannot be replaced, the tapes it wrote become a recovery project.</li>
+<li><strong>Your drive generation is going out of the market.</strong> Few sellers still list new LTO-6 drives, and several LTO-7 models now show call for availability. When a drive dies and cannot be replaced, the tapes it wrote become a recovery project.</li>
 <li><strong>The compatibility window has closed.</strong> LTO-8 and LTO-9 drives read only one generation back (LTO-9 reads LTO-8), drives up to LTO-7 read two back, and LTO-10 drives read only LTO-10. An LTO-5 tape needs an LTO-5, LTO-6 or LTO-7 drive; nothing newer will mount it.</li>
 <li><strong>Cartridge count is the real cost.</strong> 500 TB on LTO-5 is 334 cartridges to store, label, handle and eventually read back. The same archive is 28 LTO-9 cartridges.</li>
 <li><strong>You cannot prove the archive is readable.</strong> If nothing has been restored from those tapes in years, a migration is also the verification pass you have been postponing.</li>
@@ -76,26 +117,10 @@ def build_migration(current):
 {table(["Source archive", "Cartridges today", "On LTO-9", "New media cost", "Read plus write time"], ex, "LTO migration cost examples")}
 <p>The time column adds reading at the source generation's rated speed (LTO-5 up to 140 MB/s, LTO-6 160 MB/s, LTO-7 300 MB/s) to writing at LTO-9's 400 MB/s, running flat out with no stoppages. The old drive is usually the bottleneck, which is why the LTO-5 row takes about two thirds longer than the LTO-7 row for the same 500 TB. Run the read and the write on separate drives in parallel and you approach the slower of the two figures rather than their sum.</p>
 <p>Budget for the things that are not media: a SAS HBA per drive, a server with enough disk to stage data if you are not copying tape to tape, backup software or LTFS tooling, and staff time to load cartridges unless you have a library.</p>"""),
-        sec("Migration software", "Tools that automate tape migration", """
-<p><strong>Start with the tool that can already read your tapes and their catalog.</strong> Match the migration software to the tape format before choosing newer drives.</p>
-<ul>
-<li><strong>Backup software copy jobs.</strong> Catalogic DPX documents copying from one tape generation to another. Commvault provides Tape to Tape Copy for physical tape libraries, including copies between libraries whose drive controllers share a MediaAgent. Check job semantics: Commvault marks the source as scratch after the move. Choose a method that preserves the source if verification must happen before it can be reused.</li>
-<li><strong>Archive managers and HSM systems.</strong> QStar's Technology Migration Tool moves archive data between media generations. It supports resumable batches and verification of file contents. For an existing managed archive, confirm how the migration preserves file references before moving data outside its manager.</li>
-<li><strong>LTFS copy tools.</strong> LTFS software shows a tape as a drive or folder. Mount the source with compatible hardware, copy files through staging disk if needed, then write the target. Schedule file copies and keep a manifest with checksums. File access alone is not a migration catalog.</li>
-<li><strong>Migration service providers.</strong> Consider a service when you lack a working source drive or the software needed to interpret the archive. Require an inventory and a verification report. Agree how unreadable media will be handled before shipping tapes.</li>
-</ul>
-<p>Compare <a href="/best-tape-backup-software">tape backup software</a> for catalog-based backups, or read the <a href="/resources/ltfs">LTFS software guide</a> for file-based tapes.</p>"""),
-        sec("Tool selection", "Which tool fits which archive", table(
-            ["Archive you have", "Start with", "Confirm before copying"], [
-                ["Backup catalogs", "The originating backup application's tape copy or media migration job", "Catalog access, encryption keys and a restore from the new media"],
-                ["LTFS tapes", "Compatible LTFS software plus a scheduled file copy workflow", "A file manifest and read-back checksum comparison"],
-                ["HSM / archive systems", "The archive manager's migration tooling, such as QStar TMT", "Updated file references and a verified destination copy"],
-                ["Unknown tapes", "Identify the format and locate the original software; consider a migration service", "Readable source media before committing to a target workflow"],
-            ], "Tape migration tool selection")),
         sec("How to do it", "A migration plan that does not lose data", """
 <ol>
 <li><strong>Inventory first.</strong> List every cartridge, its generation, its label and what your catalogue says is on it. Cartridges whose contents nobody can identify are the ones that turn a migration into an archaeology project.</li>
-<li><strong>Decide the target generation.</strong> LTO-9 is the cheapest per terabyte and its drives still read LTO-8. LTO-10 halves the cartridge count again but costs more per terabyte and reads nothing older, so it suits a fresh archive better than a migration.</li>
+<li><strong>Decide the target generation.</strong> LTO-9 is the cheapest per terabyte and its drives still read LTO-8. LTO-10 needs fewer cartridges but reads nothing older. See the <a href="#lto-10">LTO-9 and LTO-10 comparison</a>.</li>
 <li><strong>Keep the old drive until the end.</strong> Do not decommission the only drive that can read your source media until the new copy is verified, and keep one working drive for the old generation afterwards if any tapes stay behind.</li>
 <li><strong>Copy, then verify by reading back.</strong> Checksums written at copy time only prove what the buffer held. Read the new cartridges back and compare hashes against the source before you retire anything.</li>
 <li><strong>Migrate the catalogue too.</strong> A perfect copy with no index is an unsearchable pile. Whether you use backup software or LTFS, make sure the new tapes are recorded where restores will actually look.</li>
@@ -110,7 +135,8 @@ def build_migration(current):
 <p>See the current <a href="/lto-tape-price-trend">LTO price tracker</a> for media and drive prices, and the <a href="/backup-calculator">backup calculator</a> to size the target generation.</p>"""),
     ]
     faqs = [
-        ("Which tools can migrate data between tape generations?", "Start with the software that wrote the archive. Catalogic DPX documents generation-to-generation copying, and Commvault provides Tape to Tape Copy. For managed archives, QStar TMT offers migration and content verification. For LTFS tapes, use compatible LTFS software with a logged file-copy and verification workflow."),
+        ("Which tools can migrate data between tape generations?", "Start with the software that wrote the tapes. Bacula, Bareos, Catalogic DPX, Commvault, IBM Storage Protect, NetBackup and Veeam can copy their own backups to newer tapes. Archiware P5 and QStar do the same for their archives. LTFS tapes can be copied as files. Bacula, Bareos and the LTFS reference implementation are open source."),
+        ("Can an LTO-10 drive read LTO-9 or LTO-8 tapes?", "No. LTO-10 drives read and write LTO-10 cartridges only. To migrate to LTO-10, read the old tapes in an older drive and write the new ones in an LTO-10 drive."),
         ("Can tape data migration be fully automated?", "Copy jobs and verification can be automated where the chosen tool supports them. Plan cartridge loading separately. A library can handle cartridge changes, while standalone drives require manual changes. Keep an exception queue for unreadable tapes and approve retirement only after the new copy passes its checks."),
         ("Can an LTO-9 drive read LTO-6 tapes?", "No. LTO-9 drives read and write LTO-9 and LTO-8 media only. LTO-6 cartridges need an LTO-6 or LTO-7 drive, because LTO-8 drives read LTO-7 but not LTO-6, so keep a drive of the right generation until the migration is finished."),
         ("How long does it take to migrate 100 TB of tape?", "About six days of continuous copying on a single LTO-9 drive at 400 MB/s, counting the read and the write. Older source drives are slower: reading 100 TB from LTO-5 media takes roughly eight days on its own."),
@@ -118,12 +144,12 @@ def build_migration(current):
         ("Should I migrate to LTO-9 or LTO-10?", f"LTO-9 for most migrations: it costs {per_tb(l9['cartridge'])} per TB against {per_tb(l10['cartridge'])} for LTO-10, and its drives still read your LTO-8 tapes. Choose LTO-10 when cartridge count or library slots matter more than media cost."),
         ("How do I verify a tape migration?", "Read every new cartridge back and compare checksums with the source, not just the checksums recorded at write time. Restore a sample of real files, confirm the new tapes are in the catalogue your restores use, and keep the source media until all of that passes."),
     ]
-    return article(path, "LTO Tape Migration: Tools, Steps and Costs",
-                   "How to migrate an LTO archive: migration tools and automation, drive compatibility, cartridge counts, cost and time for 500 TB, and verifying the copy.",
-                   "LTO Tape Migration: Tools and Steps",
-                   "Migrate an LTO archive before the drives that can read it disappear: LTO-9 drives read only LTO-9 and LTO-8, and LTO-10 drives read nothing older, so every generation you skip narrows the window for reading the old tapes. Backup software copy jobs, archive managers and LTFS tools can automate the move.",
+    return article(path, "LTO Tape Data Migration: Tools, LTO-10 and Costs",
+                   "Tape data migration tools compared: what each one copies, licence and official docs. Plus LTO-10 migration, cost and time for a 500 TB archive.",
+                   "LTO Tape Migration: Tools, Steps and LTO-10",
+                   "To migrate LTO tapes, use the software that wrote them: Bacula, Bareos, Catalogic DPX, Commvault, NetBackup and Veeam can copy their own tapes to a newer generation, and LTFS tapes can be copied as files. LTO-9 drives still read LTO-8. LTO-10 drives read only LTO-10, so a move to LTO-10 also needs an older drive.",
                    "Migration guide", sections, faqs, "2026-09-20",
-                   [("Home", "/"), ("Resources", "/resources"), ("LTO tape migration", path)], modified="2026-12-01")
+                   [("Home", "/"), ("Resources", "/resources"), ("LTO tape migration", path)], modified="2027-02-05")
 
 
 # ---------------------------------------------------------------- tape market
