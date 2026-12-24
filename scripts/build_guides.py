@@ -432,7 +432,7 @@ def build_ltfs(current):
 <li><strong>Copy files.</strong> Copy into the mounted directory or volume. Keep the source copy until you have read back and checked the tape copy.</li>
 <li><strong>Unmount, then eject.</strong> Unmount writes the current index and closes the tape. Wait for LTFS to finish before removing the cartridge or powering off the drive.</li>
 </ol>
-<p>Command options depend on the installed tool. Follow the <a href="https://github.com/LinearTapeFileSystem/ltfs#how-to-use-the-ltfs-quick-start">official LTFS reference quick start</a> for Linux examples, or the vendor's GUI instructions.</p>"""),
+<p>Command options depend on the installed tool. Follow the <a href="https://github.com/LinearTapeFileSystem/ltfs#how-to-use-the-ltfs-quick-start">official LTFS reference quick start</a> for Linux examples, or the vendor's GUI instructions. For a full backup with a restore test, see <a href="/resources/how-to-back-up-to-tape">how to back up a server to LTO tape</a>.</p>"""),
         sec("Limits", "LTFS limits to plan for", """
 <ul>
 <li><strong>Sequential access.</strong> The drive must wind to the file's location. Frequent seeks interrupt streaming.</li>
@@ -570,7 +570,7 @@ def build_lifespan(current):
             ["After a drive or software change", "Restore from an existing cartridge before retiring the old setup.", "Working drive model, software version and required keys."],
             ["After errors or handling damage", "Investigate promptly and make a verified replacement copy if the tape can be read safely.", "Affected cartridge and replacement copy location."],
         ], "Suggested LTO verification schedule") + """
-<p>This is a starting schedule, not a vendor requirement. Check more often for tapes in daily use. Backup software can run tape verification jobs on a schedule.</p>"""),
+<p>This is a starting schedule, not a vendor requirement. Check more often for tapes in daily use. Backup software can run tape verification jobs on a schedule. Commands for a restore test are in <a href="/resources/how-to-back-up-to-tape">how to back up a server to LTO tape</a>.</p>"""),
         more_guides(path),
     ]
     faqs = [
