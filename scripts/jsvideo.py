@@ -1,4 +1,4 @@
-"""Animated JS clips (autoplay, pausable, 12 seconds) at the top of five pages.
+"""Animated JS clips (autoplay, pausable, 12 seconds) near the top of five pages.
 
     add_clips(root)   # root = the site folder or a staged market build, with build_prices' market selected
 
@@ -24,6 +24,8 @@ PAGES = {
     "/lto-tape-price-trend/lto10-price": "lto10",
     "/backup-software-finder": "finder",
 }
+# Pages where the clip goes before a named section instead of before the first one.
+BEFORE = {"/lto-tape-price-trend": '<section class="section-card" id="cost-per-tb"'}
 
 
 def _mid(item):
@@ -111,7 +113,7 @@ def add_clips(root):
         if 'class="jsv"' in s:
             continue
         main = s.find('<main class="page">')
-        first = s.find('<section class="section-card', main) if main >= 0 else -1
+        first = s.find(BEFORE.get(path, '<section class="section-card'), main) if main >= 0 else -1
         if first < 0:
             print(f"clip not placed (no anchor): {path}")
             continue

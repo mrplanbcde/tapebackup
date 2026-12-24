@@ -79,7 +79,7 @@ def build_pillar(current):
 <p>This is the rule that decides when an archive has to be migrated: once no drive you own can read a generation, its tapes become a recovery job. See <a href="/resources/lto-tape-migration">LTO tape migration</a>.</p>"""),
         sec("Cost", "What LTO tape costs", f"""
 <p>As of {date_text()}, an 18 TB LTO-9 cartridge costs {rng(l9['cartridge'], True)}{where}, or {per_tb(l9['cartridge'])} per TB, which makes it the cheapest LTO media per terabyte. A 30 TB LTO-10 cartridge costs {rng(l10['cartridge'], True)}. The drive is the larger cost: a new internal LTO-9 drive is listed at {drive_rng(l9.get('driveInternal'))}.</p>
-<p>Because the drive is a fixed cost and media is cheap, tape gets cheaper per terabyte the more you store. Below about 15 TB, disk or cloud is usually cheaper; for large archives, tape wins. See the <a href="/lto-tape-price-trend">LTO price tracker</a> and the <a href="/comparisons/tape-vs-cloud-5-year-cost">tape vs cloud cost comparison</a>.</p>
+<p>Because the drive is a fixed cost and media is cheap, tape gets cheaper per terabyte the more you store. Below about 15 TB, disk or cloud is usually cheaper; for large archives, tape wins. See the <a href="/lto-tape-price-trend">LTO tape price tracker</a> and the <a href="/comparisons/tape-vs-cloud-5-year-cost">tape vs cloud cost comparison</a>.</p>
 <p>Price by generation: <a href="/lto-tape-price-trend/lto9-price">LTO-9 price</a> and <a href="/lto-tape-price-trend/lto10-price">LTO-10 price</a>. Ready to buy hardware? See the <a href="/why-tape/lto-tape-drive">LTO tape drive buying guide</a> and the <a href="/lto-tape-capacity">LTO capacity chart</a>.</p>"""),
         sec("Why use it", "What LTO tape is good at", """
 <ul>
@@ -111,7 +111,7 @@ def build_pillar(current):
                    f"What LTO tape is, how cartridges and drives work, capacity by generation (up to 40 TB native), {CURRENT_LABEL} prices from {per_tb(l9['cartridge']).split(' to ')[0]} per TB, and lifespan.",
                    "What Is LTO Tape?",
                    f"LTO tape is magnetic tape storage for backups and archives. LTO stands for Linear Tape-Open; its tape format is called Ultrium. An LTO-9 cartridge holds {SPECS['LTO-9']['native']} native and costs {rng(l9['cartridge'], True)}{where}. Reading it needs a compatible LTO tape drive and software.",
-                   "LTO tape guide", sections, faqs, PUBLISHED, [("Home", "/"), ("LTO tape", path)], modified="2026-12-01")
+                   "LTO tape guide", sections, faqs, PUBLISHED, [("Home", "/"), ("LTO tape", path)], modified="2026-12-29")
 
 
 # ---------------------------------------------------------------- capacity chart
@@ -330,7 +330,7 @@ def build_library(current):
             ["Equipment", "Cartridge slots", "Drives", "Automation", "Typical use", "LTO-9 native capacity"], [
                 ['<a href="/why-tape/lto-tape-drive">Standalone LTO tape drive</a>', "One cartridge loaded; no storage magazine", "One", "Manual cartridge changes", "Attended backups or occasional archive reads", SPECS["LTO-9"]["native"] + " per loaded cartridge"],
                 ["Autoloader: IBM TS2900 example", "9", "1", "Automatic cartridge loading", "Unattended backups with a single drive", f"{9 * native_tb:g} TB"],
-                ["Modular library: HPE MSL3040 example", "40 to 640", "Up to 3 per module; 48 fully expanded", "Robot loads cartridges into available drives", "Growing archives and concurrent backup jobs", f"{40 * native_tb:g} to {640 * native_tb:g} TB"],
+                ["Modular library: HPE MSL3040 example", "40 to 640", "Up to 3 per module; 48 fully expanded", "Robot loads cartridges into available drives", "Growing archives and concurrent backup jobs", f"{40 * native_tb:g} to {640 * native_tb:,g} TB"],
             ], "Tape equipment comparison") + """
 <p>The models are examples from vendor specifications; other products in each class differ. Capacity is cartridge slots multiplied by LTO-9 native capacity from the <a href="/lto-tape-capacity">LTO capacity chart</a>. Cleaning cartridges, mail slots and partially filled tapes reduce usable storage.</p>"""),
         sec("Inside a library", "Tape library devices: what is inside a library", """
@@ -526,7 +526,7 @@ def build_recovery(current):
     return article(path, "LTO Tape Data Recovery: Read Old LTO-2 to LTO-8",
                    "How to recover data from old LTO tapes: which drive reads which generation, backup software formats, encrypted tapes, and when to use a recovery lab.",
                    "LTO Tape Data Recovery",
-                   "To recover data from an old LTO tape, find a drive that reads its generation (LTO-8 and newer read only one generation back), then read it with the software that wrote it or an LTFS tool; encrypted tapes need their key, and physically damaged tapes belong in a lab.",
+                   "To recover data from an old LTO tape, find a drive that reads its generation (LTO-8 and LTO-9 read one generation back, LTO-10 reads only LTO-10), then read it with the software that wrote it or an LTFS tool; encrypted tapes need their key, and physically damaged tapes belong in a lab.",
                    "Recovery guide", sections, faqs, PUBLISHED, [("Home", "/"), ("Resources", "/resources"), ("LTO tape data recovery", path)], modified="2026-12-19")
 
 

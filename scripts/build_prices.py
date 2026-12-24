@@ -547,13 +547,14 @@ def build_gen_page(gen, g, history, current):
 {table(["Snapshot", "Cartridge price", "Drive price"], hist_rows, f"{gen} price history")}
 <p><a href="/lto-tape-price-trend/history">See the price history for every generation</a></p></section>""")
 
+    tracker_line = '<p>Prices for every generation are in the <a href="/lto-tape-price-trend">LTO tape price tracker</a>.</p>' if gen in ("LTO-6", "LTO-7", "LTO-10") else ""
     comp_rows = []
     for n in neighbours(gen):
         ng = current["generations"][n]
         comp_rows.append([f'<a href="/lto-tape-price-trend/{slug_for(n)}">{n}</a>' if n != gen else f"<strong>{n}</strong>", f"{ng['nativeTB']:g} TB", esc(rng(ng["cartridge"], True)), esc(per_tb(ng["cartridge"]))])
     parts.append(f"""<section class="section-card" id="compare"><p class="eyebrow">Compare</p><h2>{gen} compared with nearby generations</h2>
 {table(["Generation", "Native capacity", "Cartridge price", "Per native TB"], comp_rows, f"{gen} comparison")}
-<p>{esc(copy['verdict'])}</p></section>""")
+<p>{esc(copy['verdict'])}</p>{tracker_line}</section>""")
 
     parts.append(specs_section(gen))
     with open(os.path.join(ROOT, "data", "price-guide-prose", slug_for(gen).replace("-price", "") + ".html"), encoding="utf-8") as f:
@@ -671,13 +672,26 @@ def build_hub(current, history):
                   + (f" Where no seller in {MKT.country} listed an item, the table shows a listing from Germany and says so in the note." if MKT.fallback_used else "")
                   + " When a new edition is published, the previous one moves to the price history.")
 
+    where = "" if MKT.is_us else f" in {MKT.country}"
+    l9, l9_drive = gens["LTO-9"]["cartridge"], gens["LTO-9"].get("driveInternal") or {}
+    singles = [(gens[g]["cartridge"], f"a {gens[g]['nativeTB']:g} TB {g} tape") for g in GENS] + [(c40, "a 40 TB LTO-10 tape")]
+    singles = [(item, name) for item, name in singles if item.get("low") is not None]
+    lowest, highest = min(singles, key=lambda x: x[0]["low"]), max(singles, key=lambda x: x[0]["high"])
+    lead_answer = (f"As of {date_text()}, a new 18 TB LTO-9 tape costs {rng(l9, True)}{where}, or {per_tb(l9)} per TB"
+                   + (", the lowest cost per terabyte of any LTO generation." if cheap == "LTO-9" else f". {cheap} has the lowest cost per terabyte, at {per_tb(gens[cheap]['cartridge'])}."))
+    lead_more = f"LTO tape prices run from {money(lowest[0]['low'], True)} for {lowest[1]} to {money(highest[0]['high'], True)} for {highest[1]}."
+    if l9_drive.get("low") is not None:
+        lead_more += f" A new internal LTO-9 tape drive costs {rng(l9_drive, False)}{fallback_note(l9_drive)}."
+    no_drive = [g for g in GENS if (gens[g].get("driveInternal") or {}).get("low") is None and (gens[g].get("driveExternal") or {}).get("low") is None]
+    drive_gap = f" No new {and_list(no_drive)} drive was listed at the sellers checked." if no_drive else ""
+
     glance = (f"{cheap} media has the lowest cost per native terabyte. LTO-10 30 TB tapes cost {rng0(l10['cartridge'])}"
               + (", and the 40 TB cartridge is now in stock." if c40.get("low") is not None else ".")
               + " Drives cost far more than earlier estimates suggested.")
     body = f"""<section class="hero"><div class="container hero-grid"><div class="hero-copy">
-<p class="eyebrow">LTO price tracker · {CURRENT_LABEL}</p>
+<p class="eyebrow">LTO tape price tracker · {CURRENT_LABEL}</p>
 <h1>LTO Tape Prices: LTO-6 to LTO-10</h1>
-<p><strong>As of {date_text()}, the cheapest LTO media per terabyte{'' if MKT.is_us else ' in ' + MKT.country} is {cheap} at {rng(gens[cheap]['cartridge'], True)} per {gens[cheap]['nativeTB']:g} TB cartridge ({per_tb(gens[cheap]['cartridge'])} per TB); LTO-10 30 TB cartridges cost {rng(l10['cartridge'], True)}.</strong> Current cartridge and drive prices for every LTO generation still on sale, taken from seller listings on {date_text()}, with cost per terabyte and links to each earlier snapshot.</p>
+<p><strong>{esc(lead_answer)}</strong> {esc(lead_more)} The table below lists tape and drive prices for LTO-6 to LTO-10, taken from seller listings, with cost per terabyte. See every LTO-9 listing on the <a href="/lto-tape-price-trend/lto9-price">LTO-9 tape price</a> page.</p>
 <div class="signal-row"><span class="signal-chip">{sum(len((gens[g].get(k) or {}).get('datapoints', [])) for g in GENS for k in ('cartridge', 'worm', 'driveInternal', 'driveExternal'))} listings checked</span><span class="signal-chip">{cheap} cheapest per TB</span><span class="signal-chip">Updated {date_text()}</span></div>
 </div>
 <aside class="hero-panel"><p class="panel-label">At a glance</p><p class="panel-copy">{esc(glance)}</p>
@@ -687,7 +701,7 @@ def build_hub(current, history):
 <section class="section-card" id="summary"><p class="eyebrow">Summary</p><h2>LTO tape and drive prices, {CURRENT_LABEL}</h2>
 <p>New items only, {currency_phrase()}. Ranges cover single cartridges; see each generation guide for packs and individual listings.</p>
 {summary}
-<p class="updated-note">Checked {date_text()}.{' No new internal LTO-6 or LTO-10 drive, and only one new external LTO-6 drive, was listed at the sellers checked.' if MKT.is_us else ''}</p></section>
+<p class="updated-note">Checked {date_text()}.{esc(drive_gap)}</p></section>
 <section class="section-card" id="cost-per-tb"><p class="eyebrow">Cost per TB</p><h2>LTO tape storage cost per TB in 2026</h2>
 <ul>{"".join(f"<li><strong>{g}</strong>: {per_tb(gens[g]['cartridge'])} per native TB</li>" for g in GENS if gens[g]['cartridge'].get('perTBLow') is not None)}</ul>
 <p>Media is only part of the cost of LTO storage. A drive is a fixed cost of {rng(gens['LTO-9']['driveInternal'], False)} for a new internal LTO-9 drive, so the cost per terabyte of a whole tape storage system falls the more you store. How the parts fit together is in <a href="/lto-storage">LTO storage explained</a>, and the five-year comparison with cloud storage in <a href="/comparisons/tape-vs-cloud-5-year-cost">tape vs cloud cost</a>.</p><p>New to the format? Read <a href="/lto-tape">what LTO tape is, how it works and what each generation holds</a>. Choosing hardware? The <a href="/why-tape/lto-tape-drive">LTO tape drive buying guide</a> covers internal vs external drives, SAS vs Thunderbolt and which drive reads which tape.</p></section>
@@ -705,14 +719,8 @@ def build_hub(current, history):
 {faq_html(faqs, "LTO price FAQ")}
 </div></div></main>"""
 
-    hub_title = f"LTO Tape Price {CURRENT_SHORT}: LTO-9 {short_rng(gens['LTO-9']['cartridge'])}, LTO-10 {short_rng(l10['cartridge'])}"
-    if len(hub_title) > 60:
-        hub_title = f"LTO Tape Price {CURRENT_SHORT}: LTO-9 {short_rng(gens['LTO-9']['cartridge'])}"
-    if len(hub_title) > 60:
-        hub_title = f"LTO Tape Prices {CURRENT_SHORT}"
-    desc = f"LTO tape price and cost in {CURRENT_LABEL}: LTO-9 {short_rng(gens['LTO-9']['cartridge'])} ({per_tb(gens['LTO-9']['cartridge']).replace(' to ', '-')}/TB), LTO-10 {short_rng(l10['cartridge'])}. LTO-6 to LTO-10 media and drives, with price history."
-    if len(desc) > 160:
-        desc = f"LTO tape price and cost in {CURRENT_LABEL}: LTO-9 {short_rng(gens['LTO-9']['cartridge'])}, LTO-10 {short_rng(l10['cartridge'])}. LTO-6 to LTO-10 media, drives and price history."
+    hub_title = f"LTO Tape Price Tracker {CURRENT_SHORT}: LTO-6 to LTO-10 Costs"
+    desc = f"LTO tape prices for {CURRENT_LABEL}: LTO-6 to LTO-10 cartridges, WORM media and drives from seller listings, with cost per TB and price history."
     ld = [
         {"@context": "https://schema.org", "@type": "Article", "headline": f"LTO Tape Prices: LTO-6 to LTO-10 ({CURRENT_LABEL})", "description": desc, "dateModified": CURRENT_ISO,
          "datePublished": "2025-10-01", "author": {"@type": "Organization", "name": "TapeBackup.org"}, "publisher": {"@type": "Organization", "name": "TapeBackup.org", "url": "https://tapebackup.org"}, "mainEntityOfPage": "https://tapebackup.org" + path},
@@ -762,12 +770,12 @@ def build_history(current, history):
         f'<a href="/lto-tape-price-trend/{s["slug"]}">{esc(s["label"])}<span>{esc(s["summary"].split(". ")[0].rstrip(".") + ".")}</span></a>' for s in snaps
     )
     if MKT.is_us:
-        intro = "Every LTO price snapshot TapeBackup.org has published since September 2025, side by side. Current prices live on the <a href=\"/lto-tape-price-trend\">LTO price tracker</a>; when a new edition goes out, the previous one is archived here."
+        intro = "Every LTO price snapshot TapeBackup.org has published since September 2025, side by side. For current LTO tape prices, see the <a href=\"/lto-tape-price-trend\">LTO tape price tracker</a>; when a new edition goes out, the previous one is archived here."
         drive_head = ["Generation", f"Internal, {CURRENT_LABEL}", f"External, {CURRENT_LABEL}", "Internal, March 2026", "External, March 2026"]
         drive_intro = f"Drive prices were first tracked in March 2026 as estimated street ranges. The {CURRENT_LABEL} figures are seller listings for new standalone SAS drives."
         panel = f"{len(snaps) + 1} editions from September 2025 to {CURRENT_LABEL}. Older editions mixed individual listings and rounded guide ranges, so read the trend, not the cents."
     else:
-        intro = f"Every LTO price snapshot TapeBackup.org has published since September 2025, side by side. Prices in {MKT.country} start with the {EU_START_LABEL} edition; the older columns are US snapshots in US dollars before sales tax. Current prices live on the <a href=\"/lto-tape-price-trend\">LTO price tracker</a>."
+        intro = f"Every LTO price snapshot TapeBackup.org has published since September 2025, side by side. Prices in {MKT.country} start with the {EU_START_LABEL} edition; the older columns are US snapshots in US dollars before sales tax. For current LTO tape prices, see the <a href=\"/lto-tape-price-trend\">LTO tape price tracker</a>."
         drive_head = ["Generation", f"Internal, {MKT.country_short}", f"External, {MKT.country_short}", f"Internal, US {CURRENT_LABEL}", f"External, US {CURRENT_LABEL}", "Internal, US March 2026", "External, US March 2026"]
         drive_intro = f"US drive prices were first tracked in March 2026 as estimated street ranges. The {CURRENT_LABEL} figures are seller listings for new standalone SAS drives, in {MKT.country} including VAT and in the US before sales tax."
         panel = f"{len(snaps) + 1} US editions from September 2025 to {CURRENT_LABEL}, plus the {MKT.country_short} editions since {EU_START_LABEL}. Older editions mixed individual listings and rounded guide ranges, so read the trend, not the cents."

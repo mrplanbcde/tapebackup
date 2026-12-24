@@ -521,13 +521,25 @@ def build_languages():
     return report
 
 
+def blog_card_summaries():
+    """Some cards in the blog list held a piece of page markup before the summary. Keep only the summary."""
+    p = rel("blog", "index.html")
+    with open(p, encoding="utf-8") as f:
+        s = f.read()
+    s, n = re.subn(r'<p>width=device-width(?:(?!</p>).)*?&lt;meta content="((?:(?!</p>)[^"])*)</p>', r"<p>\1</p>", s, flags=re.S)
+    if n:
+        with open(p, "w", encoding="utf-8") as f:
+            f.write(s)
+    return n
+
+
 def main():
     price_paths, current = build_prices.build_all()
     build_badges.build_all(current)
     page_paths = build_pages.build_all(current) + build_articles.build_all(current) + build_guides.build_all(current) + build_storage.build_all(current) + build_parts.build_all(current) + advisor_page.build_all()
     n = apply_meta_overrides()
     print(f"figure files: {page_figures.write_files()}, figures placed on pages: {page_figures.add_figures(ROOT)}, JS clips: {jsvideo.add_clips(ROOT)}")
-    print(f"blog fixes: {blog_fixes()}, blog headers: {blog_site_header()}")
+    print(f"blog fixes: {blog_fixes()}, blog headers: {blog_site_header()}, card summaries: {blog_card_summaries()}")
     apply_qa_noindex()
     print(f"legacy QAPage markup removed from: {remove_legacy_qa_schema()} pages")
     print(f"answer-first panels: {answer_first_panels()}, blog posts with related links: {blog_related_links()}")
