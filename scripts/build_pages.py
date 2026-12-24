@@ -15,7 +15,7 @@ from bs4 import BeautifulSoup, NavigableString, Tag
 import build_prices as BP
 from build_articles import sec, table
 from markets import brand_of
-from site_shell import GENS, ROOT, SITE, breadcrumb_ld, esc, faq_html, faq_ld, hubspot_cta, page, slug_for, write, figure
+from site_shell import GENS, ROOT, SITE, breadcrumb_ld, disclosure, esc, faq_html, faq_ld, hubspot_cta, page, slug_for, write, figure
 
 KEEP_BLOCK = {"h1", "h2", "h3", "h4", "p", "ul", "ol", "table", "blockquote", "pre", "hr"}
 INLINE = {"strong", "b", "em", "i", "a", "code", "br", "span", "sup", "sub", "small"}
@@ -28,11 +28,19 @@ LEGACY = {
     "/resources": ("resources", "Tape Backup Resources and LTO Guides | TapeBackup", "LTO tape backup resources: price guides, buying advice for used tapes, backup software reviews, vendor links and official LTO references in one place."),
     "/resources/cheap-lto-tapes": ("resources__cheap-lto-tapes", "Cheap LTO Tapes: How to Buy Used Tape Safely", "How to buy cheap or used LTO tapes without losing data: what to check, which sellers and generations to avoid, and when new media is worth paying for."),
     "/resources/tape-backup-software/catalogicdpx": ("resources__tape-backup-software__catalogicdpx", "Catalogic DPX Review: Tape Backup and LTO Support", "Catalogic DPX reviewed as tape backup software: LTO drive and library support, NDMP, disk to tape workflows, encryption and where it fits."),
-    "/about": ("about", "About TapeBackup.org: Independent LTO Tape Resource", "About TapeBackup.org, an independent LTO tape resource, plus a plain guide to what LTO means, how linear tape works and why it is still used."),
+    "/about": ("about", "About TapeBackup.org: How We Check LTO Prices", "Who TapeBackup.org is for, how we collect LTO tape and drive prices and how often, how to report an error, and our disclosure of paid work."),
     "/comparisons": ("comparisons", "Tape vs Disk vs Cloud Backup Compared | TapeBackup", "Tape, disk and cloud backup compared on cost per TB, restore speed, ransomware protection and lifespan, plus cloud tape backup with virtual tape libraries."),
     "/lto-tape-brand": ("lto-tape-brand", "LTO Tape Brands: Who Really Makes Your Cartridges", "Only Fujifilm and Sony make LTO tape. See how HPE, IBM, Quantum and Dell cartridges compare, and whether the brand on the label matters."),
     "/best-tape-backup-software": ("best-tape-backup-software", "Tape Backup Software 2026: Best LTO Options Compared", "Tape backup software for LTO drives and libraries compared: Catalogic DPX, Veeam, Commvault, and Bacula, Bareos or Proxmox Backup Server for small setups."),
 }
+
+# Date of the last real content change; other pages keep the date they were restored.
+MODIFIED = {
+    "/about": "2027-01-01",
+    "/why-tape/lto-vs-hdd": "2026-12-01",
+    "/best-tape-backup-software": "2026-12-01",
+}
+
 
 def fx_round(usd, step):
     """A rough USD estimate in the current market's currency, rounded to a sensible step."""
@@ -277,7 +285,7 @@ ANSWERS = {
     "/resources/cheap-lto-tapes": "Used LTO tapes are safe to buy if you verify them before trusting data to them: buy from sellers who state load counts and offer returns, avoid unknown-history bulk lots, and run a full write and read-back test on every cartridge.",
     "/resources/tape-backup-software/catalogicdpx": "Catalogic DPX is enterprise backup software with strong native tape support: it drives most LTO drives and libraries, handles NDMP, supports disk-to-tape and direct-to-tape jobs, and encrypts tape copies for air-gapped retention.",
     "/lto-tape-brand": "Only Fujifilm and Sony manufacture LTO tape. HPE, IBM, Quantum and Dell cartridges contain tape from one of those two, so any certified cartridge of the right generation works in any brand of LTO drive.",
-    "/about": "TapeBackup.org is an independent resource on LTO tape backup that tracks tape and drive prices from seller listings and explains how to buy and run tape. It is not affiliated with the LTO Program or any vendor."
+    "/about": "TapeBackup.org is a reference site about LTO tape backup. It publishes tape and drive prices taken from seller listings, keeps earlier price editions online, and explains how to choose and run tape hardware and software."
 }
 
 
@@ -586,7 +594,8 @@ def backup_comparison_sections():
 {table(["Backup requirement", "LTO-9 tape", "Hard drives"], rows, "LTO tape vs hard drive for a 100 TB backup")}
 <p>The tape price is media only, checked {BP.date_text()}. The disk range is the existing site planning assumption multiplied by raw capacity purchased, not a tracked HDD offer. Add the tape drive and any required controller or software to the tape budget. Neither column includes a second copy.</p>""") + sec("Backup choice", "Which to use for backup", """
 <p><strong>Keep recent backups on disk for quick restores. Keep the offline, long-retention copy on tape.</strong> If you only need a small backup, compare a removable disk with the full cost of a tape system before buying a drive.</p>
-<p>For tape, budget for an <a href="/why-tape/lto-tape-drive">LTO tape drive</a> and <a href="/best-tape-backup-software">tape backup software</a>. A <a href="/lto-tape-library">LTO tape library</a> is worth considering when manual cartridge changes become the constraint. Test a restore from the offline copy before relying on it.</p>""")
+<p>For tape, budget for an <a href="/why-tape/lto-tape-drive">LTO tape drive</a> and <a href="/best-tape-backup-software">tape backup software</a>. A <a href="/lto-tape-library">LTO tape library</a> is worth considering when manual cartridge changes become the constraint. Test a restore from the offline copy before relying on it.</p>
+<p>For what counts as an offline copy, read <a href="https://backupcentral.com/what-air-gap-backup-really-means-and-why-most-arent/" rel="noopener" target="_blank">what air gap backup really means</a> by W. Curtis Preston at Backup Central. He separates a tape taken out of the drive from copies that are only protected by access rules.</p>""")
 
 
 def tape_backup_sections():
@@ -622,6 +631,27 @@ def tape_backup_sections():
 <h3>Tape backup systems by size</h3>
 <p>What the hardware looks like at three data sizes, with LTO-9 at 18 TB native per tape and {BP.CURRENT_LABEL} prices. Backup software, a SAS adapter, spare tapes and library prices are extra.</p>""" + _table(["Data in one full backup", "Hardware", "LTO-9 tapes", "Tape cost, two copies"], sizes) + """
 <p>To size the media and cost for your data, use the <a href="/backup-calculator">backup calculator</a>.</p>""")
+
+
+def about_sections():
+    """/about: who the site is for, how prices are checked, corrections and contact. Nothing here that the price pages do not support."""
+    us = BP.MKT.is_us
+    sellers = "specialist tape resellers in the United States" if us else f"sellers in {BP.MKT.seller_region}"
+    since = "August 2026" if us else BP.EU_START_LABEL
+    money_note = "Prices are listed prices in US dollars, before tax and shipping." if us else f"Prices are in {BP.currency_phrase()}."
+    return sec("Readers", "Who the site is for", """
+<p>TapeBackup.org is for people who buy or run LTO tape: backup and storage teams, media archives, small businesses and home labs. The guides cover drives, libraries, cartridges, backup software, storage and migration.</p>
+<p>New to the format? Start with <a href="/lto-tape">what LTO tape is and how it works</a>. The <a href="/lto-tape-capacity">LTO capacity chart</a> lists every generation and the current roadmap.</p>""") + sec("Method", "How prices are collected", f"""
+<ul>
+<li>We load product pages at {sellers} and record the listed price, the part number and the stock note.</li>
+<li>The price pages cover new tapes and drives from LTO-6 to LTO-10. Price ranges are for single cartridges, and packs are shown separately.</li>
+<li>We leave out listings the seller marks as inaccurate and prices that look like listing errors.</li>
+<li>{money_note}</li>
+</ul>
+<p>Since {since} a new edition has come out every month or two. Every price page shows the date it was checked, and the current edition was checked on {BP.date_text()}. Current prices are on the <a href="/lto-tape-price-trend">LTO price tracker</a> and earlier editions are in the <a href="/lto-tape-price-trend/history">LTO price history</a>.</p>""") + sec("Corrections", "How corrections work", """
+<p>If a price, a specification or a statement on this site is wrong, tell us through the <a href="/contact">contact form</a>. Send the address of the page and, if you have one, a link to a source. If the report is right, we correct the page. We reply by email.</p>
+<p>A price that changed after the check date is updated in the next edition. Archived editions are not updated, so the history shows what we published at the time.</p>""") + sec("Contact", "How to contact us", """
+<p>Use the <a href="/contact">contact form</a> for corrections, questions about LTO drives and media, or a request for the LTO pricebook. For a volume quote, include the LTO generation and the number of cartridges.</p>""")
 
 
 def cloud_tape_sections():
@@ -663,7 +693,7 @@ def tape_software_sections():
     nd = "Not documented"
     rows = [
         ["Catalogic DPX", "Yes", "Yes", nd, "LTO-3 to LTO-10", "https://docs.catalogicsoftware.com/dpx/installation-and-configuration/tape-libraries/"],
-        ["Information2 i2Backup", "Yes", "Yes", nd, nd, "https://www.info2soft.com/blogs/windows-server-backup-to-tape.html"],
+        ["Information2 (Info2soft) i2Backup", "Yes", "Yes", nd, nd, "https://www.info2soft.com/blogs/windows-server-backup-to-tape.html"],
         ["Veritas NetBackup", "Yes", "Yes", nd, nd, "https://www.veritas.com/support/en_US/doc/150157642-171921002-0/v41399626-171921002"],
         ["Commvault", "Yes", "Yes", nd, nd, "https://documentation.commvault.com/11.40/software/media_recovery_tape_media.html"],
         ["Veeam Backup &amp; Replication", "Yes", "Yes", nd, "LTO-3 to LTO-10, Veeam 13", "https://helpcenter.veeam.com/docs/vbr/userguide/system_requirements_tape.html?ver=13"],
@@ -690,7 +720,7 @@ def tape_software_sections():
 <p>Linux users can also write archives with tar or mount tapes with LTFS at no cost. Step-by-step commands are in <a href="/resources/how-to-back-up-to-tape">how to back up a server to LTO tape</a>.</p>""") + sec("Choose a workflow", "Backup tape software or LTFS?", """
 <p>For scheduled backups, start with the products above that document your drive or library. Ask for a demonstration of a restore from an exported cartridge, including recovery of the catalog.</p>
 <p>Catalogic DPX documents copying between tape generations. Commvault documents a Tape to Tape Copy operation. For a refresh of an old archive, see the <a href="/resources/lto-tape-migration">tape migration tools and workflow</a>.</p>
-<p>For a file archive, consider <a href="/resources/ltfs">LTFS software</a>. HPE StoreOpen is a free download that provides file access on LTFS tapes. Check the supported drive and operating system before choosing that route.</p>""") + sec("Before purchase", "Check server support and the tape licence", """
+<p>For a file archive, consider <a href="/resources/ltfs">LTFS software</a>. The right download depends on your drive brand and operating system, and the LTFS guide lists them.</p>""") + sec("Before purchase", "Check server support and the tape licence", """
 <p>Confirm the operating system for the server that actually connects to tape. Client backup support alone does not establish that server's tape support. Ask the vendor to confirm your hardware combination in writing.</p>
 <p>Ask whether the quote includes the library features you need. Arcserve UDP's Copy to Tape task uses Arcserve Backup. Its multiple-drive library support requires the Tape Library Option. OpenText documents component licensing and capacity licensing for Data Protector Premium. Match the quote to the edition you intend to run.</p>
 <p>For Cohesity or Rubrik, include the QStar archive gateway in the design. Keep the gateway's compatibility checks separate from the backup application's checks. Use the <a href="/backup-software-finder">tape backup software finder</a> to narrow the workflow after checking the support matrix.</p>""")
@@ -725,6 +755,8 @@ def build_legacy(path, key, title, desc):
         body_sections = body_sections.replace("\u2014", ", ").replace("\u2013", " to ")
     if path == "/why-tape":
         body_sections = tape_backup_sections() + body_sections
+    if path == "/about":
+        body_sections = about_sections() + body_sections
     if path == "/comparisons":
         body_sections = body_sections + cloud_tape_sections()
     if path == "/best-tape-backup-software":
@@ -775,12 +807,12 @@ def build_legacy(path, key, title, desc):
     facts = price_facts()
     answer = f'<p><strong>{esc(ANSWERS[path].format(**facts))}</strong></p>' if path in ANSWERS else ""
     body = f"""<section class="hero"><div class="container"><div class="hero-copy" style="max-width:860px">
-<h1 style="max-width:none">{h1_text}</h1>{answer}{f'<p>{lead}</p>' if lead else ''}</div></div></section>
+<h1 style="max-width:none">{h1_text}</h1>{answer}{f'<p>{lead}</p>' if lead else ''}{disclosure(path)}</div></div></section>
 <main class="page"><div class="container"><div class="section-stack">{body_sections}{related}</div></div></main>"""
     faqs = [(q, a.format(**facts)) for q, a in GUIDE_FAQS.get(path, [])]
     if faqs:
         body = body.replace("</div></div></main>", faq_html(faqs, "Frequently asked questions") + "</div></div></main>", 1)
-    ld = [breadcrumb_ld(crumbs), {"@context": "https://schema.org", "@type": "Article", "headline": html.unescape(re.sub(r"<[^>]+>", "", h1_text)), "description": desc, "dateModified": "2026-12-01" if path in ("/why-tape/lto-vs-hdd", "/best-tape-backup-software") else "2026-09-20",
+    ld = [breadcrumb_ld(crumbs), {"@context": "https://schema.org", "@type": "Article", "headline": html.unescape(re.sub(r"<[^>]+>", "", h1_text)), "description": desc, "dateModified": MODIFIED.get(path, "2026-09-20"),
           "author": {"@type": "Organization", "name": "TapeBackup.org"}, "publisher": {"@type": "Organization", "name": "TapeBackup.org", "url": SITE}, "mainEntityOfPage": SITE + path}]
     if faqs:
         ld.append(faq_ld(faqs))
@@ -936,7 +968,7 @@ def build_finder():
 <p class="eyebrow">Tool</p><h1>Tape Backup Software: Find the Right One for LTO</h1>
 <p>For documented LTO drive and library support, read <a href="/best-tape-backup-software">tape backup software compared</a>.</p>
 <p><strong>The best tape backup software depends on how you use tape: Veeam suits mostly virtual estates that keep tape as a second copy, Commvault suits large mixed estates, Nakivo suits smaller budgets, and LTFS is free for simple archives.</strong></p>
-<p>Hardware is half the job. Answer four questions to get a shortlist of backup software for your LTO drives or library, based on your environment, how you use tape, the size of your estate and your budget.</p></div>
+<p>Hardware is half the job. Answer four questions to get a shortlist of backup software for your LTO drives or library, based on your environment, how you use tape, the size of your estate and your budget.</p>{disclosure(path)}</div>
 <aside class="hero-panel"><p class="panel-label">Want the detail?</p><p class="panel-copy">Read the <a href="/best-tape-backup-software">best tape backup software comparison</a>, the <a href="/resources/ltfs">LTFS guide</a> for the free route, or the <a href="/why-tape/lto-tape-drive">LTO drive buyer's guide</a>.</p><p class="panel-copy">Choosing archive software rather than backup software? The <a href="/tape-archive-advisor">tape archive advisor</a> ranks 14 tape archive products for your data, drives and budget.</p></aside></div></section>
 <main class="page"><div class="container"><div class="section-stack">
 <section class="section-card"><h2>Find your tape backup software</h2>

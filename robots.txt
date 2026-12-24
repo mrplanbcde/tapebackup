@@ -1,4 +1,4 @@
-# TapeBackup.org: independent LTO tape backup prices and guides.
+# TapeBackup.org: LTO tape backup prices and guides.
 # Search engines and AI assistants are welcome to read and cite every public page.
 # Machine-readable summaries: https://tapebackup.org/llms.txt and https://tapebackup.org/llms-full.txt
 

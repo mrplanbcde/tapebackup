@@ -391,7 +391,7 @@ PLACEMENT = [
      "caption": "A hard drive needs power and is typically used for 3 to 7 years, while an LTO cartridge sits offline and is rated for 20 to 30 years or more. Tape tends to win on cost once an archive passes about 50 TB, and a disk suits under 20 TB or fast restores."},
     {"path": "/about", "file": "lto-generations-lineup.svg", "w": 960, "h": 420,
      "alt": "LTO-5 to LTO-10 cartridges in a row, each larger than the last, labelled with native capacity.",
-     "caption": "tapebackup.org tracks LTO media and drives generation by generation, from LTO-5 at 1.5 TB to LTO-10 at 30 TB native."},
+     "caption": "Native capacity per cartridge, from LTO-5 to the 30 TB LTO-10. The price tracker covers LTO-6 to LTO-10."},
     {"path": "/contact", "file": "lto-contact-envelope.svg", "w": 960, "h": 420,
      "alt": "An envelope with an LTO cartridge peeking out and a chat bubble beside it.",
      "caption": "Send a message with the LTO generation and quantity if you are asking about prices."},

@@ -308,8 +308,9 @@ def remove_legacy_qa_schema():
 
 
 def git_date(file):
+    """Day of the last commit that changed the page itself. Header and footer changes are committed as "[sitewide] ..." and do not count."""
     try:
-        out = subprocess.run(["git", "log", "-1", "--format=%cs", "--", file], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+        out = subprocess.run(["git", "log", "-1", "--format=%cs", "--invert-grep", "--grep=^\\[sitewide\\]", "--", file], cwd=ROOT, capture_output=True, text=True).stdout.strip()
         return out or None
     except Exception:
         return None
@@ -387,7 +388,7 @@ def build_llms(current):
     lines = [
         "# TapeBackup.org: LTO Tape Backup and Price Tracker",
         "",
-        "> Independent reference for LTO (Linear Tape-Open) tape backup: current LTO-6 to LTO-10 cartridge and drive prices from seller listings, price history since September 2025, buying guides, backup software comparisons and short technical answers.",
+        "> Reference for LTO (Linear Tape-Open) tape backup: current LTO-6 to LTO-10 cartridge and drive prices from seller listings, price history since September 2025, buying guides, backup software comparisons and short technical answers.",
         "",
         f"## Current LTO prices ({P.CURRENT_LABEL}, checked {P.CURRENT_DATE_TEXT})",
     ]

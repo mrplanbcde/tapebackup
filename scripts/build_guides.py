@@ -91,7 +91,7 @@ def build_pillar(current):
 </ul>
 <p>The trade-offs: access is sequential, so finding one file takes tens of seconds to minutes, you need a drive and backup software or LTFS, and old generations must be migrated before their drives disappear.</p>"""),
         sec("How it is used", "How people use LTO tape", """
-<p><strong>Backup software</strong> such as Veeam, Commvault, Bacula or Catalogic DPX writes backup copies to tape and keeps the catalogue. See <a href="/best-tape-backup-software">best tape backup software</a>.</p>
+<p><strong>Backup software</strong> such as Veeam, Commvault or Bacula writes backup copies to tape and keeps the catalogue. See <a href="/best-tape-backup-software">best tape backup software</a>.</p>
 <p><strong>LTFS</strong> formats a tape so it mounts like a disk, with files you can drag and drop; it is common in film and video work. See <a href="/resources/ltfs">LTFS explained</a>.</p>
 <p><strong>Libraries and autoloaders</strong> hold many cartridges and change them automatically. See <a href="/lto-tape-library">LTO tape library</a>.</p>"""),
         more_guides(path),
@@ -417,10 +417,11 @@ def build_ltfs(current):
 <p>That self-describing format is why LTFS is the standard for exchanging tapes between companies, especially in film, TV and post-production.</p>
 <p>The file system does not remove hardware compatibility limits. Your drive must still read the cartridge generation. See the <a href="/why-tape/lto-tape-drive">LTO tape drive guide</a>.</p>"""),
         sec("Software", "LTFS software by operating system", table(["Operating system", "Free vendor tools", "Open source or paid option"], [
-            ["Windows", '<a href="https://www.ibm.com/docs/en/storage-archive-sde/2.4.8?topic=planning-system-requirements">IBM Storage Archive Single Drive Edition</a>; <a href="https://www.hpe.com/psnow/doc/PSN4249221INEN.pdf">HPE StoreOpen</a>. Quantum Windows LTFS is no longer supported.', '<a href="https://hedge.co/products/canister/downloads">Canister</a>: paid software with a trial.'],
-            ["macOS", '<a href="https://support.hpe.com/hpesc/public/docDisplay?docId=sd00001248en_us">HPE StoreOpen for Linux and Mac</a>; <a href="https://qsupport.quantum.com/kb/flare/content/LTFS/DocCenter/IndexLTFS.htm">Quantum LTFS for macOS</a>.', '<a href="https://github.com/LinearTapeFileSystem/ltfs">LTFS reference implementation</a>; <a href="https://hedge.co/products/canister/downloads">Canister</a> is a paid option.'],
-            ["Linux", '<a href="https://www.ibm.com/docs/en/storage-archive-sde/2.4.8?topic=planning-system-requirements">IBM Storage Archive Single Drive Edition</a>; <a href="https://support.hpe.com/hpesc/public/docDisplay?docId=sd00001248en_us">HPE StoreOpen</a>; <a href="https://qsupport.quantum.com/kb/flare/content/LTFS/DocCenter/IndexLTFS.htm">Quantum LTFS</a>.', '<a href="https://github.com/LinearTapeFileSystem/ltfs">Open-source LTFS reference implementation</a>.'],
+            ["Windows", '<a href="https://www.ibm.com/docs/en/storage-archive-sde/2.4.8?topic=planning-system-requirements">IBM Storage Archive Single Drive Edition</a>. Quantum Windows LTFS is no longer supported.', '<a href="https://hedge.co/products/canister/downloads">Canister</a>: paid software with a trial.'],
+            ["macOS", '<a href="https://qsupport.quantum.com/kb/flare/content/LTFS/DocCenter/IndexLTFS.htm">Quantum LTFS for macOS</a>.', '<a href="https://github.com/LinearTapeFileSystem/ltfs">LTFS reference implementation</a>; <a href="https://hedge.co/products/canister/downloads">Canister</a> is a paid option.'],
+            ["Linux", '<a href="https://www.ibm.com/docs/en/storage-archive-sde/2.4.8?topic=planning-system-requirements">IBM Storage Archive Single Drive Edition</a>; <a href="https://qsupport.quantum.com/kb/flare/content/LTFS/DocCenter/IndexLTFS.htm">Quantum LTFS</a>.', '<a href="https://github.com/LinearTapeFileSystem/ltfs">Open-source LTFS reference implementation</a>.'],
         ], "LTFS software by OS") + """
+<p>HPE discontinued its free StoreOpen tools on 31 July 2026 and no longer offers the download (<a href="https://support.hpe.com/hpesc/public/docDisplay?docId=sd00001247en_us&amp;page=GUID-D7147C7F-2016-0901-084D-0000000005B5.html&amp;docLocale=en_US">HPE support</a>).</p>
 <p>Check the exact OS release, drive model and interface in the selected tool's support list. An OS family in this table does not mean every release is supported. IBM's current requirements list Windows and Linux; for macOS, use a tool whose release notes cover your system. <a href="https://qsupport.quantum.com/kb/flare/content/LTFS/DocCenter/IndexLTFS.htm">Quantum confirms that its Windows LTFS support has ended</a>.</p>"""),
         sec("Setup", "How to set up LTFS", """
 <ol>
@@ -448,7 +449,7 @@ def build_ltfs(current):
     faqs = [
         ("What is LTFS?", "LTFS means Linear Tape File System. It stores a file index on the cartridge so compatible software can mount the tape and access named files."),
         ("Is LTFS software free?", "Free vendor tools and an open-source reference implementation are available. Paid tools such as Canister add a separate application workflow. Check OS and drive support before installing."),
-        ("Which LTFS software works on Windows?", "Check IBM Storage Archive Single Drive Edition or HPE StoreOpen for your exact Windows release and drive. Canister is a paid option. Quantum's Windows LTFS is no longer supported."),
+        ("Which LTFS software works on Windows?", "Check IBM Storage Archive Single Drive Edition for your exact Windows release and drive. Canister is a paid option. HPE discontinued StoreOpen on 31 July 2026. Quantum's Windows LTFS is no longer supported."),
         ("Do I need to format an LTFS tape each time?", "No. Format a cartridge when preparing it for LTFS. Mount an existing compatible LTFS tape to read it. Reformatting is not a step in normal file recovery."),
         ("Can I edit files on an LTFS tape?", "Changed data is appended rather than edited in place. Deleted files disappear from the directory, but their old blocks still occupy tape space until the cartridge is reformatted."),
         ("Can LTFS read a tape made by backup software?", "Only if it was written in LTFS format. A tape in a backup application's own format needs software that understands that format."),

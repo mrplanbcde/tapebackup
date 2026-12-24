@@ -11,7 +11,7 @@ import os
 import build_prices as BP
 from markets import PRICE_MONTH
 from build_prices import CURRENT_LABEL, cheapest_per_tb, date_text, load, money, money0, per_tb, per_tb0, rng, short_rng
-from site_shell import ROOT, SITE, breadcrumb_ld, esc, faq_html, faq_ld, hubspot_cta, page, write
+from site_shell import ROOT, SITE, breadcrumb_ld, disclosure, esc, faq_html, faq_ld, hubspot_cta, page, write
 
 TODAY_ISO = "2026-09-20"
 
@@ -30,7 +30,7 @@ def table(headers, rows, label):
 def article(path, title, desc, h1, answer, eyebrow, sections, faqs, published, crumbs, modified=None):
     body = f"""<section class="hero"><div class="container"><div class="hero-copy" style="max-width:900px">
 <p class="eyebrow">{esc(eyebrow)}</p><h1 style="max-width:none">{esc(h1)}</h1>
-<p><strong>{esc(answer)}</strong></p></div></div></section>
+<p><strong>{esc(answer)}</strong></p>{disclosure(path)}</div></div></section>
 <main class="page"><div class="container"><div class="section-stack">
 {''.join(sections)}
 {hubspot_cta("Get the LTO pricebook", "Request current LTO media and drive pricing before you budget a migration or a refresh.")}
@@ -80,7 +80,7 @@ def build_migration(current):
 <ul>
 <li><strong>Backup software copy jobs.</strong> Catalogic DPX documents copying from one tape generation to another. Commvault provides Tape to Tape Copy for physical tape libraries, including copies between libraries whose drive controllers share a MediaAgent. Check job semantics: Commvault marks the source as scratch after the move. Choose a method that preserves the source if verification must happen before it can be reused.</li>
 <li><strong>Archive managers and HSM systems.</strong> QStar's Technology Migration Tool moves archive data between media generations. It supports resumable batches and verification of file contents. For an existing managed archive, confirm how the migration preserves file references before moving data outside its manager.</li>
-<li><strong>LTFS copy tools.</strong> HPE StoreOpen provides file access on LTFS tapes. Mount the source with compatible hardware, copy files through staging disk if needed, then write the target. Schedule file copies and keep a manifest with checksums. File access alone is not a migration catalog.</li>
+<li><strong>LTFS copy tools.</strong> LTFS software shows a tape as a drive or folder. Mount the source with compatible hardware, copy files through staging disk if needed, then write the target. Schedule file copies and keep a manifest with checksums. File access alone is not a migration catalog.</li>
 <li><strong>Migration service providers.</strong> Consider a service when you lack a working source drive or the software needed to interpret the archive. Require an inventory and a verification report. Agree how unreadable media will be handled before shipping tapes.</li>
 </ul>
 <p>Compare <a href="/best-tape-backup-software">tape backup software</a> for catalog-based backups, or read the <a href="/resources/ltfs">LTFS software guide</a> for file-based tapes.</p>"""),

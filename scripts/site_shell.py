@@ -22,6 +22,17 @@ HUBSPOT_FORM = "3f49124b-a1cb-4f2b-a54f-8f0c266fa59d"
 
 GENS = ["LTO-6", "LTO-7", "LTO-8", "LTO-9", "LTO-10"]
 
+# Commercial relationships. One sentence, shown near the top of every page that compares or features those vendors.
+DISCLOSURE = "Disclosure: the publisher of TapeBackup.org does paid work for some of the backup software vendors listed on this site."
+DISCLOSURE_PAGES = {
+    "/about", "/best-tape-backup-software", "/backup-software-finder", "/resources",
+    "/resources/tape-backup-software/catalogicdpx", "/resources/lto-tape-migration",
+}
+
+
+def disclosure(path):
+    return f"<p>{DISCLOSURE}</p>" if path in DISCLOSURE_PAGES else ""
+
 
 def esc(s):
     return html.escape(str(s), quote=True)
@@ -102,8 +113,8 @@ def footer():
         f'<div class="fcol"><h4>{esc(h)}</h4>' + "".join(f'<a href="{href}">{esc(t)}</a>' for t, href in links) + "</div>"
         for h, links in cols
     )
-    return f"""<footer class="footer"><div class="wrap"><div class="footer-top"><div>{brand()}<p class="blurb">TapeBackup.org is an independent resource for LTO tape backup technology, pricing, and workflows. Not affiliated with the LTO Program.</p></div>{col_html}</div>{network_row()}
-<div class="footer-bot"><span>&copy; 2026 TapeBackup.org. Independent LTO tape backup resource.</span><div class="links"><a href="/about">About</a><a href="/contact">Contact</a><a href="/sitemap.xml">Sitemap</a></div></div></div></footer>"""
+    return f"""<footer class="footer"><div class="wrap"><div class="footer-top"><div>{brand()}<p class="blurb">TapeBackup.org is a reference site for LTO tape backup technology, pricing, and workflows. Not affiliated with the LTO Program.</p></div>{col_html}</div>{network_row()}
+<div class="footer-bot"><span>&copy; 2026 TapeBackup.org. LTO tape backup reference.</span><div class="links"><a href="/about">About</a><a href="/contact">Contact</a><a href="/sitemap.xml">Sitemap</a></div></div></div></footer>"""
 
 
 def figure(name, alt, caption, w=960, h=420):

@@ -396,7 +396,8 @@ def gen_faqs(gen, g):
     spread = "differ by several thousand dollars between sellers" if MKT.is_us else "differ widely between sellers"
     if wi.get("low") is not None:
         faqs.append((f"How much is an internal {gen} tape drive?",
-                     f"New internal half-height SAS {gen} drives were listed at {rng(wi, False)}. Prices for similar models {spread}, so compare the exact part number."))
+                     f"New internal {'full-height' if gen == 'LTO-10' else 'half-height'} SAS {gen} drives were listed at {rng(wi, False)}."
+                     + (f" Prices for similar models {spread}, so compare the exact part number." if wi["high"] > wi["low"] else "")))
     if de.get("low") is not None:
         faqs.append((f"How much is an external {gen} tape drive?",
                      f"External desktop SAS {gen} drives were listed at {rng(de, False)}." + (" Only full-height LTO-10 drives were on sale." if gen == "LTO-10" else "")))
@@ -483,7 +484,7 @@ def build_gen_page(gen, g, history, current):
     stats = [
         (short_rng(c), f"New single {gen} cartridge, {native:g} TB native"),
         (f"{per_tb(c).replace(' to ', '-')}", "Cost per native TB"),
-        (short_rng(wi) if wi.get("low") is not None else "Not listed", "Internal half-height SAS drive" if gen != "LTO-10" else "No bare internal drive listed"),
+        (short_rng(wi) if wi.get("low") is not None else "Not listed", "Internal half-height SAS drive" if gen != "LTO-10" else "Internal full-height SAS drive" if wi.get("low") is not None else "No bare internal drive listed"),
         (short_rng(de) if de.get("low") is not None else "Not listed", "External desktop SAS drive" + (" (full height)" if gen == "LTO-10" else "")),
     ]
     stats_html = "".join(f'<div class="stat-card"><strong>{esc(a)}</strong><span>{esc(b)}</span></div>' for a, b in stats)
@@ -523,9 +524,9 @@ def build_gen_page(gen, g, history, current):
     if gen == "LTO-6" and not (wi or {}).get("datapoints"):
         drive_note = "<p>No new internal LTO-6 drive was listed. Refurbished drives are mostly sold by quote, so check warranty terms and head hours before buying used.</p>"
     if gen == "LTO-10":
-        if MKT.is_us:
-            drive_note = "<p>No half-height LTO-10 drive and no bare internal LTO-10 drive was listed at the sellers checked. Library add-on drives exist, for example a Qualstar Q-Series LTO-10 SAS full-height add-on at $23,509.</p>"
-        elif not (wi or {}).get("datapoints"):
+        if (wi or {}).get("datapoints"):
+            drive_note = "<p>No half-height LTO-10 drive was listed at the sellers checked. LTO-10 drives so far ship as full-height units.</p>"
+        else:
             drive_note = "<p>No half-height LTO-10 drive and no bare internal LTO-10 drive was listed at the sellers checked. LTO-10 drives so far ship as full-height units, in desktop enclosures or as library modules.</p>"
     parts.append(f"""<section class="section-card" id="drive-prices"><p class="eyebrow">Hardware</p><h2>{gen} tape drive prices</h2>
 <p>New standalone SAS drives. You also need a SAS HBA in the host, and backup software that supports the drive.</p>{drive_note}{''.join(drive_parts) or '<p>No new standalone drive listings were found.</p>'}</section>""")
