@@ -49,14 +49,30 @@ def more_guides(skip):
 
 # ---------------------------------------------------------------- pillar
 
+def drive_matrix():
+    """One row per drive generation: cartridges it reads and writes, and those it only reads.
+    Checked against lto.org, the IBM LTO drive manual and the IBM TS4500 media table."""
+    names, rows = list(SPECS), []
+    for i, drive in enumerate(names):
+        if drive == "LTO-10":
+            both, only = "LTO-10 (30 TB and 40 TB cartridges)", "None"
+        elif drive == "LTO-8":
+            both, only = "LTO-7, LTO-7 Type M, LTO-8", "None"
+        else:
+            both = ", ".join(names[max(0, i - 1):i + 1])
+            only = names[i - 2] if 2 <= i < names.index("LTO-8") else "None"
+        rows.append([f"{drive} drive", both, only])
+    return table(["Drive", "Cartridges it reads and writes", "Cartridges it only reads"], rows, "LTO drive and cartridge compatibility")
+
+
 def build_pillar(current):
     path = "/lto-tape"
     g = current["generations"]
     l9, l10 = g["LTO-9"], g["LTO-10"]
     where = "" if BP.MKT.is_us else f" in {BP.MKT.country}"
     sections = [
-        sec("The basics", "What LTO tape is", """
-<p>LTO (Linear Tape-Open) is an open standard for magnetic data tape, set by the LTO Program, whose members are HPE, IBM and Quantum. A cartridge holds a single reel of half-inch tape; the drive pulls it past a head that writes many parallel tracks, end to end and back again. The format is called Ultrium, which is why cartridges are labelled "LTO Ultrium". How it works as a storage system, and what it costs per terabyte, is in <a href="/lto-storage">LTO storage explained</a>.</p>
+        sec("The basics", "What LTO stands for and how the tape works", """
+<p>"Linear" describes how the tape is written. A cartridge holds a single reel of half-inch tape, and the drive pulls it past a head that writes many parallel tracks, end to end and back again. "Open" means that drives and cartridges from different licensed vendors work together. HP, IBM and Seagate <a href="https://www.computerhistory.org/storageengine/tape-storage-thrives-in-archival-applications/">announced the LTO standard in 1997</a>, and the first drives came out in 2000. HPE, IBM and Quantum run the <a href="https://www.lto.org/what-is-lto/">LTO Program</a> today. How tape works as a storage system, and what it costs per terabyte, is in <a href="/lto-storage">LTO storage explained</a>.</p>
 <p>Only two companies make LTO tape: Fujifilm and Sony. Cartridges sold under HPE, IBM, Quantum or Dell labels contain tape from one of them, and every certified cartridge of a generation works in every brand of drive of that generation. See <a href="/lto-tape-brand">LTO tape brands</a>.</p>"""),
         sec("The equipment", "Cartridge, drive, library and software", table(["Part", "What it does", "Guide"], [
             ["LTO tape cartridge", "Holds the magnetic tape and the stored data. It needs a compatible drive to read it.", '<a href="/lto-tape-capacity">LTO tape capacity</a> and <a href="/lto-part-numbers">part numbers</a>'],
@@ -70,12 +86,14 @@ def build_pillar(current):
             ["Cleaning", "Cleans the tape drive.", 'Use an approved cleaning cartridge when the drive requests it. See <a href="/resources/lto-cleaning-tapes-and-labels">LTO cleaning tapes</a>.'],
         ], "LTO cartridge types") + '<p>IBM lists these media types in its <a href="https://www.ibm.com/docs/en/ts4300-tape-library?topic=reference-lto-media">LTO media guide</a>.</p>'),
         sec("Generations", "LTO generations at a glance", f"""
-<p>A new generation arrives every two to four years and roughly doubles capacity. The current generation is LTO-10, and LTO-9 is the one most people buy.</p>
+<p>A new generation arrives every two to four years and raises native capacity by half or more. The current generation is LTO-10, and LTO-9 is the one most people buy.</p>
 {table(["Generation", "Released", "Native capacity", "Compressed", "Native speed"], spec_rows(list(SPECS)[4:]), "LTO generations")}
 <p>Compressed figures assume data that compresses 2.5 to 1. Video, images and encrypted files do not, so plan on native capacity. For older tapes, see <a href="/lto-tape-capacity#lto-5-lto-6">LTO-5 and LTO-6 tape capacity</a>. Every generation and the roadmap to LTO-14 are in the <a href="/lto-tape-capacity">LTO capacity chart</a>.</p>"""),
         sec("Compatibility", "Which drive reads which tape", """
-<p>Drives up to LTO-7 read two generations back and write one back. LTO-8 and LTO-9 drives read and write one generation back only. LTO-10 drives use LTO-10 media only.</p>
-<ul>""" + "".join(f"<li>{esc(READ_BY[x])}</li>" for x in GENS) + """</ul>
+<p>Drives up to LTO-7 read two generations back and write one back. LTO-8 and LTO-9 drives read and write one generation back only. LTO-10 drives use LTO-10 media only, so they cannot read an LTO-9 tape. An older drive never reads a newer cartridge.</p>
+""" + drive_matrix() + """
+<p>LTO-7 Type M is a new LTO-7 cartridge that an LTO-8 drive has initialised to hold 9 TB native, where a standard LTO-7 cartridge holds 6 TB. Its barcode label ends in M8. Only LTO-8 drives read or write it: LTO-7 and LTO-9 drives cannot, and it <a href="https://www.ibm.com/docs/en/STAKKZ/con_LTOdrive_cartridges_M8.html">cannot be changed back</a> to a standard LTO-7 cartridge.</p>
+<p>Sources: the <a href="https://www.lto.org/lto-generation-compatibility/">LTO Program compatibility page</a>, IBM's <a href="https://www.ibm.com/support/pages/system/files/inline-files/ibm_lto_drives.pdf">LTO drive manual</a> for LTO-1 to LTO-9, and IBM's <a href="https://www.ibm.com/docs/en/ts4500-tape-library/1.12.2?topic=media-cartridges-that-are-compatible-lto-tape-drives">TS4500 media table</a> for LTO-10.</p>
 <p>This is the rule that decides when an archive has to be migrated: once no drive you own can read a generation, its tapes become a recovery job. See <a href="/resources/lto-tape-migration">LTO tape migration</a>.</p>"""),
         sec("Cost", "What LTO tape costs", f"""
 <p>As of {date_text()}, an 18 TB LTO-9 cartridge costs {rng(l9['cartridge'], True)}{where}, or {per_tb(l9['cartridge'])} per TB, which makes it the cheapest LTO media per terabyte. A 30 TB LTO-10 cartridge costs {rng(l10['cartridge'], True)}. The drive is the larger cost: a new internal LTO-9 drive is listed at {drive_rng(l9.get('driveInternal'))}.</p>
@@ -97,7 +115,7 @@ def build_pillar(current):
         more_guides(path),
     ]
     faqs = [
-        ("What does LTO stand for?", "Linear Tape-Open, an open magnetic tape standard created by HPE, IBM and Quantum. The tape format itself is called Ultrium."),
+        ("What does LTO stand for?", "LTO stands for Linear Tape-Open, an open standard for magnetic data tape. HP, IBM and Seagate announced it in 1997, and HPE, IBM and Quantum run it today. The tape format itself is called Ultrium."),
         ("How much data does an LTO tape hold?", "LTO-9 holds 18 TB native and LTO-10 holds 30 TB, or 40 TB on the newer cartridge. Vendors also quote compressed figures 2.5 times higher, which only apply to data that compresses."),
         ("Is LTO the same as Ultrium?", "Yes in this context. LTO means Linear Tape-Open, and LTO Ultrium is the tape format name printed on cartridges and drives."),
         ("What is LTO tape used for?", "LTO tape stores backup copies and long-term archives, including video files. Cartridges can be removed from the drive and kept offline or offsite."),
@@ -107,11 +125,11 @@ def build_pillar(current):
         ("How much does LTO tape cost?", f"An 18 TB LTO-9 cartridge costs {rng(l9['cartridge'], True)}{where} as of {date_text()}, about {per_tb(l9['cartridge'])} per TB. A new LTO-9 drive costs {drive_rng(l9.get('driveInternal'))}."),
         ("Do I need special software for LTO tape?", "Yes, either backup software that supports tape drives or LTFS, which lets the operating system mount a tape like a disk. Windows, macOS and Linux all have free LTFS tools."),
     ]
-    return article(path, "LTO Tape: What It Is, Capacity, Price and Lifespan",
-                   f"What LTO tape is, how cartridges and drives work, capacity by generation (up to 40 TB native), {CURRENT_LABEL} prices from {per_tb(l9['cartridge']).split(' to ')[0]} per TB, and lifespan.",
+    return article(path, "What Is LTO? LTO Tape Meaning, Drives and Compatibility",
+                   "LTO stands for Linear Tape-Open, the tape format for backups and archives. How it works, which drive reads which tape, and capacity up to 40 TB.",
                    "What Is LTO Tape?",
-                   f"LTO tape is magnetic tape storage for backups and archives. LTO stands for Linear Tape-Open; its tape format is called Ultrium. An LTO-9 cartridge holds {SPECS['LTO-9']['native']} native and costs {rng(l9['cartridge'], True)}{where}. Reading it needs a compatible LTO tape drive and software.",
-                   "LTO tape guide", sections, faqs, PUBLISHED, [("Home", "/"), ("LTO tape", path)], modified="2026-12-29")
+                   f"LTO stands for Linear Tape-Open, an open standard for magnetic tape used for backups and archives. Its tape format is called Ultrium. An LTO-9 cartridge holds {SPECS['LTO-9']['native']} native and costs {rng(l9['cartridge'], True)}{where}. You need a compatible LTO drive and software to read or write it.",
+                   "LTO tape guide", sections, faqs, PUBLISHED, [("Home", "/"), ("LTO tape", path)], modified="2027-01-22")
 
 
 # ---------------------------------------------------------------- capacity chart
