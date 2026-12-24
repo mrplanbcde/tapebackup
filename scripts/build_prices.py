@@ -19,7 +19,7 @@ import math
 import os
 import re
 
-from markets import EU_START_LABEL, MARKETS, PREV_LABEL, Market, load_fx, previous_generations
+from markets import EU_START_LABEL, MARKETS, OUT_OF_STOCK, PREV_LABEL, Market, load_fx, previous_generations
 from site_shell import GENS, ROOT, breadcrumb_ld, esc, faq_html, faq_ld, hubspot_cta, page, slug_for, write
 
 CURRENT_LABEL = "December 2026"
@@ -48,6 +48,12 @@ READ_BY = {
     "LTO-8": "LTO-8 cartridges can be read and written in LTO-8 and LTO-9 drives, but not in LTO-10.",
     "LTO-9": "LTO-9 cartridges need an LTO-9 drive: LTO-10 drives do not read them.",
     "LTO-10": "LTO-10 cartridges need an LTO-10 drive, and LTO-10 drives read no older generation.",
+}
+# Generation pages that open with the specification table and name the lowest-price sellers.
+SPECS_FIRST = ("LTO-9",)
+# Extra compatibility or handling facts under the specification table, each with its source.
+SPEC_NOTES = {
+    "LTO-9": 'A brand-new LTO-9 cartridge runs a one-time media optimization the first time it is loaded. The LTO Program says this takes 20 minutes on average and can take up to 2 hours (<a href="https://www.lto.org/faqs-about-lto/">LTO FAQ</a>), so load new tapes before the backup window.',
 }
 # November 2025 LTO Program roadmap (native and 2.5:1 compressed), not yet products.
 ROADMAP = [("LTO-11", "70 TB", "175 TB"), ("LTO-12", "120 TB", "300 TB"), ("LTO-13", "210 TB", "525 TB"), ("LTO-14", "365 TB", "913 TB")]
@@ -302,7 +308,7 @@ GEN_COPY = {
         "title": "LTO-8 Tape 2026: Price, Specs and Drives | TapeBackup",
     },
     "LTO-9": {
-        "lead": "LTO-9 is the volume generation in 2026 and has {lto9_rank} cost per native terabyte of any LTO cartridge on sale. Media and half-height SAS drives are broadly in stock.",
+        "lead": "LTO-9 is the volume generation and has {lto9_rank} cost per native terabyte of any LTO cartridge on sale. Media and half-height SAS drives are broadly in stock.",
         "verdict": "For most new tape deployments LTO-9 is the default: {lto9_reason}, mature drives, and wide library support.",
         "title": "LTO-9 Tape 2026: Price, Specs and Drives | TapeBackup",
     },
@@ -367,6 +373,31 @@ def where_to_buy(gen, item):
     return f"The cheapest new single {gen} cartridge we found was {money(d['price'], True)} at {d['seller']}{sku}, checked on {date_text()}."
 
 
+def part_label(sku):
+    """'Q2079A (HPE)' -> 'HPE Q2079A'; other names lose a trailing remark such as '(listing title)'."""
+    m = re.match(r"^(\S+) \(([A-Za-z]+)\b[^)]*\)$", sku or "")
+    return f"{m[2]} {m[1]}" if m else re.sub(r"\s*\([^)]*\)$", "", sku or "")
+
+
+def lowest_sellers(gen, item, n=3):
+    """The lowest single-cartridge price at each of the n lowest-price sellers, and the lowest pack price."""
+    best = {}
+    for d in sorted((d for d in (item or {}).get("datapoints", []) if d.get("in_range")), key=lambda d: d["price"]):
+        best.setdefault(d["seller"], d)
+    top = [money(d["price"], True) + (f" for {part_label(d['sku'])}" if d.get("sku") else "") + f" at {seller}" for seller, d in list(best.items())[:n]]
+    if not top:
+        return ""
+    s = f"The lowest {gen} tape price we found was {top[0]}." + (f" The lowest price at the next {'two sellers' if len(top) > 2 else 'seller'} was {and_list(top[1:])}." if top[1:] else "")
+    packs = [d for d in item["datapoints"] if d.get("pack") and not OUT_OF_STOCK.search(d.get("note") or "")]
+    if packs:
+        p = min(packs, key=lambda d: d["unit"])
+        if p["unit"] < item["low"]:
+            s += f" In a {p['pack']}-pack, it was {money(p['unit'], True)} per cartridge at {p['seller']}."
+        else:
+            s += " No pack had a lower price per cartridge."
+    return s
+
+
 def drive_cell(wi, de, sym=None):
     """History-table text for internal and external drive prices."""
     a, b = rng(wi, False, sym), rng(de, False, sym)
@@ -390,7 +421,10 @@ def gen_faqs(gen, g):
          f"New single {gen} cartridges were listed at {rng(c, True)} at the specialist {sellers_phrase()} we checked on {date_text()}, which works out to {per_tb(c)} per native terabyte."),
     ]
     wtb = where_to_buy(gen, c)
-    if wtb:
+    if gen in SPECS_FIRST:
+        faqs.append((f"Where can I buy {gen} tapes at the lowest price?",
+                     lowest_sellers(gen, c) + f" We checked on {date_text()}. The seller table on this page has the links and every other new {gen} cartridge we found."))
+    elif wtb:
         faqs.append((f"Where can I buy {gen} tapes at the lowest price?",
                      wtb + f" The seller table on this page lists every new single {gen} cartridge we found, sorted by price, with links. Packs are not always cheaper per cartridge, so compare the per-unit price."))
     spread = "differ by several thousand dollars between sellers" if MKT.is_us else "differ widely between sellers"
@@ -444,16 +478,18 @@ def specs_section(gen):
     sp = SPECS[gen]
     i = list(SPECS).index(gen)
     prev_next = [x for x in (list(SPECS)[i - 1] if i else None, list(SPECS)[i + 1] if i + 1 < len(SPECS) else None) if x]
+    article = "An" if gen in SPECS_FIRST else "A"
     rows = [["Native capacity", sp["native"]], ["Compressed capacity", f"{sp['compressed']} ({sp['ratio']})"],
             ["Native speed", f"up to {sp['speed']} MB/s"], ["Released", str(sp["year"])],
-            ["A {gen} drive reads".format(gen=gen), sp["reads"]], ["A {gen} drive writes".format(gen=gen), sp["writes"]],
+            [f"{article} {gen} drive reads", sp["reads"]], [f"{article} {gen} drive writes", sp["writes"]],
             ["WORM cartridges", "Yes"], ["Hardware encryption", "AES-256"], ["LTFS", "Yes"]]
     read_by = READ_BY[gen]
     tb = "".join(f"<tr><th scope=\"row\">{esc(a)}</th><td>{esc(b)}</td></tr>" for a, b in rows)
     links = " ".join(f'<a href="/lto-tape-price-trend/{slug_for(x)}">{x}</a>' for x in prev_next if x in GENS)
+    note = f"\n<p>{SPEC_NOTES[gen]}</p>" if gen in SPEC_NOTES else ""
     return f"""<section class="section-card" id="specs"><p class="eyebrow">Specifications</p><h2>{gen} specifications and compatibility</h2>
 <div class="table-wrap"><table class="price-table" aria-label="{gen} specifications"><tbody>{tb}</tbody></table></div>
-<p>{read_by} Half-height drives are often rated below the full-height speed, so check the data sheet of the exact model. See every generation side by side in the <a href="/lto-tape-capacity">LTO capacity chart</a>, how to choose a drive in the <a href="/why-tape/lto-tape-drive">LTO tape drive buying guide</a>, and how long cartridges last in <a href="/why-tape/lto-tape-lifespan">LTO tape lifespan</a>.{(" Nearby generations: " + links + ".") if links else ""}</p></section>"""
+<p>{read_by} Half-height drives are often rated below the full-height speed, so check the data sheet of the exact model. See every generation side by side in the <a href="/lto-tape-capacity">LTO capacity chart</a>, how to choose a drive in the <a href="/why-tape/lto-tape-drive">LTO tape drive buying guide</a>, and how long cartridges last in <a href="/why-tape/lto-tape-lifespan">LTO tape lifespan</a>.{(" Nearby generations: " + links + ".") if links else ""}</p>{note}</section>"""
 
 
 def drive_headline(g):
@@ -480,6 +516,15 @@ def build_gen_page(gen, g, history, current):
         desc = f"{gen} price in {CURRENT_LABEL}: tapes {short_rng(c)}" + (f", drives {drv}" if drv else "") + f". Checked at {sellers_phrase()}, with WORM media, cost per TB and price history."
     if len(desc) > 160:
         desc = f"{gen} price in {CURRENT_LABEL}: tapes {short_rng(c)}" + (f", drives {drv}" if drv else "") + ". WORM media, cost per TB and price history."
+    h1 = f"{gen} Tape: Price, Specs and Compatibility"
+    if gen in SPECS_FIRST:
+        h1 = f"{gen} Tape Price, Specs and Compatibility"
+        title = f"{gen} Tape Price {CURRENT_SHORT}: {short_rng(c)}, {native:g} TB Specs and Drives"
+        if len(title) > 60:
+            title = f"{gen} Tape Price {CURRENT_SHORT}: {native:g} TB Capacity, Specs, Drives"
+        desc = f"{gen} tape price in {CURRENT_LABEL}: {short_rng(c)} for {native:g} TB ({per_tb(c).replace(' to ', '-')}/TB). Lowest-price sellers, capacity, speed, compatibility and drive prices."
+        if len(desc) > 155:
+            desc = f"{gen} tape price in {CURRENT_LABEL}: {short_rng(c)} for {native:g} TB. Lowest-price sellers, capacity, speed, compatibility and drive prices."
 
     stats = [
         (short_rng(c), f"New single {gen} cartridge, {native:g} TB native"),
@@ -548,7 +593,7 @@ def build_gen_page(gen, g, history, current):
 {table(["Snapshot", "Cartridge price", "Drive price"], hist_rows, f"{gen} price history")}
 <p><a href="/lto-tape-price-trend/history">See the price history for every generation</a></p></section>""")
 
-    tracker_line = '<p>Prices for every generation are in the <a href="/lto-tape-price-trend">LTO tape price tracker</a>.</p>' if gen in ("LTO-6", "LTO-7", "LTO-10") else ""
+    tracker_line = '<p>Prices for every generation are in the <a href="/lto-tape-price-trend">LTO tape price tracker</a>.</p>' if gen in ("LTO-6", "LTO-7", "LTO-9", "LTO-10") else ""
     comp_rows = []
     for n in neighbours(gen):
         ng = current["generations"][n]
@@ -557,7 +602,7 @@ def build_gen_page(gen, g, history, current):
 {table(["Generation", "Native capacity", "Cartridge price", "Per native TB"], comp_rows, f"{gen} comparison")}
 <p>{esc(copy['verdict'])}</p>{tracker_line}</section>""")
 
-    parts.append(specs_section(gen))
+    parts.insert(0 if gen in SPECS_FIRST else len(parts), specs_section(gen))
     with open(os.path.join(ROOT, "data", "price-guide-prose", slug_for(gen).replace("-price", "") + ".html"), encoding="utf-8") as f:
         parts.append(f.read())
 
@@ -572,8 +617,8 @@ def build_gen_page(gen, g, history, current):
 
     body = f"""<section class="hero"><div class="container hero-grid"><div class="hero-copy">
 <p class="eyebrow">{gen} price · updated {CURRENT_LABEL}</p>
-<h1>{gen} Tape: Price, Specs and Compatibility</h1>
-<p><strong>{esc(answer_sentence(gen, g))}</strong> {esc(where_to_buy(gen, c))} {esc(copy['lead'])}</p>
+<h1>{h1}</h1>
+<p><strong>{esc(answer_sentence(gen, g))}</strong> {esc(lowest_sellers(gen, c) if gen in SPECS_FIRST else where_to_buy(gen, c))} {esc(copy['lead'])}</p>
 <div class="signal-row"><span class="signal-chip">{esc(cap_text)}</span><span class="signal-chip">Tapes {esc(short_rng(c))}</span><span class="signal-chip">Checked {date_text()}</span></div>
 </div>
 <aside class="hero-panel"><p class="panel-label">Buyer summary</p><p class="panel-copy">{esc(copy['verdict'])}</p>
