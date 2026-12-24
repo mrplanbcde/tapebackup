@@ -1,6 +1,6 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Dali <lida0407@gmail.com>
-Date: Thu, 24 Dec 2026 16:13:57 +0100
+Date: Thu, 24 Dec 2026 16:23:14 +0100
 Subject: [PATCH] LTO tape price tracker: tracker title back, LTO-9 price first
 
 Page: /lto-tape-price-trend, plus one link line on /lto-tape-price-trend/lto6-price, lto7-price, lto10-price, /lto-tape-price-trend/history and /lto-tape.
@@ -25,7 +25,7 @@ Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
  data/i18n/tm/ja.q01.json                      |  25 ++
  data/i18n/tm/ja.zzfix.json                    | 184 +++++++++++
  data/i18n/tm/nl.q01.json                      |  21 ++
- data/i18n/tm/nl.zzfix.json                    | 256 +++++++++++++++
+ data/i18n/tm/nl.zzfix.json                    | 257 +++++++++++++++
  data/i18n/tm/pl.q01.json                      |  25 ++
  data/i18n/tm/pl.zzfix.json                    | 144 +++++++++
  data/i18n/tm/zh.q01.json                      |  25 ++
@@ -35,7 +35,7 @@ Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
  scripts/build_site.py                         |  14 +-
  scripts/jsvideo.py                            |   6 +-
  .../index.html                                |   4 +-
- 22 files changed, 1726 insertions(+), 23 deletions(-)
+ 22 files changed, 1727 insertions(+), 23 deletions(-)
  create mode 100644 data/i18n/tm/de.q01.json
  create mode 100644 data/i18n/tm/de.zzfix.json
  create mode 100644 data/i18n/tm/es.q01.json
@@ -522,7 +522,7 @@ index 00000000..6cda006f
 \ No newline at end of file
 diff --git a/data/i18n/tm/fr.zzfix.json b/data/i18n/tm/fr.zzfix.json
 new file mode 100644
-index 00000000..08f64ab6
+index 00000000..279f738f
 --- /dev/null
 +++ b/data/i18n/tm/fr.zzfix.json
 @@ -0,0 +1,103 @@
@@ -549,7 +549,7 @@ index 00000000..08f64ab6
 + "A cartridge that leaves the site is hard to encrypt remotely, hard to delete accidentally, hard to mutate through an API mistake, and hard to drag into the blast radius of a platform-wide mess. That does not make tape magical. It makes it separate.": "Une cartouche qui quitte le site est difficile à chiffrer à distance, difficile à effacer par mégarde, difficile à altérer par une erreur d'API et difficile à entraîner dans un sinistre global de plateforme. Cela ne rend pas la bande magique : cela la rend séparée.",
 + "A consolidated data protection architecture can simplify this environment by combining backup and archiving workflows for both mainframe and open systems into a single integrated solution. In this model, backup data is first captured onto high-performance disk-based systems designed to handle rapid backup and recovery operations. These systems often incorporate deduplication technology to reduce storage consumption by eliminating redundant data blocks across backups.": "Une architecture de protection unifiée peut simplifier cet environnement en réunissant les flux de sauvegarde et d'archivage des mainframes et des systèmes ouverts dans une seule solution intégrée. Dans ce modèle, les données de sauvegarde sont d'abord écrites sur des systèmes à disques performants, conçus pour des sauvegardes et des restaurations rapides. Ces systèmes intègrent souvent la déduplication, qui réduit l'espace de stockage consommé en éliminant les blocs de données redondants d'une sauvegarde à l'autre.",
 + "A new generation arrives every two to four years and raises native capacity by half or more. The current generation is {0}, and {1} is the one most people buy.": "Une nouvelle génération arrive tous les deux à quatre ans et augmente la capacité native de moitié ou plus. La génération actuelle est le {0}, et le {1} est celle que la plupart des acheteurs choisissent.",
-+ "An AI assistant with write access can alter thousands of files. Here is where I would put an offline LTO copy in a small team's recovery plan.": "Un assistant IA avec accès en écriture peut modifier des milliers de fichiers. Voici où je placerais une copie LTO hors ligne dans le plan de reprise d'une petite équipe.",
++ "An AI assistant with write access can alter thousands of files. Here is where I would put an offline LTO copy in a small team's recovery plan.": "Un assistant IA avec accès en écriture peut modifier des milliers de fichiers. Où placer une copie LTO hors ligne dans le plan de reprise d'une petite équipe.",
 + "And then there’s the practical workaround: buy a used internal {0} drive and swap it in. It’s not elegant, but it’s significantly cheaper than buying a whole new unit.": "Reste alors la solution pragmatique : acheter un lecteur interne {0} d'occasion et l'installer à la place de l'ancien. Ce n'est pas très élégant, mais nettement plus économique qu'une unité complète neuve.",
 + "And then there’s the question nobody wants to think about: what happens if it all fails? One commenter puts it bluntly, wondering if people insure setups that cost more than a car. It’s half joke, half reality check.": "Et puis il y a la question que nul n'aime envisager : que se passe-t-il si tout s'effondre ? Un intervenant demande crûment si les utilisateurs assurent des installations qui coûtent le prix d'une voiture : mi-plaisanterie, mi-rappel à la réalité.",
 + "Any of these is an LTO tape storage library: the cartridges stay in their slots and use no power until the robot loads one. How a library fits into a complete tape storage system is in <a1>LTO storage explained</a1>.": "Chacune de ces solutions est une bibliothèque de stockage sur bande LTO : les cartouches restent dans leurs emplacements et ne consomment aucune énergie jusqu'à ce que le robot en charge une. La place d'une bibliothèque dans un système complet de stockage sur bande est décrite dans <a1>le stockage LTO expliqué</a1>.",
@@ -1079,10 +1079,10 @@ index 00000000..2666bd79
 \ No newline at end of file
 diff --git a/data/i18n/tm/nl.zzfix.json b/data/i18n/tm/nl.zzfix.json
 new file mode 100644
-index 00000000..4e373162
+index 00000000..691bdc71
 --- /dev/null
 +++ b/data/i18n/tm/nl.zzfix.json
-@@ -0,0 +1,256 @@
+@@ -0,0 +1,257 @@
 +{
 + "<a1>LTO Tape Backup Looks Brilliant Until the Workflow Starts Fighting Back</a1>": "<a1>LTO-tapeback-up lijkt briljant totdat de workflow tegenwerkt</a1>",
 + "<a1>OWC Archive Pro</a1>: a desktop {0}, {1} or {2} drive that connects over Thunderbolt, with an optional built-in SSD of {3} or {4} TB for staging data.": "<a1>OWC Archive Pro</a1>: een {0}-, {1}- of {2}-desktopdrive die via Thunderbolt wordt aangesloten, met een optionele ingebouwde SSD van {3} of {4} TB om data te bufferen.",
@@ -1138,6 +1138,7 @@ index 00000000..4e373162
 + "Before paying for a used {0}, inspect the exact interface on the installed drive sled ({1}Gb FC, {2}Gb SAS, or {3}Gb SAS) and confirm both removable magazines ({4}/{5}) are present and undamaged. Ask the seller for the firmware revision and chassis part number so you know whether it is the March {6} G{7} base {8} or an earlier revision. Check warranty or third-party maintenance options if installing discontinued {9} or {10} drives.": "Controleer voordat u een gebruikte {0} koopt de exacte interface op de geïnstalleerde drivesled ({1}Gb FC, {2}Gb SAS of {3}Gb SAS) en bevestig dat beide verwisselbare magazijnen ({4}/{5}) aanwezig en onbeschadigd zijn. Vraag de verkoper om de firmwarerevisie en het onderdeelnummer van het chassis, zodat u weet of het de G{7}-basis {8} van maart {6} is of een eerdere revisie. Kijk naar garantie of onderhoud door derden als u uitgefaseerde {9}- of {10}-drives installeert.",
 + "Best Tape Backup Software for LTO": "Beste software voor LTO-tapeback-ups",
 + "Best Value per TB in Tape Backup, US {0}": "Beste waarde per TB in tapeback-up, VS {0}",
++ "Can a {0} Tape Drive Protect {1} TB? | TapeBackup.org": "Beschermt een {0}-tapedrive {1} TB? | TapeBackup.org",
 + "Cheap media does not mean cheap tape backup": "Goedkope media betekenen geen goedkope tapeback-up",
 + "Check the latest drive prices in our <a1>LTO tape drive guide</a1>, track cartridge media pricing on our <a2>LTO price tracker</a2>, or estimate media requirements using the <a3>tape backup calculator</a3>.": "Bekijk de nieuwste drive-prijzen in onze <a1>gids voor LTO-tapedrives</a1>, volg de cartridgeprijzen in onze <a2>LTO-prijstracker</a2> of schat de benodigde media met de <a3>tapeback-upcalculator</a3>.",
 + "Compare <a1>tape backup software</a1> for catalog-based backups, or read the <a2>LTFS software guide</a2> for file-based tapes.": "Vergelijk <a1>software voor tapeback-ups</a1> voor back-ups met catalogus, of lees de <a2>LTFS-softwaregids</a2> voor tapes met bestandstoegang.",
